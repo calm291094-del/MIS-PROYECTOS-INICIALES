@@ -1,0 +1,12 @@
+[2026-01-23 20:41:08] [INFO] Sistema de monitoreo automático iniciado
+[2026-01-23 20:41:12] [DANGER] Servicio crítico no activo: WinDefend
+[2026-01-23 20:41:12] [WARNING] Espacio en disco crítico en D:\: 95.2%
+[2026-01-23 20:41:15] [WARNING] Hay 1 actualizaciones de seguridad pendientes
+[2026-01-23 20:41:52] [INFO] Sistema de monitoreo automático iniciado
+[2026-01-23 20:41:53] [DANGER] Servicio crítico no activo: WinDefend
+[2026-01-23 20:41:53] [WARNING] Espacio en disco crítico en D:\: 95.2%
+[2026-01-23 20:41:53] [WARNING] Hay 1 actualizaciones de seguridad pendientes
+[2026-01-23 20:42:54] [DANGER] Servicio crítico no activo: WinDefend
+[2026-01-23 20:42:54] [WARNING] Espacio en disco crítico en D:\: 95.2%
+[2026-01-23 20:42:54] [WARNING] Hay 1 actualizaciones de seguridad pendientes
+[2026-01-23 20:43:17] [INFO] Sistema de monitoreo automático detenido
