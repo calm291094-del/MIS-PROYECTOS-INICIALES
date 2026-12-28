@@ -1,0 +1,1 @@
+pip install espeakng-1.0.3-py3-none-any.whl

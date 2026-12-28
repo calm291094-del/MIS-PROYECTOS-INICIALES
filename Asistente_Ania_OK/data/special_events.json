@@ -1,0 +1,28 @@
+{
+  "active_events": [],
+  "upcoming_events": [],
+  "past_events": [],
+  "seasonal_events": [
+    {
+      "name": "🌸 Festival de la Primavera",
+      "description": "Flores, café fresco y nuevos comienzos",
+      "start": "2026-03-20",
+      "end": "2026-06-20",
+      "missions": [
+        "spring_coffee_bloom",
+        "flower_viewing_chat"
+      ],
+      "rewards_multiplier": 1.2
+    },
+    {
+      "name": "☘️ Día de San Patricio",
+      "description": "Café verde y buena suerte",
+      "start": "2026-03-01",
+      "end": "2026-03-28",
+      "missions": [
+        "monthly_3_special"
+      ],
+      "rewards_multiplier": 1.5
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "enabled_agents": {
+    "JSON Agent": true,
+    "Model Agent": false,
+    "Coffee Agent": true,
+    "Anime Agent": true,
+    "Zombie Agent": true,
+    "Emotional Agent": true,
+    "Planner Agent": true,
+    "Document Agent": true
+  },
+  "last_updated": "2019-12-08T13:51:06.666104"
+}

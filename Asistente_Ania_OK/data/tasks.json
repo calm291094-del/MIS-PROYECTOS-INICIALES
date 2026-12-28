@@ -1,0 +1,121 @@
+[
+    {
+        "id": 11,
+        "datetime": "2019-12-08 15:01",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2019-12-08 14:01:52",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 1,
+        "datetime": "2026-03-15 23:39",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-15 22:39:03",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": false
+    },
+    {
+        "id": 2,
+        "datetime": "2026-03-15 23:40",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-15 22:39:16",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true
+    },
+    {
+        "id": 6,
+        "datetime": "2026-03-16 19:32",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 19:31:36",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 7,
+        "datetime": "2026-03-16 19:35",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 19:34:24",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 3,
+        "datetime": "2026-03-16 20:04",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 19:03:52",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 4,
+        "datetime": "2026-03-16 20:05",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 19:04:56",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 5,
+        "datetime": "2026-03-16 20:30",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 19:29:37",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 8,
+        "datetime": "2026-03-16 21:17",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 21:16:41",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 9,
+        "datetime": "2026-03-16 22:15",
+        "message": "Recordatorio de Ania ☕",
+        "created": "2026-03-16 22:14:15",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    },
+    {
+        "id": 10,
+        "datetime": "2026-03-16 22:45",
+        "message": "Recordatorio de Ania ☕123",
+        "created": "2026-03-16 22:46:13",
+        "repeat": null,
+        "original_date": null,
+        "completed_instances": [],
+        "enabled": true,
+        "last_triggered": null
+    }
+]

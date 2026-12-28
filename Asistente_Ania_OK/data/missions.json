@@ -1,0 +1,564 @@
+{
+  "missions": {
+    "daily": [
+      {
+        "id": "daily_coffee",
+        "name": "☕ Ritual Matutino",
+        "description": "Tomar café virtual con Ania",
+        "reward": {
+          "xp": 25,
+          "coins": 10
+        },
+        "objective": {
+          "type": "interaction",
+          "target": "coffee_chat",
+          "count": 1
+        },
+        "tags": [
+          "cafe",
+          "daily",
+          "ritual"
+        ]
+      },
+      {
+        "id": "daily_water",
+        "name": "💧 Hidratación Heroica",
+        "description": "Recordar beber agua 3 veces",
+        "reward": {
+          "xp": 15,
+          "coins": 5
+        },
+        "objective": {
+          "type": "reminder",
+          "target": "water",
+          "count": 3
+        },
+        "tags": [
+          "health",
+          "daily",
+          "water"
+        ],
+        "progress": 2
+      },
+      {
+        "id": "daily_chat",
+        "name": "💬 Charla Casual",
+        "description": "Conversar con Ania al menos 5 minutos",
+        "reward": {
+          "xp": 20,
+          "coins": 8
+        },
+        "objective": {
+          "type": "time",
+          "target": "chat",
+          "minutes": 5
+        },
+        "tags": [
+          "social",
+          "daily",
+          "chat"
+        ]
+      },
+      {
+        "id": "daily_break",
+        "name": "👀 Descanso Visual",
+        "description": "Tomar 3 descansos para la vista",
+        "reward": {
+          "xp": 10,
+          "coins": 3
+        },
+        "objective": {
+          "type": "reminder",
+          "target": "eye_break",
+          "count": 3
+        },
+        "tags": [
+          "health",
+          "daily",
+          "eyes"
+        ],
+        "progress": 2
+      },
+      {
+        "id": "daily_task",
+        "name": "✅ Tarea Completada",
+        "description": "Completar al menos 1 recordatorio",
+        "reward": {
+          "xp": 30,
+          "coins": 12
+        },
+        "objective": {
+          "type": "task",
+          "target": "reminder_completed",
+          "count": 1
+        },
+        "tags": [
+          "productivity",
+          "daily",
+          "task"
+        ]
+      }
+    ],
+    "weekly": [
+      {
+        "id": "weekly_coffee_expert",
+        "name": "🎯 Experto en Café",
+        "description": "Hablar de café 7 días diferentes",
+        "reward": {
+          "xp": 100,
+          "coins": 50,
+          "title": "Catador Semanal"
+        },
+        "objective": {
+          "type": "streak",
+          "target": "coffee_topic",
+          "days": 7
+        },
+        "tags": [
+          "cafe",
+          "weekly",
+          "expert"
+        ]
+      },
+      {
+        "id": "weekly_anime_marathon",
+        "name": "🎌 Maratón Otaku",
+        "description": "Ver 5 videos diferentes de anime",
+        "reward": {
+          "xp": 120,
+          "coins": 60,
+          "badge": "otaku_weekly"
+        },
+        "objective": {
+          "type": "count",
+          "target": "anime_videos",
+          "count": 5
+        },
+        "tags": [
+          "anime",
+          "weekly",
+          "marathon"
+        ]
+      },
+      {
+        "id": "weekly_zombie_survivor",
+        "name": "🧟 Superviviente Semanal",
+        "description": "Aplicar 10 consejos de supervivencia zombie",
+        "reward": {
+          "xp": 150,
+          "coins": 75,
+          "outfit": "zombie_hunter"
+        },
+        "objective": {
+          "type": "count",
+          "target": "zombie_tips",
+          "count": 10
+        },
+        "tags": [
+          "zombie",
+          "weekly",
+          "survival"
+        ]
+      },
+      {
+        "id": "weekly_productivity",
+        "name": "⚡ Productividad Máxima",
+        "description": "Completar 15 recordatorios",
+        "reward": {
+          "xp": 200,
+          "coins": 100,
+          "ability": "focus_boost"
+        },
+        "objective": {
+          "type": "count",
+          "target": "tasks_completed",
+          "count": 15
+        },
+        "tags": [
+          "productivity",
+          "weekly",
+          "focus"
+        ]
+      },
+      {
+        "id": "weekly_explorer",
+        "name": "🗺️ Explorador Digital",
+        "description": "Usar todas las funciones de Ania al menos una vez",
+        "reward": {
+          "xp": 180,
+          "coins": 90,
+          "title": "Explorador Completo"
+        },
+        "objective": {
+          "type": "variety",
+          "target": "features_used",
+          "count": 8
+        },
+        "tags": [
+          "exploration",
+          "weekly",
+          "completion"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "id": "special_first_month",
+        "name": "🎂 Primer Mesiversario",
+        "description": "Usar Ania por 30 días consecutivos",
+        "reward": {
+          "xp": 500,
+          "coins": 250,
+          "title": "Compañero Leal",
+          "outfit": "anniversary_special"
+        },
+        "objective": {
+          "type": "streak",
+          "target": "daily_login",
+          "days": 30
+        },
+        "tags": [
+          "special",
+          "anniversary",
+          "streak"
+        ]
+      },
+      {
+        "id": "special_coffee_master",
+        "name": "👑 Maestro del Café",
+        "description": "Alcanzar nivel 10 en especialización café",
+        "reward": {
+          "xp": 300,
+          "coins": 150,
+          "title": "Barista Maestro",
+          "ability": "coffee_analysis_pro"
+        },
+        "objective": {
+          "type": "level",
+          "target": "cafe_specialization",
+          "level": 10
+        },
+        "tags": [
+          "special",
+          "cafe",
+          "mastery"
+        ]
+      },
+      {
+        "id": "special_anime_sage",
+        "name": "📚 Sabio del Anime",
+        "description": "Alcanzar nivel 15 en especialización anime",
+        "reward": {
+          "xp": 350,
+          "coins": 175,
+          "title": "Sabio Otaku",
+          "badge": "anime_sage"
+        },
+        "objective": {
+          "type": "level",
+          "target": "anime_specialization",
+          "level": 15
+        },
+        "tags": [
+          "special",
+          "anime",
+          "wisdom"
+        ]
+      },
+      {
+        "id": "special_zombie_legend",
+        "name": "🏆 Leyenda Zombie",
+        "description": "Alcanzar nivel 20 en especialización zombie",
+        "reward": {
+          "xp": 400,
+          "coins": 200,
+          "title": "Leyenda Post-Apocalíptica",
+          "outfit": "zombie_legend_armor"
+        },
+        "objective": {
+          "type": "level",
+          "target": "zombie_specialization",
+          "level": 20
+        },
+        "tags": [
+          "special",
+          "zombie",
+          "legend"
+        ]
+      },
+      {
+        "id": "special_completionist",
+        "name": "🌟 Completionist",
+        "description": "Completar todas las misiones diarias por 7 días",
+        "reward": {
+          "xp": 600,
+          "coins": 300,
+          "title": "Perfeccionista",
+          "badge": "golden_completionist"
+        },
+        "objective": {
+          "type": "perfection",
+          "target": "all_daily_missions",
+          "days": 7
+        },
+        "tags": [
+          "special",
+          "completion",
+          "perfection"
+        ]
+      }
+    ],
+    "secret": [
+      {
+        "id": "secret_midnight_oil",
+        "name": "🕯️ Quemando el Aceite de Medianoche",
+        "description": "Usar Ania después de la medianoche",
+        "reward": {
+          "xp": 100,
+          "coins": 50,
+          "title": "Noctámbulo",
+          "badge": "night_owl"
+        },
+        "objective": {
+          "type": "time",
+          "target": "usage_after_midnight",
+          "count": 1
+        },
+        "tags": [
+          "secret",
+          "night",
+          "hidden"
+        ]
+      },
+      {
+        "id": "secret_rainy_day",
+        "name": "🌧️ Día Lluvioso",
+        "description": "Usar Ania en un día de lluvia (detectado por clima)",
+        "reward": {
+          "xp": 150,
+          "coins": 75,
+          "title": "Amante de la Lluvia",
+          "outfit": "raincoat_chic"
+        },
+        "objective": {
+          "type": "weather",
+          "target": "rainy_day_usage",
+          "count": 1
+        },
+        "tags": [
+          "secret",
+          "weather",
+          "rain"
+        ]
+      },
+      {
+        "id": "secret_coffee_overflow",
+        "name": "☕💦 Derrame de Café",
+        "description": "Hablar de café 10 veces en un día",
+        "reward": {
+          "xp": 200,
+          "coins": 100,
+          "title": "Cafetero Obsesivo",
+          "badge": "coffee_addict"
+        },
+        "objective": {
+          "type": "count",
+          "target": "coffee_mentions_day",
+          "count": 10
+        },
+        "tags": [
+          "secret",
+          "coffee",
+          "obsession"
+        ]
+      },
+      {
+        "id": "secret_rapid_fire",
+        "name": "⚡ Disparo Rápido",
+        "description": "Enviar 10 mensajes en menos de 2 minutos",
+        "reward": {
+          "xp": 120,
+          "coins": 60,
+          "title": "Conversador Veloz",
+          "ability": "quick_response"
+        },
+        "objective": {
+          "type": "speed",
+          "target": "rapid_messages",
+          "count": 10
+        },
+        "tags": [
+          "secret",
+          "speed",
+          "chat"
+        ]
+      },
+      {
+        "id": "secret_mood_swing",
+        "name": "🎭 Cambio de Humor",
+        "description": "Experimentar 3 estados de ánimo diferentes en un día",
+        "reward": {
+          "xp": 180,
+          "coins": 90,
+          "title": "Ania Emocional",
+          "badge": "mood_explorer"
+        },
+        "objective": {
+          "type": "variety",
+          "target": "mood_changes",
+          "count": 3
+        },
+        "tags": [
+          "secret",
+          "mood",
+          "emotion"
+        ]
+      }
+    ],
+    "collection": [
+      {
+        "id": "collect_coffee_types",
+        "name": "🌍 Catador Global",
+        "description": "Mencionar 5 tipos diferentes de café",
+        "reward": {
+          "xp": 250,
+          "coins": 125,
+          "badge": "world_coffee_taster"
+        },
+        "objective": {
+          "type": "collection",
+          "target": "coffee_types",
+          "items": [
+            "etíope",
+            "colombiano",
+            "brasileño",
+            "keniata",
+            "indonesio"
+          ]
+        },
+        "tags": [
+          "collection",
+          "coffee",
+          "world"
+        ]
+      },
+      {
+        "id": "collect_anime_genres",
+        "name": "🎬 Connoisseur de Anime",
+        "description": "Mencionar 7 géneros diferentes de anime",
+        "reward": {
+          "xp": 300,
+          "coins": 150,
+          "badge": "anime_genre_master"
+        },
+        "objective": {
+          "type": "collection",
+          "target": "anime_genres",
+          "items": [
+            "isekai",
+            "shonen",
+            "shojo",
+            "mecha",
+            "slice_of_life",
+            "fantasy",
+            "sci-fi"
+          ]
+        },
+        "tags": [
+          "collection",
+          "anime",
+          "genres"
+        ]
+      },
+      {
+        "id": "collect_zombie_rules",
+        "name": "📜 Archivero Zombie",
+        "description": "Mencionar 10 reglas diferentes de Zombieland",
+        "reward": {
+          "xp": 400,
+          "coins": 200,
+          "title": "Archivero de la Apocalipsis"
+        },
+        "objective": {
+          "type": "collection",
+          "target": "zombie_rules",
+          "items": [
+            "cardio",
+            "double_tap",
+            "buckle_up",
+            "travel_light",
+            "no_place_safe"
+          ]
+        },
+        "tags": [
+          "collection",
+          "zombie",
+          "rules"
+        ]
+      },
+      {
+        "id": "collect_mood_states",
+        "name": "🌈 Arcoíris Emocional",
+        "description": "Experimentar todos los estados de ánimo",
+        "reward": {
+          "xp": 500,
+          "coins": 250,
+          "title": "Explorador Emocional",
+          "badge": "emotional_rainbow"
+        },
+        "objective": {
+          "type": "collection",
+          "target": "all_moods",
+          "items": [
+            "feliz",
+            "pensativa",
+            "energica",
+            "dormilona",
+            "emocionada",
+            "tranquila",
+            "nostalgica",
+            "juguetona",
+            "misteriosa",
+            "inspirada"
+          ]
+        },
+        "tags": [
+          "collection",
+          "mood",
+          "emotional"
+        ]
+      },
+      {
+        "id": "collect_achievements",
+        "name": "🏅 Coleccionista de Logros",
+        "description": "Obtener 25 logros diferentes",
+        "reward": {
+          "xp": 750,
+          "coins": 375,
+          "title": "Cazador de Logros",
+          "badge": "achievement_hunter_gold"
+        },
+        "objective": {
+          "type": "collection",
+          "target": "achievements",
+          "count": 25
+        },
+        "tags": [
+          "collection",
+          "achievement",
+          "hunter"
+        ]
+      }
+    ]
+  },
+  "progress": {},
+  "completed": [],
+  "stats": {
+    "total_missions_completed": 0,
+    "daily_streak": 0,
+    "weekly_completions": 0,
+    "special_unlocked": 0,
+    "secret_found": 0,
+    "collections_completed": 0
+  }
+}

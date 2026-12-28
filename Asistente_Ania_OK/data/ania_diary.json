@@ -1,0 +1,3799 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created": "2026-03-16T21:54:03.755731",
+    "last_modified": "2055-06-06T02:05:45.056507"
+  },
+  "entries": [
+    {
+      "id": 1,
+      "timestamp": "2026-03-16T21:54:03.970958",
+      "date": "2026-03-16",
+      "time": "21:54:03",
+      "content": "Inicio de sesión - ¡Buenas noches! 👋 Soy Ania, tu nueva asistente. ¡Vamos a aprender juntos sobre café, anime y supervivencia zombie!\n\nVersión 1.5 (Aprendiz) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_1",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie",
+        "learning"
+      ]
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-03-16T21:54:03.971958",
+      "date": "2026-03-16",
+      "time": "21:54:03",
+      "content": "Inicio de sesión. Nivel 1 (Ania Principiante). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_1",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-03-16T21:54:16.797277",
+      "date": "2026-03-16",
+      "time": "21:54:16",
+      "content": "Inicio de sesión - ¡Buenas noches! 👋 Soy Ania, tu nueva asistente. ¡Vamos a aprender juntos sobre café, anime y supervivencia zombie!\n\nVersión 1.5 (Aprendiz) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_1",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie",
+        "learning"
+      ]
+    },
+    {
+      "id": 4,
+      "timestamp": "2026-03-16T21:54:16.806805",
+      "date": "2026-03-16",
+      "time": "21:54:16",
+      "content": "Inicio de sesión. Nivel 1 (Ania Principiante). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_1",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-03-16T22:13:24.043624",
+      "date": "2026-03-16",
+      "time": "22:13:24",
+      "content": "Inicio de sesión - ¡Buenas noches! 👋 Soy Ania, tu nueva asistente. ¡Vamos a aprender juntos sobre café, anime y supervivencia zombie!\n\nVersión 1.5 (Aprendiz) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_1",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie",
+        "learning"
+      ]
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-03-16T22:13:24.058809",
+      "date": "2026-03-16",
+      "time": "22:13:24",
+      "content": "Inicio de sesión. Nivel 1 (Ania Principiante). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_1",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 7,
+      "timestamp": "2026-03-16T22:13:28.408664",
+      "date": "2026-03-16",
+      "time": "22:13:28",
+      "content": "¡Subió al nivel 2! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_2"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-03-16T22:13:29.116183",
+      "date": "2026-03-16",
+      "time": "22:13:29",
+      "content": "¡Subió al nivel 3! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_3"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-03-16T22:13:29.514989",
+      "date": "2026-03-16",
+      "time": "22:13:29",
+      "content": "¡Subió al nivel 5! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_5"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-03-16T22:13:31.426614",
+      "date": "2026-03-16",
+      "time": "22:13:31",
+      "content": "¡Subió al nivel 10! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_10"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-03-16T22:13:41.392360",
+      "date": "2026-03-16",
+      "time": "22:13:41",
+      "content": "¡Subió al nivel 15! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_15"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 12,
+      "timestamp": "2026-03-16T22:13:44.826605",
+      "date": "2026-03-16",
+      "time": "22:13:44",
+      "content": "¡Subió al nivel 20! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_20"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 13,
+      "timestamp": "2026-03-16T22:15:23.762003",
+      "date": "2026-03-16",
+      "time": "22:15:23",
+      "content": "¡Subió al nivel 25! Avatar movido",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_25"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 14,
+      "timestamp": "2026-03-16T22:15:32.665325",
+      "date": "2026-03-16",
+      "time": "22:15:32",
+      "content": "Recordatorio completado: Recordatorio de Ania ☕",
+      "category": "productivity",
+      "mood": "accomplished",
+      "tags": [
+        "reminder_completed",
+        "productivity",
+        "achievement"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 15,
+      "timestamp": "2026-03-16T22:16:33.362671",
+      "date": "2026-03-16",
+      "time": "22:16:33",
+      "content": "Recordatorio completado: Recordatorio de Ania ☕",
+      "category": "productivity",
+      "mood": "accomplished",
+      "tags": [
+        "reminder_completed",
+        "productivity",
+        "achievement"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 16,
+      "timestamp": "2026-03-16T22:17:39.248312",
+      "date": "2026-03-16",
+      "time": "22:17:39",
+      "content": "Recordatorio completado: Recordatorio de Ania ☕",
+      "category": "productivity",
+      "mood": "accomplished",
+      "tags": [
+        "reminder_completed",
+        "productivity",
+        "achievement"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 17,
+      "timestamp": "2026-03-16T22:23:24.961960",
+      "date": "2026-03-16",
+      "time": "22:23:24",
+      "content": "Recordatorio completado: Recordatorio de Ania ☕",
+      "category": "productivity",
+      "mood": "accomplished",
+      "tags": [
+        "reminder_completed",
+        "productivity",
+        "achievement"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 18,
+      "timestamp": "2026-03-16T22:27:29.841546",
+      "date": "2026-03-16",
+      "time": "22:27:29",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 19,
+      "timestamp": "2026-03-16T22:27:29.861670",
+      "date": "2026-03-16",
+      "time": "22:27:29",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 20,
+      "timestamp": "2026-03-16T22:43:31.458686",
+      "date": "2026-03-16",
+      "time": "22:43:31",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 21,
+      "timestamp": "2026-03-16T22:43:31.474891",
+      "date": "2026-03-16",
+      "time": "22:43:31",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 22,
+      "timestamp": "2026-03-16T22:46:42.849115",
+      "date": "2026-03-16",
+      "time": "22:46:42",
+      "content": "Recordatorio completado: Recordatorio de Ania ☕123",
+      "category": "productivity",
+      "mood": "accomplished",
+      "tags": [
+        "reminder_completed",
+        "productivity",
+        "achievement"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 23,
+      "timestamp": "2026-03-17T18:22:15.006935",
+      "date": "2026-03-17",
+      "time": "18:22:15",
+      "content": "Inicio de sesión - ¡Buenas tardes! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 24,
+      "timestamp": "2026-03-17T18:22:15.025924",
+      "date": "2026-03-17",
+      "time": "18:22:15",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 25,
+      "timestamp": "2026-03-17T18:26:59.766732",
+      "date": "2026-03-17",
+      "time": "18:26:59",
+      "content": "Avatar bailó al ritmo de anime",
+      "category": "entertainment",
+      "mood": "happy",
+      "tags": [
+        "dance",
+        "behavior"
+      ],
+      "word_count": 6,
+      "themes": [
+        "anime"
+      ]
+    },
+    {
+      "id": 26,
+      "timestamp": "2026-03-17T18:41:10.713815",
+      "date": "2026-03-17",
+      "time": "18:41:10",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 27,
+      "timestamp": "2026-03-17T19:35:53.277121",
+      "date": "2026-03-17",
+      "time": "19:35:53",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 28,
+      "timestamp": "2026-03-17T19:35:53.306104",
+      "date": "2026-03-17",
+      "time": "19:35:53",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 29,
+      "timestamp": "2026-03-17T19:37:07.414293",
+      "date": "2026-03-17",
+      "time": "19:37:07",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 30,
+      "timestamp": "2026-03-17T19:37:27.935850",
+      "date": "2026-03-17",
+      "time": "19:37:27",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 31,
+      "timestamp": "2026-03-17T19:37:27.951842",
+      "date": "2026-03-17",
+      "time": "19:37:27",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 32,
+      "timestamp": "2026-03-17T19:38:12.375974",
+      "date": "2026-03-17",
+      "time": "19:38:12",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 33,
+      "timestamp": "2026-03-17T19:38:12.388970",
+      "date": "2026-03-17",
+      "time": "19:38:12",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 34,
+      "timestamp": "2026-03-17T20:05:08.921997",
+      "date": "2026-03-17",
+      "time": "20:05:08",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 35,
+      "timestamp": "2026-03-17T20:05:08.941970",
+      "date": "2026-03-17",
+      "time": "20:05:08",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 36,
+      "timestamp": "2026-03-17T20:06:33.774800",
+      "date": "2026-03-17",
+      "time": "20:06:33",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 37,
+      "timestamp": "2026-03-17T20:06:33.785794",
+      "date": "2026-03-17",
+      "time": "20:06:33",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 38,
+      "timestamp": "2026-03-17T20:07:11.806030",
+      "date": "2026-03-17",
+      "time": "20:07:11",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 39,
+      "timestamp": "2026-03-17T20:07:11.826019",
+      "date": "2026-03-17",
+      "time": "20:07:11",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 40,
+      "timestamp": "2026-03-17T20:12:53.815176",
+      "date": "2026-03-17",
+      "time": "20:12:53",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 41,
+      "timestamp": "2026-03-17T20:12:53.837164",
+      "date": "2026-03-17",
+      "time": "20:12:53",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 42,
+      "timestamp": "2026-03-17T20:25:02.809067",
+      "date": "2026-03-17",
+      "time": "20:25:02",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 43,
+      "timestamp": "2026-03-17T20:25:02.823059",
+      "date": "2026-03-17",
+      "time": "20:25:02",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 44,
+      "timestamp": "2026-03-17T20:43:28.348370",
+      "date": "2026-03-17",
+      "time": "20:43:28",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 45,
+      "timestamp": "2026-03-17T20:43:28.402339",
+      "date": "2026-03-17",
+      "time": "20:43:28",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 46,
+      "timestamp": "2026-03-17T22:18:15.358386",
+      "date": "2026-03-17",
+      "time": "22:18:15",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 47,
+      "timestamp": "2026-03-17T22:18:15.409357",
+      "date": "2026-03-17",
+      "time": "22:18:15",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 48,
+      "timestamp": "2026-03-18T20:12:02.382518",
+      "date": "2026-03-18",
+      "time": "20:12:02",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 49,
+      "timestamp": "2026-03-18T20:12:02.517519",
+      "date": "2026-03-18",
+      "time": "20:12:02",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 50,
+      "timestamp": "2026-03-19T21:45:39.191890",
+      "date": "2026-03-19",
+      "time": "21:45:39",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 51,
+      "timestamp": "2026-03-19T21:45:39.217845",
+      "date": "2026-03-19",
+      "time": "21:45:39",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 52,
+      "timestamp": "2026-03-19T21:51:25.577082",
+      "date": "2026-03-19",
+      "time": "21:51:25",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 53,
+      "timestamp": "2026-03-19T21:51:34.010118",
+      "date": "2026-03-19",
+      "time": "21:51:34",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 54,
+      "timestamp": "2026-03-19T21:51:34.013117",
+      "date": "2026-03-19",
+      "time": "21:51:34",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 55,
+      "timestamp": "2026-03-19T22:03:02.357310",
+      "date": "2026-03-19",
+      "time": "22:03:02",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 56,
+      "timestamp": "2026-03-19T22:03:10.388507",
+      "date": "2026-03-19",
+      "time": "22:03:10",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 57,
+      "timestamp": "2026-03-19T22:03:10.391505",
+      "date": "2026-03-19",
+      "time": "22:03:10",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 58,
+      "timestamp": "2026-03-19T22:07:28.303667",
+      "date": "2026-03-19",
+      "time": "22:07:28",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 59,
+      "timestamp": "2026-03-19T22:07:28.307685",
+      "date": "2026-03-19",
+      "time": "22:07:28",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 60,
+      "timestamp": "2026-03-19T22:26:15.263842",
+      "date": "2026-03-19",
+      "time": "22:26:15",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 61,
+      "timestamp": "2026-03-19T22:26:15.266841",
+      "date": "2026-03-19",
+      "time": "22:26:15",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 62,
+      "timestamp": "2026-03-19T22:54:00.958356",
+      "date": "2026-03-19",
+      "time": "22:54:00",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 63,
+      "timestamp": "2026-03-19T22:54:00.961354",
+      "date": "2026-03-19",
+      "time": "22:54:00",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 64,
+      "timestamp": "2063-08-14T03:43:11.685927",
+      "date": "2063-08-14",
+      "time": "03:43:11",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 65,
+      "timestamp": "2063-08-14T03:43:11.734915",
+      "date": "2063-08-14",
+      "time": "03:43:11",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 66,
+      "timestamp": "2063-08-14T03:43:50.542052",
+      "date": "2063-08-14",
+      "time": "03:43:50",
+      "content": "Inicio de sesión - ¡Buenas noches! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 67,
+      "timestamp": "2063-08-14T03:43:50.561047",
+      "date": "2063-08-14",
+      "time": "03:43:50",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 68,
+      "timestamp": "2063-08-14T11:57:34.774537",
+      "date": "2063-08-14",
+      "time": "11:57:34",
+      "content": "Inicio de sesión - ¡Buenos días! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 69,
+      "timestamp": "2063-08-14T11:57:34.796551",
+      "date": "2063-08-14",
+      "time": "11:57:34",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 70,
+      "timestamp": "2063-08-14T12:01:30.911505",
+      "date": "2063-08-14",
+      "time": "12:01:30",
+      "content": "Avatar saltó de felicidad",
+      "category": "entertainment",
+      "mood": "excited",
+      "tags": [
+        "jump",
+        "behavior"
+      ],
+      "word_count": 4,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 71,
+      "timestamp": "2063-08-14T12:01:43.115508",
+      "date": "2063-08-14",
+      "time": "12:01:43",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 72,
+      "timestamp": "2063-08-14T12:47:35.607163",
+      "date": "2063-08-14",
+      "time": "12:47:35",
+      "content": "Inicio de sesión - ¡Buenas tardes! 🌌 ¡Maestra del Isekai! Conozco cada sistema, cada tropo. ¿A qué mundo te gustaría ser transportado?\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_25",
+        "welcome"
+      ],
+      "word_count": 29,
+      "themes": [
+        "cafe",
+        "anime"
+      ]
+    },
+    {
+      "id": 73,
+      "timestamp": "2063-08-14T12:47:35.624158",
+      "date": "2063-08-14",
+      "time": "12:47:35",
+      "content": "Inicio de sesión. Nivel 25 (Ania Maestra del Isekai). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_25",
+        "streak_0"
+      ],
+      "word_count": 20,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 74,
+      "timestamp": "2063-08-14T12:47:45.326827",
+      "date": "2063-08-14",
+      "time": "12:47:45",
+      "content": "¡Subió al nivel 30! Menú abierto",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_30"
+      ],
+      "word_count": 6,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 75,
+      "timestamp": "2019-12-07T10:53:15.447514",
+      "date": "2019-12-07",
+      "time": "10:53:15",
+      "content": "Inicio de sesión - ¡Buenos días! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 76,
+      "timestamp": "2019-12-07T10:53:15.633552",
+      "date": "2019-12-07",
+      "time": "10:53:15",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 77,
+      "timestamp": "2019-12-07T10:53:56.268616",
+      "date": "2019-12-07",
+      "time": "10:53:56",
+      "content": "Avatar bailó al ritmo de anime",
+      "category": "entertainment",
+      "mood": "happy",
+      "tags": [
+        "dance",
+        "behavior"
+      ],
+      "word_count": 6,
+      "themes": [
+        "anime"
+      ]
+    },
+    {
+      "id": 78,
+      "timestamp": "2019-12-07T20:20:32.793078",
+      "date": "2019-12-07",
+      "time": "20:20:32",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 79,
+      "timestamp": "2019-12-07T20:20:32.812957",
+      "date": "2019-12-07",
+      "time": "20:20:32",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 80,
+      "timestamp": "2019-12-07T20:22:06.095690",
+      "date": "2019-12-07",
+      "time": "20:22:06",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 81,
+      "timestamp": "2019-12-07T20:22:06.109660",
+      "date": "2019-12-07",
+      "time": "20:22:06",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 82,
+      "timestamp": "2019-12-07T20:23:17.843750",
+      "date": "2019-12-07",
+      "time": "20:23:17",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 83,
+      "timestamp": "2019-12-07T20:23:17.847645",
+      "date": "2019-12-07",
+      "time": "20:23:17",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 84,
+      "timestamp": "2019-12-07T20:24:23.827435",
+      "date": "2019-12-07",
+      "time": "20:24:23",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 85,
+      "timestamp": "2019-12-07T20:24:23.837641",
+      "date": "2019-12-07",
+      "time": "20:24:23",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 86,
+      "timestamp": "2019-12-07T20:25:16.424489",
+      "date": "2019-12-07",
+      "time": "20:25:16",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 87,
+      "timestamp": "2019-12-07T20:25:16.437384",
+      "date": "2019-12-07",
+      "time": "20:25:16",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 88,
+      "timestamp": "2019-12-07T20:25:57.512130",
+      "date": "2019-12-07",
+      "time": "20:25:57",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 89,
+      "timestamp": "2019-12-07T20:25:57.534685",
+      "date": "2019-12-07",
+      "time": "20:25:57",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 90,
+      "timestamp": "2019-12-07T20:26:44.700707",
+      "date": "2019-12-07",
+      "time": "20:26:44",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 91,
+      "timestamp": "2019-12-07T20:26:44.710988",
+      "date": "2019-12-07",
+      "time": "20:26:44",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 92,
+      "timestamp": "2019-12-08T13:46:54.265993",
+      "date": "2019-12-08",
+      "time": "13:46:54",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 93,
+      "timestamp": "2019-12-08T13:46:54.308002",
+      "date": "2019-12-08",
+      "time": "13:46:54",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 94,
+      "timestamp": "2019-12-08T13:51:13.147777",
+      "date": "2019-12-08",
+      "time": "13:51:13",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 95,
+      "timestamp": "2019-12-08T13:51:13.173768",
+      "date": "2019-12-08",
+      "time": "13:51:13",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 96,
+      "timestamp": "2019-12-08T14:01:23.131385",
+      "date": "2019-12-08",
+      "time": "14:01:23",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 97,
+      "timestamp": "2019-12-08T14:01:23.144380",
+      "date": "2019-12-08",
+      "time": "14:01:23",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 98,
+      "timestamp": "2019-12-08T14:03:17.983898",
+      "date": "2019-12-08",
+      "time": "14:03:17",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 99,
+      "timestamp": "2019-12-08T14:03:18.000892",
+      "date": "2019-12-08",
+      "time": "14:03:18",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 100,
+      "timestamp": "2019-12-08T14:04:00.632091",
+      "date": "2019-12-08",
+      "time": "14:04:00",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 101,
+      "timestamp": "2019-12-08T14:04:00.654084",
+      "date": "2019-12-08",
+      "time": "14:04:00",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 102,
+      "timestamp": "2019-12-08T14:04:43.461935",
+      "date": "2019-12-08",
+      "time": "14:04:43",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 103,
+      "timestamp": "2019-12-08T14:04:43.484943",
+      "date": "2019-12-08",
+      "time": "14:04:43",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 104,
+      "timestamp": "2019-12-08T14:05:55.108816",
+      "date": "2019-12-08",
+      "time": "14:05:55",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 105,
+      "timestamp": "2019-12-08T14:05:55.120812",
+      "date": "2019-12-08",
+      "time": "14:05:55",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 106,
+      "timestamp": "2019-12-08T14:06:58.732256",
+      "date": "2019-12-08",
+      "time": "14:06:58",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 107,
+      "timestamp": "2019-12-08T14:06:58.745250",
+      "date": "2019-12-08",
+      "time": "14:06:58",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 108,
+      "timestamp": "2019-12-08T14:08:43.800677",
+      "date": "2019-12-08",
+      "time": "14:08:43",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 109,
+      "timestamp": "2019-12-08T14:08:43.821670",
+      "date": "2019-12-08",
+      "time": "14:08:43",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 110,
+      "timestamp": "2019-12-08T14:08:52.830639",
+      "date": "2019-12-08",
+      "time": "14:08:52",
+      "content": "Avatar saltó de felicidad",
+      "category": "entertainment",
+      "mood": "excited",
+      "tags": [
+        "jump",
+        "behavior"
+      ],
+      "word_count": 4,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 111,
+      "timestamp": "2019-12-08T14:08:56.919679",
+      "date": "2019-12-08",
+      "time": "14:08:56",
+      "content": "Avatar bailó al ritmo de anime",
+      "category": "entertainment",
+      "mood": "happy",
+      "tags": [
+        "dance",
+        "behavior"
+      ],
+      "word_count": 6,
+      "themes": [
+        "anime"
+      ]
+    },
+    {
+      "id": 112,
+      "timestamp": "2019-12-08T14:09:29.497688",
+      "date": "2019-12-08",
+      "time": "14:09:29",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 113,
+      "timestamp": "2019-12-08T14:32:35.163985",
+      "date": "2019-12-08",
+      "time": "14:32:35",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 114,
+      "timestamp": "2019-12-08T14:32:35.199971",
+      "date": "2019-12-08",
+      "time": "14:32:35",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 115,
+      "timestamp": "2019-12-08T14:35:33.084918",
+      "date": "2019-12-08",
+      "time": "14:35:33",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 116,
+      "timestamp": "2019-12-08T15:22:20.862174",
+      "date": "2019-12-08",
+      "time": "15:22:20",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 117,
+      "timestamp": "2019-12-08T15:22:21.001130",
+      "date": "2019-12-08",
+      "time": "15:22:21",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 118,
+      "timestamp": "2019-12-08T15:23:39.683178",
+      "date": "2019-12-08",
+      "time": "15:23:39",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 119,
+      "timestamp": "2019-12-08T15:24:25.139933",
+      "date": "2019-12-08",
+      "time": "15:24:25",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 120,
+      "timestamp": "2019-12-08T15:24:25.319951",
+      "date": "2019-12-08",
+      "time": "15:24:25",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 121,
+      "timestamp": "2019-12-08T15:26:46.895795",
+      "date": "2019-12-08",
+      "time": "15:26:46",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 122,
+      "timestamp": "2019-12-08T15:53:19.189375",
+      "date": "2019-12-08",
+      "time": "15:53:19",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 123,
+      "timestamp": "2019-12-08T15:53:19.629390",
+      "date": "2019-12-08",
+      "time": "15:53:19",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 124,
+      "timestamp": "2019-12-08T16:11:13.368500",
+      "date": "2019-12-08",
+      "time": "16:11:13",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 125,
+      "timestamp": "2019-12-08T16:18:45.995069",
+      "date": "2019-12-08",
+      "time": "16:18:45",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 126,
+      "timestamp": "2019-12-08T16:18:46.131064",
+      "date": "2019-12-08",
+      "time": "16:18:46",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 127,
+      "timestamp": "2019-12-08T16:21:29.933985",
+      "date": "2019-12-08",
+      "time": "16:21:29",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 128,
+      "timestamp": "2019-12-08T16:29:05.824553",
+      "date": "2019-12-08",
+      "time": "16:29:05",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 129,
+      "timestamp": "2019-12-08T16:29:06.383544",
+      "date": "2019-12-08",
+      "time": "16:29:06",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 130,
+      "timestamp": "2019-12-08T16:31:27.440482",
+      "date": "2019-12-08",
+      "time": "16:31:27",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 131,
+      "timestamp": "2019-12-08T16:46:38.217788",
+      "date": "2019-12-08",
+      "time": "16:46:38",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 132,
+      "timestamp": "2019-12-08T16:46:38.245781",
+      "date": "2019-12-08",
+      "time": "16:46:38",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 133,
+      "timestamp": "2019-12-08T16:46:52.586187",
+      "date": "2019-12-08",
+      "time": "16:46:52",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 134,
+      "timestamp": "2019-12-08T16:54:29.688735",
+      "date": "2019-12-08",
+      "time": "16:54:29",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 135,
+      "timestamp": "2019-12-08T16:54:29.709030",
+      "date": "2019-12-08",
+      "time": "16:54:29",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 136,
+      "timestamp": "2019-12-08T16:55:02.798958",
+      "date": "2019-12-08",
+      "time": "16:55:02",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 137,
+      "timestamp": "2019-12-08T16:56:04.372949",
+      "date": "2019-12-08",
+      "time": "16:56:04",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 138,
+      "timestamp": "2019-12-08T16:56:04.392849",
+      "date": "2019-12-08",
+      "time": "16:56:04",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 139,
+      "timestamp": "2019-12-08T17:05:03.485986",
+      "date": "2019-12-08",
+      "time": "17:05:03",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 140,
+      "timestamp": "2063-08-10T02:20:10.023991",
+      "date": "2063-08-10",
+      "time": "02:20:10",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 141,
+      "timestamp": "2063-08-10T02:20:10.237990",
+      "date": "2063-08-10",
+      "time": "02:20:10",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 142,
+      "timestamp": "2063-08-10T02:24:11.976920",
+      "date": "2063-08-10",
+      "time": "02:24:11",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 143,
+      "timestamp": "2063-08-10T02:26:08.500787",
+      "date": "2063-08-10",
+      "time": "02:26:08",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 144,
+      "timestamp": "2063-08-10T02:26:08.533777",
+      "date": "2063-08-10",
+      "time": "02:26:08",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 145,
+      "timestamp": "2026-05-03T00:31:29.614156",
+      "date": "2026-05-03",
+      "time": "00:31:29",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 146,
+      "timestamp": "2026-05-03T00:31:29.653145",
+      "date": "2026-05-03",
+      "time": "00:31:29",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 147,
+      "timestamp": "2026-05-03T00:34:00.161210",
+      "date": "2026-05-03",
+      "time": "00:34:00",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 148,
+      "timestamp": "2026-05-03T00:39:55.344348",
+      "date": "2026-05-03",
+      "time": "00:39:55",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 149,
+      "timestamp": "2026-05-03T00:39:55.608350",
+      "date": "2026-05-03",
+      "time": "00:39:55",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 150,
+      "timestamp": "2026-05-03T00:57:32.590582",
+      "date": "2026-05-03",
+      "time": "00:57:32",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 151,
+      "timestamp": "2026-05-03T00:57:32.686592",
+      "date": "2026-05-03",
+      "time": "00:57:32",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 152,
+      "timestamp": "2026-05-03T02:43:10.692925",
+      "date": "2026-05-03",
+      "time": "02:43:10",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 153,
+      "timestamp": "2026-05-03T02:43:10.743906",
+      "date": "2026-05-03",
+      "time": "02:43:10",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 154,
+      "timestamp": "2026-05-03T02:43:42.017533",
+      "date": "2026-05-03",
+      "time": "02:43:42",
+      "content": "Avatar bailó al ritmo de anime",
+      "category": "entertainment",
+      "mood": "happy",
+      "tags": [
+        "dance",
+        "behavior"
+      ],
+      "word_count": 6,
+      "themes": [
+        "anime"
+      ]
+    },
+    {
+      "id": 155,
+      "timestamp": "2026-05-03T03:12:44.055609",
+      "date": "2026-05-03",
+      "time": "03:12:44",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 156,
+      "timestamp": "2026-05-03T03:12:44.074598",
+      "date": "2026-05-03",
+      "time": "03:12:44",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 157,
+      "timestamp": "2026-05-03T03:23:07.658807",
+      "date": "2026-05-03",
+      "time": "03:23:07",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 158,
+      "timestamp": "2026-05-03T03:23:07.733800",
+      "date": "2026-05-03",
+      "time": "03:23:07",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 159,
+      "timestamp": "2026-05-03T03:35:36.531032",
+      "date": "2026-05-03",
+      "time": "03:35:36",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 160,
+      "timestamp": "2026-05-03T03:35:36.565021",
+      "date": "2026-05-03",
+      "time": "03:35:36",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 161,
+      "timestamp": "2026-05-03T03:38:42.438098",
+      "date": "2026-05-03",
+      "time": "03:38:42",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 162,
+      "timestamp": "2026-05-03T03:38:42.460092",
+      "date": "2026-05-03",
+      "time": "03:38:42",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 163,
+      "timestamp": "2026-05-03T03:51:02.532154",
+      "date": "2026-05-03",
+      "time": "03:51:02",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 164,
+      "timestamp": "2026-05-03T03:51:03.069560",
+      "date": "2026-05-03",
+      "time": "03:51:03",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 165,
+      "timestamp": "2026-05-03T04:03:08.213801",
+      "date": "2026-05-03",
+      "time": "04:03:08",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 166,
+      "timestamp": "2026-05-03T04:03:08.238429",
+      "date": "2026-05-03",
+      "time": "04:03:08",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 167,
+      "timestamp": "2026-05-03T04:11:37.675249",
+      "date": "2026-05-03",
+      "time": "04:11:37",
+      "content": "Inicio de sesión - ¡Buenas noches! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 168,
+      "timestamp": "2026-05-03T04:11:37.702604",
+      "date": "2026-05-03",
+      "time": "04:11:37",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 169,
+      "timestamp": "2019-12-07T10:24:17.372253",
+      "date": "2019-12-07",
+      "time": "10:24:17",
+      "content": "Inicio de sesión - ¡Buenos días! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 170,
+      "timestamp": "2019-12-07T10:24:17.394732",
+      "date": "2019-12-07",
+      "time": "10:24:17",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 171,
+      "timestamp": "2019-12-07T11:53:36.742011",
+      "date": "2019-12-07",
+      "time": "11:53:36",
+      "content": "Inicio de sesión - ¡Buenos días! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 172,
+      "timestamp": "2019-12-07T11:53:36.757883",
+      "date": "2019-12-07",
+      "time": "11:53:36",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 173,
+      "timestamp": "2019-12-07T10:37:17.005241",
+      "date": "2019-12-07",
+      "time": "10:37:17",
+      "content": "Inicio de sesión - ¡Buenos días! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 174,
+      "timestamp": "2019-12-07T10:37:17.037423",
+      "date": "2019-12-07",
+      "time": "10:37:17",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 175,
+      "timestamp": "2019-12-07T11:01:24.291374",
+      "date": "2019-12-07",
+      "time": "11:01:24",
+      "content": "Inicio de sesión - ¡Buenos días! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 176,
+      "timestamp": "2019-12-07T11:01:24.311398",
+      "date": "2019-12-07",
+      "time": "11:01:24",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 177,
+      "timestamp": "2019-12-07T11:02:19.817973",
+      "date": "2019-12-07",
+      "time": "11:02:19",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 178,
+      "timestamp": "2019-12-07T11:22:29.100423",
+      "date": "2019-12-07",
+      "time": "11:22:29",
+      "content": "Inicio de sesión - ¡Buenos días! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 179,
+      "timestamp": "2019-12-07T11:22:29.119599",
+      "date": "2019-12-07",
+      "time": "11:22:29",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 180,
+      "timestamp": "2026-05-01T17:43:45.321722",
+      "date": "2026-05-01",
+      "time": "17:43:45",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 181,
+      "timestamp": "2026-05-01T17:43:45.346279",
+      "date": "2026-05-01",
+      "time": "17:43:45",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 182,
+      "timestamp": "2026-05-01T18:23:17.197695",
+      "date": "2026-05-01",
+      "time": "18:23:17",
+      "content": "Inicio de sesión - ¡Buenas tardes! ✨ Los secretos del cosmos se revelan en el nivel 30. Las estrellas tienen historias que contar.\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_30",
+        "welcome"
+      ],
+      "word_count": 30,
+      "themes": [
+        "cafe",
+        "astronomy"
+      ]
+    },
+    {
+      "id": 183,
+      "timestamp": "2026-05-01T18:23:17.224718",
+      "date": "2026-05-01",
+      "time": "18:23:17",
+      "content": "Inicio de sesión. Nivel 30 (Ania Astrónoma). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_30",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 184,
+      "timestamp": "2026-05-01T19:22:23.682204",
+      "date": "2026-05-01",
+      "time": "19:22:23",
+      "content": "¡Subió al nivel 35! Comportamiento en video: notification",
+      "category": "achievement",
+      "mood": "excited",
+      "tags": [
+        "level_up",
+        "level_35"
+      ],
+      "word_count": 8,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 185,
+      "timestamp": "2026-05-01T19:23:17.727537",
+      "date": "2026-05-01",
+      "time": "19:23:17",
+      "content": "Recordatorio de agua: 💧 *sostiene vaso de agua* ¿Agua? Es como el 'mana' del mundo real. Sin él, ni los hechizos más poderosos funcionan.",
+      "category": "health",
+      "mood": "caring",
+      "tags": [
+        "health_reminder",
+        "agua"
+      ],
+      "word_count": 24,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 186,
+      "timestamp": "2026-05-01T19:23:17.768555",
+      "date": "2026-05-01",
+      "time": "19:23:17",
+      "content": "Recordatorio de descanso: 👀 Break ocular. 20-20-20: cada 20 minutos, mira a 20 pies (6m) por 20 segundos. Mejor que cualquier skill de visión en un isekai.",
+      "category": "health",
+      "mood": "caring",
+      "tags": [
+        "health_reminder",
+        "descanso"
+      ],
+      "word_count": 27,
+      "themes": [
+        "anime"
+      ]
+    },
+    {
+      "id": 187,
+      "timestamp": "2026-05-01T19:25:32.716722",
+      "date": "2026-05-01",
+      "time": "19:25:32",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 188,
+      "timestamp": "2026-05-01T19:28:49.025948",
+      "date": "2026-05-01",
+      "time": "19:28:49",
+      "content": "Inicio de sesión - ¡Buenas noches! Soy Ania Tecnológica, tu asistente de nivel 35. Racha: 0 días. ✨\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_35",
+        "welcome"
+      ],
+      "word_count": 25,
+      "themes": [
+        "cafe"
+      ]
+    },
+    {
+      "id": 189,
+      "timestamp": "2026-05-01T19:28:49.053957",
+      "date": "2026-05-01",
+      "time": "19:28:49",
+      "content": "Inicio de sesión. Nivel 35 (Ania Tecnológica). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_35",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 190,
+      "timestamp": "2026-05-01T19:31:22.008145",
+      "date": "2026-05-01",
+      "time": "19:31:22",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 191,
+      "timestamp": "2026-05-01T19:31:45.240606",
+      "date": "2026-05-01",
+      "time": "19:31:45",
+      "content": "Inicio de sesión - ¡Buenas noches! Soy Ania Tecnológica, tu asistente de nivel 35. Racha: 0 días. ✨\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_35",
+        "welcome"
+      ],
+      "word_count": 25,
+      "themes": [
+        "cafe"
+      ]
+    },
+    {
+      "id": 192,
+      "timestamp": "2026-05-01T19:31:45.278639",
+      "date": "2026-05-01",
+      "time": "19:31:45",
+      "content": "Inicio de sesión. Nivel 35 (Ania Tecnológica). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_35",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 193,
+      "timestamp": "2026-05-01T19:32:49.518230",
+      "date": "2026-05-01",
+      "time": "19:32:49",
+      "content": "Aplicación cerrada. ¡Hasta la próxima!",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "shutdown",
+        "goodbye"
+      ],
+      "word_count": 5,
+      "themes": [
+        "general"
+      ]
+    },
+    {
+      "id": 194,
+      "timestamp": "2019-12-07T10:20:03.259500",
+      "date": "2019-12-07",
+      "time": "10:20:03",
+      "content": "Inicio de sesión - ¡Buenos días! Soy Ania Tecnológica, tu asistente de nivel 35. Racha: 0 días. ✨\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_35",
+        "welcome"
+      ],
+      "word_count": 25,
+      "themes": [
+        "cafe"
+      ]
+    },
+    {
+      "id": 195,
+      "timestamp": "2019-12-07T10:20:03.293357",
+      "date": "2019-12-07",
+      "time": "10:20:03",
+      "content": "Inicio de sesión. Nivel 35 (Ania Tecnológica). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_35",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 196,
+      "timestamp": "2026-05-02T12:23:53.124471",
+      "date": "2026-05-02",
+      "time": "12:23:53",
+      "content": "Inicio de sesión - ¡Buenas tardes! Soy Ania Tecnológica, tu asistente de nivel 35. Racha: 0 días. ✨\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_35",
+        "welcome"
+      ],
+      "word_count": 25,
+      "themes": [
+        "cafe"
+      ]
+    },
+    {
+      "id": 197,
+      "timestamp": "2026-05-02T12:23:53.144159",
+      "date": "2026-05-02",
+      "time": "12:23:53",
+      "content": "Inicio de sesión. Nivel 35 (Ania Tecnológica). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_35",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    },
+    {
+      "id": 198,
+      "timestamp": "2055-06-06T02:05:45.024901",
+      "date": "2055-06-06",
+      "time": "02:05:45",
+      "content": "Inicio de sesión - ¡Buenas noches! Soy Ania Tecnológica, tu asistente de nivel 35. Racha: 0 días. ✨\n\nVersión 2.5 (Maestra) - *sorbo de café*",
+      "category": "system",
+      "mood": "happy",
+      "tags": [
+        "startup",
+        "level_35",
+        "welcome"
+      ],
+      "word_count": 25,
+      "themes": [
+        "cafe"
+      ]
+    },
+    {
+      "id": 199,
+      "timestamp": "2055-06-06T02:05:45.055996",
+      "date": "2055-06-06",
+      "time": "02:05:45",
+      "content": "Inicio de sesión. Nivel 35 (Ania Tecnológica). Especializaciones: Café (Novato), Anime (Novato), Zombies (Novato). Racha actual: 0 días.",
+      "category": "system",
+      "mood": "neutral",
+      "tags": [
+        "startup",
+        "level_35",
+        "streak_0"
+      ],
+      "word_count": 18,
+      "themes": [
+        "cafe",
+        "anime",
+        "zombie"
+      ]
+    }
+  ],
+  "entry_count": 199,
+  "word_count": 4014,
+  "themes_covered": [
+    "cafe",
+    "anime",
+    "zombie",
+    "learning",
+    "general",
+    "astronomy"
+  ],
+  "emotional_tone": "neutral"
+}

@@ -1,0 +1,1 @@
+pip install vosk pyttsx3 keyboard pyautogui psutil thefuzz pyaudio

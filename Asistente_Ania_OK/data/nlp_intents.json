@@ -1,0 +1,183 @@
+{
+  "saludar": {
+    "patterns": [
+      "\\bhola\\b",
+      "\\bbuenos? días?\\b",
+      "\\bbuenas? (tardes|noches)\\b",
+      "\\bhey\\b",
+      "\\bhi\\b",
+      "\\bqué tal\\b",
+      "\\bcomo andas\\b"
+    ],
+    "responses": [
+      "saludo"
+    ],
+    "entities": [],
+    "priority": 1
+  },
+  "despedirse": {
+    "patterns": [
+      "\\badiós\\b",
+      "\\bhasta luego\\b",
+      "\\bnos vemos\\b",
+      "\\bchao\\b",
+      "\\bbye\\b",
+      "\\bhasta pronto\\b"
+    ],
+    "responses": [
+      "adios"
+    ],
+    "entities": [],
+    "priority": 1
+  },
+  "preguntar_nombre": {
+    "patterns": [
+      "\\bcómo te llamas\\b",
+      "\\bquién eres\\b",
+      "\\btu nombre\\b",
+      "\\bpresentate\\b",
+      "\\bquién soy\\b"
+    ],
+    "responses": [
+      "presentacion"
+    ],
+    "entities": [],
+    "priority": 2
+  },
+  "decir_nombre": {
+    "patterns": [
+      "\\bme llamo (\\w+)\\b",
+      "\\bsoy (\\w+)\\b",
+      "\\bmi nombre es (\\w+)\\b",
+      "\\bpuedes llamarme (\\w+)\\b"
+    ],
+    "responses": [
+      "nombre_registrado"
+    ],
+    "entities": [
+      "nombre"
+    ],
+    "priority": 3
+  },
+  "pedir_recomendacion_anime": {
+    "patterns": [
+      "\\brecomienda (?:un |algún )?anime\\b",
+      "\\bqué anime (?:ver|mirar|recomiendas)\\b",
+      "\\bbusco anime (?:de|para)\\b",
+      "\\bme gusta el anime\\b",
+      "\\bquiero ver (?:un )?anime\\b"
+    ],
+    "responses": [
+      "recomendacion_anime"
+    ],
+    "entities": [
+      "genero"
+    ],
+    "priority": 2
+  },
+  "pedir_recomendacion_cafe": {
+    "patterns": [
+      "\\brecomienda (?:un |algún )?café\\b",
+      "\\bqué café (?:comprar|probar|recomiendas)\\b",
+      "\\bme gusta el café\\b",
+      "\\bquiero (?:probar|tomar) café\\b"
+    ],
+    "responses": [
+      "recomendacion_cafe"
+    ],
+    "entities": [
+      "tipo"
+    ],
+    "priority": 2
+  },
+  "expresar_emocion": {
+    "patterns": [
+      "\\bestoy (triste|feliz|enojado|ansioso|cansado|emocionado)\\b",
+      "\\bme siento (mal|bien|genial|terrible)\\b",
+      "\\bqué (?:triste|feliz|difícil)\\b",
+      "\\bno me siento (?:bien|feliz)\\b"
+    ],
+    "responses": [
+      "apoyo_emocional"
+    ],
+    "entities": [
+      "emoción"
+    ],
+    "priority": 3
+  },
+  "preguntar_hora": {
+    "patterns": [
+      "\\bqué hora es\\b",
+      "\\bhora actual\\b",
+      "\\bme dices la hora\\b",
+      "\\bqué horas son\\b"
+    ],
+    "responses": [
+      "hora"
+    ],
+    "entities": [],
+    "priority": 1
+  },
+  "pedir_ayuda": {
+    "patterns": [
+      "\\bayuda\\b",
+      "\\bqué puedes hacer\\b",
+      "\\bfunciones\\b",
+      "\\bcómo (?:funcionas|trabajas)\\b",
+      "\\bpara qué sirves\\b"
+    ],
+    "responses": [
+      "ayuda"
+    ],
+    "entities": [],
+    "priority": 1
+  },
+  "agradecer": {
+    "patterns": [
+      "\\bgracias\\b",
+      "\\bgrax\\b",
+      "\\bthx\\b",
+      "\\bte agradezco\\b",
+      "\\bmuchas gracias\\b"
+    ],
+    "responses": [
+      "de_nada"
+    ],
+    "entities": [],
+    "priority": 1
+  },
+  "planificar_actividad": {
+    "patterns": [
+      "\\bquiero planificar\\b",
+      "\\bayúdame a organizar\\b",
+      "\\bnecesito un plan (?:para|de)\\b",
+      "\\bvamos a (?:hacer|organizar)\\b",
+      "\\bqué puedo hacer (?:hoy|esta noche|mañana)\\b"
+    ],
+    "responses": [
+      "planificacion"
+    ],
+    "entities": [
+      "actividad",
+      "tiempo"
+    ],
+    "priority": 2
+  },
+  "hablar_zombies": {
+    "patterns": [
+      "\\bzombies?\\b",
+      "\\bapocalipsis\\b",
+      "\\bsupervivencia\\b",
+      "\\bzombieland\\b",
+      "\\bwalking dead\\b",
+      "\\breglas? zombie\\b"
+    ],
+    "responses": [
+      "consejos_zombie"
+    ],
+    "entities": [
+      "regla"
+    ],
+    "priority": 2
+  }
+}

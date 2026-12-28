@@ -1,0 +1,23 @@
+{
+    "avatar_size": 100,
+    "avatar_speed": 2,
+    "opacity": 0.6589686098654709,
+    "run_on_startup": false,
+    "notification_sound": true,
+    "notification_volume": 0.8408071748878924,
+    "default_position": {
+        "x": 1145,
+        "y": 71
+    },
+    "mensajes_activos": true,
+    "intervalo_mensajes": 30,
+    "videos_activos": true,
+    "video_interval": 10,
+    "evolution_system": true,
+    "diary_system": true,
+    "show_level_notifications": true,
+    "chat_system": true,
+    "auto_save": true,
+    "auto_save_interval": 300,
+    "enable_backups": true
+}

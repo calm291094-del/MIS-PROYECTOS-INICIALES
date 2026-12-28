@@ -1,0 +1,110 @@
+{
+  "level": 35,
+  "experience": 12765,
+  "total_experience": 12765,
+  "title": "Ania Tecnológica",
+  "specializations": {
+    "cafe": 0,
+    "anime": 0,
+    "zombie": 0,
+    "astronomy": 0,
+    "technology": 0,
+    "baking": 0
+  },
+  "unlocked_abilities": [
+    "dialogos_basicos",
+    "recordatorios_simples",
+    "analisis_cafe_basico",
+    "referencias_isekai_simples",
+    "reconocimiento_cafe",
+    "analisis_personajes",
+    "estrategias_zombie",
+    "rituales_anime",
+    "conocimiento_astronomico",
+    "analisis_profundos",
+    "filosofia_vida",
+    "creacion_contenido",
+    "maestria_barista",
+    "teorias_complejas"
+  ],
+  "current_outfit": "default",
+  "unlocked_outfits": [
+    "default",
+    "outfit_casual",
+    "outfit_cafeteria",
+    "outfit_anime_con",
+    "outfit_zombie_survival",
+    "outfit_astronauta",
+    "outfit_chef_panadero",
+    "outfit_sabia"
+  ],
+  "level_up_history": [
+    {
+      "date": "2026-03-16T22:13:28.253081",
+      "from_level": 1,
+      "to_level": 2,
+      "title": "Ania Aprendiz",
+      "experience": 100
+    },
+    {
+      "date": "2026-03-16T22:13:29.113184",
+      "from_level": 2,
+      "to_level": 3,
+      "title": "Ania Entusiasta",
+      "experience": 250
+    },
+    {
+      "date": "2026-03-16T22:13:29.502632",
+      "from_level": 3,
+      "to_level": 5,
+      "title": "Ania Cafetera Novata",
+      "experience": 500
+    },
+    {
+      "date": "2026-03-16T22:13:31.423616",
+      "from_level": 5,
+      "to_level": 10,
+      "title": "Ania Experta en Café",
+      "experience": 1500
+    },
+    {
+      "date": "2026-03-16T22:13:41.382659",
+      "from_level": 10,
+      "to_level": 15,
+      "title": "Ania Otaku",
+      "experience": 3003
+    },
+    {
+      "date": "2026-03-16T22:13:44.822610",
+      "from_level": 15,
+      "to_level": 20,
+      "title": "Ania Zombie Survivalist",
+      "experience": 5003
+    },
+    {
+      "date": "2026-03-16T22:15:23.750003",
+      "from_level": 20,
+      "to_level": 25,
+      "title": "Ania Maestra del Isekai",
+      "experience": 7504
+    },
+    {
+      "date": "2063-08-14T12:47:45.291840",
+      "from_level": 25,
+      "to_level": 30,
+      "title": "Ania Astrónoma",
+      "experience": 10001
+    },
+    {
+      "date": "2026-05-01T19:22:23.661211",
+      "from_level": 30,
+      "to_level": 35,
+      "title": "Ania Tecnológica",
+      "experience": 12503
+    }
+  ],
+  "daily_goals_completed": 0,
+  "streak_days": 0,
+  "last_active": "2055-06-06T02:06:04.915142",
+  "creation_date": "2026-03-16T21:54:03.753718"
+}
