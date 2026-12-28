@@ -1,0 +1,45 @@
+Asistente_Ania_OK/
+├── main.py
+├── runtime_hook.py (si existe)
+├── Asistente_Ania.spec
+├── assets/
+│   ├── avatar.png
+│   ├── bubble.png
+│   ├── pss.mp3
+│   ├── level_up.mp3
+│   └── *.mp4 (videos)
+├── bases/
+│   ├── __init__.py
+│   ├── avatar_gui.py
+│   ├── task_manager.py
+│   ├── startup_manager.py
+│   ├── video_manager.py
+│   ├── level_system.py
+│   ├── diary_system.py
+│   ├── chat_system.py
+│   ├── chat_window.py
+│   ├── mission_system.py
+│   ├── agent_orchestrator.py
+│   ├── agents.py
+│   ├── emotional_intelligence.py
+│   ├── emotional_persistence.py
+│   ├── reinforcement_learning.py
+│   ├── nlp_processor.py
+│   ├── logger_config.py
+│   ├── app_context.py
+│   ├── event_bus.py
+│   ├── safe_tkinter.py (el que creamos)
+│   ├── agent_visualizer.py
+│   ├── dialogs.py
+│   └── agent_charlie/
+│       ├── __init__.py
+│       ├── voice_assistant.py
+│       ├── command_executor.py
+│       ├── text_input.py
+│       ├── audio_engine.py
+│       └── config.py
+├── json/
+│   ├── chat_intenciones.json
+│   └── mensajes_programados.json
+├── modelo/ (opcional - para modelos GGUF)
+└── Documentos-Agente/ (opcional)

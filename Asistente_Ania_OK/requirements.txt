@@ -1,0 +1,26 @@
+# Dependencias principales del Asistente Ania
+# Versión mínima recomendada para compatibilidad
+
+# Interfaz gráfica y multimedia
+pygame==2.5.2          # Para sonidos y multimedia
+Pillow==10.2.0         # Para manejo de imágenes (avatar, iconos)
+tkinter                # Ya viene con Python (solo para referencia)
+
+# Utilidades y programación
+schedule==1.2.0        # Para programación de tareas
+numpy==1.24.4          # Para procesamiento de audio y matemáticas
+
+# PyInstaller (solo para desarrollo/build)
+pyinstaller==6.2.0     # Para crear el ejecutable
+
+# Dependencias opcionales (mejoras)
+# python-dateutil==2.8.2  # Para manejo avanzado de fechas (opcional)
+
+# Versiones específicas probadas
+# Python 3.8+ requerido
+
+# Instalación completa:
+# pip install -r requirements.txt
+
+# Para desarrollo adicional:
+# pip install pygame pillow schedule numpy pyinstaller

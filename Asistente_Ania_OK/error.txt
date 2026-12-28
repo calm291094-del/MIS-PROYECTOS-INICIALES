@@ -1,0 +1,8 @@
+?? Inicializando agente Charlie (modo texto sin micrófono)...
+2019-12-07 10:37:14,622 - comtypes.client._code_cache - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\Pelao\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2019-12-07 10:37:14,622 - comtypes.client._code_cache - INFO - Using writeable comtypes cache directory: 'C:\Users\Pelao\AppData\Local\Programs\Python\Python38\lib\site-packages\comtypes\gen'
+?? Error inicializando motor de voz: (-2147200966, None, (None, None, None, 0, None))
+?? Charlie puede hablar ahora
+?? Error inicializando motor de voz: (-2147200966, None, (None, None, None, 0, None))
+?? Voz de Charlie disponible
+? Charlie: Modo texto habilitado (sin micrófono)

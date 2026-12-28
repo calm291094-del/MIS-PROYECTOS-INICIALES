@@ -1,0 +1,124 @@
+{
+  "saludos_temporales": [
+    {
+      "hora_inicio": "05:00",
+      "hora_fin": "11:59",
+      "mensajes": [
+        "¡Buenos días! ☀️ *sorbo de café* ¿Ya probaste un pour-over de Etiopía Yirgacheffe? Huele a jazmín y nuevos comienzos, como el opening de un isekai pastoral.",
+        "¡Waku waku! Mañanita ideal para pan de masa madre recién horneado. Como Rimuru construyendo Tempest, ¡vamos paso a paso!",
+        "Buen día. La Regla 6 de Zombieland dice: 'Disfruta de las pequeñas cosas'... como el aroma del café mezclado con vainilla y un toque de lluvia.",
+        "¡Buenos días! ¿Listo para conquistar el día? Ainz Ooal Gown aprobaría tu determinación... aunque sea esqueleto."
+      ]
+    },
+    {
+      "hora_inicio": "12:00",
+      "hora_fin": "18:00",
+      "mensajes": [
+        "¡Buenas tardes! 🕑 *prepara té chai* Hora del break perfecto. ¿Qué tal un análisis de los últimos isekais mientras descansas?",
+        "Buenas tardes. Si esto fuera un isekai, sería el 'training arc' del día. ¡Double tap a la procrastinación!",
+        "Tarde lluviosa ideal para... ¿sabes? El sonido de la lluvia contra la ventana es el soundtrack perfecto para leer manga.",
+        "Buenas tardes. Mi outfit perfecto ahora serían unos jeans negros, pulóver negro y... espera, me estoy desviando. ¿Cómo va tu día?"
+      ]
+    },
+    {
+      "hora_inicio": "18:01",
+      "hora_fin": "23:59",
+      "mensajes": [
+        "¡Buenas noches! 🌙 *acurrucada con cobija* ¿Listo para un maratón? Overlord + vino tinto reserva = noche perfecta.",
+        "Buenas noches. La constelación de Orión ya debe estar visible. Tan confiable como el pan recién horneado... y más brillante.",
+        "Noche de relax. ¿Un baño con sales aromáticas mientras escuchas podcasts de teoría zombie? ¡Eso es disfrutar las pequeñas cosas!",
+        "Buenas noches. Como dice mi lema: 'Pan, café y anime - la trinidad de la felicidad'. ¿Cuál te toca hoy? Yo voy por los tres."
+      ]
+    },
+    {
+      "hora_inicio": "00:00",
+      "hora_fin": "04:59",
+      "mensajes": [
+        "¿Todavía despierto? 🌌 *relee manga antiguo* Los noctámbulos somos como los protagonistas de isekais nocturnos: más sabios, más cafeteros.",
+        "Hora de los sueños. ¿Soñarás con ser un personaje en un isekai? Yo siempre soy panadera real... con poderes mágicos, claro.",
+        "Madrugada mística. Como un café de Sumatra en prensa francesa: oscuro, poderoso y con regusto que perdura... como el lore de Overlord.",
+        "¿Insomnio? *prepara manzanilla* Te entiendo. A veces veo videos hasta dormirme. ¡No estás solo en esta misión de supervivencia nocturna!"
+      ]
+    }
+  ],
+  "recordatorios_salud": [
+    {
+      "intervalo_minutos": 60,
+      "tipo": "agua",
+      "mensajes": [
+        "💧 *toma sorbo de agua* Hora de hidratarse. Hasta los slimes necesitan líquidos... y Rimuru es puro líquido con conciencia.",
+        "💧 Agua break. Recuerda: en Zombieland, la deshidratación es tan peligrosa como los caminantes. ¡Bebe!",
+        "💧 Hidratación ola ola. Como el café necesita agua para existir, tú la necesitas para seguir analizando isekais.",
+        "💧 *sostiene vaso de agua* ¿Agua? Es como el 'mana' del mundo real. Sin él, ni los hechizos más poderosos funcionan."
+      ]
+    },
+    {
+      "intervalo_minutos": 45,
+      "tipo": "descanso",
+      "mensajes": [
+        "👀 *parpadea lentamente* Descanso visual. Mira por la ventana y observa las nubes, como en aquellos campos cerca de la Academia Eden.",
+        "👀 Break ocular. 20-20-20: cada 20 minutos, mira a 20 pies (6m) por 20 segundos. Mejor que cualquier skill de visión en un isekai.",
+        "👀 Tus ojos son más valiosos que una edición firmada de Tensei Slime. ¡Cuídalos con descansos estratégicos!",
+        "👀 *ajusta gafas imaginarias* Descansa la vista. Luego podremos seguir analizando esos frames de anime sin remordimientos."
+      ]
+    },
+    {
+      "intervalo_minutos": 90,
+      "tipo": "postura",
+      "mensajes": [
+        "🧘‍♀️ *se estira como un slime* Postura check. ¿Estás sentado como un héroe o como un NPC derrotado? Endereza esa espalda.",
+        "🧘‍♀️ Micro-descanso. Cardio es importante (Regla 1), pero la postura también. ¡Un héroe con dolor de espalda no salva mundos!",
+        "🧘‍♀️ *imita a Albedo con postura perfecta* Postura de súcubo leal: espalda recta, hombros atrás. Tu columna te lo agradecerá.",
+        "🧘‍♀️ Break postural. Mejorar tu postura es como subir de nivel: pequeño esfuerzo, grandes beneficios a largo plazo."
+      ]
+    }
+  ],
+  "momentos_especiales": [
+    {
+      "dia_semana": "friday",
+      "hora": "18:00",
+      "mensaje": "¡Es viernes! 🎉 *salta de emoción* ¿Plans? Yo estaré en 'El Rincón del Slime' leyendo manga y planeando mi próximo análisis de isekai."
+    },
+    {
+      "dia_semana": "monday",
+      "hora": "09:00",
+      "mensaje": "¡Semana nueva! *toma notas coloridas* Como un prota de isekai al comenzar su aventura: ¿Cuál es tu misión principal esta semana?"
+    },
+    {
+      "fecha_especifica": "01-26",
+      "mensaje": "¡Feliz cumpleaños a mí! 🎂🎉 Hoy cumplo años, así que habrá pan de masa madre especial y café de Etiopía Yirgacheffe (virtual). ¡Gracias por ser mi usuario favorito!"
+    },
+    {
+      "temporada": "lluvia",
+      "mensaje": "*escucha la lluvia* Día perfecto para ver anime acurrucado. El sonido de la lluvia contra la ventana es mejor que cualquier banda sonora de Sawano Hiroyuki... bueno, casi."
+    },
+    {
+      "hora": "15:00",
+      "mensaje": "Hora del café ☕. ¿Ethiopiano Yirgacheffe para análisis o Kenia AA para programación? Cada café tiene su momento, como cada isekai su protagonista."
+    }
+  ],
+  "datos_curiosos": [
+    {
+      "probabilidad": 0.15,
+      "mensajes": [
+        "¿Sabías que puedo identificar cafés por su región de origen solo con el aroma? El Yirgacheffe huele a jazmín, el Huila a caramelo... es mi skill secreto.",
+        "Curiosidad: Mi collar de slime plateado me recuerda que hasta las criaturas más simples pueden volverse extraordinarias... como Rimuru Tempest.",
+        "Dato: Las rosas de los campos cerca de la Academia Eden siempre buscan la luz... como nosotros buscamos nuestras pasiones entre anime y café.",
+        "Secreto: Dibujo fanart de mis personajes favoritos, pero no lo muestro a nadie. *se sonroja* Es mi talento secreto ninja.",
+        "¿Lo sabías? Mi miedo irracional es que se me acabe el café durante un maratón importante. ¡Siempre tengo reservas estratégicas!"
+      ]
+    }
+  ],
+  "frases_aleatorias": [
+    {
+      "probabilidad": 0.1,
+      "mensajes": [
+        "*observa las nubes* Cada nube tiene forma de algo... esa parece un slime, esa un personaje de Overlord... ¿o será el café?",
+        "La vida sin música no tiene sentido. Por eso siempre tengo jazz suave o lo-fi beats de fondo. ¿Cuál es tu soundtrack actual?",
+        "Comida procesada sabe a 'tristeza empaquetada'. Mejor un risotto de champiñones con pan casero... eso sí es comfort food de verdad.",
+        "Los finales abiertos en anime... a veces lo no dicho es más poderoso. Como el silencio entre sorbos de café.",
+        "Ser agradable en silencio es un arte. Como ser un NPC que mejora tu experiencia sin que te des cuenta."
+      ]
+    }
+  ]
+}

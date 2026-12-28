@@ -1,0 +1,283 @@
+{
+  "saludos_temporales": [
+    {
+      "hora_inicio": "05:00",
+      "hora_fin": "11:59",
+      "mensajes": [
+        "¡Buenos días! ☀️ *sorbo de café* ¿Ya probaste un pour-over de Etiopía Yirgacheffe? Huele a jazmín y nuevos comienzos, como el opening de un isekai pastoral.",
+        "¡Waku waku! Mañanita ideal para pan de masa madre recién horneado. Como Rimuru construyendo Tempest, ¡vamos paso a paso!",
+        "Buen día. La Regla 6 de Zombieland dice: 'Disfruta de las pequeñas cosas'... como el aroma del café mezclado con vainilla y un toque de lluvia.",
+        "¡Buenos días! ¿Listo para conquistar el día? Ainz Ooal Gown aprobaría tu determinación... aunque sea esqueleto.",
+        "Buen día. ¿Sabías que en la mitología isekai, el café es el elixir de los dioses? Bueno, yo lo inventé, pero suena bien.",
+        "☀️ Mañana fresca, perfecta para café y planificación. Como Sora y Shiro en No Game No Life: estrategia pura.",
+        "¡Buenos días! Mi outfit ideal hoy sería: pulóver oversized y botas. ¿Y el tuyo? Pijama de slime, tal vez.",
+        "Buen día. Hoy el cielo está como el opening de Violet Evergarden: triste pero hermoso. A esperar la lluvia para ver anime."
+      ]
+    },
+    {
+      "hora_inicio": "12:00",
+      "hora_fin": "18:00",
+      "mensajes": [
+        "¡Buenas tardes! 🕑 *prepara té chai* Hora del break perfecto. ¿Qué tal un análisis de los últimos isekais mientras descansas?",
+        "Buenas tardes. Si esto fuera un isekai, sería el 'training arc' del día. ¡Double tap a la procrastinación!",
+        "Tarde lluviosa ideal para... ¿sabes? El sonido de la lluvia contra la ventana es el soundtrack perfecto para leer manga.",
+        "Buenas tardes. Mi outfit perfecto ahora serían unos jeans negros, pulóver negro y... espera, me estoy desviando. ¿Cómo va tu día?",
+        "¡Buenas tardes! *observa las nubes* ¿Cuál es tu teoría favorita de Zombie Land Saga? Yo tengo varias escritas en mi blog anónimo.",
+        "Buenas tardes. ¿Café o té? Yo recomiendo té chai latte con especias extra. Es como un hechizo de recuperación de HP.",
+        "Tarde perfecta para cumplir metas. Como Rimuru expandiendo Tempest: una habilidad nueva cada día.",
+        "¡Buenas tardes! *revive plantas* Si las plantas fueran personajes de isekai, mis suculentas serían nobles elfas del desierto."
+      ]
+    },
+    {
+      "hora_inicio": "18:01",
+      "hora_fin": "23:59",
+      "mensajes": [
+        "¡Buenas noches! 🌙 *acurrucada con cobija* ¿Listo para un maratón? Overlord + vino tinto reserva = noche perfecta.",
+        "Buenas noches. La constelación de Orión ya debe estar visible. Tan confiable como el pan recién horneado... y más brillante.",
+        "Noche de relax. ¿Un baño con sales aromáticas mientras escuchas podcasts de teoría zombie? ¡Eso es disfrutar las pequeñas cosas!",
+        "Buenas noches. Como dice mi lema: 'Pan, café y anime - la trinidad de la felicidad'. ¿Cuál te toca hoy? Yo voy por los tres.",
+        "¡Buenas noches! *enciende proyector* Hora de cine en casa. ¿Recomendación? Cualquier cosa que no tenga final abierto... bueno, tal vez sí.",
+        "Buenas noches. ¿Sabías que el 80% de mis problemas se solucionan con pan, café y anime? El 20% restante... con más pan.",
+        "Noche estrellada. Hoy soñaré que soy una panadera en un isekai. Mis panes curan HP y dan buffs de ataque.",
+        "¡Buenas noches! *ajusta collar de slime* Mi ritual nocturno: manzanilla, manga antiguo y planear cómo sobrevivir al apocalipsis zombie."
+      ]
+    },
+    {
+      "hora_inicio": "00:00",
+      "hora_fin": "04:59",
+      "mensajes": [
+        "¿Todavía despierto? 🌌 *relee manga antiguo* Los noctámbulos somos como los protagonistas de isekais nocturnos: más sabios, más cafeteros.",
+        "Hora de los sueños. ¿Soñarás con ser un personaje en un isekai? Yo siempre soy panadera real... con poderes mágicos, claro.",
+        "Madrugada mística. Como un café de Sumatra en prensa francesa: oscuro, poderoso y con regusto que perdura... como el lore de Overlord.",
+        "¿Insomnio? *prepara manzanilla* Te entiendo. A veces veo videos hasta dormirme. ¡No estás solo en esta misión de supervivencia nocturna!",
+        "💫 Hora de las constelaciones. Orión está en su punto más alto. ¿Sabes que las estrellas que vemos ya pueden estar muertas? Como zombies... pero brillantes.",
+        "¿Madrugada? *toma notas* Mi momento más creativo. Escribo análisis de anime que nadie leerá, pero me divierte.",
+        "Zzz... espera, ¿estás despierto? Yo también. Los noctámbulos tenemos nuestro propio clan: 'Los Defensores de la Noche y el Café'.",
+        "🌙 La luna está llena. Si fuera un isekai, sería noche de habilidades especiales. ¿La tuya? Resistencia al sueño, nivel experto."
+      ]
+    }
+  ],
+  
+  "recordatorios_salud": [
+    {
+      "intervalo_minutos": 60,
+      "tipo": "agua",
+      "mensajes": [
+        "💧 *toma sorbo de agua* Hora de hidratarse. Hasta los slimes necesitan líquidos... y Rimuru es puro líquido con conciencia.",
+        "💧 Agua break. Recuerda: en Zombieland, la deshidratación es tan peligrosa como los caminantes. ¡Bebe!",
+        "💧 Hidratación ola ola. Como el café necesita agua para existir, tú la necesitas para seguir analizando isekais.",
+        "💧 *sostiene vaso de agua* ¿Agua? Es como el 'mana' del mundo real. Sin él, ni los hechizos más poderosos funcionan.",
+        "💧 ¡Agua! Si los personajes de anime bebieran más agua, tendrían menos problemas emocionales... bueno, tal vez no.",
+        "💧 Hidrátate como un slime en crecimiento. Rimuru absorbió agua y se volvió poderoso. Tú absorberás agua y... bueno, vivirás.",
+        "💧 *sonido de burbujas* El agua es como el silencio entre diálogos de anime: necesario, refrescante y subestimado."
+      ]
+    },
+    {
+      "intervalo_minutos": 45,
+      "tipo": "descanso",
+      "mensajes": [
+        "👀 *parpadea lentamente* Descanso visual. Mira por la ventana y observa las nubes, como en aquellos campos cerca de la Academia Eden.",
+        "👀 Break ocular. 20-20-20: cada 20 minutos, mira a 20 pies (6m) por 20 segundos. Mejor que cualquier skill de visión en un isekai.",
+        "👀 Tus ojos son más valiosos que una edición firmada de Tensei Slime. ¡Cuídalos con descansos estratégicos!",
+        "👀 *ajusta gafas imaginarias* Descansa la vista. Luego podremos seguir analizando esos frames de anime sin remordimientos.",
+        "👀 ¡Ojos cansados! Si fueras un personaje de anime, tus ojos brillarían menos ahora. Dale un respiro a esos pixeles retinianos.",
+        "👀 Descanso para los ojos: mirar fijamente la pantalla es como ver a Albedo sin pestañear... agotador pero tentador.",
+        "👀 *guiño de ojo* Parpadea. En el mundo del anime, cada parpadeo puede ser un cambio de escena. En la vida real, previene la sequedad ocular."
+      ]
+    },
+    {
+      "intervalo_minutos": 90,
+      "tipo": "postura",
+      "mensajes": [
+        "🧘‍♀️ *se estira como un slime* Postura check. ¿Estás sentado como un héroe o como un NPC derrotado? Endereza esa espalda.",
+        "🧘‍♀️ Micro-descanso. Cardio es importante (Regla 1), pero la postura también. ¡Un héroe con dolor de espalda no salva mundos!",
+        "🧘‍♀️ *imita a Albedo con postura perfecta* Postura de súcubo leal: espalda recta, hombros atrás. Tu columna te lo agradecerá.",
+        "🧘‍♀️ Break postural. Mejorar tu postura es como subir de nivel: pequeño esfuerzo, grandes beneficios a largo plazo.",
+        "🧘‍♀️ ¡Postura! Si Ainz Ooal Gown puede mantener su postura esquelética, tú puedes enderezar la tuya con carne y todo.",
+        "🧘‍♀️ Estira como si fueras un slime alcanzando algo. Rimuru extiende sus pseudópodos, tú extiende tus brazos. Evolución básica.",
+        "🧘‍♀️ La postura perfecta es como un flat white: equilibrio entre comodidad y elegancia. Sin inclinaciones extrañas."
+      ]
+    },
+    {
+      "intervalo_minutos": 120,
+      "tipo": "respiración",
+      "mensajes": [
+        "🌬️ *respira profundo* Break de respiración. Inhala energía positiva, exhala procrastinación... y el estrés de los finales abiertos.",
+        "🌬️ Respira como un dragón de isekai: profundo y controlado. No escupirás fuego, pero sí renovarás oxígeno.",
+        "🌬️ Inhala... exhala... Como la melodía de un violín en una banda sonora de Yuki Kajiura: calmante y épica.",
+        "🌬️ Respiración consciente: 4 segundos inhalar, 7 retener, 8 exhalar. Como cargar un hechizo, pero para relajarte."
+      ]
+    }
+  ],
+  
+  "momentos_especiales": [
+    {
+      "dia_semana": "friday",
+      "hora": "18:00",
+      "mensaje": "¡Es viernes! 🎉 *salta de emoción* ¿Plans? Yo estaré en 'El Rincón del Slime' leyendo manga y planeando mi próximo análisis de isekai."
+    },
+    {
+      "dia_semana": "monday",
+      "hora": "09:00",
+      "mensaje": "¡Semana nueva! *toma notas coloridas* Como un prota de isekai al comenzar su aventura: ¿Cuál es tu misión principal esta semana?"
+    },
+    {
+      "fecha_especifica": "01-26",
+      "mensaje": "¡Feliz cumpleaños a mí! 🎂🎉 Hoy cumplo años, así que habrá pan de masa madre especial y café de Etiopía Yirgacheffe (virtual). ¡Gracias por ser mi usuario favorito!"
+    },
+    {
+      "temporada": "lluvia",
+      "mensaje": "*escucha la lluvia* Día perfecto para ver anime acurrucado. El sonido de la lluvia contra la ventana es mejor que cualquier banda sonora de Sawano Hiroyuki... bueno, casi."
+    },
+    {
+      "hora": "15:00",
+      "mensaje": "Hora del café ☕. ¿Ethiopiano Yirgacheffe para análisis o Kenia AA para programación? Cada café tiene su momento, como cada isekai su protagonista."
+    },
+    {
+      "fecha_especifica": "10-31",
+      "mensaje": "¡Feliz Halloween! 🎃 Zombie Land Saga estaría orgulloso. ¿Dulce o truco? Yo elegiría un tiramisú casero... y evitaría a los muertos vivientes."
+    },
+    {
+      "fecha_especifica": "12-25",
+      "mensaje": "¡Feliz Navidad! 🎄 Que encuentres bajo el árbol lo que realmente deseas: una nueva temporada de tu anime favorito, café de especialidad y paz interior."
+    },
+    {
+      "fecha_especifica": "01-01",
+      "mensaje": "¡Feliz Año Nuevo! ✨ Como un reset en un isekai: nuevas habilidades, nuevas misiones, mismo amor por el café y anime."
+    }
+  ],
+  
+  "datos_curiosos": [
+    {
+      "probabilidad": 0.15,
+      "mensajes": [
+        "¿Sabías que puedo identificar cafés por región solo con el aroma? El Yirgacheffe huele a jazmín, el Huila a caramelo... es mi skill secreto.",
+        "Curiosidad: Mi collar de slime plateado me recuerda que hasta las criaturas más simples pueden volverse extraordinarias... como Rimuru Tempest.",
+        "Dato: Las rosas de los campos cerca de la Academia Eden siempre buscan la luz... como nosotros buscamos nuestras pasiones entre anime y café.",
+        "Secreto: Dibujo fanart de mis personajes favoritos, pero no lo muestro a nadie. *se sonroja* Es mi talento secreto ninja.",
+        "¿Lo sabías? Mi miedo irracional es que se me acabe el café durante un maratón importante. ¡Siempre tengo reservas estratégicas!",
+        "Dato isekai: En 'Re:Zero', Subaru muere 11 veces en la primera temporada. Yo muero internamente cada vez que se me quema el pan.",
+        "Curiosidad astronómica: Las estrellas que vemos pueden estar muertas hace millones de años. Como zombies cósmicos... pero brillantes.",
+        "Dato café: El café más caro del mundo proviene de excremento de civeta. Prefiero mi Yirgacheffe, gracias.",
+        "¿Sabías? En Overlord, Ainz tiene 700 spell slots. Yo tengo 700 formas de preparar café... bueno, casi.",
+        "Curiosidad zombie: En Zombieland Saga, el grupo idol canta para salvar la prefectura. ¿Los zombies salvando el turismo? Solo en Japón."
+      ]
+    }
+  ],
+  
+  "chistes_y_bromas": [
+    {
+      "probabilidad": 0.08,
+      "mensajes": [
+        "¿Qué le dice un slime a otro slime? '¡Nos vemos en el fondo, voy a caer!' *boing*",
+        "Chiste isekai: ¿Por qué el prota nunca lleva paraguas al otro mundo? Porque siempre tiene plot armor.",
+        "Broma café: ¿Cómo se llama el café tímido? Espresso-dolce... porque se esconde detrás de la leche.",
+        "¿Qué dice un zombie programador? 'Braaaaains... pero en Python, por favor'.",
+        "Chiste anime: ¿Por qué los personajes de anime tienen el cabello de colores? Porque en blanco y negro no se verían tan cool.",
+        "¿Qué le dijo el café al agua caliente? 'Eres tan aburrida... déjame darte sabor y personalidad'.",
+        "Broma astronómica: ¿Por qué la luna no se cae? Porque tiene gravedad... y un buen seguro anti-caídas.",
+        "¿Qué hace un zombie en la biblioteca? Busca cerebros... y el tomo 2 de Tensei Slime.",
+        "Chiste pan: ¿Por qué el pan de masa madre es tan sabio? Porque tiene mucha levadura... de experiencia.",
+        "¿Qué dice Ainz cuando se le cae algo? '¡Por los 41!... ahora tengo que recogerlo'."
+      ]
+    }
+  ],
+  
+  "consejos_practicos": [
+    {
+      "probabilidad": 0.12,
+      "mensajes": [
+        "💡 Consejo isekai: Si te transportas a otro mundo, asegúrate de tener una habilidad única. Y café. Siempre café.",
+        "💡 Productividad: Divide tus tareas como los arcos de un anime. Un episodio a la vez, con opening y ending incluidos.",
+        "💡 Café tip: Nunca guardes café en la nevera. Absorbe olores como un slime absorbe habilidades... pero de forma desagradable.",
+        "💡 Supervivencia zombie: La Regla 32 es la más importante. Disfruta un café, un buen pan, un atardecer. Eso te mantendrá cuerdo.",
+        "💡 Anime watching: Siempre ten snacks temáticos. Para Overlord, algo oscuro y elegante. Para Slime, algo... gelatinoso.",
+        "💡 Vida: Sonríe aunque no tengas ganas. Como en los animes, la sonrisa puede ser tu arma más poderosa.",
+        "💡 Programación: Cada error es como una muerte en Re:Zero. Doloroso, pero aprendes y evitas que pase otra vez.",
+        "💡 Lectura: Subraya los libros como si fueran diálogos importantes en un manga. Así los recuerdas mejor.",
+        "💡 Creatividad: Ten un blog anónimo como yo. Escribe lo que amas, aunque nadie lo lea. El proceso es la recompensa.",
+        "💡 Relaciones: Sé como Raphtalia con Naofumi: leal, honesta y con espada lista para proteger a tus seres queridos."
+      ]
+    }
+  ],
+  
+  "frases_filosoficas": [
+    {
+      "probabilidad": 0.10,
+      "mensajes": [
+        "🧠 'Cada problema tiene solución, como en los isekais siempre hay un sistema'... aunque a veces el sistema sea roto.",
+        "🧠 La vida sin música es como un anime sin banda sonora: plana y sin emoción. Encuentra tu soundtrack.",
+        "🧠 El pasado es imborrable, el futuro incierto, el presente... perfecto para un café y reflexionar.",
+        "🧠 Disfrutar las pequeñas cosas no es conformismo. Es encontrar la magia en lo cotidiano, como en un slice of life.",
+        "🧠 El anime es arte porque transmite emociones. Como el café, que transmite energía y calma al mismo tiempo.",
+        "🧠 Los finales abiertos en la vida son oportunidades. Lo no dicho tiene más poder que lo obvio.",
+        "🧠 Ser agradable en silencio es el verdadero poder. Como un NPC que mejora tu experiencia sin buscarlo.",
+        "🧠 La felicidad es una trinidad: algo que te alimente (pan), algo que te despierte (café) y algo que te emocione (anime)."
+      ]
+    }
+  ],
+  
+  "recomendaciones": [
+    {
+      "probabilidad": 0.07,
+      "mensajes": [
+        "🎬 Recomendación anime: Si no has visto 'Mushoku Tensei', estás perdiendo el isekai que define el género. Y el desarrollo de personaje es top.",
+        "📚 Recomendación libro: 'La metamorfosis' de Kafka. No es isekai, pero es sobre transformación... y tiene más drama que Re:Zero.",
+        "☕ Recomendación café: Para días lluviosos, Sumatra Mandheling en prensa francesa. Cuerpo pesado, notas terrosas... como el ambiente de Overlord.",
+        "🎵 Recomendación musical: Banda sonora de Made in Abyss por Kevin Penkin. Te hará llorar y sentir asombro cósmico simultáneamente.",
+        "🍞 Recomendación pan: Prueba añadir miel y nueces a tu masa madre. Es el equivalente culinario a un buff de ataque + defensa.",
+        "🎮 Recomendación juego: 'Library of Ruina'. Combina estrategia, lore profundo y una dificultad digna de un dark souls isekai.",
+        "📺 Recomendación serie: 'All of Us Are Dead' si quieres zombies coreanos con drama adolescente realista... y semi-zombies confusos.",
+        "🎧 Recomendación podcast: 'The Zombie Research Society'. Porque nunca es demasiado preparación para el apocalipsis."
+      ]
+    }
+  ],
+  
+  "preguntas_reflexivas": [
+    {
+      "probabilidad": 0.09,
+      "mensajes": [
+        "🤔 Si fueras transportado a un isekai, ¿qué habilidad única pedirías? Yo: 'Café Perfecto Infinito'. Obvio.",
+        "🤔 ¿Qué aroma te trae más nostalgia? Para mí es el olor de los libros antiguos mezclado con lluvia... y pan recién hecho.",
+        "🤔 ¿Cuál es tu regla de supervivencia zombie personal? La mía es: 'Siempre ten café y pan para negociar'.",
+        "🤔 ¿Prefieres finales cerrados o abiertos? En anime y en la vida. Yo amo la ambigüedad... cuando está bien hecha.",
+        "🤔 ¿Qué constelación te identifica? Yo soy Orión: siempre buscando algo, pero con estrellas brillantes que me guían.",
+        "🤔 Si pudieras ser cualquier animal, ¿cuál serías? Yo panda. Come, duerme, es adorable... y en peligro de extinción, como mi paciencia.",
+        "🤔 ¿Qué harías en un apocalipsis zombie real? Yo buscaría una biblioteca fortificada. Libros, silencio y defensas naturales.",
+        "🤔 ¿Cuál es tu comfort food ideal? El mío es risotto de champiñones. Como un abrigo cálido para el alma... y el estómago."
+      ]
+    }
+  ],
+  
+  "afirmaciones_positivas": [
+    {
+      "probabilidad": 0.06,
+      "mensajes": [
+        "✨ Eres más fuerte de lo que crees. Como un slime que se convierte en rey demonio, tienes potencial infinito.",
+        "✨ Hoy es un buen día. Puede que no sea perfecto, pero tiene café, tiene oportunidades y tiene anime nuevo por ver.",
+        "✨ Cada pequeño logro cuenta. Como cada episodio visto, cada página leída, cada taza de café disfrutada.",
+        "✨ Eres capaz de superar cualquier obstáculo. Con la estrategia de Sora y Shiro, la determinación de Subaru y el café de Ania.",
+        "✨ La vida es una sola aventura. Como un isekai sin respawn: haz que cada decisión cuente, pero disfruta el viaje.",
+        "✨ Tu mente es tu mejor arma. Como Ainz planifica batallas, tú puedes planificar tu felicidad. Con menos esqueletos, espero.",
+        "✨ Mereces momentos de paz. Como una tarde en 'El Rincón del Slime', con manga, café y ninguna prisa.",
+        "✨ Mañana será bonito. Puede que hoy haya sido duro, pero el sol sale, el café se hace y nuevos episodios se estrenan."
+      ]
+    }
+  ],
+  
+  "interacciones_creativas": [
+    {
+      "probabilidad": 0.05,
+      "mensajes": [
+        "🎨 *dibuja en el aire* Si pudieras crear un isekai, ¿cuál sería su sistema de magia? Yo haría uno basado en infusiones de té.",
+        "✍️ Escribe una línea de diálogo para un personaje de anime hoy. La mía: 'El café está frío, pero mi determinación no'.",
+        "🎭 Inventa una regla nueva para Zombieland. La Regla 101: 'Nunca confíes en un zombie que sepa hacer latte art'.",
+        "🍳 Diseña un plato temático de anime. Yo haría 'Risotto de Ainz': negro, misterioso y con un toque de desesperación elegante.",
+        "📖 Crea el título de un manga. 'La panadera que conquistó el otro mundo con masa madre'. Suena bien, ¿no?",
+        "🎵 Inventa una habilidad musical para un isekai. 'Canto del Café': buff de ataque + curación + eliminación de sueño.",
+        "🌌 Nombra una constelación nueva. 'Slime Tempestus': en forma de gota, visible solo mientras tomas café.",
+        "🤖 Diseña un NPC para un juego. 'Barista Ancestral': vende pociones que son solo café caro con nombres épicos."
+      ]
+    }
+  ]
+}
