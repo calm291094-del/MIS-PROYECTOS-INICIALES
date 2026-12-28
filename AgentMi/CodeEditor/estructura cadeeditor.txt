@@ -1,0 +1,17 @@
+AgentMi/
+├── CodeEditor/
+│   ├── index.html                 # Interfaz principal del editor
+│   ├── css/
+│   │   └── editor.css             # Estilos específicos del editor
+│   ├── js/
+│   │   ├── editorManager.js       # Gestión del Monaco Editor
+│   │   ├── codeAnalysis.js        # Análisis de código en tiempo real
+│   │   └── websocketHandler.js    # Comunicación con el backend
+│   └── assets/
+│       └── icons/                 # Iconos del editor (opcional)
+├── core/
+│   ├── code_agent.py              # Agente especializado en análisis
+│   └── code_editor_routes.py      # Rutas específicas del editor
+└── static/
+    └── templates/
+        └── index.html             # Index original (modificado para link al editor)

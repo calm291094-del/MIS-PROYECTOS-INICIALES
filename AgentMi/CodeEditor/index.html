@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentMi CodeEditor</title>
+    <!-- CodeMirror CSS y JS (LOCAL) -->
+    <link rel="stylesheet" href="/static/codemirror/codemirror.min.css">
+    <script src="/static/codemirror/codemirror.min.js"></script>
+    <!-- Modos de lenguaje (LOCAL) -->
+    <script src="/static/codemirror/python.min.js"></script>
+    <script src="/static/codemirror/javascript.min.js"></script>
+    <script src="/static/codemirror/htmlmixed.min.js"></script>
+    <script src="/static/codemirror/css.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', monospace; background: #1e1e2e; color: #eaeef2; height: 100vh; overflow: hidden; }
+        .app-container { display: flex; height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-area { padding: 20px; text-align: center; border-bottom: 1px solid #3e3e42; }
+        .logo-area h1 { font-size: 1.4rem; background: linear-gradient(135deg, #ffd966, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-area p { font-size: 10px; color: #888; margin-top: 5px; }
+        .nav-buttons { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .nav-btn {
+            background: #2d2d2d; border: none; border-radius: 6px; padding: 10px;
+            color: #ccc; cursor: pointer; text-align: left; font-size: 13px;
+            transition: 0.2s;
+        }
+        .nav-btn.active { background: #0e639c; color: white; }
+        .nav-btn:hover:not(.active) { background: #3e3e42; }
+        .armytage-status { margin-top: auto; padding: 15px; background: #2d2d2d; border-top: 1px solid #3e3e42; }
+        .armytage-status .title { font-size: 12px; margin-bottom: 8px; color: #ffcc44; }
+        .armytage-status .status { font-size: 11px; margin-bottom: 5px; }
+        .armytage-status .count { font-size: 10px; color: #888; }
+        .action-buttons { padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+        .action-btn {
+            background: #2d2d2d; border: 1px solid #3e3e42; border-radius: 6px;
+            padding: 10px; color: white; cursor: pointer; text-align: center;
+            font-size: 12px; transition: 0.2s;
+        }
+        .action-btn.back { background: #0e639c; border-color: #0e639c; }
+        .action-btn.logout { background: #8c2c2c; border-color: #8c2c2c; }
+        .action-btn:hover { opacity: 0.8; transform: translateY(-1px); }
+        .main-area { flex: 1; display: flex; flex-direction: column; background: #1e1e2e; }
+        .editor-toolbar {
+            padding: 8px 15px; background: #2d2d2d; display: flex; gap: 10px;
+            flex-wrap: wrap; border-bottom: 1px solid #3e3e42;
+        }
+        .toolbar-btn {
+            background: #0e639c; border: none; padding: 6px 12px; border-radius: 4px;
+            color: white; cursor: pointer; font-size: 12px; transition: 0.2s;
+        }
+        .toolbar-btn.run { background: #2d7a2d; }
+        .toolbar-btn:hover { opacity: 0.8; }
+        #language-selector {
+            background: #1e1e2e; color: white; border: 1px solid #3e3e42;
+            padding: 6px 10px; border-radius: 4px; cursor: pointer;
+        }
+        #editor-container { flex: 1; min-height: 0; overflow: auto; }
+        .CodeMirror { height: 100%; font-size: 13px; font-family: 'Consolas', monospace; }
+        .diagnostics-panel, .suggestions-panel, .output-panel {
+            height: 220px;
+            background: #1e1e2e;
+            border-top: 1px solid #3e3e42;
+            display: flex;
+            flex-direction: column;
+        }
+        .diagnostics-header, .suggestions-header, .output-header {
+            padding: 6px 12px;
+            background: #2d2d2d;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #3e3e42;
+        }
+        .diagnostics-list, .suggestions-list, .output-content {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 12px;
+            font-family: monospace;
+            padding: 8px;
+        }
+        .diagnostic-item {
+            padding: 6px 12px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            margin-bottom: 4px;
+            border-radius: 4px;
+        }
+        .diagnostic-item:hover { background: #2d2d2d; }
+        .diagnostic-item.error { border-left-color: #f48771; color: #f48771; }
+        .diagnostic-item.warning { border-left-color: #ffcc44; color: #ffcc44; }
+        .diagnostic-item.info { border-left-color: #75beff; color: #75beff; }
+        .suggestion-card {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid #ffcc44;
+        }
+        .suggestion-title { font-weight: bold; font-size: 13px; color: #ffcc44; margin-bottom: 6px; }
+        .suggestion-description { font-size: 12px; color: #ccc; margin: 8px 0; line-height: 1.4; }
+        .apply-suggestion {
+            background: #0e639c; border: none; padding: 4px 12px;
+            border-radius: 4px; color: white; font-size: 11px;
+            cursor: pointer; transition: 0.2s;
+        }
+        .apply-suggestion:hover { background: #1177bb; }
+        .close-output {
+            background: none; border: none; color: #ccc;
+            cursor: pointer; font-size: 14px;
+        }
+        .close-output:hover { color: white; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1e1e2e; }
+        ::-webkit-scrollbar-thumb { background: #3e3e42; border-radius: 3px; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <h1>⚔️ AgentMi</h1>
+            <p>CodeEditor con IA</p>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-panel="editor">📝 Editor</button>
+            <button class="nav-btn" data-panel="diagnostics">🔍 Diagnóstico</button>
+            <button class="nav-btn" data-panel="suggestions">🤖 Sugerencias</button>
+        </div>
+        <div class="armytage-status">
+            <div class="title">🤖 Armytage</div>
+            <div class="status" id="armytage-status">Estado: Activo</div>
+            <div class="count" id="suggestions-count">Sugerencias: 0</div>
+        </div>
+        <div class="action-buttons">
+            <button id="back-to-chat" class="action-btn back">← Volver al Chat</button>
+            <button id="logout-btn" class="action-btn logout">🚪 Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <!-- Área principal -->
+    <div class="main-area">
+        <div class="editor-toolbar">
+            <select id="language-selector">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+            </select>
+            <button id="run-code-btn" class="toolbar-btn run">▶ Ejecutar</button>
+            <button id="analyze-deep-btn" class="toolbar-btn">🔍 Análisis Profundo</button>
+            <button id="clear-editor-btn" class="toolbar-btn">🗑 Limpiar</button>
+        </div>
+        
+        <!-- Editor Container -->
+        <div id="editor-container"></div>
+        
+        <!-- Panel de Diagnóstico -->
+        <div id="diagnostics-panel" class="diagnostics-panel">
+            <div class="diagnostics-header">
+                <span>📋 Diagnóstico en tiempo real</span>
+                <span id="error-count">0 errores</span>
+            </div>
+            <div id="diagnostics-list" class="diagnostics-list">
+                <div style="padding:12px;color:#666;">✓ Sin errores detectados</div>
+            </div>
+        </div>
+        
+        <!-- Panel de Sugerencias (oculto por defecto) -->
+        <div id="suggestions-panel" class="suggestions-panel" style="display:none;">
+            <div class="suggestions-header">
+                <span>🤖 Sugerencias de Armytage</span>
+                <span id="suggestions-panel-count">0 sugerencias</span>
+            </div>
+            <div id="suggestions-list" class="suggestions-list">
+                <div style="padding:12px;color:#666;">✨ Haz clic en "Análisis Profundo" para obtener sugerencias</div>
+            </div>
+        </div>
+        
+        <!-- Panel de Salida (oculto por defecto) -->
+        <div id="output-panel" class="output-panel" style="display:none;">
+            <div class="output-header">
+                <span>📟 Salida de ejecución</span>
+                <button id="close-output" class="close-output">✕</button>
+            </div>
+            <div id="output-content" class="output-content"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== CONFIGURACIÓN GLOBAL ====================
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = '/';
+    
+    let editor = null;
+    let currentPanel = 'editor';
+    let analysisTimeout = null;
+
+    // Elementos DOM
+    const diagnosticsList = document.getElementById('diagnostics-list');
+    const suggestionsList = document.getElementById('suggestions-list');
+    const outputContent = document.getElementById('output-content');
+    const errorCountSpan = document.getElementById('error-count');
+    const armytageStatusSpan = document.getElementById('armytage-status');
+    const suggestionsCountSpan = document.getElementById('suggestions-count');
+    const suggestionsPanelCountSpan = document.getElementById('suggestions-panel-count');
+
+    // ==================== FUNCIONES AUXILIARES ====================
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function updateArmytageStatus(status) {
+        if (armytageStatusSpan) armytageStatusSpan.textContent = `Estado: ${escapeHtml(status)}`;
+    }
+
+    function updateSuggestionsCount(count) {
+        if (suggestionsCountSpan) suggestionsCountSpan.textContent = `Sugerencias: ${count}`;
+        if (suggestionsPanelCountSpan) suggestionsPanelCountSpan.textContent = `${count} sugerencias`;
+    }
+
+    // Obtener modo de CodeMirror según lenguaje
+    function getCodeMirrorMode(lang) {
+        const modes = {
+            'python': 'python',
+            'javascript': 'javascript',
+            'html': 'htmlmixed',
+            'css': 'css'
+        };
+        return modes[lang] || 'python';
+    }
+
+    // ==================== INICIALIZAR EDITOR ====================
+    const textarea = document.createElement('textarea');
+    document.getElementById('editor-container').appendChild(textarea);
+    
+    editor = CodeMirror.fromTextArea(textarea, {
+        lineNumbers: true,
+        mode: 'python',
+        theme: 'monokai',
+        indentUnit: 4,
+        indentWithTabs: false,
+        lineWrapping: true,
+        autoCloseBrackets: true,
+        matchBrackets: true,
+        viewportMargin: Infinity
+    });
+    
+    // Código inicial
+    editor.setValue('# AgentMi CodeEditor\n# Escribe tu código aquí\n\ndef saludar(nombre):\n    print(f"Hola, {nombre}!")\n\nif __name__ == "__main__":\n    saludar("Mundo")');
+    
+    // Detectar cambios en el editor
+    editor.on('change', () => {
+        if (analysisTimeout) clearTimeout(analysisTimeout);
+        analysisTimeout = setTimeout(() => analyzeCodeInRealTime(), 1000);
+    });
+    
+    // Análisis inicial
+    setTimeout(() => analyzeCodeInRealTime(), 500);
+
+    // ==================== ANÁLISIS EN TIEMPO REAL ====================
+    async function analyzeCodeInRealTime() {
+        const code = editor.getValue();
+        const lang = document.getElementById('language-selector').value;
+        
+        try {
+            const res = await fetch('/api/code/analyze-deep', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
+                body: JSON.stringify({ code, language: lang }) 
+            });
+
+            if (!res.ok) {
+                const errorText = await res.text();
+                throw new Error(`Servidor respondió con ${res.status}: ${errorText}`);
+            }
+        } catch(e) {
+            console.error('Error en análisis:', e);
+        }
+    }
+
+
+    // ==================== ACTUALIZAR DIAGNÓSTICO ====================
+    function updateDiagnostics(diagnostics) {
+        if (!diagnosticsList) return;
+        
+        if (!diagnostics.length) { 
+            diagnosticsList.innerHTML = '<div style="padding:12px;color:#666;">✓ Sin errores detectados</div>'; 
+            errorCountSpan.textContent = '0 errores';
+            return; 
+        }
+        
+        diagnosticsList.innerHTML = ''; 
+        let errors = 0;
+        
+        diagnostics.forEach(d => {
+            if (d.severity === 'error') errors++;
+            const div = document.createElement('div'); 
+            div.className = `diagnostic-item ${d.severity}`;
+            div.innerHTML = `<strong>${d.severity.toUpperCase()}</strong> Línea ${d.line}: ${escapeHtml(d.message)}`;
+            div.onclick = () => { 
+                editor.focus();
+                editor.setCursor({ line: d.line - 1, ch: (d.column || 1) - 1 });
+            };
+            diagnosticsList.appendChild(div);
+        });
+        
+        errorCountSpan.textContent = `${errors} ${errors === 1 ? 'error' : 'errores'}`;
+        errorCountSpan.style.color = errors > 0 ? '#f48771' : '#66ff66';
+    }
+
+    // ==================== ANÁLISIS PROFUNDO CON IA ====================
+async function analyzeDeepWithAI() {
+    const code = editor.getValue();
+    const lang = document.getElementById('language-selector').value;
+    
+    updateArmytageStatus('Analizando con IA...');
+    suggestionsList.innerHTML = '<div style="padding:12px;color:#ffcc44;">⏳ Analizando código con IA. Por favor espera...</div>';
+    switchPanel('suggestions');
+    
+    try {
+        const res = await fetch('/api/code/analyze-deep', { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
+            body: JSON.stringify({ code, language: lang }) 
+        });
+        
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        
+        if (data.diagnostics) updateDiagnostics(data.diagnostics);
+        
+        if (data.suggestions && Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+            updateSuggestions(data.suggestions);
+            updateSuggestionsCount(data.suggestions.length);
+            updateArmytageStatus('Análisis completado');
+        } else {
+            suggestionsList.innerHTML = '<div style="padding:12px;color:#66ff66;">✅ Código correcto. No hay sugerencias de mejora.</div>';
+            updateSuggestionsCount(0);
+            updateArmytageStatus('Código correcto');
+        }
+    } catch(e) { 
+        console.error('Error en análisis profundo:', e);
+        suggestionsList.innerHTML = `<div style="padding:12px;color:#f48771;">❌ Error en el análisis: ${escapeHtml(e.message)}</div>`; 
+        updateArmytageStatus('Error en análisis');
+    }
+}
+
+    // ==================== ACTUALIZAR SUGERENCIAS ====================
+function updateSuggestions(suggestions) {
+    if (!suggestionsList) return;
+    
+    if (!suggestions || suggestions.length === 0) { 
+        suggestionsList.innerHTML = '<div style="padding:12px;color:#66ff66;">✅ No hay sugerencias pendientes</div>'; 
+        updateSuggestionsCount(0); 
+        return; 
+    }
+    
+    suggestionsList.innerHTML = '';
+    
+    suggestions.forEach((s, idx) => {
+        // Asegurar que los campos existan
+        const title = s.title || 'Sugerencia';
+        const description = s.description || 'Sin descripción';
+        const codeSnippet = s.code || '';
+        
+        const div = document.createElement('div'); 
+        div.className = 'suggestion-card';
+        div.innerHTML = `
+            <div class="suggestion-title">🔍 ${escapeHtml(title)}</div>
+            <div class="suggestion-description">${escapeHtml(description).replace(/\n/g, '<br>')}</div>
+            ${codeSnippet ? `<button class="apply-suggestion" data-code="${escapeHtml(codeSnippet)}" data-idx="${idx}">📋 Aplicar sugerencia</button>` : ''}
+        `;
+        suggestionsList.appendChild(div);
+    });
+    
+    updateSuggestionsCount(suggestions.length);
+    
+    // Event listeners para botones "Aplicar"
+    document.querySelectorAll('.apply-suggestion').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const newCode = btn.getAttribute('data-code');
+            if (!newCode) return;
+            
+            const currentCode = editor.getValue();
+            const selection = editor.getSelection();
+            
+            if (selection && selection !== currentCode && selection.length < currentCode.length) {
+                editor.replaceSelection(newCode);
+            } else {
+                const applyFull = confirm('¿Aplicar el código sugerido al final del archivo?');
+                if (applyFull) {
+                    editor.setValue(currentCode + '\n\n# Sugerencia aplicada:\n' + newCode);
+                }
+            }
+        });
+    });
+}
+
+    // ==================== EJECUTAR CÓDIGO ====================
+    async function executeCode() {
+        const code = editor.getValue();
+        const lang = document.getElementById('language-selector').value;
+        const panel = document.getElementById('output-panel');
+        const content = document.getElementById('output-content');
+        
+        panel.style.display = 'flex'; 
+        content.innerText = '⏳ Ejecutando código...';
+        switchPanel('output');
+        
+        try {
+            const res = await fetch('/api/code/execute', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
+                body: JSON.stringify({ code, language: lang }) 
+            });
+            const data = await res.json();
+            content.innerText = data.output || '✅ Ejecución completada sin salida';
+        } catch(e) { 
+            content.innerText = `❌ Error: ${e.message}`; 
+        }
+    }
+
+    // ==================== UTILIDADES DEL EDITOR ====================
+    function clearEditor() { 
+        editor.setValue(''); 
+    }
+    
+    function closeOutput() { 
+        document.getElementById('output-panel').style.display = 'none'; 
+        if (currentPanel === 'output') switchPanel('editor'); 
+    }
+    
+    // ==================== CAMBIAR PANEL ====================
+    function switchPanel(panel) {
+        currentPanel = panel;
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.querySelector(`.nav-btn[data-panel="${panel}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+        
+        const diagnosticsPanel = document.getElementById('diagnostics-panel');
+        const suggestionsPanel = document.getElementById('suggestions-panel');
+        const outputPanel = document.getElementById('output-panel');
+        
+        if (diagnosticsPanel) diagnosticsPanel.style.display = panel === 'diagnostics' ? 'flex' : 'none';
+        if (suggestionsPanel) suggestionsPanel.style.display = panel === 'suggestions' ? 'flex' : 'none';
+        if (outputPanel && panel !== 'output') outputPanel.style.display = 'none';
+    }
+    
+    // ==================== NAVEGACIÓN ====================
+    function goBack() { window.location.href = '/chat'; }
+    function logout() { localStorage.removeItem('token'); window.location.href = '/'; }
+
+    // ==================== EVENTOS ====================
+    document.getElementById('language-selector').onchange = () => {
+        const mode = getCodeMirrorMode(document.getElementById('language-selector').value);
+        editor.setOption('mode', mode);
+    };
+    
+    document.getElementById('run-code-btn').onclick = executeCode;
+    document.getElementById('analyze-deep-btn').onclick = analyzeDeepWithAI;
+    document.getElementById('clear-editor-btn').onclick = clearEditor;
+    document.getElementById('close-output').onclick = closeOutput;
+    document.getElementById('back-to-chat').onclick = goBack;
+    document.getElementById('logout-btn').onclick = logout;
+    
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.onclick = () => switchPanel(btn.getAttribute('data-panel'));
+    });
+    
+    // Forzar redimensionamiento del editor al cambiar pestaña
+    window.addEventListener('resize', () => { editor.refresh(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+AgentMi/
+├── CodeEditor/
+│   └── index.html
+├── static/
+│   └── monaco/
+│       ├── vs/
+│       │   ├── editor/
+│       │   │   └── editor.main.js
+│       │   ├── loader.js
+│       │   ├── base/
+│       │   └── language/
+│       └── ...

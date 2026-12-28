@@ -1,0 +1,10 @@
+[
+  {
+    "role": "user",
+    "content": "--- Fuente: El Libro de Python\\99 02 Polinomios con numpy.txt (txt) ---\naciones:\n\n    ? Sumar. Suma dos polinomios p y q.\n    ? Restar. Resta dos polinomios p y q.\n    ?? Multiplicar. Multiplica dos polinomios p y q.\n    ?? Evaluar en un punto. Reemplaza la x de p por un valor concreto.\n\nEmpecemos con la suma y la resta.\n\nfrom itertools import zip_longest\n\ndef suma(p, q):\n    return [pp+qq for pp, qq in zip_longest(p, q, fillvalue=0)]\n\ndef resta(p, q):\n    return [pp-qq for pp, qq in zip_longest"
+  },
+  {
+    "role": "assistant",
+    "content": "¿Cuál es el resultado de la suma de los polinomios p = [1, 2, 3, 4, 5] y q = [6, 7, 8, 9, 10, 11, 12]? [END]"
+  }
+]
