@@ -1,0 +1,13 @@
+{
+  "touch_scroll": {
+    "enabled": true,
+    "sensitivity": 3.0,
+    "inertia": true,
+    "threshold": 5
+  },
+  "performance": {
+    "cache_messages": 50,
+    "animation_speed": "fast",
+    "use_hardware_acceleration": true
+  }
+}

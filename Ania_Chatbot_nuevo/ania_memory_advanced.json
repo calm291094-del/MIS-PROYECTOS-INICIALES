@@ -1,0 +1,78 @@
+{
+  "user_name": "Viajero",
+  "history": [
+    {
+      "timestamp": "2025-12-06T14:24:46.927630",
+      "user": "hola",
+      "bot": "Interesante, Viajero. ¿Podrías contarme más? [toma café]",
+      "user_length": 4,
+      "bot_length": 56,
+      "topics": [
+        "cafe"
+      ]
+    },
+    {
+      "timestamp": "2025-12-06T14:26:51.071329",
+      "user": "fecha",
+      "bot": "📅 Hoy es 06/12/2025.",
+      "user_length": 5,
+      "bot_length": 20
+    },
+    {
+      "timestamp": "2025-12-06T14:26:56.269869",
+      "user": "que dia es hoy",
+      "bot": "📅 Hoy es 06/12/2025.",
+      "user_length": 14,
+      "bot_length": 20
+    },
+    {
+      "timestamp": "2025-12-06T14:27:43.409196",
+      "user": "chiste",
+      "bot": "Interesante, Viajero. ¿Podrías contarme más? [toma café]",
+      "user_length": 6,
+      "bot_length": 56,
+      "topics": [
+        "cafe"
+      ]
+    },
+    {
+      "timestamp": "2025-12-06T14:27:59.649048",
+      "user": "cuentame un chiste",
+      "bot": "Interesante, Viajero. ¿Podrías contarme más? [toma café]",
+      "user_length": 18,
+      "bot_length": 56,
+      "topics": [
+        "cafe"
+      ]
+    }
+  ],
+  "user_data": {
+    "first_seen": "2025-12-06T13:58:48.700236",
+    "interaction_count": 5,
+    "preferred_topics": [],
+    "mood_history": [],
+    "last_interaction": "2025-12-06T14:27:59.649048"
+  },
+  "preferences": {
+    "language": "es",
+    "formality_level": "informal",
+    "response_length": "medium",
+    "emoji_usage": true,
+    "anime_references": true,
+    "coffee_references": true
+  },
+  "topics": {
+    "cafe": 3
+  },
+  "stats": {
+    "total_conversations": 5,
+    "saved_memories": 0,
+    "load_attempts": 1,
+    "save_attempts": 1,
+    "errors": 0,
+    "last_save": null,
+    "memory_size_bytes": 0
+  },
+  "last_updated": "2025-12-06T14:27:59.652739",
+  "version": "memory_v2_optimized"
+}
