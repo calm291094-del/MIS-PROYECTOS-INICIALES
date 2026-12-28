@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentMi - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0a1a, #03030c);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background: rgba(20, 20, 40, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            text-align: center;
+            color: #ffd966;
+            margin-bottom: 1.5rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 1rem;
+            background: #1c1c2e;
+            border: 1px solid #3d3d5c;
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        input:focus {
+            border-color: #ffcc44;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #b8860b, #7a4a00);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            transform: scale(1.02);
+            background: #d99e1c;
+        }
+        .error {
+            color: #ff8888;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: #aaa;
+        }
+        .register-link a {
+            color: #ffcc44;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <h1>🔮 AgentMi</h1>
+    <input type="text" id="username" placeholder="Usuario" autocomplete="off">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button id="loginBtn">Ingresar</button>
+    <div id="errorMsg" class="error"></div>
+    <div class="register-link">
+        ¿No tienes cuenta? <a href="#" id="showRegister">Regístrate</a>
+    </div>
+</div>
+
+<script>
+    const loginBtn = document.getElementById('loginBtn');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorDiv = document.getElementById('errorMsg');
+    let isRegisterMode = false;
+
+    async function doLogin() {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+        if (!username || !password) {
+            errorDiv.textContent = 'Completa ambos campos';
+            return;
+        }
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                localStorage.setItem('token', data.token);
+                window.location.href = '/chat';
+            } else {
+                errorDiv.textContent = data.error || 'Error en login';
+            }
+        } catch (err) {
+            errorDiv.textContent = 'Error de conexión';
+        }
+    }
+
+    async function doRegister() {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+        if (!username || !password) {
+            errorDiv.textContent = 'Completa ambos campos';
+            return;
+        }
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, email: '' })
+            });
+            const data = await res.json();
+            if (data.success) {
+                errorDiv.style.color = '#a0e0a0';
+                errorDiv.textContent = 'Usuario creado. Ahora inicia sesión.';
+                isRegisterMode = false;
+                document.getElementById('showRegister').innerText = 'Regístrate';
+                loginBtn.innerText = 'Ingresar';
+            } else {
+                errorDiv.textContent = data.error || 'Error en registro';
+            }
+        } catch (err) {
+            errorDiv.textContent = 'Error de conexión';
+        }
+    }
+
+    loginBtn.addEventListener('click', () => {
+        if (isRegisterMode) doRegister();
+        else doLogin();
+    });
+    document.getElementById('showRegister').addEventListener('click', (e) => {
+        e.preventDefault();
+        isRegisterMode = !isRegisterMode;
+        if (isRegisterMode) {
+            loginBtn.innerText = 'Registrarse';
+            errorDiv.textContent = '';
+            document.getElementById('showRegister').innerText = '← Volver al login';
+        } else {
+            loginBtn.innerText = 'Ingresar';
+            document.getElementById('showRegister').innerText = 'Regístrate';
+        }
+    });
+    usernameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') loginBtn.click(); });
+    passwordInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') loginBtn.click(); });
+</script>
+</body>
+</html>
