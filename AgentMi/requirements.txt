@@ -1,0 +1,47 @@
+﻿# requirements-offline.txt
+# Instalar con: pip install -r requirements-offline.txt --no-index --find-links=./wheels
+
+# Core (ya las tienes)
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-jose[cryptography]>=3.3.0
+python-multipart>=0.0.6
+llama-cpp-python==0.2.75  
+
+# Versión específica para tu modelo
+
+sentence-transformers>=2.2.0  
+
+#Para embeddings locales
+
+
+#Para skills (opcionales pero recomendadas)
+
+psutil>=5.9.0  
+
+# Información de sistema
+
+pydantic>=2.0.0  
+
+# Validación de datos
+
+rich>=13.0.0  
+
+# Output bonito en consola
+
+
+# Para parsing avanzado (si lo necesitas)
+
+# PyMuPDF>=1.22.0  
+# PDF (requiere compilación, descargar wheel offline)
+
+# python-docx>=0.8.11  
+# DOCX
+
+# openpyxl>=3.1.0  
+# Excel
+
+
+# Para descargar wheels offline:
+
+# pip download -d ./wheels -r requirements-offline.txt

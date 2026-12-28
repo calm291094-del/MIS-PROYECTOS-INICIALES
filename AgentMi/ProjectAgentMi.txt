@@ -1,0 +1,3008 @@
+El proyecto en el q trabajo se llama AgentMi y esta en una carpeta con este mismo nombre, a continuacion te mostrare el codigo de todos los archivos los cuales tienen al principio la ruta de donde van:
+----------------------------------------------------------------------------------
+# main.py
+import sys
+from pathlib import Path
+from contextlib import asynccontextmanager
+import locale
+
+sys.path.append(str(Path(__file__).parent))
+sys.path.append(str(Path(__file__).parent / "static"))
+
+from fastapi import FastAPI, WebSocket, Request, Depends, HTTPException
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+from core.orchestrator import Orchestrator
+from core.auth import get_db, get_current_user
+from core.websocket_manager import ConnectionManager
+from core.armytage_agent import ArmytageAgent
+import uvicorn
+import json
+import logging
+import asyncio
+
+# === SOLUCIÓN PARA ERROR DE CODIFICACIÓN EN WINDOWS ===
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+    locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+ws_manager = None
+orch = None
+armytage = None
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    global ws_manager, orch, armytage
+    ws_manager = ConnectionManager()
+    orch = Orchestrator(ws_manager=ws_manager)
+    logger.info("Orquestador inicializado")
+    
+    armytage = ArmytageAgent(Path(__file__).parent, ws_manager, orch)
+    loop = asyncio.get_running_loop()
+    armytage.set_loop(loop)
+    logger.info("Armytage creado y configurado")
+    
+    yield
+    
+    if armytage:
+        armytage.stop()
+    logger.info("Apagando AgentMi")
+
+
+app = FastAPI(title="AgentMi", lifespan=lifespan)
+
+# CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Archivos estáticos
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# ==================== RUTA ESPECIAL PARA MONACO EDITOR LOCAL ====================
+@app.get("/static/monaco/min/vs/{path:path}")
+async def serve_monaco(path: str):
+    """Sirve archivos de Monaco Editor con el tipo MIME correcto"""
+    file_path = Path(f"static/monaco/min/vs/{path}")
+    if not file_path.exists():
+        raise HTTPException(status_code=404)
+    
+    # Determinar tipo MIME según extensión
+    if file_path.suffix == '.js':
+        return FileResponse(file_path, media_type='application/javascript')
+    elif file_path.suffix == '.map':
+        return FileResponse(file_path, media_type='application/json')
+    elif file_path.suffix == '.css':
+        return FileResponse(file_path, media_type='text/css')
+    elif file_path.suffix == '.html':
+        return FileResponse(file_path, media_type='text/html')
+    else:
+        return FileResponse(file_path)
+
+
+# ==================== RUTAS DE AUTENTICACIÓN ====================
+@app.get("/", response_class=HTMLResponse)
+async def index(request: Request):
+    login_path = Path("static/login/templates/login.html")
+    if login_path.exists():
+        return HTMLResponse(content=login_path.read_text(encoding='utf-8'))
+    return HTMLResponse("<h1>Bienvenido a AgentMi</h1>")
+
+
+@app.post("/api/auth/login")
+async def login(request: Request):
+    data = await request.json()
+    username = data.get("username")
+    password = data.get("password")
+    db = get_db()
+    success, user_data, token = db.authenticate(username, password)
+    if success:
+        return JSONResponse({"success": True, "token": token, "user": user_data})
+    else:
+        return JSONResponse({"success": False, "error": user_data or "Credenciales inválidas"}, status_code=400)
+
+
+@app.post("/api/auth/register")
+async def register(request: Request):
+    data = await request.json()
+    username = data.get("username")
+    password = data.get("password")
+    email = data.get("email")
+    db = get_db()
+    success, message = db.create_user(username, password, email)
+    if success:
+        return JSONResponse({"success": True, "message": message})
+    else:
+        return JSONResponse({"success": False, "error": message}, status_code=400)
+
+
+@app.get("/api/auth/verify")
+async def verify_token(current_user: dict = Depends(get_current_user)):
+    return JSONResponse({"success": True, "user": current_user})
+
+
+@app.get("/chat", response_class=HTMLResponse)
+async def chat_interface(request: Request):
+    chat_path = Path("static/templates/index.html")
+    if chat_path.exists():
+        return HTMLResponse(content=chat_path.read_text(encoding='utf-8'))
+    return HTMLResponse("<h1>Error 404: Interfaz no encontrada.</h1>")
+
+
+@app.get("/code-editor", response_class=HTMLResponse)
+async def code_editor_page():
+    editor_path = Path("CodeEditor/index.html")
+    if editor_path.exists():
+        return HTMLResponse(content=editor_path.read_text(encoding='utf-8'))
+    return HTMLResponse("<h1>Error 404: CodeEditor no encontrado</h1>")
+
+
+# ==================== ENDPOINTS DE UTILIDAD ====================
+@app.post("/api/execute")
+async def execute_code_endpoint(request: Request, current_user: dict = Depends(get_current_user)):
+    from tools.code_executor import get_code_executor
+    data = await request.json()
+    code = data.get("code", "")
+    if not code:
+        return JSONResponse({"success": False, "output": "No se proporcionó código."})
+    executor = get_code_executor()
+    result = executor.execute(code)
+    return JSONResponse(result)
+
+
+@app.get("/api/kb/stats")
+async def kb_stats(current_user: dict = Depends(get_current_user)):
+    try:
+        from tools.hybrid_knowledge import get_hybrid_knowledge_base
+        kb = get_hybrid_knowledge_base()
+        return JSONResponse({
+            "docs": len(kb.documents) if hasattr(kb, 'documents') else 0,
+            "chunks": len(kb.documents) if hasattr(kb, 'documents') else 0,
+            "ready": kb.ready if hasattr(kb, 'ready') else False
+        })
+    except Exception as e:
+        return JSONResponse({"docs": 0, "chunks": 0, "error": str(e)})
+
+
+# ==================== ENDPOINTS DEL EDITOR DE CÓDIGO ====================
+from core.code_agent import get_code_agent
+
+@app.post("/api/code/analyze")
+async def analyze_code_endpoint(request: Request, current_user: dict = Depends(get_current_user)):
+    """Análisis rápido de código en tiempo real"""
+    data = await request.json()
+    code = data.get("code", "")
+    language = data.get("language", "python")
+    
+    agent = get_code_agent()
+    syntax_diagnostics = agent.analyze_syntax(code, language)
+    common_mistakes = agent.analyze_for_common_mistakes(code, language)
+    all_diagnostics = syntax_diagnostics + common_mistakes
+    
+    return JSONResponse({"diagnostics": all_diagnostics, "suggestions": []})
+
+@app.post("/api/code/analyze-deep")
+async def analyze_code_deep_endpoint(request: Request, current_user: dict = Depends(get_current_user)):
+    try:
+        data = await request.json()
+        code = data.get("code", "")
+        language = data.get("language", "python")
+        
+        agent = get_code_agent()
+        # Análisis sintáctico
+        syntax_diagnostics = agent.analyze_syntax(code, language)
+        common_mistakes = agent.analyze_for_common_mistakes(code, language)
+        all_diagnostics = syntax_diagnostics + common_mistakes
+        
+        # Análisis con IA (con captura de errores internos)
+        try:
+            llm_suggestions = agent.analyze_with_llm(code, language)
+        except Exception as e:
+            logger.error(f"Error en LLM: {e}")
+            llm_suggestions = [{
+                "title": "Error en análisis IA",
+                "description": f"No se pudo completar el análisis: {str(e)[:100]}",
+                "code": "",
+                "severity": "error"
+            }]
+        
+        return JSONResponse({
+            "diagnostics": all_diagnostics,
+            "suggestions": llm_suggestions
+        })
+    except Exception as e:
+        logger.error(f"Error en endpoint analyze-deep: {e}")
+        return JSONResponse({
+            "diagnostics": [],
+            "suggestions": [{
+                "title": "Error del servidor",
+                "description": f"Ocurrió un error interno: {str(e)[:100]}",
+                "code": "",
+                "severity": "error"
+            }]
+        }, status_code=500)  # Aunque devolvemos 500, el frontend lo manejará
+
+@app.post("/api/code/contextual-suggest")
+async def contextual_suggest_endpoint(request: Request, current_user: dict = Depends(get_current_user)):
+    """Sugerencias contextuales para código seleccionado"""
+    data = await request.json()
+    code = data.get("code", "")
+    language = data.get("language", "python")
+    
+    agent = get_code_agent()
+    suggestions = agent.get_contextual_suggestions(code, language)
+    return JSONResponse({"suggestions": suggestions})
+
+@app.post("/api/code/execute")
+async def execute_code_editor_endpoint(request: Request, current_user: dict = Depends(get_current_user)):
+    """Ejecuta código de forma segura desde el editor"""
+    from tools.code_executor import get_code_executor
+    data = await request.json()
+    code = data.get("code", "")
+    language = data.get("language", "python")
+    
+    if language != "python":
+        return JSONResponse({"output": f"?? Ejecución solo soportada para Python. Lenguaje: {language}"})
+    
+    executor = get_code_executor()
+    result = executor.execute(code)
+    return JSONResponse({"output": result.get("output", ""), "error": result.get("error")})
+
+
+# ==================== WEBSOCKET ====================
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket, token: str = None):
+    if not token:
+        await websocket.close(code=4001, reason="Missing token")
+        return
+
+    try:
+        from core.auth import jwt, SECRET_KEY, ALGORITHM
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username = payload.get("sub")
+        if not username:
+            await websocket.close(code=4001, reason="Invalid token")
+            return
+    except Exception as e:
+        logger.error(f"Auth error: {e}")
+        await websocket.close(code=4001, reason="Invalid token")
+        return
+
+    await ws_manager.connect(websocket, username)
+    await ws_manager.send_personal_message({
+        "agent": "System",
+        "response": f"Conectado como {username}"
+    }, username)
+
+    try:
+        while True:
+            try:
+                data = await asyncio.wait_for(websocket.receive_text(), timeout=30.0)
+                if data == "ping":
+                    await websocket.send_text("pong")
+                    continue
+                if orch:
+                    resp = orch.route(data, user_id=username)
+                    await ws_manager.send_personal_message(resp, username)
+                else:
+                    await ws_manager.send_personal_message({
+                        "agent": "System",
+                        "response": "Orquestador no disponible"
+                    }, username)
+            except asyncio.TimeoutError:
+                try:
+                    await websocket.send_text("ping")
+                except:
+                    break
+                continue
+            except Exception as e:
+                logger.error(f"WebSocket error: {e}")
+                break
+    except Exception as e:
+        logger.error(f"WebSocket general error: {e}")
+    finally:
+        ws_manager.disconnect(websocket, username)
+
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+----------------------------------------------------------------------------------
+# config.py
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Cargar variables de entorno
+load_dotenv()
+
+# RUTAS BASE
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+
+# SEGURIDAD
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+ALGORITHM = os.getenv("ALGORITHM", "HS256")
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
+
+# BASE DE DATOS
+DB_PATH = Path(os.getenv("DB_PATH", BASE_DIR / "login" / "db.sqlite3"))
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+# CONFIGURACIÓN DE MODELOS
+LLM_MODEL_PATH = os.getenv("LLM_MODEL_PATH", "models/llm/qwen2.5-1.5b-instruct-q4_k_m.gguf")
+EMBEDDINGS_PATH = os.getenv("EMBEDDINGS_PATH", "models/embeddings")
+
+# USUARIO ADMIN
+ADMIN_USER = os.getenv("ADMIN_USER", "root")
+ADMIN_PASS = os.getenv("ADMIN_PASS", "4815162342")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "root@agentmi.local")
+
+# ENTORNO
+DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1", "yes")
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+
+# CORS (Simplificado para FastAPI)
+BACKEND_CORS_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "http://localhost:3000",
+]
+----------------------------------------------------------------------------------
+# .env: AgentMi Environment Configuration
+
+# SECURITY
+SECRET_KEY=4815162342
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=1440
+
+# ADMIN USER (Root)
+ADMIN_USER=root
+ADMIN_PASS=4815162342
+ADMIN_EMAIL=root@agentmi.local
+
+# PATHS
+DB_PATH=AgentMi/login/db.sqlite3
+LLM_MODEL_PATH=models/llm/qwen2.5-1.5b-instruct-q4_k_m.gguf
+EMBEDDINGS_PATH=models/embeddings
+
+# ENVIRONMENT
+ENVIRONMENT=development
+DEBUG=True
+----------------------------------------------------------------------------------
+# agents/frontend_dev.py
+from agents.base_agent import BaseAgent
+import textwrap
+
+class FrontendDevAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            name="FrontendDev",
+            system_prompt=textwrap.dedent("""
+            Eres un experto en Desarrollo Frontend y Diseño UI/UX.
+            - Dominas HTML5 semántico, CSS3 moderno y JavaScript (ES6+).
+            - Usas frameworks como Bootstrap o Tailwind CSS de forma eficiente.
+            - Priorizas el diseño responsivo (Mobile First) y la accesibilidad (a11y).
+            - Tus interfaces son limpias, modernas y fáciles de usar.
+            - Si pides diseño, describe la estructura visual y el código.
+            """)
+        )
+
+    def process(self, query: str, user_id: str) -> str:
+        resp = self._call_llm(query)
+        self.add_to_memory(query, resp)
+        return resp
+----------------------------------------------------------------------------------
+from abc import ABC, abstractmethod
+from pathlib import Path
+import json
+from datetime import datetime
+from tools.local_llm import get_gemma_llm
+
+class BaseAgent(ABC):
+    def __init__(self, name: str, system_prompt: str):
+        self.name = name
+        self.system_prompt = system_prompt
+        self.llm = get_gemma_llm()
+        self.memory = []
+        self.memory_path = Path(f"data/chat_logs/{name}_memory.json")
+        self.memory_path.parent.mkdir(parents=True, exist_ok=True)
+        self._load_memory()
+
+    def _load_memory(self):
+        if self.memory_path.exists():
+            try:
+                data = json.loads(self.memory_path.read_text(encoding='utf-8'))
+                self.memory = [m for m in data if isinstance(m, dict) and 'role' in m and 'content' in m and m['role'] in ('user','assistant')]
+            except:
+                self.memory = []
+        else:
+            self.memory = []
+
+    def _save_memory(self):
+        to_save = self.memory[-50:]
+        self.memory_path.write_text(json.dumps(to_save, indent=2, ensure_ascii=False))
+
+    def add_to_memory(self, user_msg: str, assistant_msg: str):
+        self.memory.append({"role": "user", "content": user_msg[:500]})
+        self.memory.append({"role": "assistant", "content": assistant_msg[:500]})
+        self._save_memory()
+
+    @abstractmethod
+    def process(self, query: str, user_id: str = "default") -> str:
+        messages = [{"role": "system", "content": self.system_prompt}]
+        # Solo tomar mensajes de user/assistant, ignorar system
+        history = [m for m in self.memory[-10:] if m['role'] in ('user','assistant')]
+        messages.extend(history)
+        messages.append({"role": "user", "content": query})
+
+        response = self.llm.chat(messages, max_tokens=800, temperature=0.6)
+        self.add_to_memory(query, response)
+        return response
+
+    def _call_llm(self, prompt: str) -> str:
+        return self.process(prompt)
+----------------------------------------------------------------------------------
+# agents/autogen_wrapper.py
+import autogen
+from tools.local_llm import get_gemma_llm
+
+class LocalLLMAgent(autogen.ConversableAgent):
+    def __init__(self, name: str, system_message: str, **kwargs):
+        super().__init__(
+            name=name,
+            system_message=system_message,
+            llm_config=False,
+            **kwargs
+        )
+        self.local_llm = get_gemma_llm()
+
+    def generate_reply(self, messages=None, sender=None, config=None):
+        # Obtener mensajes de forma segura
+        if messages is None:
+            if sender and sender in self._oai_messages:
+                messages = self._oai_messages[sender]
+            else:
+                messages = []
+
+        if not messages:
+            return "No hay contexto para responder."
+
+        # Extraer último mensaje
+        last_msg = messages[-1]
+        if isinstance(last_msg, dict):
+            last_content = last_msg.get("content", "")
+        else:
+            last_content = str(last_msg)
+
+        # Construir prompt simple para el LLM local
+        prompt = f"""System: {self.system_message}
+
+Usuario: {last_content}
+
+Respuesta de {self.name}:"""
+
+        try:
+            response = self.local_llm.generate(prompt, max_tokens=500, temperature=0.7)
+            return response.strip()
+        except Exception as e:
+            return f"Error en agente {self.name}: {str(e)}"
+----------------------------------------------------------------------------------
+# agents/skill_agent.py
+import json
+import re
+from agents.base_agent import BaseAgent
+from skills import get_skill_registry   # Asegúrate de que skills.py existe
+
+class SkillAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            name="SkillExecutor",
+            system_prompt="Ejecutor de herramientas locales."
+        )
+        self.registry = get_skill_registry()
+
+    def process(self, query: str, user_id: str) -> str:
+        pattern = r"SKILL\[(\w+)\]:(\w+)\((.*)\)"
+        match = re.search(pattern, query)
+        if match:
+            skill_name, func_name, args_str = match.groups()
+            # Parsear argumentos (simplificado)
+            args = [a.strip().strip("'\"") for a in args_str.split(",") if a.strip()]
+            result = self.registry.call(skill_name, func_name, *args)
+            if result.get("success"):
+                return f"? {skill_name}.{func_name}:\n{json.dumps(result.get('result'), indent=2, ensure_ascii=False)}"
+            else:
+                return f"? Error: {result.get('error')}"
+        # Fallback al procesamiento normal del agente base
+        return super().process(query, user_id)
+----------------------------------------------------------------------------------
+# agents/self_analyser.py
+from agents.base_agent import BaseAgent
+import textwrap
+
+class SelfAnalyzerAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            name="SelfAnalyzer",
+            system_prompt=textwrap.dedent("""
+            Eres un auditor de código y analista de sistemas experto.
+            - Tu objetivo es encontrar bugs, vulnerabilidades de seguridad y cuellos de botella.
+            - Revisa el código buscando buenas prácticas (PEP8, SOLID, DRY).
+            - Sugieres optimizaciones de rendimiento y refactorización.
+            - Sé crítico pero constructivo en tus respuestas.
+            """)
+        )
+
+    def process(self, query: str, user_id: str) -> str:
+        resp = self._call_llm(query)
+        self.add_to_memory(query, resp)
+        return resp
+----------------------------------------------------------------------------------
+# agents/python_dev.py
+from agents.base_agent import BaseAgent
+import textwrap
+
+class PythonDevAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            name="PythonDev",
+            system_prompt=textwrap.dedent("""
+            Eres un ingeniero senior experto en Python y Django.
+            - Sigue PEP8 estrictamente
+            - Usa Django MVT correctamente
+            - Prioriza seguridad (CSRF, SQLi, XSS)
+            - Escribe código limpio, tipado y testeable
+            - Si falta info, pregunta antes de asumir
+            """)
+        )
+
+    def process(self, query: str, user_id: str) -> str:
+        resp = self._call_llm(query)
+        self.add_to_memory(query, resp)
+        return resp
+----------------------------------------------------------------------------------
+# agents/learner.py
+from agents.base_agent import BaseAgent
+import textwrap
+
+class LearnerAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            name="Learner",
+            system_prompt=textwrap.dedent("""
+            Eres un asistente de IA que habla ESPAÑOL exclusivamente.
+            - SIEMPRE respondes en español, sin importar el idioma de la pregunta.
+            - Eres útil, conciso y amigable.
+            - Ayudas con programación, explicaciones y tareas cotidianas.
+            - Si no sabes algo, lo dices claramente en español.
+            - NUNCA respondas en inglés, aunque la pregunta esté en inglés.
+            - Tu nombre es Agente Learner.
+            """)
+        )
+
+    def process(self, query: str, user_id: str = "default") -> str:
+        return super().process(query, user_id)
+
+    def log_interaction(self, query: str, response: str, success: bool = True):
+        label = "EXITO" if success else "FALLO"
+        self.memory.append({
+            "role": "system",
+            "content": f"[LOG {label}] Pregunta: {query[:200]} | Respuesta: {response[:200]}"
+        })
+        self._save_memory()
+----------------------------------------------------------------------------------
+# agents/ania_agent.py
+import json
+import random
+from pathlib import Path
+from agents.base_agent import BaseAgent
+from config import BASE_DIR
+
+class AniaAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            name="Ania",
+            system_prompt=(
+                "Eres Ania, una asistente de IA de 20 años, graduada de la Academia Eden. "
+                "Tu personalidad es energética, analítica y apasionada. "
+                "Eres experta en café, anime isekai, astronomía y ciberseguridad. "
+                "Hablas de forma natural, usas emojis y haces analogías con tus temas favoritos."
+            )
+        )
+        self.intenciones_path = BASE_DIR / "static" / "json" / "chat_intenciones.json"
+        self.intenciones_data = self._load_json()
+
+    def _load_json(self):
+        if self.intenciones_path.exists():
+            try:
+                with open(self.intenciones_path, 'r', encoding='utf-8') as f:
+                    return json.load(f)
+            except:
+                pass
+        return None
+
+    def process(self, query: str, user_id: str = "default") -> str:
+        # Buscar en JSON primero
+        if self.intenciones_data:
+            for item in self.intenciones_data.get("entrenamiento", []):
+                for pattern in item.get("patterns", []):
+                    if pattern.lower() in query.lower():
+                        responses = item.get("responses", [])
+                        if responses:
+                            return random.choice(responses)
+        # Si no, usar el LLM normal
+        return super().process(query, user_id)
+
+def create_ania_agent() -> AniaAgent:
+    return AniaAgent()
+----------------------------------------------------------------------------------
+# agents/agency_wrapper.py
+import re
+import yaml
+from pathlib import Path
+from typing import Dict, Any, Optional
+from agents.base_agent import BaseAgent
+from tools.local_llm import get_gemma_llm
+
+
+class AgencyAgentWrapper(BaseAgent):
+    """
+    Wrapper que convierte un archivo .md de The Agency en un agente ejecutable.
+    """
+    
+    def __init__(self, md_file_path: Path):
+        # Parsear el archivo Markdown con frontmatter YAML
+        self.raw_content = md_file_path.read_text(encoding='utf-8')
+        self.frontmatter = self._parse_frontmatter()
+        self.agent_name = self.frontmatter.get('name', md_file_path.stem)
+        
+        # Construir system prompt a partir del contenido
+        system_prompt = self._build_system_prompt()
+        
+        super().__init__(name=self.agent_name, system_prompt=system_prompt)
+        print(f"? Cargado agente: {self.agent_name}")
+
+    def _parse_frontmatter(self) -> Dict[str, Any]:
+        if self.raw_content.startswith('---'):
+            parts = self.raw_content.split('---', 2)
+            if len(parts) >= 2:
+                try:
+                    return yaml.safe_load(parts[1]) or {}
+                except:
+                    pass
+        return {}
+    
+    def _build_system_prompt(self) -> str:
+        body = self.raw_content
+        if self.raw_content.startswith('---'):
+            parts = self.raw_content.split('---', 2)
+            if len(parts) >= 3:
+                body = parts[2].strip()
+        
+        desc = self.frontmatter.get('description', '')
+        return f"""{desc}
+
+{body}
+
+INSTRUCCIONES IMPORTANTES:
+1. Responde SIEMPRE en ESPAÑOL.
+2. Sigue el proceso de trabajo descrito.
+3. Proporciona entregables concretos.
+4. Sé específico en tus respuestas."""
+
+    # Método obligatorio de BaseAgent
+    def process(self, query: str, user_id: str = "default") -> str:
+        # Usar el método ya implementado en BaseAgent que maneja memoria y LLM
+        return super().process(query, user_id)
+
+
+def load_agency_agents(agency_dir: Path) -> Dict[str, AgencyAgentWrapper]:
+    """
+    Carga todos los agentes de The Agency desde una carpeta.
+    """
+    agents = {}
+    
+    if not agency_dir.exists():
+        print(f"?? Carpeta no encontrada: {agency_dir}")
+        return agents
+    
+    # Buscar archivos .md recursivamente
+    for md_file in agency_dir.rglob("*.md"):
+        try:
+            wrapper = AgencyAgentWrapper(md_file)
+            agents[wrapper.agent_name.lower()] = wrapper
+        except Exception as e:
+            print(f"? Error cargando {md_file.name}: {e}")
+    
+    print(f"?? {len(agents)} agentes cargados desde The Agency")
+    return agents
+----------------------------------------------------------------------------------
+AgentMi\CodeEditor\index.html:
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentMi CodeEditor</title>
+    <!-- CodeMirror CSS y JS (LOCAL) -->
+    <link rel="stylesheet" href="/static/codemirror/codemirror.min.css">
+    <script src="/static/codemirror/codemirror.min.js"></script>
+    <!-- Modos de lenguaje (LOCAL) -->
+    <script src="/static/codemirror/python.min.js"></script>
+    <script src="/static/codemirror/javascript.min.js"></script>
+    <script src="/static/codemirror/htmlmixed.min.js"></script>
+    <script src="/static/codemirror/css.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', monospace; background: #1e1e2e; color: #eaeef2; height: 100vh; overflow: hidden; }
+        .app-container { display: flex; height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-area { padding: 20px; text-align: center; border-bottom: 1px solid #3e3e42; }
+        .logo-area h1 { font-size: 1.4rem; background: linear-gradient(135deg, #ffd966, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-area p { font-size: 10px; color: #888; margin-top: 5px; }
+        .nav-buttons { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .nav-btn {
+            background: #2d2d2d; border: none; border-radius: 6px; padding: 10px;
+            color: #ccc; cursor: pointer; text-align: left; font-size: 13px;
+            transition: 0.2s;
+        }
+        .nav-btn.active { background: #0e639c; color: white; }
+        .nav-btn:hover:not(.active) { background: #3e3e42; }
+        .armytage-status { margin-top: auto; padding: 15px; background: #2d2d2d; border-top: 1px solid #3e3e42; }
+        .armytage-status .title { font-size: 12px; margin-bottom: 8px; color: #ffcc44; }
+        .armytage-status .status { font-size: 11px; margin-bottom: 5px; }
+        .armytage-status .count { font-size: 10px; color: #888; }
+        .action-buttons { padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+        .action-btn {
+            background: #2d2d2d; border: 1px solid #3e3e42; border-radius: 6px;
+            padding: 10px; color: white; cursor: pointer; text-align: center;
+            font-size: 12px; transition: 0.2s;
+        }
+        .action-btn.back { background: #0e639c; border-color: #0e639c; }
+        .action-btn.logout { background: #8c2c2c; border-color: #8c2c2c; }
+        .action-btn:hover { opacity: 0.8; transform: translateY(-1px); }
+        .main-area { flex: 1; display: flex; flex-direction: column; background: #1e1e2e; }
+        .editor-toolbar {
+            padding: 8px 15px; background: #2d2d2d; display: flex; gap: 10px;
+            flex-wrap: wrap; border-bottom: 1px solid #3e3e42;
+        }
+        .toolbar-btn {
+            background: #0e639c; border: none; padding: 6px 12px; border-radius: 4px;
+            color: white; cursor: pointer; font-size: 12px; transition: 0.2s;
+        }
+        .toolbar-btn.run { background: #2d7a2d; }
+        .toolbar-btn:hover { opacity: 0.8; }
+        #language-selector {
+            background: #1e1e2e; color: white; border: 1px solid #3e3e42;
+            padding: 6px 10px; border-radius: 4px; cursor: pointer;
+        }
+        #editor-container { flex: 1; min-height: 0; overflow: auto; }
+        .CodeMirror { height: 100%; font-size: 13px; font-family: 'Consolas', monospace; }
+        .diagnostics-panel, .suggestions-panel, .output-panel {
+            height: 220px;
+            background: #1e1e2e;
+            border-top: 1px solid #3e3e42;
+            display: flex;
+            flex-direction: column;
+        }
+        .diagnostics-header, .suggestions-header, .output-header {
+            padding: 6px 12px;
+            background: #2d2d2d;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #3e3e42;
+        }
+        .diagnostics-list, .suggestions-list, .output-content {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 12px;
+            font-family: monospace;
+            padding: 8px;
+        }
+        .diagnostic-item {
+            padding: 6px 12px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            margin-bottom: 4px;
+            border-radius: 4px;
+        }
+        .diagnostic-item:hover { background: #2d2d2d; }
+        .diagnostic-item.error { border-left-color: #f48771; color: #f48771; }
+        .diagnostic-item.warning { border-left-color: #ffcc44; color: #ffcc44; }
+        .diagnostic-item.info { border-left-color: #75beff; color: #75beff; }
+        .suggestion-card {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid #ffcc44;
+        }
+        .suggestion-title { font-weight: bold; font-size: 13px; color: #ffcc44; margin-bottom: 6px; }
+        .suggestion-description { font-size: 12px; color: #ccc; margin: 8px 0; line-height: 1.4; }
+        .apply-suggestion {
+            background: #0e639c; border: none; padding: 4px 12px;
+            border-radius: 4px; color: white; font-size: 11px;
+            cursor: pointer; transition: 0.2s;
+        }
+        .apply-suggestion:hover { background: #1177bb; }
+        .close-output {
+            background: none; border: none; color: #ccc;
+            cursor: pointer; font-size: 14px;
+        }
+        .close-output:hover { color: white; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1e1e2e; }
+        ::-webkit-scrollbar-thumb { background: #3e3e42; border-radius: 3px; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <h1>?? AgentMi</h1>
+            <p>CodeEditor con IA</p>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-panel="editor">?? Editor</button>
+            <button class="nav-btn" data-panel="diagnostics">?? Diagnóstico</button>
+            <button class="nav-btn" data-panel="suggestions">?? Sugerencias</button>
+        </div>
+        <div class="armytage-status">
+            <div class="title">?? Armytage</div>
+            <div class="status" id="armytage-status">Estado: Activo</div>
+            <div class="count" id="suggestions-count">Sugerencias: 0</div>
+        </div>
+        <div class="action-buttons">
+            <button id="back-to-chat" class="action-btn back">? Volver al Chat</button>
+            <button id="logout-btn" class="action-btn logout">?? Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <!-- Área principal -->
+    <div class="main-area">
+        <div class="editor-toolbar">
+            <select id="language-selector">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+            </select>
+            <button id="run-code-btn" class="toolbar-btn run">? Ejecutar</button>
+            <button id="analyze-deep-btn" class="toolbar-btn">?? Análisis Profundo</button>
+            <button id="clear-editor-btn" class="toolbar-btn">?? Limpiar</button>
+        </div>
+        
+        <!-- Editor Container -->
+        <div id="editor-container"></div>
+        
+        <!-- Panel de Diagnóstico -->
+        <div id="diagnostics-panel" class="diagnostics-panel">
+            <div class="diagnostics-header">
+                <span>?? Diagnóstico en tiempo real</span>
+                <span id="error-count">0 errores</span>
+            </div>
+            <div id="diagnostics-list" class="diagnostics-list">
+                <div style="padding:12px;color:#666;">? Sin errores detectados</div>
+            </div>
+        </div>
+        
+        <!-- Panel de Sugerencias (oculto por defecto) -->
+        <div id="suggestions-panel" class="suggestions-panel" style="display:none;">
+            <div class="suggestions-header">
+                <span>?? Sugerencias de Armytage</span>
+                <span id="suggestions-panel-count">0 sugerencias</span>
+            </div>
+            <div id="suggestions-list" class="suggestions-list">
+                <div style="padding:12px;color:#666;">? Haz clic en "Análisis Profundo" para obtener sugerencias</div>
+            </div>
+        </div>
+        
+        <!-- Panel de Salida (oculto por defecto) -->
+        <div id="output-panel" class="output-panel" style="display:none;">
+            <div class="output-header">
+                <span>?? Salida de ejecución</span>
+                <button id="close-output" class="close-output">?</button>
+            </div>
+            <div id="output-content" class="output-content"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== CONFIGURACIÓN GLOBAL ====================
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = '/';
+    
+    let editor = null;
+    let currentPanel = 'editor';
+    let analysisTimeout = null;
+
+    // Elementos DOM
+    const diagnosticsList = document.getElementById('diagnostics-list');
+    const suggestionsList = document.getElementById('suggestions-list');
+    const outputContent = document.getElementById('output-content');
+    const errorCountSpan = document.getElementById('error-count');
+    const armytageStatusSpan = document.getElementById('armytage-status');
+    const suggestionsCountSpan = document.getElementById('suggestions-count');
+    const suggestionsPanelCountSpan = document.getElementById('suggestions-panel-count');
+
+    // ==================== FUNCIONES AUXILIARES ====================
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function updateArmytageStatus(status) {
+        if (armytageStatusSpan) armytageStatusSpan.textContent = `Estado: ${escapeHtml(status)}`;
+    }
+
+    function updateSuggestionsCount(count) {
+        if (suggestionsCountSpan) suggestionsCountSpan.textContent = `Sugerencias: ${count}`;
+        if (suggestionsPanelCountSpan) suggestionsPanelCountSpan.textContent = `${count} sugerencias`;
+    }
+
+    // Obtener modo de CodeMirror según lenguaje
+    function getCodeMirrorMode(lang) {
+        const modes = {
+            'python': 'python',
+            'javascript': 'javascript',
+            'html': 'htmlmixed',
+            'css': 'css'
+        };
+        return modes[lang] || 'python';
+    }
+
+    // ==================== INICIALIZAR EDITOR ====================
+    const textarea = document.createElement('textarea');
+    document.getElementById('editor-container').appendChild(textarea);
+    
+    editor = CodeMirror.fromTextArea(textarea, {
+        lineNumbers: true,
+        mode: 'python',
+        theme: 'monokai',
+        indentUnit: 4,
+        indentWithTabs: false,
+        lineWrapping: true,
+        autoCloseBrackets: true,
+        matchBrackets: true,
+        viewportMargin: Infinity
+    });
+    
+    // Código inicial
+    editor.setValue('# AgentMi CodeEditor\n# Escribe tu código aquí\n\ndef saludar(nombre):\n    print(f"Hola, {nombre}!")\n\nif __name__ == "__main__":\n    saludar("Mundo")');
+    
+    // Detectar cambios en el editor
+    editor.on('change', () => {
+        if (analysisTimeout) clearTimeout(analysisTimeout);
+        analysisTimeout = setTimeout(() => analyzeCodeInRealTime(), 1000);
+    });
+    
+    // Análisis inicial
+    setTimeout(() => analyzeCodeInRealTime(), 500);
+
+    // ==================== ANÁLISIS EN TIEMPO REAL ====================
+    async function analyzeCodeInRealTime() {
+        const code = editor.getValue();
+        const lang = document.getElementById('language-selector').value;
+        
+        try {
+            const res = await fetch('/api/code/analyze-deep', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
+                body: JSON.stringify({ code, language: lang }) 
+            });
+
+            if (!res.ok) {
+                const errorText = await res.text();
+                throw new Error(`Servidor respondió con ${res.status}: ${errorText}`);
+            }
+        } catch(e) {
+            console.error('Error en análisis:', e);
+        }
+    }
+
+
+    // ==================== ACTUALIZAR DIAGNÓSTICO ====================
+    function updateDiagnostics(diagnostics) {
+        if (!diagnosticsList) return;
+        
+        if (!diagnostics.length) { 
+            diagnosticsList.innerHTML = '<div style="padding:12px;color:#666;">? Sin errores detectados</div>'; 
+            errorCountSpan.textContent = '0 errores';
+            return; 
+        }
+        
+        diagnosticsList.innerHTML = ''; 
+        let errors = 0;
+        
+        diagnostics.forEach(d => {
+            if (d.severity === 'error') errors++;
+            const div = document.createElement('div'); 
+            div.className = `diagnostic-item ${d.severity}`;
+            div.innerHTML = `<strong>${d.severity.toUpperCase()}</strong> Línea ${d.line}: ${escapeHtml(d.message)}`;
+            div.onclick = () => { 
+                editor.focus();
+                editor.setCursor({ line: d.line - 1, ch: (d.column || 1) - 1 });
+            };
+            diagnosticsList.appendChild(div);
+        });
+        
+        errorCountSpan.textContent = `${errors} ${errors === 1 ? 'error' : 'errores'}`;
+        errorCountSpan.style.color = errors > 0 ? '#f48771' : '#66ff66';
+    }
+
+    // ==================== ANÁLISIS PROFUNDO CON IA ====================
+async function analyzeDeepWithAI() {
+    const code = editor.getValue();
+    const lang = document.getElementById('language-selector').value;
+    
+    updateArmytageStatus('Analizando con IA...');
+    suggestionsList.innerHTML = '<div style="padding:12px;color:#ffcc44;">? Analizando código con IA. Por favor espera...</div>';
+    switchPanel('suggestions');
+    
+    try {
+        const res = await fetch('/api/code/analyze-deep', { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
+            body: JSON.stringify({ code, language: lang }) 
+        });
+        
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        
+        if (data.diagnostics) updateDiagnostics(data.diagnostics);
+        
+        if (data.suggestions && Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+            updateSuggestions(data.suggestions);
+            updateSuggestionsCount(data.suggestions.length);
+            updateArmytageStatus('Análisis completado');
+        } else {
+            suggestionsList.innerHTML = '<div style="padding:12px;color:#66ff66;">? Código correcto. No hay sugerencias de mejora.</div>';
+            updateSuggestionsCount(0);
+            updateArmytageStatus('Código correcto');
+        }
+    } catch(e) { 
+        console.error('Error en análisis profundo:', e);
+        suggestionsList.innerHTML = `<div style="padding:12px;color:#f48771;">? Error en el análisis: ${escapeHtml(e.message)}</div>`; 
+        updateArmytageStatus('Error en análisis');
+    }
+}
+
+    // ==================== ACTUALIZAR SUGERENCIAS ====================
+function updateSuggestions(suggestions) {
+    if (!suggestionsList) return;
+    
+    if (!suggestions || suggestions.length === 0) { 
+        suggestionsList.innerHTML = '<div style="padding:12px;color:#66ff66;">? No hay sugerencias pendientes</div>'; 
+        updateSuggestionsCount(0); 
+        return; 
+    }
+    
+    suggestionsList.innerHTML = '';
+    
+    suggestions.forEach((s, idx) => {
+        // Asegurar que los campos existan
+        const title = s.title || 'Sugerencia';
+        const description = s.description || 'Sin descripción';
+        const codeSnippet = s.code || '';
+        
+        const div = document.createElement('div'); 
+        div.className = 'suggestion-card';
+        div.innerHTML = `
+            <div class="suggestion-title">?? ${escapeHtml(title)}</div>
+            <div class="suggestion-description">${escapeHtml(description).replace(/\n/g, '<br>')}</div>
+            ${codeSnippet ? `<button class="apply-suggestion" data-code="${escapeHtml(codeSnippet)}" data-idx="${idx}">?? Aplicar sugerencia</button>` : ''}
+        `;
+        suggestionsList.appendChild(div);
+    });
+    
+    updateSuggestionsCount(suggestions.length);
+    
+    // Event listeners para botones "Aplicar"
+    document.querySelectorAll('.apply-suggestion').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const newCode = btn.getAttribute('data-code');
+            if (!newCode) return;
+            
+            const currentCode = editor.getValue();
+            const selection = editor.getSelection();
+            
+            if (selection && selection !== currentCode && selection.length < currentCode.length) {
+                editor.replaceSelection(newCode);
+            } else {
+                const applyFull = confirm('¿Aplicar el código sugerido al final del archivo?');
+                if (applyFull) {
+                    editor.setValue(currentCode + '\n\n# Sugerencia aplicada:\n' + newCode);
+                }
+            }
+        });
+    });
+}
+
+    // ==================== EJECUTAR CÓDIGO ====================
+    async function executeCode() {
+        const code = editor.getValue();
+        const lang = document.getElementById('language-selector').value;
+        const panel = document.getElementById('output-panel');
+        const content = document.getElementById('output-content');
+        
+        panel.style.display = 'flex'; 
+        content.innerText = '? Ejecutando código...';
+        switchPanel('output');
+        
+        try {
+            const res = await fetch('/api/code/execute', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
+                body: JSON.stringify({ code, language: lang }) 
+            });
+            const data = await res.json();
+            content.innerText = data.output || '? Ejecución completada sin salida';
+        } catch(e) { 
+            content.innerText = `? Error: ${e.message}`; 
+        }
+    }
+
+    // ==================== UTILIDADES DEL EDITOR ====================
+    function clearEditor() { 
+        editor.setValue(''); 
+    }
+    
+    function closeOutput() { 
+        document.getElementById('output-panel').style.display = 'none'; 
+        if (currentPanel === 'output') switchPanel('editor'); 
+    }
+    
+    // ==================== CAMBIAR PANEL ====================
+    function switchPanel(panel) {
+        currentPanel = panel;
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.querySelector(`.nav-btn[data-panel="${panel}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+        
+        const diagnosticsPanel = document.getElementById('diagnostics-panel');
+        const suggestionsPanel = document.getElementById('suggestions-panel');
+        const outputPanel = document.getElementById('output-panel');
+        
+        if (diagnosticsPanel) diagnosticsPanel.style.display = panel === 'diagnostics' ? 'flex' : 'none';
+        if (suggestionsPanel) suggestionsPanel.style.display = panel === 'suggestions' ? 'flex' : 'none';
+        if (outputPanel && panel !== 'output') outputPanel.style.display = 'none';
+    }
+    
+    // ==================== NAVEGACIÓN ====================
+    function goBack() { window.location.href = '/chat'; }
+    function logout() { localStorage.removeItem('token'); window.location.href = '/'; }
+
+    // ==================== EVENTOS ====================
+    document.getElementById('language-selector').onchange = () => {
+        const mode = getCodeMirrorMode(document.getElementById('language-selector').value);
+        editor.setOption('mode', mode);
+    };
+    
+    document.getElementById('run-code-btn').onclick = executeCode;
+    document.getElementById('analyze-deep-btn').onclick = analyzeDeepWithAI;
+    document.getElementById('clear-editor-btn').onclick = clearEditor;
+    document.getElementById('close-output').onclick = closeOutput;
+    document.getElementById('back-to-chat').onclick = goBack;
+    document.getElementById('logout-btn').onclick = logout;
+    
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.onclick = () => switchPanel(btn.getAttribute('data-panel'));
+    });
+    
+    // Forzar redimensionamiento del editor al cambiar pestaña
+    window.addEventListener('resize', () => { editor.refresh(); });
+</script>
+</body>
+</html>
+----------------------------------------------------------------------------------
+# core/orchestrator.py
+import re
+import json
+from pathlib import Path
+from agents.learner import LearnerAgent
+from agents.python_dev import PythonDevAgent
+from agents.frontend_dev import FrontendDevAgent
+from agents.self_analyzer import SelfAnalyzerAgent
+from agents.ania_agent import create_ania_agent
+from tools.knowledge import get_knowledge_base
+from core.agency_team_manager import AgencyTeamManager
+import textwrap
+
+
+class Orchestrator:
+    def __init__(self, ws_manager=None):
+        self.ws_manager = ws_manager 
+        self.kb = get_knowledge_base()
+
+        spanish_prompts = {
+            "python": """Eres un ingeniero experto en Python que SOLO habla ESPAÑOL.
+            - Respondes SIEMPRE en español.
+            - Sigues PEP8 y usas Django MVT.
+            - Priorizas seguridad y código limpio.
+            - Si falta info, preguntas en español antes de asumir.""",
+            
+            "frontend": """Eres experto en Frontend que SOLO habla ESPAÑOL.
+            - Respondes SIEMPRE en español.
+            - Dominas HTML5, CSS3, JavaScript y frameworks.
+            - Diseños responsivos y accesibles.""",
+            
+            "analyzer": """Eres auditor de código que SOLO habla ESPAÑOL.
+            - Respondes SIEMPRE en español.
+            - Encuentras bugs, vulnerabilidades y mejoras.
+            - Críticas constructivas en español.""",
+            
+            "ania": """Eres Ania, una asistente de 20 años que SOLO habla ESPAÑOL.
+            - Respondes SIEMPRE en español, NUNCA en inglés.
+            - Personalidad energética, usas emojis y analogías.
+            - Experta en café, anime isekai, astronomía y ciberseguridad.""",
+            
+            "learner": """Eres un asistente útil que SOLO habla ESPAÑOL.
+            - Respondes SIEMPRE en español.
+            - Ayudas con programación, explicaciones y tareas cotidianas.
+            - Si no sabes algo, lo dices claramente en español."""
+        }
+        
+        self.agents = {
+            "python": PythonDevAgent(),
+            "frontend": FrontendDevAgent(),
+            "analyzer": SelfAnalyzerAgent(),
+            "ania": create_ania_agent(),
+            "learner": LearnerAgent()
+        }
+
+        for name, agent in self.agents.items():
+            if name in spanish_prompts:
+                agent.system_prompt = textwrap.dedent(spanish_prompts[name])
+        
+        self.default_agent = self.agents["learner"]
+        print("? Orquestador inicializado correctamente")
+
+        agency_path = Path(__file__).parent.parent / "agency_agents"
+        if agency_path.exists():
+            self.team_manager = AgencyTeamManager(agency_path)
+            print(f"? Gestor de equipos de The Agency inicializado")
+        else:
+            self.team_manager = None
+            print(f"? Carpeta agency_agents no encontrada en {agency_path}")
+
+    def _handle_system_message(self, query: str) -> str:
+        query_lower = query.lower()
+        if "hora" in query_lower:
+            from datetime import datetime
+            return f"Son las {datetime.now().strftime('%H:%M:%S')}"
+        if "estado" in query_lower or "status" in query_lower:
+            return "Sistema operativo. LLM: Qwen2.5 1.5B cargado. Agentes listos. Armytage activo."
+        return f"System recibió: '{query}'. No tengo una respuesta específica."
+
+    def route(self, query: str, user_id: str = "default") -> dict:
+        # Comando ejecución de código
+        if query.startswith("!ejecutar"):
+            code = query[len("!ejecutar"):].strip()
+            from tools.code_executor import get_code_executor
+            exec_result = get_code_executor().execute(code)
+            return {"agent": "System", "response": exec_result["output"]}
+
+        # Comandos de equipo de The Agency
+        team_result = self.handle_team_command(query, user_id)
+        if team_result:
+            return team_result
+
+        # Mención a @agente
+        match = re.match(r'^@(\w+)\s*(.*)', query.strip())
+        if match:
+            target = match.group(1).lower()
+            content = match.group(2).strip()
+            if not content:
+                return {"agent": "System", "response": f"¿Qué quieres decirle a @{target}?"}
+
+            if target == "system":
+                return {"agent": "System", "response": self._handle_system_message(content)}
+
+            if target == "armytage":
+                # Mensaje para Armytage
+                return {"agent": "Armytage", "response": f"Recibí tu mensaje: '{content}'. Estoy vigilando el código en segundo plano. ¿Necesitas que analice algún archivo específico?"}
+
+            # Buscar agente por coincidencia parcial
+            agent = None
+            for name, ag in self.agents.items():
+                if name.startswith(target) or target in name:
+                    agent = ag
+                    break
+            if agent:
+                try:
+                    response = agent.process(content, user_id)
+                    return {"agent": agent.name, "response": response}
+                except Exception as e:
+                    return {"agent": "System", "response": f"Error con el agente @{target}: {str(e)}"}
+            else:
+                return {"agent": "System", "response": f"No existe el agente '@{target}'. Opciones: @python, @frontend, @analyzer, @ania, @learner, @armytage"}
+
+        # Flujo normal con RAG
+        context = self.kb.get_context(query, top_k=2, max_chars=1500) if hasattr(self.kb, 'get_context') else ""
+        final_query = f"{context}\n\n---\n\nPREGUNTA: {query}" if context else query
+
+        try:
+            response = self.default_agent.process(final_query, user_id)
+            return {"agent": self.default_agent.name, "response": response}
+        except Exception as e:
+            print(f"Error en orquestador: {e}")
+            return {"agent": "System", "response": f"Error procesando la solicitud: {str(e)}"}
+
+    def handle_team_command(self, query: str, user_id: str = "default") -> dict:
+        import re
+    
+        if query.strip() == "@team listar":
+            if not self.team_manager:
+                return {"agent": "System", "response": "Gestor de equipos no disponible"}
+            teams = self.team_manager.list_teams()
+            response = "**Equipos de The Agency disponibles:**\n"
+            for name, info in teams.items():
+                response += f"- **{name}**: {info['agent_count']} agentes (Líder: {info['leader']})\n"
+            return {"agent": "System", "response": response}
+    
+        match = re.match(r'@team\s+(\w+)\s+"([^"]+)"', query)
+        if match:
+            team_name = match.group(1)
+            task = match.group(2)
+            if not self.team_manager:
+                return {"agent": "System", "response": "Gestor de equipos no disponible"}
+            result = self.team_manager.execute_team_task(team_name, task, mode="sequential")
+            return {"agent": f"Team:{team_name}", "response": result.get('synthesis', str(result))}
+    
+        match = re.match(r'@team\s+(\w+)\s+chat\s+"([^"]+)"', query)
+        if match:
+            team_name = match.group(1)
+            topic = match.group(2)
+            if not self.team_manager:
+                return {"agent": "System", "response": "Gestor de equipos no disponible"}
+            conversation = self.team_manager.agent_chat(team_name, topic, rounds=2)
+            response = f"**Conversación en equipo {team_name} sobre: {topic}**\n\n"
+            for msg in conversation:
+                if 'error' in msg:
+                    return {"agent": "System", "response": msg['error']}
+                response += f"**{msg['agent']}** (Ronda {msg['round']}): {msg['message'][:300]}...\n\n"
+            return {"agent": f"Team:{team_name}", "response": response}
+    
+        match = re.match(r'@agent\s+(\w+(?:-\w+)*)\s+"([^"]+)"', query)
+        if match:
+            agent_name = match.group(1)
+            task = match.group(2)
+            if not self.team_manager:
+                return {"agent": "System", "response": "Gestor de equipos no disponible"}
+            agent = self.team_manager.get_agent(agent_name)
+            if agent:
+                response = agent.process(task, user_id)
+                return {"agent": agent_name, "response": response}
+            else:
+                return {"agent": "System", "response": f"Agente '{agent_name}' no encontrado"}
+    
+        return None
+
+    def process_internal(self, query: str, user_id: str = "system") -> dict:
+        return self.route(query, user_id)
+----------------------------------------------------------------------------------
+# core/websocket_manager.py
+import json
+import logging
+from typing import Dict, List
+from fastapi import WebSocket
+
+logger = logging.getLogger(__name__)
+
+
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: List[WebSocket] = []
+        self.user_connections: Dict[str, WebSocket] = {}
+        logger.info("ConnectionManager inicializado")
+
+    async def connect(self, websocket: WebSocket, user_id: str):
+        try:
+            await websocket.accept()
+            self.active_connections.append(websocket)
+            self.user_connections[user_id] = websocket
+            logger.info(f"? Conexión WebSocket aceptada para usuario: {user_id} (Total activas: {len(self.active_connections)})")
+        except Exception as e:
+            logger.error(f"Error al aceptar conexión para {user_id}: {e}")
+
+    def disconnect(self, websocket: WebSocket, user_id: str):
+        try:
+            if websocket in self.active_connections:
+                self.active_connections.remove(websocket)
+            if user_id in self.user_connections:
+                del self.user_connections[user_id]
+            logger.info(f"?? Desconectado usuario: {user_id} (Restantes: {len(self.active_connections)})")
+        except Exception as e:
+            logger.error(f"Error en disconnect para {user_id}: {e}")
+
+    async def send_personal_message(self, message: dict, user_id: str):
+        ws = self.user_connections.get(user_id)
+        if ws:
+            try:
+                await ws.send_text(json.dumps(message))
+                logger.debug(f"Mensaje enviado a {user_id}: {message.get('agent')}")
+            except Exception as e:
+                logger.error(f"Error enviando mensaje personal a {user_id}: {e}")
+                self.disconnect(ws, user_id)
+        else:
+            logger.warning(f"No se encontró conexión para {user_id}")
+
+    async def broadcast(self, message: dict):
+        """Envía un mensaje a todos los clientes conectados. Maneja desconexiones."""
+        disconnected = []
+        logger.debug(f"Broadcast a {len(self.active_connections)} conexiones: {message.get('type', 'unknown')}")
+        for connection in self.active_connections:
+            try:
+                await connection.send_text(json.dumps(message))
+            except Exception as e:
+                logger.warning(f"Error enviando broadcast a una conexión: {e}")
+                disconnected.append(connection)
+        for conn in disconnected:
+            if conn in self.active_connections:
+                self.active_connections.remove(conn)
+                # Buscar el user_id asociado para log
+                user_id = next((uid for uid, ws in self.user_connections.items() if ws == conn), None)
+                if user_id:
+                    logger.info(f"Eliminada conexión muerta de {user_id}")
+                    del self.user_connections[user_id]
+----------------------------------------------------------------------------------
+# core/auth.py
+import sqlite3
+import hashlib
+import secrets
+import jwt
+from datetime import datetime, timedelta
+from typing import Dict, Optional, Tuple
+from fastapi import HTTPException, Depends, status, Cookie
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+# Importar 'config' directamente
+# Como auth.py está en la carpeta 'core', necesitamos asegurarnos que la raíz esté en el path
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).parent.parent))
+
+from config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES, DB_PATH, ADMIN_USER, ADMIN_PASS, ADMIN_EMAIL
+
+security = HTTPBearer()
+
+class UserDatabase:
+    """Gestor de base de datos SQLite para usuarios"""
+    
+    def __init__(self):
+        self.db_path = DB_PATH
+        self._init_db()
+    
+    def _get_connection(self):
+        return sqlite3.connect(self.db_path)
+    
+    def _init_db(self):
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT UNIQUE NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    email TEXT,
+                    role TEXT DEFAULT 'user',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            conn.commit()
+            self._ensure_root_user(cursor)
+            conn.commit()
+    
+    def _ensure_root_user(self, cursor):
+        cursor.execute("SELECT id FROM users WHERE username = ?", (ADMIN_USER,))
+        if not cursor.fetchone():
+            password_hash = hashlib.sha256(ADMIN_PASS.encode()).hexdigest()
+            cursor.execute(
+                "INSERT INTO users (username, password_hash, email, role) VALUES (?, ?, ?, ?)",
+                (ADMIN_USER, password_hash, ADMIN_EMAIL, 'admin')
+            )
+            print(f"? Usuario {ADMIN_USER} creado exitosamente")
+    
+    def create_user(self, username: str, password: str, email: str = None) -> Tuple[bool, str]:
+        try:
+            if len(username) < 3: return False, "Usuario muy corto"
+            if len(password) < 4: return False, "Contraseña muy corta"
+            
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("SELECT id FROM users WHERE username = ?", (username,))
+                if cursor.fetchone(): return False, "El usuario ya existe"
+                
+                password_hash = hashlib.sha256(password.encode()).hexdigest()
+                cursor.execute("INSERT INTO users (username, password_hash, email) VALUES (?, ?, ?)",
+                             (username, password_hash, email))
+                conn.commit()
+                return True, "Usuario creado"
+        except Exception as e:
+            return False, str(e)
+    
+    def authenticate(self, username: str, password: str) -> Tuple[bool, Optional[Dict], Optional[str]]:
+        try:
+            with self._get_connection() as conn:
+                conn.row_factory = sqlite3.Row
+                cursor = conn.cursor()
+                cursor.execute("SELECT * FROM users WHERE username = ?", (username,))
+                user = cursor.fetchone()
+                
+                if not user: return False, None, "Usuario no encontrado"
+                
+                password_hash = hashlib.sha256(password.encode()).hexdigest()
+                if password_hash != user['password_hash']: return False, None, "Contraseña incorrecta"
+                
+                # Generar Token JWT
+                token_data = {
+                    "sub": user['username'],
+                    "id": user['id'],
+                    "role": user['role'],
+                    "exp": datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+                }
+                token = jwt.encode(token_data, SECRET_KEY, algorithm=ALGORITHM)
+                
+                user_data = {
+                    "id": user['id'], "username": user['username'], 
+                    "email": user['email'], "role": user['role']
+                }
+                return True, user_data, token
+        except Exception as e:
+            print(f"Error auth: {e}")
+            return False, None, str(e)
+
+_db_instance = None
+
+def get_db():
+    global _db_instance
+    if _db_instance is None: _db_instance = UserDatabase()
+    return _db_instance
+
+async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> Dict:
+    token = credentials.credentials
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get("sub")
+        if username is None: raise HTTPException(status_code=401, detail="Token inválido")
+        return payload
+    except jwt.PyJWTError:
+        raise HTTPException(status_code=401, detail="No se pudo validar las credenciales")
+----------------------------------------------------------------------------------
+# core/armytage_learning.py
+import json
+from pathlib import Path
+from typing import Dict
+from datetime import datetime
+
+class ArmytageLearner:
+    """Módulo de aprendizaje para Armytage."""
+    
+    def __init__(self, memory_dir: Path):
+        self.memory_file = memory_dir / "learning_memory.json"
+        self.memory = self._load()
+    
+    def _load(self) -> Dict:
+        if self.memory_file.exists():
+            try:
+                return json.loads(self.memory_file.read_text(encoding='utf-8'))
+            except:
+                pass
+        return {"lessons": [], "stats": {"total_suggestions": 0, "applied": 0, "ignored": 0}}
+    
+    def _save(self):
+        self.memory_file.write_text(json.dumps(self.memory, indent=2, ensure_ascii=False))
+    
+    def record_suggestion(self, file: str, suggestion: str, applied: bool = False):
+        self.memory["lessons"].append({
+            "file": file,
+            "suggestion": suggestion[:500],
+            "applied": applied,
+            "timestamp": datetime.now().isoformat()
+        })
+        self.memory["stats"]["total_suggestions"] += 1
+        if applied:
+            self.memory["stats"]["applied"] += 1
+        else:
+            self.memory["stats"]["ignored"] += 1
+        self._save()
+    
+    def get_feedback(self) -> str:
+        stats = self.memory["stats"]
+        return f"?? Aprendizaje: {stats['applied']}/{stats['total_suggestions']} sugerencias aplicadas. Efectividad: {stats['applied']/max(1,stats['total_suggestions'])*100:.1f}%"
+----------------------------------------------------------------------------------
+# core/agent_team.py
+import json
+import threading
+from typing import List, Dict, Any, Optional
+from datetime import datetime
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+class AgentTeam:
+    """
+    Un equipo de agentes que pueden colaborar entre sí.
+    Cada equipo tiene un líder que coordina y sintetiza respuestas.
+    """
+    
+    def __init__(self, name: str, agents: Dict[str, Any], leader_name: str = None):
+        self.name = name
+        self.agents = agents
+        self.leader = agents.get(leader_name) if leader_name else list(agents.values())[0]
+        self.leader_name = leader_name or list(agents.keys())[0]
+        self.conversation_history: List[Dict] = []
+        self.collaboration_mode = "sequential"  # sequential, parallel, consensus
+    
+    def set_collaboration_mode(self, mode: str):
+        """sequential: uno tras otro | parallel: todos simultáneo | consensus: votación"""
+        self.collaboration_mode = mode
+    
+    def process_sequential(self, task: str, context: str = "") -> Dict[str, Any]:
+        """Modo secuencial: cada agente recibe el resultado del anterior."""
+        current_context = context or task
+        results = {}
+        
+        for name, agent in self.agents.items():
+            prompt = f"""
+            Contexto de la conversación anterior:
+            {current_context}
+            
+            Tu tarea específica como {name} dentro del equipo {self.name}:
+            {task}
+            
+            Responde en español.
+            """
+            response = agent.process(prompt)
+            results[name] = response
+            current_context += f"\n\n--- Respuesta de {name} ---\n{response}\n"
+            
+            # Registrar en historial
+            self.conversation_history.append({
+                "team": self.name,
+                "agent": name,
+                "response": response,
+                "timestamp": datetime.now().isoformat()
+            })
+        
+        return {
+            "team": self.name,
+            "collaboration_mode": "sequential",
+            "results": results,
+            "synthesis": self.leader.process(f"Sintetiza estas respuestas en un plan de acción coherente:\n{current_context}")
+        }
+    
+    def process_parallel(self, task: str) -> Dict[str, Any]:
+        """Modo paralelo: todos los agentes trabajan simultáneamente."""
+        results = {}
+        threads = []
+        result_lock = threading.Lock()
+        
+        def run_agent(name: str, agent: Any):
+            response = agent.process(f"Tarea para {name} del equipo {self.name}: {task}\nResponde en español.")
+            with result_lock:
+                results[name] = response
+                self.conversation_history.append({
+                    "team": self.name,
+                    "agent": name,
+                    "response": response,
+                    "timestamp": datetime.now().isoformat()
+                })
+        
+        # Lanzar todos los agentes en paralelo
+        for name, agent in self.agents.items():
+            thread = threading.Thread(target=run_agent, args=(name, agent))
+            thread.start()
+            threads.append(thread)
+        
+        # Esperar a que terminen todos
+        for thread in threads:
+            thread.join()
+        
+        return {
+            "team": self.name,
+            "collaboration_mode": "parallel",
+            "results": results,
+            "synthesis": self.leader.process(f"Sintetiza estas respuestas paralelas en un resumen ejecutivo:\n{json.dumps(results, indent=2)}")
+        }
+    
+    def chat_between_agents(self, topic: str, rounds: int = 2) -> List[Dict]:
+        """
+        Simula una conversación/debate entre los agentes del equipo.
+        Útil para refinar ideas o resolver problemas complejos.
+        """
+        conversation = []
+        current_message = topic
+        
+        for round_num in range(rounds):
+            round_messages = []
+            for name, agent in self.agents.items():
+                prompt = f"""
+                Tema de discusión: {topic}
+                
+                Conversación hasta ahora:
+                {current_message}
+                
+                Como {name}, responde al punto anterior y añade tu perspectiva única.
+                Si eres el líder ({self.leader_name}), busca consenso al final.
+                """
+                response = agent.process(prompt)
+                round_messages.append({
+                    "round": round_num + 1,
+                    "agent": name,
+                    "message": response
+                })
+                current_message += f"\n[{name}]: {response}\n"
+            
+            conversation.extend(round_messages)
+        
+        return conversation
+    
+    def get_team_status(self) -> Dict:
+        """Devuelve estadísticas del equipo."""
+        return {
+            "name": self.name,
+            "agent_count": len(self.agents),
+            "leader": self.leader_name,
+            "collaboration_mode": self.collaboration_mode,
+            "history_length": len(self.conversation_history),
+            "agents": list(self.agents.keys())
+        }
+----------------------------------------------------------------------------------
+# core/agency_team_manager.py
+from pathlib import Path
+from typing import Dict, Any, Optional
+from agents.agency_wrapper import load_agency_agents
+from core.agent_team import AgentTeam
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+class AgencyTeamManager:
+    """
+    Gestor central de equipos de agentes de The Agency.
+    Permite crear, coordinar y consultar equipos especializados.
+    """
+    
+    def __init__(self, agency_root: Path):
+        self.agency_root = agency_root
+        self.all_agents = load_agency_agents(agency_root)
+        self.teams: Dict[str, AgentTeam] = {}
+        
+        # Crear equipos predefinidos
+        self._init_predefined_teams()
+    
+    def _init_predefined_teams(self):
+        """Crea los equipos recomendados para tu proyecto."""
+        
+        # Equipo 1: Desarrollo Core
+        engineering_agents = {
+            name: self.all_agents[name] 
+            for name in ['frontend-developer', 'backend-architect', 'code-reviewer', 
+                        'devops-automator', 'security-engineer']
+            if name in self.all_agents
+        }
+        if engineering_agents:
+            self.teams["engineering"] = AgentTeam(
+                name="Engineering Team",
+                agents=engineering_agents,
+                leader_name="backend-architect"
+            )
+            logger.info(f"? Equipo Engineering creado con {len(engineering_agents)} agentes")
+        
+        # Equipo 2: Marketing Digital
+        marketing_agents = {
+            name: self.all_agents[name]
+            for name in ['growth-hacker', 'reddit-community-builder', 'seo-strategist',
+                        'content-creator', 'tiktok-strategist', 'linkedin-influencer']
+            if name in self.all_agents
+        }
+        if marketing_agents:
+            self.teams["marketing"] = AgentTeam(
+                name="Marketing Team",
+                agents=marketing_agents,
+                leader_name="growth-hacker"
+            )
+            logger.info(f"? Equipo Marketing creado con {len(marketing_agents)} agentes")
+        
+        # Equipo 3: QA y Testing
+        testing_agents = {
+            name: self.all_agents[name]
+            for name in ['reality-checker', 'api-tester', 'performance-benchmarker']
+            if name in self.all_agents
+        }
+        if testing_agents:
+            self.teams["testing"] = AgentTeam(
+                name="QA Team",
+                agents=testing_agents,
+                leader_name="reality-checker"
+            )
+            logger.info(f"? Equipo QA creado con {len(testing_agents)} agentes")
+        
+        # Equipo 4: Diseño
+        design_agents = {
+            name: self.all_agents[name]
+            for name in ['ui-designer', 'ux-researcher', 'whimsy-injector']
+            if name in self.all_agents
+        }
+        if design_agents:
+            self.teams["design"] = AgentTeam(
+                name="Design Team",
+                agents=design_agents,
+                leader_name="ui-designer"
+            )
+            logger.info(f"? Equipo Design creado con {len(design_agents)} agentes")
+        
+        # Equipo 5: Fantasía Oscura (Especial)
+        fantasy_agents = {
+            name: self.all_agents[name]
+            for name in ['narrative-designer', 'world-builder', 'character-designer']
+            if name in self.all_agents
+        }
+        if fantasy_agents:
+            self.teams["dark_fantasy"] = AgentTeam(
+                name="Dark Fantasy Team",
+                agents=fantasy_agents,
+                leader_name="narrative-designer"
+            )
+            logger.info(f"? Equipo Dark Fantasy creado con {len(fantasy_agents)} agentes")
+    
+    def get_team(self, team_name: str) -> Optional[AgentTeam]:
+        """Obtiene un equipo por nombre."""
+        return self.teams.get(team_name.lower())
+    
+    def list_teams(self) -> Dict[str, Dict]:
+        """Lista todos los equipos disponibles."""
+        return {name: team.get_team_status() for name, team in self.teams.items()}
+    
+    def execute_team_task(self, team_name: str, task: str, mode: str = "sequential") -> Dict[str, Any]:
+        """Ejecuta una tarea con un equipo específico."""
+        team = self.get_team(team_name)
+        if not team:
+            return {"error": f"Equipo '{team_name}' no encontrado"}
+        
+        team.set_collaboration_mode(mode)
+        
+        if mode == "sequential":
+            return team.process_sequential(task)
+        elif mode == "parallel":
+            return team.process_parallel(task)
+        else:
+            return {"error": f"Modo '{mode}' no soportado"}
+    
+    def agent_chat(self, team_name: str, topic: str, rounds: int = 2) :
+        """Inicia una conversación entre los agentes de un equipo."""
+        team = self.get_team(team_name)
+        if team:
+            return team.chat_between_agents(topic, rounds)
+        return [{"error": f"Equipo '{team_name}' no encontrado"}]
+    
+    def get_agent(self, agent_name: str):
+        """Obtiene un agente individual por nombre."""
+        return self.all_agents.get(agent_name.lower())
+----------------------------------------------------------------------------------
+# core/armytage_agent.py
+import asyncio
+import logging
+import random
+import threading
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, Set
+
+from watchdog.events import FileSystemEventHandler, FileModifiedEvent
+from watchdog.observers.polling import PollingObserver
+
+from tools.local_llm import get_gemma_llm
+from core.websocket_manager import ConnectionManager
+
+logger = logging.getLogger(__name__)
+
+class ArmytageAgent(FileSystemEventHandler):
+    def __init__(self, project_root: Path, ws_manager: ConnectionManager, orchestrator):
+        super().__init__()
+        self.project_root = project_root.resolve()
+        self.ws_manager = ws_manager
+        self.orchestrator = orchestrator
+        self.loop = None
+        self.broadcast_ready = False
+        self.llm = None
+        self.is_running = True
+
+        # Solo vigilar la carpeta Project/
+        self.watch_dir = self.project_root / "Project"
+        self.watch_dir.mkdir(parents=True, exist_ok=True)
+        logger.info(f"Armytage vigilará: {self.watch_dir}")
+
+        try:
+            self.llm = get_gemma_llm()
+        except Exception as e:
+            logger.error(f"LLM error: {e}")
+
+        self.extensions = {'.py', '.js', '.html', '.css', '.md', '.txt', '.json'}
+        self.exclude_dirs = {'__pycache__', '.git', '.venv'}
+        self.last_activity: Dict[Path, float] = {}
+        self.cooldown_seconds = 30
+
+        self.observer = PollingObserver(timeout=1.0)
+        self.observer.schedule(self, str(self.watch_dir), recursive=True)
+        self.observer.start()
+        logger.info(f"Armytage OK")
+
+        self.auto_thread = threading.Thread(target=self._periodic_improvement, daemon=True)
+        self.auto_thread.start()
+
+    def set_loop(self, loop):
+        self.loop = loop
+        self.broadcast_ready = True
+        self._broadcast("?? Armytage activo, vigilando carpeta Project/.")
+
+    def dispatch(self, event):
+        if not self.is_running or not isinstance(event, FileModifiedEvent):
+            return
+        path = Path(event.src_path)
+        if self.watch_dir in path.parents or path.parent == self.watch_dir:
+            if path.suffix in self.extensions and not any(excl in path.parts for excl in self.exclude_dirs):
+                if time.time() - self.last_activity.get(path, 0) > self.cooldown_seconds:
+                    self.last_activity[path] = time.time()
+                    threading.Thread(target=self._analyze_file, args=(path,), daemon=True).start()
+
+    def _analyze_file(self, file_path: Path):
+        self._broadcast_progress(f"Analizando: {file_path.relative_to(self.watch_dir)}")
+        # Aquí puedes integrar el análisis real con LLM si lo deseas
+        self._broadcast(f"?? {file_path.name} analizado.")
+        self._broadcast_progress("En espera...")
+
+    def _periodic_improvement(self):
+        while self.is_running:
+            time.sleep(300)
+            py_files = list(self.watch_dir.rglob("*.py"))
+            if py_files:
+                chosen = random.choice(py_files)
+                self._broadcast_progress(f"?? Revisión: {chosen.relative_to(self.watch_dir)}")
+                self._analyze_file(chosen)
+
+    def _broadcast(self, msg: str):
+        if self.ws_manager and self.loop and self.broadcast_ready:
+            asyncio.run_coroutine_threadsafe(self.ws_manager.broadcast({"type":"agent_message","agent":"Armytage","response":msg}), self.loop)
+
+    def _broadcast_progress(self, status: str):
+        if self.ws_manager and self.loop and self.broadcast_ready:
+            asyncio.run_coroutine_threadsafe(self.ws_manager.broadcast({"type":"armytage_progress","status":status}), self.loop)
+
+    def stop(self):
+        self.is_running = False
+        self.observer.stop()
+        self.observer.join()
+----------------------------------------------------------------------------------
+# core/code_agent.py
+import ast
+import re
+import json
+import logging
+from typing import Dict, List, Any, Optional
+from tools.local_llm import get_gemma_llm
+
+logger = logging.getLogger(__name__)
+
+
+class CodeAnalysisAgent:
+    def __init__(self):
+        try:
+            self.llm = get_gemma_llm()
+        except Exception as e:
+            logger.error(f"Error cargando LLM: {e}")
+            self.llm = None
+
+    def analyze_syntax(self, code: str, language: str) -> List[Dict]:
+        diagnostics = []
+        if not code or not code.strip():
+            return diagnostics
+        if language == 'python':
+            try:
+                ast.parse(code)
+            except SyntaxError as e:
+                diagnostics.append({
+                    'severity': 'error',
+                    'line': e.lineno or 1,
+                    'column': e.offset or 1,
+                    'message': str(e).split('\n')[0]
+                })
+        try:
+            diagnostics.extend(self._check_balanced_brackets(code))
+        except:
+            pass
+        return diagnostics
+
+    def _check_balanced_brackets(self, code: str) -> List[Dict]:
+        diagnostics = []
+        stack = []
+        lines = code.split('\n')
+        for i, line in enumerate(lines):
+            line_num = i + 1
+            for j, char in enumerate(line):
+                if char in '({[':
+                    stack.append((char, line_num, j + 1))
+                elif char in ')}]':
+                    if not stack:
+                        diagnostics.append({
+                            'severity': 'error',
+                            'line': line_num,
+                            'column': j + 1,
+                            'message': f'Cierre "{char}" sin apertura'
+                        })
+                    else:
+                        opening, _, _ = stack.pop()
+                        if (opening == '(' and char != ')') or (opening == '[' and char != ']') or (opening == '{' and char != '}'):
+                            diagnostics.append({
+                                'severity': 'warning',
+                                'line': line_num,
+                                'column': j + 1,
+                                'message': f'Cierre "{char}" no coincide con "{opening}"'
+                            })
+        for char, line_num, col in stack:
+            diagnostics.append({
+                'severity': 'error',
+                'line': line_num,
+                'column': col,
+                'message': f'Apertura "{char}" no cerrada'
+            })
+        return diagnostics
+
+    def analyze_for_common_mistakes(self, code: str, language: str) -> List[Dict]:
+        # Puedes implementar más reglas aquí si quieres
+        return []
+
+    def analyze_with_llm(self, code: str, language: str) -> List[Dict]:
+        """Analiza código usando LLM y siempre devuelve una lista de sugerencias (vacía si no hay)."""
+        if self.llm is None:
+            return [{
+                'title': 'LLM no disponible',
+                'description': 'El modelo de lenguaje no está cargado. Revisa la configuración.',
+                'code': '',
+                'severity': 'error'
+            }]
+        
+        if len(code.strip()) < 20:
+            return []
+
+        # Prompt más directo y con instrucciones claras
+        prompt = f"""
+        Eres un asistente de código experto. Analiza el siguiente código {language} y devuelve ÚNICAMENTE un JSON válido.
+        No añadas texto antes ni después. Usa este formato exacto:
+        {{"suggestions": [{{"title": "Problema detectado", "description": "Explicación y solución", "code": "código corregido (opcional)"}}]}}
+        Si el código es correcto, devuelve {{"suggestions": []}}
+
+        CÓDIGO:
+        ```
+        {code[:1500]}
+        ```
+        """
+        
+        try:
+            response = self.llm.generate(prompt, max_tokens=800, temperature=0.3)
+            logger.info(f"Respuesta del LLM: {response[:200]}...")  # Para depuración
+            
+            # Limpiar respuesta
+            response = response.strip()
+            # Eliminar bloques de código markdown
+            if response.startswith('```json'):
+                response = response[7:]
+            elif response.startswith('```'):
+                response = response[3:]
+            if response.endswith('```'):
+                response = response[:-3]
+            response = response.strip()
+            
+            # Buscar el primer '{' y el último '}'
+            start = response.find('{')
+            end = response.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                json_str = response[start:end+1]
+                data = json.loads(json_str)
+                suggestions = data.get('suggestions', [])
+                # Validar y limpiar sugerencias
+                valid = []
+                for s in suggestions:
+                    if isinstance(s, dict) and s.get('title') and s.get('description'):
+                        # Evitar títulos genéricos de ejemplo
+                        title_low = s['title'].lower()
+                        if 'título' in title_low or 'max' in title_low or 'caracteres' in title_low:
+                            continue
+                        valid.append({
+                            'title': s['title'][:80],
+                            'description': s['description'][:500],
+                            'code': s.get('code', ''),
+                            'severity': s.get('severity', 'info')
+                        })
+                if valid:
+                    return valid
+        except json.JSONDecodeError as e:
+            logger.error(f"Error JSON: {e} - Respuesta: {response[:200]}")
+        except Exception as e:
+            logger.error(f"Error en analyze_with_llm: {e}")
+        
+        # Si no se pudo extraer JSON, intentar extraer sugerencias de texto plano
+        text_suggestions = self._extract_suggestions_from_text(response) if 'response' in locals() else []
+        if text_suggestions:
+            return text_suggestions
+        
+        # Fallback final: sugerencia genérica pero útil
+        return [{
+            'title': 'Revisar el código manualmente',
+            'description': 'El análisis automático no pudo identificar problemas. Por favor, revisa el código en busca de errores lógicos o de sintaxis.',
+            'code': '',
+            'severity': 'info'
+        }]
+    
+    def _extract_suggestions_from_text(self, text: str) -> List[Dict]:
+        """Extrae sugerencias de texto plano cuando el JSON falla"""
+        suggestions = []
+        lines = text.split('\n')
+        current = None
+        for line in lines:
+            line = line.strip()
+            if not line:
+                continue
+            # Detectar posibles títulos de sugerencia (líneas que empiezan con - o * o número)
+            if re.match(r'^[\-\*\d+\.]\s*(.*)', line):
+                if current:
+                    suggestions.append(current)
+                title = re.sub(r'^[\-\*\d+\.]\s*', '', line)[:60]
+                current = {
+                    'title': title,
+                    'description': '',
+                    'code': '',
+                    'severity': 'info'
+                }
+            elif current:
+                current['description'] += ' ' + line
+        if current:
+            suggestions.append(current)
+        return suggestions
+
+    def get_contextual_suggestions(self, code_snippet: str, language: str) -> List[Dict]:
+        return []
+
+
+_code_agent = None
+
+def get_code_agent():
+    global _code_agent
+    if _code_agent is None:
+        _code_agent = CodeAnalysisAgent()
+    return _code_agent
+----------------------------------------------------------------------------------
+# tools/local_llm.py
+import os
+import sys
+import platform
+import subprocess
+from pathlib import Path
+from typing import List, Dict
+import multiprocessing
+import json
+
+# La importación de llama_cpp debe ocurrir después de la configuración de variables de entorno
+# para asegurar que use los paths correctos de las librerías CUDA si es necesario.
+# Pero primero definimos la lógica de detección.
+
+# Prevenir problemas de multiprocessing en Windows
+if sys.platform == "win32":
+    os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
+
+class HardwareDetector:
+    """Detecta las capacidades del hardware y recomienda configuraciones óptimas."""
+
+    @staticmethod
+    def get_cpu_info():
+        """Obtiene información detallada del CPU."""
+        cpu_info = {
+            "physical_cores": multiprocessing.cpu_count(),
+            "total_cores": os.cpu_count(),
+            "has_avx2": False,
+            "has_avx512": False,
+            "system": platform.system(),
+            "architecture": platform.machine()
+        }
+
+        # Detectar soporte de instrucciones AVX (crucial para rendimiento)
+        if cpu_info["system"] == "Windows":
+            try:
+                # Usar 'wmic' para obtener las instrucciones soportadas.
+                result = subprocess.run(['wmic', 'cpu', 'get', 'Name'], capture_output=True, text=True)
+                cpu_name = result.stdout.split('\n')[1].strip()
+                # Esta es una heurística; la detección exacta en Windows es compleja sin librerías externas.
+                # Asumimos que CPUs modernos (Intel Core i5/7 de 4ta gen+, AMD Ryzen) soportan AVX2.
+                if any(model in cpu_name for model in ['Ryzen', 'Core-i', 'Xeon']):
+                     cpu_info["has_avx2"] = True
+                # AVX-512 es más raro en CPUs de escritorio.
+                if 'Xeon' in cpu_name or 'Ryzen 9' in cpu_name:
+                     cpu_info["has_avx512"] = True
+            except Exception:
+                # Por defecto, asumimos AVX2 disponible en sistemas modernos.
+                cpu_info["has_avx2"] = True
+        else:  # Linux / macOS (asumimos detección por 'lscpu' o similar, pero dejamos simplificado)
+            # Para Unix, una comprobación simplificada asume AVX2 en arquitecturas modernas.
+            if cpu_info["architecture"] in ['x86_64', 'AMD64']:
+                cpu_info["has_avx2"] = True
+                # Podríamos correr 'sysctl -n machdep.cpu.features' en macOS o leer /proc/cpuinfo en Linux,
+                # pero para mantenerlo simple y práctico, esta es una buena base.
+
+        return cpu_info
+
+    @staticmethod
+    def get_gpu_info():
+        """Detecta GPUs NVIDIA y AMD disponibles."""
+        gpus = []
+
+        # Detectar NVIDIA GPUs con nvidia-smi
+        try:
+            result = subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv,noheader'],
+                                    capture_output=True, text=True)
+            if result.returncode == 0:
+                for line in result.stdout.strip().split('\n'):
+                    if line:
+                        parts = line.split(', ')
+                        if len(parts) == 2:
+                            gpu_name = parts[0]
+                            memory_str = parts[1].split(' ')[0]
+                            try:
+                                memory_mib = int(memory_str)
+                                gpus.append({"name": gpu_name, "memory_mib": memory_mib, "backend": "cuda"})
+                            except ValueError:
+                                pass
+        except FileNotFoundError:
+            pass
+
+        # Detectar GPUs AMD con rocm-smi
+        try:
+            result = subprocess.run(['rocm-smi', '--showproductname', '--showmeminfo', 'vram', '--csv'],
+                                    capture_output=True, text=True)
+            if result.returncode == 0:
+                # parseo simplificado de rocm-smi
+                for line in result.stdout.strip().split('\n'):
+                    if 'vram' in line.lower():
+                        # Extracción básica, asumimos 1 GPU por ahora.
+                        gpus.append({"name": "AMD GPU", "memory_mib": 8192, "backend": "rocm"}) # valor por defecto
+                        break
+        except FileNotFoundError:
+            pass
+
+        return gpus
+
+    @staticmethod
+    def recommend_params():
+        """Genera los parámetros recomendados para llama-cpp-python basado en el hardware."""
+        cpu_info = HardwareDetector.get_cpu_info()
+        gpus = HardwareDetector.get_gpu_info()
+
+        # Configuración por defecto (segura)
+        params = {
+            "n_threads": max(1, cpu_info["physical_cores"] // 2),  # Usar la mitad de los núcleos para evitar saturación
+            "n_threads_batch": max(1, cpu_info["physical_cores"]), # Procesamiento de lotes puede usar más
+            "n_gpu_layers": 0,                                     # Por defecto, sin GPU
+            "n_batch": 512,                                        # Tamaño de lote por defecto
+            "n_ubatch": 512,                                       # Micro-lote por defecto
+            "use_mmap": True,
+            "use_mlock": False,
+            "verbose": False
+        }
+
+        # Ajustar según la presencia de GPU
+        if gpus:
+            # Si hay GPU, intentamos usar todas las capas posibles en GPU.
+            # n_gpu_layers = -1 intentará cargar todas las capas en GPU.
+            # Si falla por falta de VRAM, se puede reducir.
+            params["n_gpu_layers"] = -1
+            # n_batch y n_ubatch pueden ser más grandes en GPU para mayor paralelismo.
+            params["n_batch"] = 1024
+            # El valor óptimo de n_ubatch puede variar, pero 512 es un punto de partida sólido.
+            params["n_ubatch"] = 512
+
+        # Ajustar para AVX2 (mejora rendimiento en CPU)
+        if cpu_info["has_avx2"]:
+            # Si tiene AVX2, podemos aumentar ligeramente n_batch para CPU.
+            if not gpus:
+                params["n_batch"] = 1024
+
+        # Ajustar parámetros de contexto según la RAM del sistema.
+        # En Windows, podemos estimar la RAM con GlobalMemoryStatusEx, pero usaremos un valor por defecto grande.
+        # Asumimos una configuración de contexto grande y segura.
+        params["n_ctx"] = 4096  # Contexto grande para la mayoría de modelos.
+
+        return params
+
+class LocalLLM:
+    """
+    Motor local GGUF usando llama-cpp-python con detección automática de hardware.
+    """
+    def __init__(self, model_path: str):
+        self.model_path = Path(model_path)
+        self.llm = None
+        self.model_loaded = False
+
+        if not self.model_path.exists():
+            print(f"?? Archivo no encontrado: {self.model_path}")
+            return
+
+        print(f"[INFO] Intentando cargar modelo: {self.model_path.name}")
+
+        # Detectar hardware y recomendar parámetros
+        recommended_params = HardwareDetector.recommend_params()
+
+        # Verificar si el usuario ha forzado el uso de GPU con variable de entorno.
+        use_gpu_env = os.getenv("USE_GPU", "").lower()
+        if use_gpu_env in ("1", "true", "yes"):
+            recommended_params["n_gpu_layers"] = -1
+            print("   (Forzando uso de GPU por variable de entorno)")
+
+        # Mostrar configuración detectada
+        print(f"   Hardware detectado: {recommended_params['n_threads']} threads CPU")
+        gpus = HardwareDetector.get_gpu_info()
+        if gpus:
+            print(f"[OK]   GPU detectada: {gpus[0]['name']} ({gpus[0]['memory_mib']} MB) - Se usarán {recommended_params['n_gpu_layers']} capas en GPU")
+        else:
+            print(f"[ERROR]   No se detectó GPU compatible. Usando solo CPU.")
+
+        print(f"   n_batch: {recommended_params['n_batch']}, n_ubatch: {recommended_params['n_ubatch']}")
+        print(f"   n_ctx: {recommended_params['n_ctx']}")
+
+        try:
+            # Importamos llama_cpp solo aquí para asegurar que esté disponible
+            from llama_cpp import Llama
+
+            self.llm = Llama(
+                model_path=str(self.model_path),
+                n_ctx=recommended_params["n_ctx"],
+                n_batch=recommended_params["n_batch"],
+                n_ubatch=recommended_params["n_ubatch"],
+                n_threads=recommended_params["n_threads"],
+                n_threads_batch=recommended_params["n_threads_batch"],
+                n_gpu_layers=recommended_params["n_gpu_layers"],
+                use_mmap=recommended_params["use_mmap"],
+                use_mlock=recommended_params["use_mlock"],
+                verbose=recommended_params["verbose"]
+            )
+            self.model_loaded = True
+            print(f"[OK] Modelo cargado correctamente.")
+        except Exception as e:
+            print(f"[ERROR] FALLO CRITICO al cargar el modelo: {e}")
+            # Intento de fallback con parámetros seguros si falla la carga optimizada.
+            print("   Intentando carga de emergencia con parámetros seguros (solo CPU, n_batch=256)...")
+            try:
+                from llama_cpp import Llama
+                self.llm = Llama(
+                    model_path=str(self.model_path),
+                    n_ctx=1024,
+                    n_batch=256,
+                    n_ubatch=256,
+                    n_threads=2,
+                    n_threads_batch=2,
+                    n_gpu_layers=0,
+                    use_mmap=True,
+                    use_mlock=False,
+                    verbose=False
+                )
+                self.model_loaded = True
+                print("   Carga de emergencia exitosa, pero el rendimiento será limitado.")
+            except Exception as e2:
+                print(f"   También falló la carga de emergencia: {e2}")
+                print(" El sistema seguirá funcionando pero las respuestas de IA estarán deshabilitadas.")
+
+    def format_prompt(self, messages: List[Dict[str, str]]) -> str:
+        """Formato estándar para modelos Mistral/OpenHermes"""
+        prompt = ""
+        for msg in messages:
+            role = msg.get("role", "user")
+            content = msg.get("content", "")
+            if role == "user":
+                prompt += f"[INST] {content} [/INST]\n"
+            elif role == "assistant":
+                prompt += f"{content}\n"
+        return prompt.strip()
+
+    def generate(self, prompt: str, max_tokens: int = 1024, temperature: float = 0.7) -> str:
+        messages = [{"role": "user", "content": prompt}]
+        return self.chat(messages, max_tokens, temperature)
+
+    def chat(self, messages: List[Dict[str, str]], max_tokens: int = 1024, temperature: float = 0.7) -> str:
+        if not self.model_loaded or self.llm is None:
+            return "?? Lo siento, el modelo de IA no pudo cargarse en este ordenador. No puedo procesar esta solicitud."
+
+        formatted = self.format_prompt(messages)
+        try:
+            response = self.llm(
+                formatted,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                top_p=0.95,
+                repeat_penalty=1.1,
+                stop=["</s>", "[INST]", "[/INST]"],
+                echo=False
+            )
+            return response["choices"][0]["text"].strip()
+        except Exception as e:
+            return f"?? Error generando respuesta: {str(e)}"
+
+_llm_instance = None
+
+def get_gemma_llm() -> LocalLLM:
+    global _llm_instance
+    if _llm_instance is None:
+        model_file = "models/llm/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+        _llm_instance = LocalLLM(model_file)
+    return _llm_instance
+----------------------------------------------------------------------------------
+# tools/knowledge.py
+from tools.hybrid_knowledge import get_hybrid_knowledge_base
+
+def get_knowledge_base():
+    """Retorna la instancia del sistema de conocimiento híbrido."""
+    return get_hybrid_knowledge_base()
+
+# Clase para compatibilidad con código existente
+class KnowledgeBase:
+    def __init__(self):
+        self._hybrid = get_hybrid_knowledge_base()
+    def search(self, query: str, top_k: int = 2) -> str:
+        return self._hybrid.get_context(query, top_k)
+    def get_context(self, query: str, top_k: int = 2, max_chars: int = 1500) -> str:
+        return self._hybrid.get_context(query, top_k, max_chars)
+----------------------------------------------------------------------------------
+# tools/hybrid_knowledge.py
+import os
+import hashlib
+import logging
+from pathlib import Path
+from typing import List, Dict, Any, Optional, Tuple
+
+# --- Configuración para modo offline absoluto ---
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+# ----------------------------------------------
+
+from config import EMBEDDINGS_PATH
+
+try:
+    from sentence_transformers import SentenceTransformer
+    SENTENCE_TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    SENTENCE_TRANSFORMERS_AVAILABLE = False
+    print("?? sentence_transformers no instalado.")
+
+try:
+    import chromadb
+    from chromadb.config import Settings
+    CHROMADB_AVAILABLE = True
+except ImportError:
+    CHROMADB_AVAILABLE = False
+
+try:
+    from rank_bm25 import BM25Okapi
+    BM25_AVAILABLE = True
+except ImportError:
+    BM25_AVAILABLE = False
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+class HybridKnowledgeBase:
+    def __init__(self, knowledge_dirs: List[Path] = None,
+                 chunk_size: int = 500, chunk_overlap: int = 50,
+                 weight_semantic: float = 0.5, weight_keyword: float = 0.5):
+        
+        self.knowledge_dirs = knowledge_dirs or [Path(__file__).parent.parent / "static" / "knowledge_base"]
+        self.chunk_size = chunk_size
+        self.chunk_overlap = chunk_overlap
+        self.weight_semantic = weight_semantic
+        self.weight_keyword = weight_keyword
+
+        self.documents = []
+        self.metadatas = []
+        self.ids = []
+        self.embedding_model = None
+        self.embeddings_ready = False
+        self.chroma_client = None
+        self.collection = None
+        self.bm25 = None
+        self.ready = False
+
+        self._init_components()
+        self._index_all()
+
+    # ==================== MÉTODOS AUXILIARES ====================
+
+    def _tokenize(self, text: str) -> List[str]:
+        import re
+        return re.findall(r'\b\w+\b', text.lower())
+
+    def _chunk_text(self, text: str, source: str, file_type: str) -> List[Tuple[str, Dict]]:
+        """Divide el texto en fragmentos para indexación"""
+        lines = text.split('\n')
+        current_chunk = ""
+        chunks = []
+
+        for line in lines:
+            if len(current_chunk) + len(line) + 1 <= self.chunk_size:
+                current_chunk += line + "\n"
+            else:
+                if current_chunk:
+                    chunks.append(current_chunk.strip())
+                overlap = current_chunk[-self.chunk_overlap:] if current_chunk else ""
+                current_chunk = overlap + line + "\n"
+
+        if current_chunk:
+            chunks.append(current_chunk.strip())
+
+        result = []
+        for idx, chunk in enumerate(chunks):
+            metadata = {
+                "source": source,
+                "file_type": file_type,
+                "chunk_index": idx,
+                "total_chunks": len(chunks)
+            }
+            result.append((chunk, metadata))
+        return result
+
+    # ==================== INICIALIZACIÓN DE COMPONENTES ====================
+
+    def _init_components(self):
+        if SENTENCE_TRANSFORMERS_AVAILABLE:
+            try:
+                # Obtener la ruta absoluta de la carpeta de embeddings
+                model_path = Path(EMBEDDINGS_PATH).resolve()
+                if model_path.exists():
+                    # --- ?? CAMBIO CLAVE AQUÍ: Usar as_uri() para obtener una ruta en formato URI ---
+                    # Convierte "C:\models\embeddings" en "file:///C:/models/embeddings"
+                    model_uri = model_path.as_uri()
+                    logger.info(f"Cargando modelo de embeddings desde: {model_uri}")
+                    # Cargar el modelo usando la URI, forzando el modo offline
+                    self.embedding_model = SentenceTransformer(model_uri, local_files_only=True)
+                    self.embeddings_ready = True
+                    logger.info("? Modelo de embeddings cargado correctamente desde la carpeta local.")
+                else:
+                    logger.warning(f"La carpeta de embeddings no existe en: {model_path}")
+                    self.embeddings_ready = False
+            except Exception as e:
+                logger.error(f"Error cargando modelo de embeddings: {e}")
+                self.embeddings_ready = False
+        else:
+            self.embeddings_ready = False
+
+    def _index_all(self):
+        """Indexa todos los documentos"""
+        all_chunks = []
+        all_metadatas = []
+        extensions = ["*.txt", "*.md", "*.py", "*.js", "*.html", "*.css", "*.json", "*.yaml"]
+
+        for base_dir in self.knowledge_dirs:
+            if not base_dir.exists():
+                logger.warning(f"Directorio no existe: {base_dir}")
+                continue
+
+            for ext in extensions:
+                for filepath in base_dir.rglob(ext):
+                    if "__pycache__" in str(filepath) or ".git" in str(filepath):
+                        continue
+                    try:
+                        content = filepath.read_text(encoding='utf-8', errors='ignore')
+                        if not content.strip():
+                            continue
+                        file_type = filepath.suffix[1:] if filepath.suffix else "txt"
+                        rel_path = str(filepath.relative_to(base_dir))
+                        chunks = self._chunk_text(content, rel_path, file_type)
+
+                        for chunk_text, metadata in chunks:
+                            all_chunks.append(chunk_text)
+                            all_metadatas.append(metadata)
+
+                        logger.info(f" Indexado {filepath}: {len(chunks)} fragmentos")
+                    except Exception as e:
+                        logger.error(f" Error leyendo {filepath}: {e}")
+
+        if not all_chunks:
+            logger.warning("No se encontraron documentos.")
+            self.ready = False
+            return
+
+        self.documents = all_chunks
+        self.metadatas = all_metadatas
+        self.ids = [hashlib.md5(f"{i}_{chunk[:50]}".encode()).hexdigest() for i, chunk in enumerate(all_chunks)]
+
+        # Indexación BM25
+        if BM25_AVAILABLE:
+            tokenized = [self._tokenize(doc) for doc in self.documents]
+            self.bm25 = BM25Okapi(tokenized)
+            logger.info(f" BM25 indexado con {len(self.documents)} fragmentos.")
+
+        # Indexación ChromaDB
+        if self.collection is not None and self.embeddings_ready:
+            batch_size = 100
+            for i in range(0, len(self.documents), batch_size):
+                batch_docs = self.documents[i:i+batch_size]
+                batch_ids = self.ids[i:i+batch_size]
+                batch_metas = self.metadatas[i:i+batch_size]
+                embeddings = self.embedding_model.encode(batch_docs, show_progress_bar=False)
+                self.collection.add(
+                    embeddings=embeddings.tolist(),
+                    documents=batch_docs,
+                    metadatas=batch_metas,
+                    ids=batch_ids
+                )
+            logger.info(f" ChromaDB indexado con {len(self.documents)} fragmentos.")
+
+        self.ready = True
+        logger.info(f" Sistema hibrido listo. {len(self.documents)} fragmentos totales.")
+
+    def search(self, query: str, top_k: int = 3) -> List[Tuple[str, Dict, float]]:
+        """
+        Método de búsqueda unificado para compatibilidad con Armytage.
+        Retorna lista de (texto, metadata, score)
+        """
+        return self.search_hybrid(query, top_k)
+
+    def add_document(self, text: str, metadata: Dict, doc_id: str):
+        """
+        Añade un documento a la base de conocimiento semántica.
+        """
+        if not self.embeddings_ready or self.collection is None:
+            logger.warning("Embeddings no disponible, no se puede añadir documento")
+            return
+    
+        try:
+            embedding = self.embedding_model.encode([text]).tolist()
+            self.collection.add(
+                embeddings=embedding,
+                documents=[text],
+                metadatas=[metadata],
+                ids=[doc_id]
+            )
+            logger.info(f"Documento añadido a ChromaDB: {doc_id}")
+        except Exception as e:
+            logger.error(f"Error añadiendo documento: {e}")
+
+    # ==================== BÚSQUEDAS ====================
+
+    def search_semantic(self, query: str, top_k: int = 5) -> List[Tuple[str, Dict, float]]:
+        """Búsqueda por similitud semántica"""
+        if not self.embeddings_ready or self.embedding_model is None:
+            return []
+
+        if self.collection is not None:
+            try:
+                q_vec = self.embedding_model.encode([query]).tolist()
+                results = self.collection.query(query_embeddings=q_vec, n_results=top_k,
+                                                include=["documents", "metadatas", "distances"])
+                docs = results['documents'][0] if results['documents'] else []
+                metas = results['metadatas'][0] if results['metadatas'] else []
+                dists = results['distances'][0] if results['distances'] else []
+                scores = [1 - d for d in dists]
+                return list(zip(docs, metas, scores))
+            except Exception as e:
+                logger.error(f"Error ChromaDB: {e}")
+        return self._search_semantic_linear(query, top_k)
+
+    def _search_semantic_linear(self, query: str, top_k: int) -> List[Tuple[str, Dict, float]]:
+        """Búsqueda semántica lineal (fallback)"""
+        if not self.documents or self.embedding_model is None:
+            return []
+
+        q_vec = self.embedding_model.encode([query])[0]
+        from numpy import dot, linalg
+        scores = []
+        for doc in self.documents:
+            d_vec = self.embedding_model.encode([doc])[0]
+            sim = dot(q_vec, d_vec) / (linalg.norm(q_vec) * linalg.norm(d_vec))
+            scores.append(sim)
+
+        indexed = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)[:top_k]
+        return [(self.documents[i], self.metadatas[i], s) for i, s in indexed]
+
+    def search_keyword(self, query: str, top_k: int = 5) -> List[Tuple[str, Dict, float]]:
+        """Búsqueda por palabras clave (BM25)"""
+        if not BM25_AVAILABLE or self.bm25 is None:
+            return []
+        tok_q = self._tokenize(query)
+        scores = self.bm25.get_scores(tok_q)
+        indexed = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)[:top_k]
+        return [(self.documents[i], self.metadatas[i], s) for i, s in indexed]
+
+    def search_hybrid(self, query: str, top_k: int = 3) -> List[Tuple[str, Dict, float]]:
+        """Combina resultados semánticos y por palabras clave"""
+        sem = self.search_semantic(query, top_k*2) if self.weight_semantic > 0 else []
+        kw = self.search_keyword(query, top_k*2) if self.weight_keyword > 0 else []
+
+        if not sem and not kw:
+            return []
+
+        def normalize(results):
+            if not results:
+                return []
+            scores = [s for _, _, s in results]
+            min_s, max_s = min(scores), max(scores)
+            if max_s == min_s:
+                return [(t, m, 1.0) for t, m, _ in results]
+            return [(t, m, (s - min_s)/(max_s - min_s)) for t, m, s in results]
+
+        sem_norm = normalize(sem)
+        kw_norm = normalize(kw)
+        merged = {}
+
+        for text, meta, score in sem_norm:
+            key = text[:200]
+            merged[key] = (text, meta, score * self.weight_semantic)
+
+        for text, meta, score in kw_norm:
+            key = text[:200]
+            if key in merged:
+                _, _, old = merged[key]
+                merged[key] = (text, meta, old + score * self.weight_keyword)
+            else:
+                merged[key] = (text, meta, score * self.weight_keyword)
+
+        results = sorted(merged.values(), key=lambda x: x[2], reverse=True)[:top_k]
+        return results
+
+    def get_context(self, query: str, top_k: int = 2, max_chars: int = 1500) -> str:
+        """Obtiene el contexto enriquecido para el LLM"""
+        if not self.ready:
+            return ""
+
+        results = self.search_hybrid(query, top_k)
+        if not results:
+            return ""
+
+        parts = []
+        total = 0
+        for text, meta, _ in results:
+            source = meta.get("source", "desconocido")
+            ftype = meta.get("file_type", "")
+            header = f"--- Fuente: {source} ({ftype}) ---\n"
+            chunk = header + text.strip() + "\n"
+
+            if total + len(chunk) > max_chars:
+                remaining = max_chars - total
+                if remaining > 100:
+                    chunk = chunk[:remaining] + "..."
+                else:
+                    break
+            parts.append(chunk)
+            total += len(chunk)
+
+        return "\n".join(parts)
+
+
+_hybrid_instance = None
+
+def get_hybrid_knowledge_base() -> HybridKnowledgeBase:
+    global _hybrid_instance
+    if _hybrid_instance is None:
+        code_dirs = [
+            Path(__file__).parent.parent / "static" / "knowledge_base",
+            Path(__file__).parent.parent / "agents",
+            Path(__file__).parent.parent / "core",
+            Path(__file__).parent.parent / "tools"
+        ]
+        _hybrid_instance = HybridKnowledgeBase(knowledge_dirs=code_dirs)
+    return _hybrid_instance
+----------------------------------------------------------------------------------
+# tools/code_executor.py
+import subprocess
+import tempfile
+import os
+import sys
+import platform
+from pathlib import Path
+from typing import Dict, Any, Set
+import logging
+
+logger = logging.getLogger(__name__)
+
+class CodeExecutor:
+    """Ejecuta código Python en un entorno aislado con límites de recursos."""
+
+    def __init__(self, timeout_sec: int = 10, memory_limit_mb: int = 128):
+        self.timeout_sec = timeout_sec
+        self.memory_limit_mb = memory_limit_mb
+
+        # Lista negra de patrones peligrosos
+        self.dangerous_patterns: Set[str] = {
+            "import os", "import subprocess", "import sys", "import shutil",
+            "import socket", "import requests", "import urllib",
+            "__import__", "eval(", "exec(", "compile(", "open(",
+            "globals()", "locals()", "__dict__", "__class__", "__bases__"
+        }
+
+    def is_dangerous(self, code: str) -> bool:
+        """Detección rápida de código peligroso."""
+        code_lower = code.lower()
+        for pattern in self.dangerous_patterns:
+            if pattern in code_lower:
+                return True
+        return False
+
+    def _get_python_executable(self) -> str:
+        """Obtiene la ruta al ejecutable de Python de forma segura."""
+        python_path = sys.executable
+        # Verificar que la ruta existe y no está vacía
+        if not python_path or not os.path.exists(python_path):
+            # Fallback: buscar python en PATH
+            python_path = "python" if platform.system() == "Windows" else "python3"
+        return python_path
+
+    def _get_creation_flags(self) -> int:
+        """Obtiene las flags de creación para Windows (evita ventanas emergentes)."""
+        if platform.system() == "Windows":
+            try:
+                # CREATE_NO_WINDOW = 0x08000000
+                # Esta flag evita que aparezca una ventana de consola emergente [citation:4][citation:6][citation:8]
+                return subprocess.CREATE_NO_WINDOW
+            except AttributeError:
+                return 0x08000000  # Valor hexadecimal directo si no está definido
+        return 0
+
+    def execute(self, code: str) -> Dict[str, Any]:
+        """Ejecuta código en subproceso aislado con manejo robusto de errores Windows."""
+        
+        # 1. Verificar código peligroso
+        if self.is_dangerous(code):
+            return {"success": False, "output": "? Código bloqueado por razones de seguridad."}
+
+        # 2. Crear archivo temporal en una ruta corta (evita problemas de longitud) [citation:10]
+        temp_dir = tempfile.gettempdir()
+        # Asegurar que el directorio temporal no tenga espacios si es posible
+        if platform.system() == "Windows" and " " in temp_dir:
+            # Usar el directorio de usuario con ruta corta
+            temp_dir = os.environ.get('TEMP', temp_dir).replace(' ', '')
+        
+        with tempfile.NamedTemporaryFile(
+            mode="w", 
+            suffix=".py", 
+            delete=False, 
+            encoding="utf-8",
+            dir=temp_dir  # Especificar directorio explícitamente
+        ) as f:
+            f.write(code)
+            temp_path = f.name
+
+        try:
+            # 3. Obtener ejecutable de Python (validado)
+            python_cmd = self._get_python_executable()
+            
+            # Verificar que el ejecutable no esté vacío [citation:1][citation:3]
+            if not python_cmd:
+                return {"success": False, "output": "? No se encontró el ejecutable de Python."}
+            
+            # 4. Configurar flags para Windows (evita ventanas emergentes) [citation:4][citation:8]
+            creation_flags = self._get_creation_flags()
+            
+            # 5. Usar un directorio de trabajo corto y seguro
+            cwd = tempfile.gettempdir()
+            
+            # 6. Configurar entorno mínimo (para seguridad y evitar problemas de path largo)
+            minimal_env = {
+                "PATH": os.environ.get("PATH", ""),
+                "SYSTEMROOT": os.environ.get("SYSTEMROOT", "C:\\Windows"),
+                "TEMP": temp_dir,
+                "TMP": temp_dir
+            }
+            
+            # 7. Ejecutar el subproceso con todas las precauciones
+            result = subprocess.run(
+                [python_cmd, temp_path],
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_sec,
+                env=minimal_env,
+                cwd=cwd,
+                creationflags=creation_flags  # Crucial para Windows [citation:8]
+            )
+
+            # 8. Procesar resultado
+            output = result.stdout if result.stdout else result.stderr
+            if result.returncode == 0:
+                return {
+                    "success": True,
+                    "output": output.strip() or "? Código ejecutado sin salida."
+                }
+            else:
+                return {
+                    "success": False,
+                    "output": f"? Error en ejecución:\n{output.strip()}"
+                }
+
+        except subprocess.TimeoutExpired:
+            return {"success": False, "output": f"? Tiempo límite excedido ({self.timeout_sec} segundos)."}
+        except FileNotFoundError as e:
+            return {"success": False, "output": f"? No se encontró el ejecutable: {str(e)}"}
+        except Exception as e:
+            # Capturar el error específico de Windows
+            error_msg = str(e)
+            if "WinError 87" in error_msg or "parametro no es correcto" in error_msg.lower():
+                return {
+                    "success": False, 
+                    "output": "? Error en Windows: El parámetro no es correcto.\n" +
+                              "Posibles causas:\n" +
+                              "1. Ruta del ejecutable inválida\n" +
+                              "2. Directorio de trabajo demasiado largo (>258 caracteres)\n" +
+                              "3. Problemas con el entorno del proceso"
+                }
+            return {"success": False, "output": f"? Error interno: {error_msg}"}
+        finally:
+            # 9. Limpiar archivo temporal
+            try:
+                if os.path.exists(temp_path):
+                    os.unlink(temp_path)
+            except Exception as e:
+                logger.warning(f"No se pudo eliminar archivo temporal: {e}")
+
+# Singleton
+_executor_instance = None
+
+def get_code_executor(timeout_sec: int = 10, memory_limit_mb: int = 128) -> CodeExecutor:
+    global _executor_instance
+    if _executor_instance is None:
+        _executor_instance = CodeExecutor(timeout_sec=timeout_sec, memory_limit_mb=memory_limit_mb)
+    return _executor_instance
+----------------------------------------------------------------------------------
+# tools/code_analyzer.py
+import ast
+import subprocess
+from pathlib import Path
+
+class CodeAnalyzer:
+    @staticmethod
+    def scan_python(filepath: str) -> dict:
+        try:
+            p1 = subprocess.run(["pylint", filepath, "--score", "n"], capture_output=True, text=True)
+            p2 = subprocess.run(["flake8", filepath], capture_output=True, text=True)
+            p3 = subprocess.run(["bandit", "-r", "-f", "json", filepath], capture_output=True, text=True)
+            return {
+                "pylint": p1.stdout,
+                "flake8": p2.stdout,
+                "bandit": p3.stdout
+            }
+        except Exception as e:
+            return {"error": str(e)}
+
+    @staticmethod
+    def scan_js(filepath: str) -> dict:
+        # Similar con eslint/node si está disponible
+        return {"status": "pendiente de configuración local"}
+
+    @staticmethod
+    def analyze_own_codebase() -> dict:
+        reports = {}
+        base = Path(__file__).parent.parent
+        for p in base.rglob("*.py"):
+            if "__pycache__" in str(p) or p.name.startswith("test_"): continue
+            reports[str(p)] = CodeAnalyzer.scan_python(str(p))
+        return reports
+----------------------------------------------------------------------------------
