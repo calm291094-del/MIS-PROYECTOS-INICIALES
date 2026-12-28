@@ -1,0 +1,133 @@
+{
+  "tareas": [
+    "/tareas",
+    "/tasks",
+    "/mis_tareas",
+    "/lista_tareas",
+    "/pendientes"
+  ],
+  "agregar_tarea": [
+    "/agregar_tarea",
+    "/añadir_tarea",
+    "/add_task",
+    "/nueva_tarea",
+    "/crear_tarea"
+  ],
+  "completar_tarea": [
+    "/completar_tarea",
+    "/complete_task",
+    "/tarea_completar",
+    "/hecho",
+    "/terminado"
+  ],
+  "eliminar_tarea": [
+    "/eliminar_tarea",
+    "/delete_task",
+    "/tarea_eliminar",
+    "/borrar_tarea",
+    "/quitar_tarea"
+  ],
+  "tareas_completadas": [
+    "/tareas_completadas",
+    "/completed_tasks",
+    "/hechas",
+    "/terminadas"
+  ],
+  "limpiar_tareas": [
+    "/limpiar_tareas",
+    "/clear_tasks",
+    "/vaciar_tareas"
+  ],
+  "modelo": [
+    "/modelo",
+    "/model",
+    "/ia",
+    "/ai",
+    "/neural",
+    "/red_neuronal"
+  ],
+  "ayuda": [
+    "/help",
+    "/ayuda",
+    "/comandos",
+    "/? ",
+    "/commandos",
+    "/asistencia"
+  ],
+  "nombre": [
+    "/nombre",
+    "/name",
+    "/myname",
+    "/llamame",
+    "/username"
+  ],
+  "chiste": [
+    "/chiste",
+    "/joke",
+    "/broma",
+    "/humor",
+    "/contar_chiste"
+  ],
+  "cita": [
+    "/cita",
+    "/quote",
+    "/frase",
+    "/inspiracion",
+    "/motivacion"
+  ],
+  "hora": [
+    "/hora",
+    "/time",
+    "/tiempo",
+    "/fecha",
+    "/ahora",
+    "/que_hora"
+  ],
+  "clima": [
+    "/clima",
+    "/weather",
+    "/tiempo_clima",
+    "/meteorologia"
+  ],
+  "limpiar": [
+    "/limpiar",
+    "/clear",
+    "/clean",
+    "/borrar_chat",
+    "/nuevo_chat"
+  ],
+  "estado": [
+    "/estado",
+    "/status",
+    "/system",
+    "/sistema",
+    "/info"
+  ],
+  "recargar": [
+    "/recargar",
+    "/reload",
+    "/refresh",
+    "/actualizar"
+  ],
+  "personalidad": [
+    "/personalidad",
+    "/personality",
+    "/quien_eres",
+    "/about",
+    "/sobre_mi"
+  ],
+  "modo": [
+    "/modo",
+    "/mode",
+    "/cambiar_modo",
+    "/switch_mode",
+    "/personalidad_modo"
+  ],
+  "conexion": [
+    "/conexion",
+    "/connection",
+    "/ip",
+    "/direccion",
+    "/url"
+  ]
+}
