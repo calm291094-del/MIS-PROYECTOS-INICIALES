@@ -1,0 +1,40 @@
+﻿ProyectoAnia/
+├── venv/
+├── modelos/
+│   └── vosk-model-small-es-0.42/
+├── memoria/
+│   ├── perfiles/
+│   │   ├── usuario_1.json
+│   │   ├── usuario_2.json
+│   │   └── perfil_activo.json
+│   ├── calendario/
+│   │   └── eventos.json
+│   ├── recordatorios/
+│   │   └── recordatorios.json
+│   └── logs/
+│       └── ania_log.txt
+├── assets/
+│   └── ania_avatar.png
+├── ania.py
+├── requirements.txt
+└── config.json
+
+
+
+
+# 1. Crear entorno virtual
+python -m venv venv
+venv\Scripts\activate
+
+# 2. Instalar dependencias
+pip install -r requirements.txt
+
+# 3. Descargar modelo Vosk
+# https://alphacephei.com/vosk/models -> vosk-model-small-es-0.42
+
+# 4. Instalar Ollama y modelo
+# https://ollama.com
+ollama pull llama3:8b-instruct-q4_0
+
+# 5. Ejecutar
+python ania.py

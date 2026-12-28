@@ -1,0 +1,74 @@
+Si no tienes internet en la PC donde vas a trabajar (o el CMD está bloqueado), la solución es hacer una instalación offline. 
+
+Para esto, necesitas descargar los archivos en otro dispositivo (un celular, otra PC, etc.), pasarlos a tu computadora e instalarlos manualmente. 
+
+Aquí tienes la lista de librerías (dependencias) que Pyinstaller necesita para funcionar correctamente en Windows, en el orden exacto para evitar errores: 
+1. Lista de Librerías (Dependencias) 
+
+Pyinstaller no funciona solo; necesita estas 4 librerías auxiliares. Debes descargar los archivos .whl (wheel) correspondientes a tu versión de Python y sistema operativo (probablemente Windows 64-bit). 
+
+    setuptools (Gestor de paquetes, fundamental). 
+    altgraph (Manejo de gráficos de dependencias). 
+    pefile (Lectura de archivos PE/EXE de Windows). 
+    pywin32-ctypes (Acceso a APIs de Windows). 
+    pyinstaller-hooks-contrib (Scripts de compatibilidad actualizados). 
+    packaging (Gestión de versiones). 
+    pyinstaller (El programa principal). 
+
+2. Cómo descargar los archivos (Paso a Paso) 
+
+Como no tienes internet en la máquina destino, haz esto en un dispositivo con internet: 
+
+    Entra a la web pypi.org . 
+    Busca cada una de las librerías de la lista anterior. 
+    Haz clic en "Download files". 
+    Descarga el archivo que termina en .whl.
+         Importante: Fíjate en el nombre del archivo.
+         Ejemplo: pyinstaller-6.9.0-py3-none-win_amd64.whl
+         Debes buscar win_amd64 si tu Windows es de 64 bits (lo estándar hoy en día) y cp310 / cp311 / cp312 que coincida con tu versión de Python (la versión de Python la ves abriendo el CMD y escribiendo python --version).
+          
+
+Nota: Las librerías altgraph, setuptools y packaging suelen ser compatibles con cualquier versión (dice py2.py3.none.any), esas son fáciles. 
+3. Instalación Manual (Offline) 
+
+Pasa todos los archivos .whl descargados a una carpeta en tu PC (por ejemplo, en el escritorio en una carpeta llamada libs). 
+
+Abre la CMD (o la terminal de Thonny/VS Code) y navega a esa carpeta. Instala en este orden: 
+cmd
+ 
+  
+:: 1. Instala las dependencias base
+pip install setuptools.whl
+pip install packaging.whl
+pip install altgraph.whl
+pip install pefile.whl
+pip install pywin32_ctypes.whl
+pip install pyinstaller_hooks_contrib.whl
+
+:: 2. Finalmente instala Pyinstaller
+pip install pyinstaller.whl
+ 
+ 
+ 
+
+(Nota: Tienes que escribir el nombre completo del archivo que descargaste, incluyendo la versión. Si arrastras el archivo a la ventana negra, se escribirá solo). 
+4. Cómo usar Pyinstaller con tu script 
+
+Una vez instalado todo, para convertir tu script instalador_isekai.py en un .exe falso: 
+
+    Abre la CMD en la carpeta donde tienes tu script. 
+    Ejecuta este comando: 
+
+cmd
+ 
+  
+pyinstaller --noconsole --onefile InstallFalso.py
+ 
+ 
+ 
+
+     --noconsole: Muy importante. Oculta la ventana negra de fondo. Como tu script simula una instalación, no quieres que se vea el código ni el cursor parpadeando detrás.
+     --onefile: Crea un único archivo .exe en lugar de una carpeta llena de archivos.
+     
+
+Si todo sale bien, se creará una carpeta llamada dist y dentro estará tu archivo instalador_isekai.exe listo para ejecutarse. 
