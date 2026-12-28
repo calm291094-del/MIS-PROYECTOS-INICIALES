@@ -1,0 +1,15 @@
+ania_android_app/
+├── main_apk.py          # Este archivo
+├── buildozer.spec       # Configuración de compilación
+├── models/              # Modelos GGUF
+│   ├── modelo1.gguf
+│   └── modelo2.gguf
+├── ania_data/           # Datos persistentes
+│   ├── tasks.json
+│   ├── preferences.json
+│   └── chat_history.json
+├── sounds/              # Sonidos para alarmas
+│   └── alarm.mp3
+└── assets/              # Imágenes y recursos
+    ├── ania_avatar_friendly.png
+    └── ania_icon.png

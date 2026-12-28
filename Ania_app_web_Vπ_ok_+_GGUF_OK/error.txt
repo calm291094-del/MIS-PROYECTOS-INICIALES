@@ -1,0 +1,390 @@
+D:\ia\Proyectos a Trabajar\Ania_app_web_Vπ_ok_+_RedNeural_OK>pyinstaller ania_portable.spec
+6878 INFO: PyInstaller: 5.13.0
+6878 INFO: Python: 3.8.10
+6907 INFO: Platform: Windows-10-10.0.19045-SP0
+Directorio base: D:\ia\Proyectos a Trabajar\Ania_app_web_Vπ_ok_+_RedNeural_OK
+✅ Templates incluidos
+✅ Archivos static incluidos
+✅ Knowledge Base incluida
+✅ Tareas de ejemplo incluido
+✅ Alias de comandos incluido
+✅ Preferencias incluido
+✅ llama_cpp detectado
+11031 INFO: Extending PYTHONPATH with paths
+['D:\\ia\\Proyectos a Trabajar\\Ania_app_web_Vπ_ok_+_RedNeural_OK',
+ 'D:\\ia\\Proyectos a Trabajar\\Ania_app_web_Vπ_ok_+_RedNeural_OK']
+pygame 2.6.1 (SDL 2.28.4, Python 3.8.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+12834 INFO: Appending 'datas' from .spec
+12837 INFO: checking Analysis
+12838 INFO: Building Analysis because Analysis-00.toc is non existent
+12838 INFO: Initializing module dependency graph...
+12841 INFO: Caching module graph hooks...
+12948 INFO: Analyzing base_library.zip ...
+14829 INFO: Loading module hook 'hook-encodings.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+17445 INFO: Loading module hook 'hook-pickle.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+18487 INFO: Loading module hook 'hook-heapq.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+20592 INFO: Caching module dependency graph...
+20770 INFO: running Analysis Analysis-00.toc
+20820 INFO: Adding Microsoft.Windows.Common-Controls to dependent assemblies of final executable
+  required by c:\users\pelao\appdata\local\programs\python\python38\python.exe
+21330 INFO: Analyzing D:\ia\Proyectos a Trabajar\Ania_app_web_Vπ_ok_+_RedNeural_OK\Ania_app_web.py
+23509 INFO: Loading module hook 'hook-platform.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+23920 INFO: Loading module hook 'hook-sysconfig.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+24316 INFO: Loading module hook 'hook-jinja2.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+25438 INFO: Loading module hook 'hook-multiprocessing.util.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+25707 INFO: Loading module hook 'hook-xml.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+26674 INFO: Loading module hook 'hook-difflib.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+27430 INFO: Loading module hook 'hook-importlib_metadata.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+29535 INFO: Loading module hook 'hook-sqlite3.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+30260 INFO: Loading module hook 'hook-django.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+2232 WARNING: Failed to collect submodules for 'django.contrib.postgres.forms' because importing 'django.contrib.postgres.forms' raised: ModuleNotFoundError: No module named 'psycopg2'
+39816 INFO: Determining a mapping of distributions to packages...
+68585 WARNING: Unable to find package for requirement backports.zoneinfo from package django.
+68586 INFO: Packages required by django:
+['asgiref', 'sqlparse', 'tzdata']
+68594 WARNING: No django root directory could be found!
+70064 INFO: Loading module hook 'hook-backports.zoneinfo.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+70218 INFO: Loading module hook 'hook-importlib_resources.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+70591 INFO: Loading module hook 'hook-pytz.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+71357 INFO: Loading module hook 'hook-pkg_resources.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+74361 INFO: Loading module hook 'hook-django.core.cache.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+75639 INFO: Loading module hook 'hook-django.core.mail.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+75848 INFO: Loading module hook 'hook-django.core.management.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+77127 INFO: Loading module hook 'hook-django.db.backends.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+78573 INFO: Loading module hook 'hook-PIL.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+78657 INFO: Loading module hook 'hook-PIL.Image.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+80070 INFO: Loading module hook 'hook-packaging.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+80175 INFO: Loading module hook 'hook-PIL.ImageFilter.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+81789 INFO: Loading module hook 'hook-torch.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+88116 INFO: Processing pre-safe import module hook six.moves from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module\\hook-six.moves.py'.
+94146 INFO: Loading module hook 'hook-shelve.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+95003 INFO: Processing pre-safe import module hook tensorflow from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\pre_safe_import_module\\hook-tensorflow.py'.
+95105 INFO: Loading module hook 'hook-tensorflow.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\scipy\__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.24.0
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\scipy\__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.24.0
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+174698 INFO: Processing pre-safe import module hook distutils from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module\\hook-distutils.py'.
+174738 INFO: Processing pre-find module path hook distutils from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path\\hook-distutils.py'.
+175116 INFO: Loading module hook 'hook-distutils.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+176135 INFO: Loading module hook 'hook-xml.dom.domreg.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+194308 INFO: Loading module hook 'hook-charset_normalizer.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+194667 INFO: Loading module hook 'hook-certifi.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+205806 INFO: Loading module hook 'hook-h5py.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+222504 INFO: Loading module hook 'hook-grpc.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+229819 INFO: Loading module hook 'hook-distutils.util.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\PyInstaller\\hooks'...
+253753 INFO: Loading module hook 'hook-pydantic.py' from 'c:\\users\\pelao\\appdata\\local\\programs\\python\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\hooks\\stdhooks'...
+Traceback (most recent call last):
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\utils\hooks\__init__.py", line 283, in get_module_attribute
+    return _get_module_attribute(module_name, attr_name)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\isolated\_parent.py", line 403, in wrapped
+    return call(function, *args, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\isolated\_parent.py", line 372, in call
+    return isolated.call(function, *args, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\isolated\_parent.py", line 302, in call
+    raise RuntimeError(f"Child process call to {function.__name__}() failed with:\n" + output)
+RuntimeError: Child process call to _get_module_attribute() failed with:
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\isolated\_child.py", line 63, in run_next_command
+    output = function(*args, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\utils\hooks\__init__.py", line 279, in _get_module_attribute
+    return getattr(module, attr_name)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\pydantic\__init__.py", line 412, in __getattr__
+    return _getattr_migration(attr_name)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\pydantic\_migration.py", line 302, in wrapper
+    raise PydanticImportError(f'`{import_path}` has been removed in V2.')
+pydantic.errors.PydanticImportError: `pydantic:compiled` has been removed in V2.
+
+For further information visit https://errors.pydantic.dev/2.10/u/import-error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Pelao\AppData\Local\Programs\Python\Python38\Scripts\pyinstaller.exe\__main__.py", line 7, in <module>
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\__main__.py", line 194, in _console_script_run
+    run()
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\__main__.py", line 180, in run
+    run_build(pyi_config, spec_file, **vars(args))
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\__main__.py", line 61, in run_build
+    PyInstaller.building.build_main.main(pyi_config, spec_file, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\building\build_main.py", line 1019, in main
+    build(specfile, distpath, workpath, clean_build)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\building\build_main.py", line 944, in build
+    exec(code, spec_namespace)
+  File "ania_portable.spec", line 112, in <module>
+    a = Analysis(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\building\build_main.py", line 429, in __init__
+    self.__postinit__()
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\building\datastruct.py", line 184, in __postinit__
+    self.assemble()
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\building\build_main.py", line 590, in assemble
+    priority_scripts.append(self.graph.add_script(script))
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 268, in add_script
+    self._top_script_node = super().add_script(pathname)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1359, in add_script
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2471, in _safe_import_hook
+    self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1470, in import_hook
+    for target_submodule in self._import_importable_package_submodules(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1720, in _import_importable_package_submodules
+    submodule = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1444, in import_hook
+    submodule = self._safe_import_module(head, mname, submodule)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 432, in _safe_import_hook
+    return super()._safe_import_hook(target_module_partname, source_module, target_attr_names, level, edge_attr)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2262, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1431, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1610, in _find_head_package
+    target_package = self._safe_import_module(
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 479, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 1992, in _safe_import_module
+    self._process_imports(n)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\lib\modulegraph\modulegraph.py", line 2811, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 368, in _safe_import_hook
+    excluded_imports = self._find_all_excluded_imports(source_module.identifier)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\analysis.py", line 356, in _find_all_excluded_imports
+    excluded_imports.update(module_hook.excludedimports)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\imphook.py", line 316, in __getattr__
+    self._load_hook_module()
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\depend\imphook.py", line 383, in _load_hook_module
+    self._hook_module = importlib_load_source(self.hook_module_name, self.hook_filename)
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\compat.py", line 613, in importlib_load_source
+    return mod_loader.load_module()
+  File "<frozen importlib._bootstrap_external>", line 522, in _check_name_wrapper
+  File "<frozen importlib._bootstrap_external>", line 1027, in load_module
+  File "<frozen importlib._bootstrap_external>", line 852, in load_module
+  File "<frozen importlib._bootstrap>", line 265, in _load_module_shim
+  File "<frozen importlib._bootstrap>", line 702, in _load
+  File "<frozen importlib._bootstrap>", line 671, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 848, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\_pyinstaller_hooks_contrib\hooks\stdhooks\hook-pydantic.py", line 22, in <module>
+    is_compiled = get_module_attribute('pydantic', 'compiled') in {'True', True}
+  File "c:\users\pelao\appdata\local\programs\python\python38\lib\site-packages\PyInstaller\utils\hooks\__init__.py", line 285, in get_module_attribute
+    raise AttributeError(f"Failed to retrieve attribute {attr_name} from module {module_name}") from e
+AttributeError: Failed to retrieve attribute compiled from module pydantic

@@ -1,0 +1,2183 @@
+<!-- templates/index.html - VERSIÓN CORREGIDA Y FUNCIONAL -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ania π+ GGUF - Chatbot IA con Modelo Local</title>
+    
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Roboto+Mono:wght@400;500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* ===== VARIABLES DE TEMA ===== */
+        :root {
+            /* Tema por defecto (amigable) */
+            --theme-primary: #4CAF50;
+            --theme-secondary: #8BC34A;
+            --theme-accent: #00d2ff;
+            --theme-gradient: linear-gradient(135deg, #4CAF50, #8BC34A);
+            --theme-bg: rgba(15, 15, 25, 0.95);
+            --theme-surface: rgba(30, 30, 50, 0.9);
+            --theme-text: #ffffff;
+            --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --theme-border: rgba(76, 175, 80, 0.3);
+            --theme-primary-rgb: 76, 175, 80;
+        }
+        
+        [data-theme="professional"] {
+            --theme-primary: #2196F3;
+            --theme-secondary: #03A9F4;
+            --theme-gradient: linear-gradient(135deg, #2196F3, #03A9F4);
+            --theme-border: rgba(33, 150, 243, 0.3);
+            --theme-primary-rgb: 33, 150, 243;
+        }
+        
+        [data-theme="fun"] {
+            --theme-primary: #FF9800;
+            --theme-secondary: #FFC107;
+            --theme-gradient: linear-gradient(135deg, #FF9800, #FFC107);
+            --theme-border: rgba(255, 152, 0, 0.3);
+            --theme-primary-rgb: 255, 152, 0;
+        }
+        
+        [data-theme="dark"] {
+            --theme-primary: #673AB7;
+            --theme-secondary: #9C27B0;
+            --theme-gradient: linear-gradient(135deg, #673AB7, #9C27B0);
+            --theme-bg: rgba(10, 5, 20, 0.97);
+            --theme-border: rgba(103, 58, 183, 0.3);
+            --theme-primary-rgb: 103, 58, 183;
+        }
+        
+        [data-theme="cyber"] {
+            --theme-primary: #00ff88;
+            --theme-secondary: #0099ff;
+            --theme-gradient: linear-gradient(135deg, #00ff88, #0099ff);
+            --theme-bg: rgba(0, 10, 20, 0.98);
+            --theme-border: rgba(0, 255, 136, 0.3);
+            --theme-primary-rgb: 0, 255, 136;
+        }
+        
+        /* ===== ESTILOS BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 210, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.1) 0%, transparent 20%),
+                linear-gradient(135deg, #0a0a1a 0%, #151530 100%);
+            color: var(--theme-text);
+            position: relative;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2300d2ff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        /* ===== ANIMACIONES GLOBALES ===== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(2deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px var(--theme-primary); }
+            50% { box-shadow: 0 0 20px var(--theme-primary); }
+        }
+        
+        /* ===== PARTÍCULAS NEURONALES ===== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--theme-accent);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+        
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+        
+        /* ===== ICONO FLOTANTE ===== */
+        .floating-icon-wrapper {
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            z-index: 1000;
+            cursor: pointer;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-icon {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--theme-border);
+            background: var(--theme-gradient);
+            padding: 2px;
+            position: relative;
+            overflow: visible;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-icon:hover {
+            transform: scale(1.1) rotate(15deg);
+            border-color: var(--theme-accent);
+            animation-play-state: paused;
+        }
+        
+        .floating-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+        
+        /* ===== BURBUJA DE ESTADO DE ÁNIMO ===== */
+        .mood-bubble {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--theme-surface);
+            border: 2px solid var(--theme-border);
+            border-radius: 15px;
+            padding: 8px 12px;
+            box-shadow: var(--theme-shadow);
+            z-index: 1002;
+            font-size: 1.5em;
+            min-width: 50px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+            animation: bubbleAnimation 5s infinite;
+            white-space: nowrap;
+        }
+        
+        @keyframes bubbleAnimation {
+            0%, 70% { 
+                opacity: 0; 
+                transform: translateX(-50%) translateY(10px) scale(0.9); 
+            }
+            75%, 90% { 
+                opacity: 1; 
+                transform: translateX(-50%) translateY(0) scale(1); 
+            }
+            95%, 100% { 
+                opacity: 0; 
+                transform: translateX(-50%) translateY(-10px) scale(0.9); 
+            }
+        }
+        
+        .mood-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid var(--theme-border);
+        }
+        
+        /* ===== BARRA SUPERIOR DE CONTROL ===== */
+        .control-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: rgba(20, 20, 35, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--theme-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            z-index: 900;
+        }
+        
+        .theme-selector {
+            display: flex;
+            gap: 8px;
+            margin-left: 60px;
+        }
+        
+        .theme-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-btn:hover {
+            transform: scale(1.2);
+            border-color: white;
+        }
+        
+        .theme-btn.active {
+            border-color: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        .system-stats {
+            display: flex;
+            gap: 15px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8em;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stat-value {
+            color: var(--theme-accent);
+            font-weight: bold;
+        }
+        
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        /* ===== PANEL IZQUIERDO (DASHBOARD) ===== */
+        .left-panel {
+            background: var(--theme-surface);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--theme-border);
+            box-shadow: var(--theme-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 60px;
+        }
+        
+        .dashboard-title {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: var(--theme-accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .metric-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--theme-primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--theme-accent);
+            margin: 10px 0;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--theme-gradient);
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+        
+        /* ===== CENTRO (CHAT) ===== */
+        .center-panel {
+            background: var(--theme-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--theme-shadow);
+            border: 1px solid var(--theme-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 90px);
+        }
+        
+        .chat-header {
+            background: var(--theme-surface);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--theme-border);
+        }
+        
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--theme-border);
+            background: var(--theme-gradient);
+            padding: 2px;
+            object-fit: cover;
+        }
+        
+        .chat-info h2 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, var(--theme-primary), var(--theme-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .mood-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: rgba(var(--theme-primary-rgb), 0.1);
+            border-radius: 12px;
+            border: 1px solid var(--theme-border);
+            font-size: 0.9em;
+        }
+        
+        .chat-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1));
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            line-height: 1.5;
+            animation: slideIn 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot {
+            align-self: flex-start;
+            background: var(--theme-surface);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-content {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 1px solid var(--theme-border);
+            object-fit: cover;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            border: 1px solid rgba(74, 144, 226, 0.6);
+            flex-shrink: 0;
+        }
+        
+        .message-text {
+            flex: 1;
+            font-size: 1em;
+            word-break: break-word;
+        }
+        
+        .user .message-text {
+            font-size: 1.1em;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .message-time {
+            font-size: 0.75em;
+            opacity: 0.7;
+            margin-top: 8px;
+            text-align: right;
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: var(--theme-surface);
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin: 5px 0;
+        }
+        
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--theme-accent);
+            margin: 0 2px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* ===== ÁREA DE ENTRADA ===== */
+        .input-area {
+            padding: 20px;
+            background: var(--theme-surface);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            border-top: 1px solid var(--theme-border);
+        }
+        
+        #userInput {
+            flex: 1;
+            padding: 20px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid var(--theme-border);
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            min-height: 70px;
+            resize: none;
+            line-height: 1.5;
+        }
+        
+        #userInput:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--theme-accent);
+            box-shadow: 0 0 0 4px rgba(0, 210, 255, 0.2);
+        }
+        
+        #userInput::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1em;
+        }
+        
+        #sendBtn {
+            background: var(--theme-gradient);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 0 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            min-width: 110px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #sendBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ===== PANEL DERECHO (TAREAS Y LOGROS) ===== */
+        .right-panel {
+            background: var(--theme-surface);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--theme-border);
+            box-shadow: var(--theme-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 60px;
+        }
+        
+        .tasks-container, .achievements-container {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--theme-accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .task-item {
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .task-item:hover {
+            transform: translateX(5px);
+            background: rgba(var(--theme-primary-rgb), 0.1);
+        }
+        
+        .task-priority {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .priority-high { background: #ff4444; }
+        .priority-medium { background: #ffaa00; }
+        .priority-low { background: #44ff44; }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .achievement {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+        
+        .achievement.unlocked {
+            opacity: 1;
+            border: 1px solid var(--theme-primary);
+        }
+        
+        .achievement-icon {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        /* ===== NOTIFICACIONES ===== */
+        .notification-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .notification {
+            background: var(--theme-surface);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid var(--theme-primary);
+            box-shadow: var(--theme-shadow);
+            animation: slideIn 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* ===== MODALES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: var(--theme-bg);
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid var(--theme-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 250px 1fr;
+            }
+            .right-panel {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                margin-top: 60px;
+                padding: 0 15px;
+            }
+            .left-panel {
+                position: static;
+                margin-bottom: 20px;
+            }
+            .control-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+                gap: 10px;
+            }
+            .theme-selector {
+                order: 2;
+                margin-left: 0;
+                justify-content: center;
+                width: 100%;
+            }
+            .system-stats {
+                order: 1;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            .floating-icon-wrapper {
+                width: 40px;
+                height: 40px;
+                top: 60px;
+                left: 10px;
+            }
+            .mood-bubble {
+                top: -45px;
+                font-size: 1.2em;
+                padding: 6px 10px;
+            }
+            .chat-header {
+                padding: 10px 15px;
+            }
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            .chat-info h2 {
+                font-size: 1.1em;
+            }
+            .input-area {
+                padding: 15px;
+                flex-direction: column;
+            }
+            #userInput {
+                padding: 18px 20px;
+                font-size: 1.1em;
+                min-height: 60px;
+                width: 100%;
+            }
+            #sendBtn {
+                height: 60px;
+                min-width: 100%;
+                padding: 0 20px;
+                margin-top: 10px;
+            }
+            .user .message-text {
+                font-size: 1em;
+            }
+        }
+        
+        /* ===== EFECTOS ESPECIALES ===== */
+        .glow-effect {
+            position: relative;
+        }
+        
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--theme-gradient);
+            border-radius: inherit;
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .glow-effect:hover::after {
+            opacity: 0.5;
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 10px var(--theme-accent);
+        }
+        
+        /* ===== CANVAS PARA EFECTOS ===== */
+        .neural-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* ===== ESTILOS PARA MODAL DE TAREAS ===== */
+        .tasks-modal-content {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--theme-border);
+        }
+        
+        .tasks-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--theme-border);
+            background: transparent;
+            color: var(--theme-text);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--theme-gradient);
+            border-color: transparent;
+        }
+        
+        .tasks-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .task-card {
+            background: var(--theme-surface);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid var(--theme-border);
+            transition: all 0.3s ease;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .task-card.completed {
+            opacity: 0.7;
+            border-color: #4CAF50;
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .task-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .complete-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #f44336;
+            color: white;
+        }
+        
+        .task-details {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body data-theme="friendly">
+    <!-- Canvas para efectos neuronales -->
+    <canvas class="neural-canvas" id="neuralCanvas"></canvas>
+    
+    <!-- Partículas de fondo -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- Icono flotante animado -->
+    <div class="floating-icon-wrapper" id="floatingIcon" title="Click para saludar a Ania">
+        <div class="floating-icon">
+            <img src="/static/images/ania_avatar_friendly.png" alt="Ania IA" id="floatingAvatar">
+            <div class="mood-bubble" id="moodBubble">😊</div>
+        </div>
+    </div>
+    
+    <!-- Barra superior de control -->
+    <div class="control-bar">
+        <div class="theme-selector">
+            <div class="theme-btn active" style="background: #4CAF50;" data-theme="friendly" title="Modo Amigable"></div>
+            <div class="theme-btn" style="background: #2196F3;" data-theme="professional" title="Modo Profesional"></div>
+            <div class="theme-btn" style="background: #FF9800;" data-theme="fun" title="Modo Divertido"></div>
+            <div class="theme-btn" style="background: #673AB7;" data-theme="dark" title="Modo Oscuro"></div>
+            <div class="theme-btn" style="background: #00ff88;" data-theme="cyber" title="Modo Cyber"></div>
+        </div>
+        
+        <div class="system-stats">
+            <div class="stat-item">
+                <span>⚡</span>
+                <span class="stat-value" id="responseTime">0ms</span>
+            </div>
+            <div class="stat-item">
+                <span>💬</span>
+                <span class="stat-value" id="messageCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span>🧠</span>
+                <span class="stat-value" id="ggufStatus">Offline</span>
+            </div>
+            <div class="stat-item">
+                <span>🔗</span>
+                <span class="stat-value" id="connectionStatus">Online</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor principal -->
+    <div class="main-container">
+        <!-- Panel izquierdo - Dashboard -->
+        <div class="left-panel">
+            <div class="dashboard-title">
+                <span>📊</span> Dashboard GGUF
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Estado GGUF</div>
+                <div class="metric-value" id="ggufState">Offline</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="ggufBar" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Tareas Activas</div>
+                <div class="metric-value" id="activeTasks">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="tasksBar"></div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Estado Emocional</div>
+                <div class="metric-value" id="emotionalState">😊</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 70%; background: linear-gradient(135deg, #FF9800, #FFC107);"></div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Uptime</div>
+                <div class="metric-value" id="uptime">00:00</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%; background: var(--theme-gradient);"></div>
+                </div>
+            </div>
+            
+            <button class="action-btn" style="width: 100%; margin-top: 20px; padding: 12px; background: var(--theme-gradient); color: white; border: none; border-radius: 10px; cursor: pointer;" onclick="showSystemInfo()">
+                ⚙️ Ver Sistema Completo
+            </button>
+        </div>
+        
+        <!-- Panel central - Chat -->
+        <div class="center-panel">
+            <div class="chat-header">
+                <img src="/static/images/ania_avatar_friendly.png" alt="Ania" class="chat-avatar" id="chatAvatar">
+                <div class="chat-info">
+                    <h2>Ania π+ GGUF v3.1</h2>
+                    <div class="mood-status">
+                        <span id="currentMoodEmoji">😊</span>
+                        <span id="currentMoodText">Modo Amigable</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-area" id="chatArea">
+                <!-- Mensajes iniciales -->
+                <div class="message bot">
+                    <div class="message-content">
+                        <img src="/static/images/ania_avatar_friendly.png" alt="Ania" class="message-avatar">
+                        <div class="message-text">
+                            <span class="text-glow">¡Hola! Soy Ania GGUF v3.1 🧠</span><br>
+                            He sido cargada con un modelo GGUF local para procesar inteligencia artificial completamente offline.
+                            Mi icono flotante muestra mi estado emocional en tiempo real.
+                            <div class="message-time" id="welcomeTime"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message bot">
+                    <div class="message-content">
+                        <img src="/static/images/ania_avatar_friendly.png" alt="Ania" class="message-avatar">
+                        <div class="message-text">
+                            Prueba preguntarme algo complejo o escribe <code>/modelo</code> para ver mis especificaciones técnicas GGUF.
+                            También puedes cambiar mi modo con <code>/modo [amigable|profesional|divertido]</code>
+                            <div class="message-time" id="infoTime"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Indicador de escritura -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span style="margin-left: 10px; font-size: 0.9em;">Procesando con modelo GGUF...</span>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Escribe tu mensaje o comando aquí..." autocomplete="off" autofocus>
+                <button id="sendBtn" class="glow-effect">Enviar 🚀</button>
+            </div>
+        </div>
+        
+        <!-- Panel derecho - Tareas y Logros -->
+        <div class="right-panel">
+            <div class="tasks-container">
+                <div class="section-title">
+                    <span>📋</span> Tareas Pendientes
+                    <button style="margin-left: auto; background: none; border: none; color: var(--theme-accent); cursor: pointer; font-size: 1.2em;" onclick="refreshTasks()" title="Actualizar tareas">🔄</button>
+                </div>
+                <div class="task-list" id="taskList">
+                    <div class="task-item">
+                        <div class="task-priority priority-medium"></div>
+                        <span>Cargando tareas...</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="action-btn" style="flex: 1; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid var(--theme-border); border-radius: 8px; color: white; cursor: pointer;" onclick="addQuickTask()">➕ Nueva</button>
+                    <button class="action-btn" style="flex: 1; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid var(--theme-border); border-radius: 8px; color: white; cursor: pointer;" onclick="showAllTasks()">📋 Ver Todas</button>
+                </div>
+            </div>
+            
+            <div class="achievements-container">
+                <div class="section-title">
+                    <span>🏆</span> Logros GGUF
+                </div>
+                <div class="achievement-grid" id="achievementGrid">
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-name">Primera vez</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">🧠</div>
+                        <div class="achievement-name">Modelo GGUF</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">📋</div>
+                        <div class="achievement-name">5 tareas</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">🎭</div>
+                        <div class="achievement-name">Emocional</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor de notificaciones -->
+    <div class="notification-container" id="notificationContainer"></div>
+    
+    <!-- Modal para información del sistema -->
+    <div class="modal" id="systemModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 20px; color: var(--theme-accent);">⚙️ Sistema Ania π+ GGUF</h2>
+            <div id="systemInfoContent">
+                Cargando información del sistema...
+            </div>
+            <button onclick="closeModal('systemModal')" style="
+                margin-top: 20px;
+                padding: 10px 20px;
+                background: var(--theme-gradient);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                width: 100%;
+            ">
+                Cerrar
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal para todas las tareas -->
+    <div class="modal" id="tasksModal">
+        <div class="modal-content tasks-modal-content">
+            <div class="tasks-header">
+                <h2 style="color: var(--theme-accent); margin: 0;">📋 Todas las Tareas</h2>
+                <button onclick="closeModal('tasksModal')" style="
+                    background: none;
+                    border: none;
+                    color: var(--theme-text);
+                    font-size: 1.5em;
+                    cursor: pointer;
+                    opacity: 0.7;
+                ">×</button>
+            </div>
+            
+            <div class="tasks-filter">
+                <button class="filter-btn active" onclick="filterTasks('all')">Todas</button>
+                <button class="filter-btn" onclick="filterTasks('active')">Pendientes</button>
+                <button class="filter-btn" onclick="filterTasks('completed')">Completadas</button>
+                <button class="filter-btn" onclick="filterTasks('high')">Alta Prioridad</button>
+            </div>
+            
+            <div id="allTasksList" class="tasks-grid">
+                <!-- Tareas se cargarán aquí -->
+            </div>
+            
+            <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <span id="tasksCount">0 tareas</span>
+                <button onclick="refreshAllTasks()" style="
+                    padding: 8px 16px;
+                    background: var(--theme-gradient);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    cursor: pointer;
+                ">
+                    🔄 Actualizar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== VARIABLES GLOBALES =====
+        let currentTheme = 'friendly';
+        let currentMood = 'amigable';
+        let messageCount = 0;
+        let startTime = Date.now();
+        let tasks = [];
+        let allTasks = [];
+        let achievements = [];
+        let connectionStatus = true;
+        let ggufLoaded = false;
+        let moodInterval;
+        let currentTaskFilter = 'all';
+        
+        // Configuración de estados de ánimo
+        const moodConfig = {
+            amigable: { emoji: '😊', color: '#4CAF50', text: 'Modo Amigable' },
+            profesional: { emoji: '💼', color: '#2196F3', text: 'Modo Profesional' },
+            divertido: { emoji: '🎉', color: '#FF9800', text: 'Modo Divertido' }
+        };
+        
+        // Configuración de temas
+        const themeConfig = {
+            friendly: { name: 'Amigable', color: '#4CAF50' },
+            professional: { name: 'Profesional', color: '#2196F3' },
+            fun: { name: 'Divertido', color: '#FF9800' },
+            dark: { name: 'Oscuro', color: '#673AB7' },
+            cyber: { name: 'Cyber', color: '#00ff88' }
+        };
+        
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Inicializando Ania GGUF...');
+            initParticles();
+            initCanvas();
+            initTheme();
+            initEventListeners();
+            updateTimestamps();
+            startSystemMonitoring();
+            loadInitialData();
+            
+            // Actualizar estado de ánimo cada 5 segundos
+            moodInterval = setInterval(updateMoodBubble, 5000);
+            
+            // Forzar primera aparición de la burbuja
+            setTimeout(() => {
+                forceBubbleAppearance();
+            }, 1000);
+        });
+        
+        // ===== CORRECCIÓN DE LA BURBUJA =====
+        function forceBubbleAppearance() {
+            const bubble = document.getElementById('moodBubble');
+            bubble.style.animation = 'none';
+            setTimeout(() => {
+                bubble.style.animation = 'bubbleAnimation 5s infinite';
+            }, 10);
+        }
+        
+        // ===== SISTEMA DE PARTÍCULAS =====
+        function initParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = 80;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                particle.style.width = `${Math.random() * 2 + 1}px`;
+                particle.style.height = particle.style.width;
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+        
+        // ===== CANVAS NEURONAL =====
+        function initCanvas() {
+            const canvas = document.getElementById('neuralCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            function drawNeuralConnections() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < 15; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 210, 255, ${Math.random() * 0.2})`;
+                    ctx.fill();
+                    
+                    for (let j = 0; j < 2; j++) {
+                        const targetX = x + (Math.random() - 0.5) * 150;
+                        const targetY = y + (Math.random() - 0.5) * 150;
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(x, y);
+                        ctx.lineTo(targetX, targetY);
+                        ctx.strokeStyle = `rgba(0, 210, 255, ${Math.random() * 0.05})`;
+                        ctx.lineWidth = 0.3;
+                        ctx.stroke();
+                    }
+                }
+            }
+            
+            setInterval(drawNeuralConnections, 3000);
+            drawNeuralConnections();
+            
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                drawNeuralConnections();
+            });
+        }
+        
+        // ===== SISTEMA DE TEMAS =====
+        function initTheme() {
+            const savedTheme = localStorage.getItem('ania_theme') || 'friendly';
+            setTheme(savedTheme);
+            
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.getAttribute('data-theme');
+                    setTheme(theme);
+                    showNotification(`Tema cambiado a ${themeConfig[theme].name}`, 'success');
+                });
+            });
+        }
+        
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.body.setAttribute('data-theme', theme);
+            
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
+            });
+            
+            localStorage.setItem('ania_theme', theme);
+        }
+        
+        // ===== SISTEMA DE CHAT =====
+        function initEventListeners() {
+            const sendBtn = document.getElementById('sendBtn');
+            const userInput = document.getElementById('userInput');
+            const chatArea = document.getElementById('chatArea');
+            const floatingIcon = document.getElementById('floatingIcon');
+            
+            if (!sendBtn || !userInput) {
+                console.error('❌ No se encontraron elementos del chat');
+                return;
+            }
+            
+            sendBtn.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            floatingIcon.addEventListener('click', () => {
+                const greetings = [
+                    "¡Hola! ¿En qué puedo ayudarte hoy? Mi modelo GGUF está listo 😊",
+                    "¡Hola! Estoy aquí para ayudarte con mi IA local 🧠",
+                    "¡Saludos! Mi modelo GGUF está procesando para ayudarte 🤖"
+                ];
+                const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+                addMessage(randomGreeting, false);
+            });
+            
+            userInput.focus();
+            
+            // Mejorar accesibilidad
+            userInput.addEventListener('focus', () => {
+                userInput.style.boxShadow = '0 0 0 3px rgba(0, 210, 255, 0.2)';
+            });
+            
+            userInput.addEventListener('blur', () => {
+                userInput.style.boxShadow = 'none';
+            });
+        }
+        
+        async function sendMessage() {
+            const userInput = document.getElementById('userInput');
+            const message = userInput.value.trim();
+            
+            if (!message) {
+                showNotification('Por favor, escribe un mensaje', 'warning');
+                userInput.focus();
+                return;
+            }
+            
+            // Añadir mensaje de usuario
+            addMessage(message, true);
+            userInput.value = '';
+            
+            // Mostrar indicador de escritura
+            showTypingIndicator();
+            
+            const requestStartTime = Date.now();
+            
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                // Ocultar indicador
+                hideTypingIndicator();
+                
+                // Actualizar métricas
+                const responseTime = Date.now() - requestStartTime;
+                updateResponseTime(responseTime);
+                
+                // Actualizar estado de ánimo si cambió
+                if (data.mood && data.mood !== currentMood) {
+                    updateMood(data.mood);
+                }
+                
+                // Actualizar avatar si cambió
+                if (data.avatar) {
+                    updateAvatar(data.avatar);
+                }
+                
+                // Actualizar contador de tareas
+                if (data.tasks_count !== undefined) {
+                    updateTaskCount(data.tasks_count);
+                }
+                
+                // Actualizar estado emocional
+                if (data.emotional_state) {
+                    updateEmotionalState(data.emotional_state);
+                }
+                
+                // Añadir respuesta
+                if (data.response) {
+                    addMessage(data.response, false);
+                } else {
+                    addMessage("No recibí una respuesta válida del servidor.", false);
+                }
+                
+                // Actualizar logros
+                checkAchievements();
+                
+                // Verificar si hay comando especial
+                handleSpecialCommand(message, data);
+                
+            } catch (error) {
+                console.error('❌ Error en sendMessage:', error);
+                hideTypingIndicator();
+                updateConnectionStatus(false);
+                addMessage("❌ Error de conexión: " + error.message, false);
+                showNotification('Error de conexión con el servidor', 'error');
+            }
+        }
+        
+        function addMessage(text, isUser = false) {
+            const chatArea = document.getElementById('chatArea');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            if (!chatArea) return;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const time = new Date().toLocaleTimeString('es-ES', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="user-avatar">
+                            Tú
+                        </div>
+                        <div class="message-text">
+                            ${formatMessage(text)}
+                            <div class="message-time">${time}</div>
+                        </div>
+                    </div>
+                `;
+                messageCount++;
+                updateMessageCount();
+            } else {
+                const avatarSrc = document.getElementById('chatAvatar')?.src || '/static/images/ania_avatar_friendly.png';
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <img src="${avatarSrc}" alt="Ania" class="message-avatar">
+                        <div class="message-text">
+                            ${formatMessage(text)}
+                            <div class="message-time">${time}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Insertar antes del indicador de escritura
+            if (typingIndicator && typingIndicator.parentNode) {
+                chatArea.insertBefore(messageDiv, typingIndicator);
+            } else {
+                chatArea.appendChild(messageDiv);
+            }
+            
+            // Scroll al final
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+        
+        function formatMessage(text) {
+            if (!text) return '';
+            
+            // Convertir URLs a enlaces
+            let formatted = text.replace(
+                /(https?:\/\/[^\s]+)/g,
+                '<a href="$1" target="_blank" style="color: var(--theme-accent); text-decoration: underline;">$1</a>'
+            );
+            
+            // Formatear código
+            formatted = formatted.replace(/`([^`]+)`/g, '<code style="background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-family: \'Roboto Mono\', monospace;">$1</code>');
+            
+            // Formatear negritas
+            formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong style="font-weight: 700;">$1</strong>');
+            
+            // Convertir saltos de línea
+            formatted = formatted.replace(/\n/g, '<br>');
+            
+            return formatted;
+        }
+        
+        function showTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.style.display = 'flex';
+                
+                const chatArea = document.getElementById('chatArea');
+                if (chatArea) {
+                    chatArea.scrollTop = chatArea.scrollHeight;
+                }
+            }
+        }
+        
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.style.display = 'none';
+            }
+        }
+        
+        // ===== SISTEMA DE ESTADO DE ÁNIMO =====
+        function updateMood(mood) {
+            currentMood = mood;
+            const config = moodConfig[mood] || moodConfig.amigable;
+            
+            const moodBubble = document.getElementById('moodBubble');
+            const currentMoodEmoji = document.getElementById('currentMoodEmoji');
+            const currentMoodText = document.getElementById('currentMoodText');
+            
+            if (moodBubble) moodBubble.textContent = config.emoji;
+            if (currentMoodEmoji) currentMoodEmoji.textContent = config.emoji;
+            if (currentMoodText) currentMoodText.textContent = config.text;
+            
+            // Cambiar avatar si existe
+            const avatarFile = `ania_avatar_${mood}.png`;
+            updateAvatar(avatarFile);
+            
+            showNotification(`Modo cambiado a ${config.text.toLowerCase()}`, 'info');
+        }
+        
+        function updateEmotionalState(state) {
+            if (!state) return;
+            
+            const energy = state.energia || 7;
+            const empathy = state.empatia || 8;
+            const moodEmoji = energy > 8 ? '⚡' : energy > 5 ? '😊' : '😌';
+            
+            const emotionalStateEl = document.getElementById('emotionalState');
+            if (emotionalStateEl) {
+                emotionalStateEl.textContent = `${moodEmoji} ${energy}/10`;
+                emotionalStateEl.title = `Energía: ${energy}/10 | Empatía: ${empathy}/10`;
+            }
+        }
+        
+        function updateMoodBubble() {
+            const moods = ['😊', '🤔', '😎', '🧠', '⚡', '✨', '🌟'];
+            const randomMood = moods[Math.floor(Math.random() * moods.length)];
+            const moodBubble = document.getElementById('moodBubble');
+            if (moodBubble) {
+                moodBubble.textContent = randomMood;
+            }
+        }
+        
+        function updateAvatar(avatarFile) {
+            const avatars = document.querySelectorAll('.message-avatar, .chat-avatar, #floatingAvatar');
+            avatars.forEach(img => {
+                if (img.tagName === 'IMG') {
+                    const newSrc = `/static/images/${avatarFile}`;
+                    // Solo actualizar si es diferente
+                    if (img.src !== newSrc) {
+                        img.src = newSrc;
+                        img.onerror = function() {
+                            this.src = '/static/images/ania_avatar_friendly.png';
+                        };
+                    }
+                }
+            });
+        }
+        
+        // ===== SISTEMA DE TAREAS =====
+        async function loadTasks() {
+            try {
+                const response = await fetch('/api/tasks?filter=active');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    tasks = data.tasks || [];
+                    updateTaskList();
+                    updateTaskCount(tasks.length);
+                }
+            } catch (error) {
+                console.error('Error cargando tareas:', error);
+                showNotification('Error al cargar tareas', 'error');
+            }
+        }
+        
+        async function loadAllTasks() {
+            try {
+                const response = await fetch('/api/tasks?filter=all');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    allTasks = data.tasks || [];
+                    renderAllTasks();
+                }
+            } catch (error) {
+                console.error('Error cargando todas las tareas:', error);
+                showNotification('Error al cargar tareas', 'error');
+            }
+        }
+        
+        function updateTaskList() {
+            const taskList = document.getElementById('taskList');
+            if (!taskList) return;
+            
+            const activeTasks = tasks.filter(task => !task.completed).slice(0, 5);
+            
+            if (activeTasks.length === 0) {
+                taskList.innerHTML = `
+                    <div class="task-item" style="justify-content: center; cursor: default;">
+                        <div class="task-priority priority-low"></div>
+                        <span>¡No hay tareas pendientes! 🎉</span>
+                    </div>
+                `;
+            } else {
+                taskList.innerHTML = activeTasks.map(task => `
+                    <div class="task-item" onclick="completeTask('${task.id}')" title="Click para completar">
+                        <div class="task-priority priority-${task.priority || 'medium'}"></div>
+                        <span>${task.text.length > 30 ? task.text.substring(0, 30) + '...' : task.text}</span>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function renderAllTasks() {
+            const allTasksList = document.getElementById('allTasksList');
+            const tasksCount = document.getElementById('tasksCount');
+            
+            if (!allTasksList || !tasksCount) return;
+            
+            let filteredTasks = allTasks;
+            
+            if (currentTaskFilter === 'active') {
+                filteredTasks = allTasks.filter(task => !task.completed);
+            } else if (currentTaskFilter === 'completed') {
+                filteredTasks = allTasks.filter(task => task.completed);
+            } else if (currentTaskFilter === 'high') {
+                filteredTasks = allTasks.filter(task => task.priority === 'alta' && !task.completed);
+            }
+            
+            tasksCount.textContent = `${filteredTasks.length} tareas`;
+            
+            if (filteredTasks.length === 0) {
+                allTasksList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: rgba(255,255,255,0.5);">
+                        <div style="font-size: 3em; margin-bottom: 20px;">📋</div>
+                        <h3>No hay tareas ${currentTaskFilter === 'all' ? '' : currentTaskFilter}</h3>
+                        <p>Usa el botón "➕ Nueva" para agregar tareas</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            allTasksList.innerHTML = filteredTasks.map(task => `
+                <div class="task-card ${task.completed ? 'completed' : ''}">
+                    <div class="task-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="task-priority priority-${task.priority || 'medium'}"></div>
+                            <strong>${task.text}</strong>
+                        </div>
+                        <div class="task-actions">
+                            ${!task.completed ? `
+                                <button class="task-btn complete-btn" onclick="completeTaskModal('${task.id}', event)">Completar</button>
+                            ` : ''}
+                            <button class="task-btn delete-btn" onclick="deleteTaskModal('${task.id}', event)">Eliminar</button>
+                        </div>
+                    </div>
+                    <div class="task-details">
+                        <span>ID: ${task.id}</span>
+                        <span>Categoría: ${task.category || 'general'}</span>
+                    </div>
+                    <div class="task-details">
+                        <span>Creada: ${task.created_at || 'N/A'}</span>
+                        ${task.completed ? `<span>Completada: ${task.completed_at || 'N/A'}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function filterTasks(filter) {
+            currentTaskFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderAllTasks();
+        }
+        
+        async function completeTask(taskId) {
+            try {
+                const response = await fetch(`/api/tasks/${taskId}/complete`, {
+                    method: 'PUT'
+                });
+                
+                if (response.ok) {
+                    showNotification('✅ Tarea completada', 'success');
+                    await loadTasks();
+                    if (document.getElementById('tasksModal').style.display === 'flex') {
+                        await loadAllTasks();
+                    }
+                    checkAchievements();
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Error completando tarea:', error);
+                showNotification('❌ Error al completar la tarea', 'error');
+            }
+        }
+        
+        function completeTaskModal(taskId, event) {
+            if (event) event.stopPropagation();
+            completeTask(taskId);
+        }
+        
+        async function deleteTask(taskId) {
+            try {
+                const response = await fetch(`/api/tasks/${taskId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    showNotification('🗑️ Tarea eliminada', 'success');
+                    await loadTasks();
+                    if (document.getElementById('tasksModal').style.display === 'flex') {
+                        await loadAllTasks();
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Error eliminando tarea:', error);
+                showNotification('❌ Error al eliminar tarea', 'error');
+            }
+        }
+        
+        function deleteTaskModal(taskId, event) {
+            if (event) event.stopPropagation();
+            if (confirm('¿Estás seguro de que quieres eliminar esta tarea?')) {
+                deleteTask(taskId);
+            }
+        }
+        
+        async function addQuickTask() {
+            const taskText = prompt('📝 ¿Cuál es la nueva tarea?');
+            if (!taskText || taskText.trim() === '') return;
+            
+            try {
+                const response = await fetch('/api/tasks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: taskText.trim(),
+                        priority: 'media',
+                        category: 'general'
+                    })
+                });
+                
+                if (response.ok) {
+                    showNotification('✅ Tarea agregada', 'success');
+                    await loadTasks();
+                    if (document.getElementById('tasksModal').style.display === 'flex') {
+                        await loadAllTasks();
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Error agregando tarea:', error);
+                showNotification('❌ Error al agregar tarea', 'error');
+            }
+        }
+        
+        // ===== FUNCIÓN PARA MOSTRAR TODAS LAS TAREAS =====
+        function showAllTasks() {
+            loadAllTasks();
+            document.getElementById('tasksModal').style.display = 'flex';
+        }
+        
+        function refreshAllTasks() {
+            loadAllTasks();
+            showNotification('Tareas actualizadas', 'info');
+        }
+        
+        // ===== SISTEMA DE LOGROS =====
+        function checkAchievements() {
+            const achievements = document.querySelectorAll('.achievement');
+            if (achievements.length < 4) return;
+            
+            achievements[0].classList.add('unlocked');
+            
+            if (messageCount >= 10) {
+                achievements[1].classList.add('unlocked');
+            }
+            
+            if (tasks.length >= 5) {
+                achievements[2].classList.add('unlocked');
+            }
+            
+            const responseTime = parseInt(document.getElementById('responseTime')?.textContent || '0');
+            if (responseTime < 100) {
+                achievements[3].classList.add('unlocked');
+            }
+        }
+        
+        // ===== NOTIFICACIONES =====
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            let borderColor = 'var(--theme-primary)';
+            let icon = 'ℹ️';
+            
+            switch(type) {
+                case 'success':
+                    borderColor = '#4CAF50';
+                    icon = '✅';
+                    break;
+                case 'warning':
+                    borderColor = '#FF9800';
+                    icon = '⚠️';
+                    break;
+                case 'error':
+                    borderColor = '#f44336';
+                    icon = '❌';
+                    break;
+            }
+            
+            notification.style.borderLeftColor = borderColor;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.2em;">${icon}</span>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" style="
+                    background: none;
+                    border: none;
+                    color: var(--theme-text);
+                    cursor: pointer;
+                    font-size: 1.2em;
+                    opacity: 0.7;
+                ">×</button>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Auto-eliminar después de 5 segundos
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // ===== MONITOREO DEL SISTEMA =====
+        function startSystemMonitoring() {
+            // Actualizar uptime cada segundo
+            setInterval(() => {
+                const uptime = Math.floor((Date.now() - startTime) / 1000);
+                const hours = Math.floor(uptime / 3600);
+                const minutes = Math.floor((uptime % 3600) / 60);
+                const seconds = uptime % 60;
+                
+                const uptimeEl = document.getElementById('uptime');
+                if (uptimeEl) {
+                    uptimeEl.textContent = 
+                        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+            
+            // Verificar conexión cada 15 segundos
+            setInterval(async () => {
+                try {
+                    const start = Date.now();
+                    const response = await fetch('/api/status');
+                    const latency = Date.now() - start;
+                    
+                    updateConnectionStatus(true);
+                    updateResponseTime(latency);
+                    
+                    await updateGGUFStatus();
+                    
+                } catch (error) {
+                    updateConnectionStatus(false);
+                }
+            }, 15000);
+        }
+        
+        async function updateGGUFStatus() {
+            try {
+                const response = await fetch('/api/model/info');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.model && data.model.loaded) {
+                    ggufLoaded = true;
+                    const ggufStatusEl = document.getElementById('ggufStatus');
+                    const ggufStateEl = document.getElementById('ggufState');
+                    const ggufBarEl = document.getElementById('ggufBar');
+                    
+                    if (ggufStatusEl) {
+                        ggufStatusEl.textContent = 'Online';
+                        ggufStatusEl.style.color = '#4CAF50';
+                    }
+                    if (ggufStateEl) ggufStateEl.textContent = 'Online';
+                    if (ggufBarEl) ggufBarEl.style.width = '100%';
+                } else {
+                    ggufLoaded = false;
+                    const ggufStatusEl = document.getElementById('ggufStatus');
+                    const ggufStateEl = document.getElementById('ggufState');
+                    const ggufBarEl = document.getElementById('ggufBar');
+                    
+                    if (ggufStatusEl) {
+                        ggufStatusEl.textContent = 'Offline';
+                        ggufStatusEl.style.color = '#f44336';
+                    }
+                    if (ggufStateEl) ggufStateEl.textContent = 'Offline';
+                    if (ggufBarEl) ggufBarEl.style.width = '0%';
+                }
+            } catch (error) {
+                console.error('Error actualizando estado GGUF:', error);
+                ggufLoaded = false;
+                const ggufStatusEl = document.getElementById('ggufStatus');
+                const ggufStateEl = document.getElementById('ggufState');
+                const ggufBarEl = document.getElementById('ggufBar');
+                
+                if (ggufStatusEl) {
+                    ggufStatusEl.textContent = 'Error';
+                    ggufStatusEl.style.color = '#ff9800';
+                }
+                if (ggufStateEl) ggufStateEl.textContent = 'Error';
+                if (ggufBarEl) ggufBarEl.style.width = '30%';
+            }
+        }
+        
+        function updateConnectionStatus(connected) {
+            connectionStatus = connected;
+            const statusElement = document.getElementById('connectionStatus');
+            
+            if (statusElement) {
+                if (connected) {
+                    statusElement.textContent = 'Online';
+                    statusElement.style.color = '#4CAF50';
+                } else {
+                    statusElement.textContent = 'Offline';
+                    statusElement.style.color = '#f44336';
+                }
+            }
+        }
+        
+        function updateResponseTime(time) {
+            const responseTimeEl = document.getElementById('responseTime');
+            if (responseTimeEl) {
+                responseTimeEl.textContent = `${time}ms`;
+            }
+        }
+        
+        function updateMessageCount() {
+            const messageCountEl = document.getElementById('messageCount');
+            if (messageCountEl) {
+                messageCountEl.textContent = messageCount;
+            }
+        }
+        
+        function updateTaskCount(count) {
+            const activeTasksEl = document.getElementById('activeTasks');
+            const tasksBarEl = document.getElementById('tasksBar');
+            
+            if (activeTasksEl) {
+                activeTasksEl.textContent = count;
+            }
+            if (tasksBarEl) {
+                tasksBarEl.style.width = `${Math.min(count * 20, 100)}%`;
+            }
+        }
+        
+        // ===== FUNCIONES DE UTILIDAD =====
+        function updateTimestamps() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+            
+            document.querySelectorAll('.message-time').forEach(el => {
+                if (el.id === 'welcomeTime' || el.id === 'infoTime') {
+                    el.textContent = timeStr;
+                }
+            });
+        }
+        
+        async function loadInitialData() {
+            console.log('📦 Cargando datos iniciales...');
+            await loadTasks();
+            await updateGGUFStatus();
+            
+            try {
+                const response = await fetch('/api/status');
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    if (data.emotional_system && data.emotional_system.current_state) {
+                        updateEmotionalState(data.emotional_system.current_state);
+                    }
+                    
+                    if (data.system && data.system.mood) {
+                        updateMood(data.system.mood);
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando estado inicial:', error);
+            }
+            
+            console.log('✅ Datos iniciales cargados');
+        }
+        
+        function handleSpecialCommand(message, responseData) {
+            if (message.startsWith('/modo')) {
+                const chatArea = document.getElementById('chatArea');
+                if (chatArea) {
+                    chatArea.style.animation = 'none';
+                    setTimeout(() => {
+                        chatArea.style.animation = 'slideIn 0.5s ease';
+                    }, 10);
+                }
+            }
+            
+            if (message.startsWith('/tareas')) {
+                setTimeout(loadTasks, 1000);
+            }
+        }
+        
+        // ===== FUNCIONES MODALES =====
+        async function showSystemInfo() {
+            try {
+                const response = await fetch('/api/status');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                const ggufStatus = data.gguf_model && data.gguf_model.loaded ? 
+                    `✅ Cargado (${data.gguf_model.metadata?.name || 'Desconocido'})` : 
+                    '❌ No cargado';
+                
+                const emotionalState = data.emotional_system?.current_state || {};
+                
+                const systemInfoContent = document.getElementById('systemInfoContent');
+                if (systemInfoContent) {
+                    systemInfoContent.innerHTML = `
+                        <div style="color: white; line-height: 1.6;">
+                            <p><strong>Versión:</strong> ${data.system?.version || '3.1 GGUF'}</p>
+                            <p><strong>Modelo GGUF:</strong> ${ggufStatus}</p>
+                            <p><strong>Estado:</strong> ${connectionStatus ? '🟢 Conectado' : '🔴 Desconectado'}</p>
+                            <p><strong>Modo:</strong> ${data.system?.mood || 'amigable'}</p>
+                            
+                            <h3 style="margin-top: 20px; color: var(--theme-accent);">Sistema Emocional</h3>
+                            <p><strong>Tono:</strong> ${emotionalState.tono || 'cálido'}</p>
+                            <p><strong>Energía:</strong> ${emotionalState.energia || 7}/10</p>
+                            <p><strong>Empatía:</strong> ${emotionalState.empatia || 8}/10</p>
+                            <p><strong>Historial:</strong> ${data.emotional_system?.history_size || 0} interacciones</p>
+                            
+                            <h3 style="margin-top: 20px; color: var(--theme-accent);">Red</h3>
+                            <p><strong>IP Local:</strong> ${data.network?.local_ip || '127.0.0.1'}</p>
+                            <p><strong>Puerto:</strong> ${data.network?.port || 5000}</p>
+                            
+                            <h3 style="margin-top: 20px; color: var(--theme-accent);">Tareas</h3>
+                            <p><strong>Total:</strong> ${data.stats?.tasks?.total || 0}</p>
+                            <p><strong>Activas:</strong> ${data.stats?.tasks?.active || 0}</p>
+                            <p><strong>Completadas:</strong> ${data.stats?.tasks?.completed || 0}</p>
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('systemModal').style.display = 'flex';
+            } catch (error) {
+                const systemInfoContent = document.getElementById('systemInfoContent');
+                if (systemInfoContent) {
+                    systemInfoContent.innerHTML = `
+                        <div style="color: #ff4444;">
+                            Error cargando información del sistema: ${error.message}
+                        </div>
+                    `;
+                }
+                document.getElementById('systemModal').style.display = 'flex';
+            }
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        function refreshTasks() {
+            loadTasks();
+            showNotification('Tareas actualizadas', 'info');
+        }
+        
+        // ===== EXPORTAR FUNCIONES GLOBALES =====
+        window.completeTask = completeTask;
+        window.completeTaskModal = completeTaskModal;
+        window.deleteTaskModal = deleteTaskModal;
+        window.addQuickTask = addQuickTask;
+        window.refreshTasks = refreshTasks;
+        window.showAllTasks = showAllTasks;
+        window.showSystemInfo = showSystemInfo;
+        window.closeModal = closeModal;
+        window.filterTasks = filterTasks;
+        window.refreshAllTasks = refreshAllTasks;
+
+        // Debug: Verificar que todo esté cargado
+        setTimeout(() => {
+            console.log('🔍 Estado de elementos:');
+            console.log('- userInput:', document.getElementById('userInput') ? '✅' : '❌');
+            console.log('- sendBtn:', document.getElementById('sendBtn') ? '✅' : '❌');
+            console.log('- chatArea:', document.getElementById('chatArea') ? '✅' : '❌');
+            console.log('- systemModal:', document.getElementById('systemModal') ? '✅' : '❌');
+            console.log('- tasksModal:', document.getElementById('tasksModal') ? '✅' : '❌');
+            console.log('🎉 Frontend completamente cargado y listo');
+        }, 1000);
+    </script>
+</body>
+</html>

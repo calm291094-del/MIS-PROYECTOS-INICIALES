@@ -1,0 +1,50 @@
+[
+  {
+    "type": "user",
+    "text": "hola",
+    "time": "23:34:38",
+    "timestamp": "2026-01-11T23:34:38.545482"
+  },
+  {
+    "type": "bot",
+    "text": "¡Hola! ¿En qué puedo ayudarte hoy?",
+    "time": "23:34:38"
+  },
+  {
+    "type": "user",
+    "text": "como estas",
+    "time": "23:34:44",
+    "timestamp": "2026-01-11T23:34:44.697669"
+  },
+  {
+    "type": "bot",
+    "text": "Interesante pregunta. ¿Podrías reformularla o usar un comando específico?",
+    "time": "23:34:44",
+    "source": "default"
+  },
+  {
+    "type": "user",
+    "text": "/ayuda",
+    "time": "23:35:39",
+    "timestamp": "2026-01-11T23:35:39.859801"
+  },
+  {
+    "type": "bot",
+    "text": "🤖 **ANIA GGUF - COMANDOS DISPONIBLES** 🤖\n\n🧠 **GGUF & IA:**\n• /modelo - Información y gestión de modelos GGUF\n• /ia [pregunta] - Consulta directa al modelo IA\n\n📋 **TAREAS:**\n• /tareas - Ver tareas pendientes\n• /agregar [tarea] - Añadir nueva tarea\n• /completar [id] - Marcar tarea como completada\n• /eliminar [id] - Eliminar tarea\n\n⏰ **RECORDATORIOS:**\n• /recordatorio [texto] [fecha] [hora] - Añadir recordatorio\n• /recordatorios - Ver recordatorios próximos\n• /alarma [hh:mm] [mensaje] - Configurar alarma\n\n🛠️ **UTILIDADES:**\n• /calculadora [expresión] - Calculadora avanzada\n• /hora - Hora y fecha actual\n• /clima - Información meteorológica\n• /chiste - Contar un chiste\n• /cita - Frase inspiradora\n\n⚙️ **CONFIGURACIÓN:**\n• /nombre [nombre] - Establecer tu nombre\n• /tema [tema] - Cambiar tema (dark, light, blue)\n• /config - Configuración del sistema\n• /limpiar - Limpiar historial de chat\n\n🔍 **INFORMACIÓN:**\n• /estado - Estado completo del sistema\n• /emocion - Estado emocional de Ania\n• /historial - Ver historial de chat\n• /conexion - Información de red\n\n💡 **Consejo:** Los comandos tienen múltiples alias en español e inglés.\n📱 **Versión:** Android GGUF v4.1",
+    "time": "23:35:39",
+    "timestamp": "2026-01-11T23:35:39.859801",
+    "command": "ayuda"
+  },
+  {
+    "type": "user",
+    "text": "/json",
+    "time": "23:36:24",
+    "timestamp": "2026-01-11T23:36:24.925776"
+  },
+  {
+    "type": "bot",
+    "text": "🔍 **Análisis GGUF:**\n\nTu consulta ha sido procesada por el modelo 'openhermes-2.5-mistral-7b.Q4_K_M.gguf'. El procesamiento local me permite ofrecer respuestas rápidas y privadas.\n\n💡 *Simulación de respuesta GGUF*",
+    "time": "23:36:24",
+    "source": "gguf"
+  }
+]

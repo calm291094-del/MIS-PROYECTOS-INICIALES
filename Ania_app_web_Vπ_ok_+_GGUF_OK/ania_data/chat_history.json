@@ -1,0 +1,37 @@
+[
+  {
+    "user": "hi",
+    "time": "23:23:46",
+    "type": "user"
+  },
+  {
+    "bot": "¡Hola! ¿En qué puedo ayudarte hoy?",
+    "time": "23:23:46",
+    "type": "bot"
+  },
+  {
+    "user": "como estas",
+    "time": "23:23:57",
+    "type": "user"
+  },
+  {
+    "bot": "Interesante pregunta. ¿Podrías reformularla o usar un comando específico?",
+    "time": "23:23:57",
+    "type": "bot"
+  },
+  {
+    "user": "/ayuda",
+    "time": "23:24:07",
+    "type": "user"
+  },
+  {
+    "user": "/estado",
+    "time": "23:24:18",
+    "type": "user"
+  },
+  {
+    "user": "/hora",
+    "time": "23:25:45",
+    "type": "user"
+  }
+]

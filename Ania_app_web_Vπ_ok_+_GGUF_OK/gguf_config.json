@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "name": "openhermes-2.5-mistral-7b.Q4_K_M.gguf",
+    "path": "models\\openhermes-2.5-mistral-7b.Q4_K_M.gguf",
+    "loaded": true,
+    "type": "GGUF",
+    "size_gb": 4.07,
+    "context_size": 2048,
+    "last_loaded": "2026-01-11T23:34:57.926974"
+  },
+  "loaded": true,
+  "model_path": "models\\openhermes-2.5-mistral-7b.Q4_K_M.gguf",
+  "last_updated": "2026-01-11T23:34:57.926974"
+}

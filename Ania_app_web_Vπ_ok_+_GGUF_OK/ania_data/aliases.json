@@ -1,0 +1,158 @@
+{
+  "ayuda": [
+    "/help",
+    "/ayuda",
+    "/comandos",
+    "/commands",
+    "/?",
+    "/ajuda"
+  ],
+  "nombre": [
+    "/nombre",
+    "/name",
+    "/myname",
+    "/llamame",
+    "/username"
+  ],
+  "tareas": [
+    "/tareas",
+    "/tasks",
+    "/lista",
+    "/list",
+    "/pendientes",
+    "/todo"
+  ],
+  "agregar_tarea": [
+    "/agregar",
+    "/add",
+    "/nueva",
+    "/new",
+    "/crear",
+    "/create"
+  ],
+  "completar_tarea": [
+    "/completar",
+    "/complete",
+    "/hecho",
+    "/done",
+    "/terminar",
+    "/finish"
+  ],
+  "eliminar_tarea": [
+    "/eliminar",
+    "/delete",
+    "/borrar",
+    "/remove",
+    "/del"
+  ],
+  "recordatorio": [
+    "/recordatorio",
+    "/reminder",
+    "/recordar",
+    "/remember",
+    "/alerta"
+  ],
+  "recordatorios": [
+    "/recordatorios",
+    "/reminders",
+    "/alarmas",
+    "/alarms"
+  ],
+  "alarma": [
+    "/alarma",
+    "/alarm",
+    "/despertador",
+    "/wakeup"
+  ],
+  "modelo": [
+    "/modelo",
+    "/model",
+    "/gguf",
+    "/ia",
+    "/ai",
+    "/neural"
+  ],
+  "estado": [
+    "/estado",
+    "/status",
+    "/info",
+    "/system",
+    "/sistema"
+  ],
+  "hora": [
+    "/hora",
+    "/time",
+    "/fecha",
+    "/date",
+    "/ahora",
+    "/now"
+  ],
+  "clima": [
+    "/clima",
+    "/weather",
+    "/tiempo",
+    "/meteo"
+  ],
+  "calculadora": [
+    "/calc",
+    "/calculadora",
+    "/calculator",
+    "/calcular",
+    "/calculate"
+  ],
+  "chiste": [
+    "/chiste",
+    "/joke",
+    "/broma",
+    "/humor",
+    "/funny"
+  ],
+  "cita": [
+    "/cita",
+    "/quote",
+    "/frase",
+    "/inspiracion",
+    "/motivation"
+  ],
+  "config": [
+    "/config",
+    "/configurar",
+    "/settings",
+    "/ajustes",
+    "/setup"
+  ],
+  "tema": [
+    "/tema",
+    "/theme",
+    "/color",
+    "/colores",
+    "/colors"
+  ],
+  "limpiar": [
+    "/limpiar",
+    "/clear",
+    "/clean",
+    "/borrar",
+    "/cls"
+  ],
+  "emocion": [
+    "/emocion",
+    "/emotion",
+    "/estado",
+    "/mood",
+    "/sentimiento"
+  ],
+  "historial": [
+    "/historial",
+    "/history",
+    "/chatlog",
+    "/conversacion"
+  ],
+  "conexion": [
+    "/conexion",
+    "/connection",
+    "/ip",
+    "/network",
+    "/red"
+  ]
+}

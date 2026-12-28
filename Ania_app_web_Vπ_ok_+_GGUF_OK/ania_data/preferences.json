@@ -1,0 +1,12 @@
+{
+  "user_name": "Carlos",
+  "emotional_state": {
+    "tono": "cálido",
+    "energia": 7,
+    "empatia": 8,
+    "curiosidad": 9,
+    "profundidad": 6
+  },
+  "theme": "dark",
+  "last_active": "2026-01-19T20:55:12.957515"
+}

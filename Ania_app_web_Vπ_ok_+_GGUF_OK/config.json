@@ -1,0 +1,14 @@
+{
+  "nombre": "Ania",
+  "version": "5.0",
+  "modelo_local": "tinyllama-1.1b-chat-v1.0.Q2_K.gguf",
+  "api_online": "openai",
+  "api_key": "",
+  "recordatorios": [],
+  "tareas": [],
+  "configuraciones": {
+    "sonido": true,
+    "notificaciones": true,
+    "tema": "oscuro"
+  }
+}

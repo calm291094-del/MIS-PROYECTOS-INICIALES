@@ -1,0 +1,46 @@
+{
+  "intents": [
+    {
+      "tag": "saludo",
+      "patterns": [
+        "hola",
+        "hi",
+        "hello",
+        "buenos días",
+        "buenas tardes"
+      ],
+      "responses": [
+        "¡Hola! ¿En qué puedo ayudarte hoy?",
+        "¡Hola! Soy Ania, tu asistente."
+      ]
+    },
+    {
+      "tag": "despedida",
+      "patterns": [
+        "adiós",
+        "adios",
+        "hasta luego",
+        "bye",
+        "nos vemos"
+      ],
+      "responses": [
+        "¡Hasta luego!",
+        "¡Adiós! Que tengas un buen día."
+      ]
+    },
+    {
+      "tag": "agradecimiento",
+      "patterns": [
+        "gracias",
+        "thank you",
+        "thanks",
+        "te lo agradezco"
+      ],
+      "responses": [
+        "¡De nada!",
+        "¡Feliz de ayudar!",
+        "Es un placer."
+      ]
+    }
+  ]
+}

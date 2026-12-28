@@ -1,0 +1,10 @@
+ania-gguf/
+├── Ania_app_web.py          # Backend principal
+├── enhanced_ania.py         # Módulo GGUF
+├── ania.spec               # Configuración PyInstaller
+├── build.py                # Script de construcción
+├── templates/              # Plantillas HTML
+├── static/                 # Archivos estáticos
+├── knowledge_base/         # Intenciones JSON
+├── models/                 # Modelos GGUF (NO incluidos)
+└── user_data/              # Datos persistentes (generado)
