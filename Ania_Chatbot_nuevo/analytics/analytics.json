@@ -1,0 +1,21 @@
+{
+  "messages_sent": 24,
+  "commands_used": {
+    "toggle_dark_mode": 4,
+    "/math": 4,
+    "/help": 1
+  },
+  "queries_by_hour": {
+    "7": 6
+  },
+  "frequent_queries": {
+    "hola": 1,
+    "/math 5+7*3": 1,
+    "/math cos43": 1,
+    "/math cos(89)": 1,
+    "/math 7-6+9*cos(2)": 1,
+    "/help": 1
+  },
+  "sessions": 12,
+  "session_duration": 216.453699
+}
