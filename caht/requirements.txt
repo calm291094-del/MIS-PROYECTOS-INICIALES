@@ -1,0 +1,13 @@
+# Interfaz Gráfica
+tkinter  # Incluido en Python estándar
+
+# Procesamiento de Documentos
+PyPDF2>=3.0.0
+python-docx>=0.8.11
+openpyxl>=3.1.0
+
+# IA Local (opcional)
+llama-cpp-python==0.2.45
+
+# Utilidades
+psutil>=5.9.0
