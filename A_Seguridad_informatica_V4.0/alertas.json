@@ -1,0 +1,86 @@
+[
+  {
+    "timestamp": "2026-01-23T20:42:54.566852",
+    "nivel": "danger",
+    "mensaje": "Servicio crítico no activo: WinDefend",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-01-23T20:42:54.667905",
+    "nivel": "warning",
+    "mensaje": "Espacio en disco crítico en D:\\: 95.2%",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-01-23T20:42:54.949867",
+    "nivel": "warning",
+    "mensaje": "Hay 1 actualizaciones de seguridad pendientes",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:45.210761",
+    "nivel": "danger",
+    "mensaje": "Puerto peligroso 135 está abierto",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:46.312094",
+    "nivel": "danger",
+    "mensaje": "Servicio crítico no activo: WinDefend",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:46.475999",
+    "nivel": "warning",
+    "mensaje": "Espacio en disco crítico en C:\\: 94.2%",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:46.476999",
+    "nivel": "warning",
+    "mensaje": "Espacio en disco crítico en D:\\: 94.8%",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:47.058340",
+    "nivel": "danger",
+    "mensaje": "Puerto peligroso 445 está abierto",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:47.060340",
+    "nivel": "danger",
+    "mensaje": "Puerto peligroso 3389 está abierto",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:58:51.462577",
+    "nivel": "warning",
+    "mensaje": "Hay 1 actualizaciones de seguridad pendientes",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:59:52.522381",
+    "nivel": "danger",
+    "mensaje": "Servicio crítico no activo: WinDefend",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:59:52.601935",
+    "nivel": "warning",
+    "mensaje": "Espacio en disco crítico en C:\\: 94.2%",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:59:52.606153",
+    "nivel": "warning",
+    "mensaje": "Espacio en disco crítico en D:\\: 94.8%",
+    "leida": false
+  },
+  {
+    "timestamp": "2026-02-14T10:59:52.959816",
+    "nivel": "warning",
+    "mensaje": "Hay 1 actualizaciones de seguridad pendientes",
+    "leida": false
+  }
+]
