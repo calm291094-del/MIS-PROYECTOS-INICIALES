@@ -1,0 +1,22 @@
+Rotar imagen con scikit-image
+
+En este ejemplo vamos a ver como rotar una imagen con scikit-image. Este paquete permite realizar procesamiento de imágenes de todo tipo.
+
+Usamos una imagen por defecto, astronaut y la cargamos en imagen. Después con rotate la rotamos 90 grados. Por último con imshow representamos ambas imágenes, la que ha sido rotada y la que no.
+
+from skimage import data
+from skimage.transform import rotate
+import matplotlib.pyplot as plt
+
+imagen = data.astronaut()
+imagen_rotada = rotate(imagen, angle=90, resize=True)
+
+fig, ax = plt.subplots(1, 2)
+ax[0].imshow(imagen)
+ax[1].imshow(imagen_rotada)
+plt.show()
+
+?? Ejercicios:
+
+    Convierte la imagen a blanco y negro.
+    Escribe un código para guardar la imagen a un fichero png.

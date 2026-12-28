@@ -1,0 +1,67 @@
+Top 50 Ejemplos y Ejercicios
+
+Ahora que ya dominas Python veamos unos ejemplos prácticos en diferentes sectores:
+
+    ?? Inteligencia artificial, redes neuronales, genética y ADN.
+    ?? Dashboards y representación gráfica.
+    ?? Análisis financiero, apuestas, estadística y matemáticas.
+    ?? Encriptado, firma digital, computación cuántica, factorización de números primos y fuerza bruta.
+    ?? Desarrollo de juegos, webs, APIs e interfaces de usuario.
+    ?? Implementación de algoritmos sencillos.
+
+Estos ejemplos dar ideas de lo que se puede hacer con Python, dejando al lector unos ejercicios para que explore más allá.
+
+Aquí puedes encontrar los códigos completos:
+
+    ?? github.com/ellibrodepython/50-ejemplos-python
+
+    ?? Firma digital con cryptography
+    ?? Encriptar mensaje con cryptography
+    ?? Determina si un número es primo
+    ?? Factoriza un número en primos
+    ?? Computación cuántica con qiskit
+    ?? Fuerza bruta con itertools
+    ?? Acortador de enlaces con flask
+    ?? Construye una API con flask
+    ?? Trabaja con ficheros con os
+    ?? Bases de datos con sqlite
+    ?? Pattern matching con re
+    ?? Analítica de futbol con seaborn
+    ?? Programar tareas
+    ?? Gráficas con matplotlib
+    ?? Redes neuronales con tensorflow
+    ?? Logging y verbosity
+    ?? Cálculo simbólico con sympy
+    ?? Crear juego con pygame
+    ?? Scrapping web con beautifulsoup
+    ?? Unir pdfs pdf
+    ?? Excels con pyexcel
+    ?? Benchmark de funciones
+    ?? Rotar imagen con scikit-image
+    ?? Simulaciones simpy
+    ?? Coordenadas y distancia con geopy
+    ?? Genética y ADN con biopython
+    ?? Moléculas con rdkit
+    ?? Polinomios con numpy
+    ?? Simular apuestas con numpy
+    ?? Monte Carlo con numpy
+    ?? Análisis financiero con yfinance
+    ?? Programación asincrona con aiohttp
+    ?? Baraja de Poker
+    ?? Barajar cartas con shuffle
+    ?? Ordenar con bubble sort
+    ?? Convertir binario a decimal
+    ?? Código C en Python
+    ?? Martingala y apuestas
+    ?? Temporizador con time
+    ?? Calcular impuestos
+    ?? Plot interactivo con bokeh
+    ?? Simular hipoteca
+    ?? El Quijote con wordcloud
+    ?? Programas ejecutables con pyinstaller
+    ?? Calcular interés compuesto
+    ?? Busca el número que falta
+    ?? Comprimir información
+    ?? Interfaz de usuario con pyqt
+    ?? Dashboard con streamlit
+    ?? Problema de la mochila
