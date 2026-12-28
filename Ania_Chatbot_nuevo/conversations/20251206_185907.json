@@ -1,0 +1,89 @@
+{
+  "id": "20251206_185907",
+  "timestamp": "2025-12-06T19:00:37.775600",
+  "messages": [
+    {
+      "id": "msg_185908948618",
+      "timestamp": "2025-12-06T18:59:08.976013",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\n\u2713 Sistema inicializado correctamente\n[STATS] Conocimiento cargado: 109 patrones\n[FILES] Archivos procesados: 38\n[SAVE] Cache cargado: 1 entradas\n\n[HELP] Caracteristicas nuevas:\n\u2022 \u2713 Analytics de uso\n\u2022 \u2713 Exportacion a PDF\n\u2022 \u2713 Reacciones a mensajes\n\u2022 \u2713 Cache inteligente\n\u2022 \u2713 Guardado automatico\n\u2022 \u2713 Animaciones suaves\n\u2022 \u2713 Scroll tactil para movil\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn que puedo ayudarte hoy?",
+      "is_bot": true,
+      "reactions": [
+        "+1",
+        "<3",
+        ":D"
+      ]
+    },
+    {
+      "id": "msg_185916993781",
+      "timestamp": "2025-12-06T18:59:16.997576",
+      "sender": "Ania",
+      "text": "\u25d1 Modo oscuro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_185918459556",
+      "timestamp": "2025-12-06T18:59:18.471864",
+      "sender": "Ania",
+      "text": "\u263c Modo claro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_185933997379",
+      "timestamp": "2025-12-06T18:59:33.999117",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_185934232895",
+      "timestamp": "2025-12-06T18:59:34.241262",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? [TIME] (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_185946219182",
+      "timestamp": "2025-12-06T18:59:46.228132",
+      "sender": "Ania",
+      "text": "\n[STATS] ESTADISTICAS DETALLADAS\n\n[FILES] ARCHIVOS JSON:\n\u2022 Total: 38\n\u2022 Patrones: 109\n\u2022 Preguntas: 109\n\u2022 Respuestas: 109\n\u2022 Entradas: 315\n\n[HELP] CONOCIMIENTO:\n\u2022 Tags unicos: 0\n\u2022 Categorias: 0\n\n[SETTINGS] SISTEMA:\n\u2022 Mensajes: 5\n\u2022 Modo: {self.get_icon('light')} Claro\n\u2022 Chatbot: {self.get_icon('warning')} Simulado\n\u2022 Modo incognito: {self.get_icon('error')} DESACTIVADO\n\n[SAVE] CACHE Y DATOS:\n\u2022 Entradas cache: 1\n\u2022 Hit rate: 100.0%\n\u2022 Conversaciones guardadas: 3\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_185957020333",
+      "timestamp": "2025-12-06T18:59:57.027191",
+      "sender": "Ania",
+      "text": "\n[ANALYTICS] ANALYTICS DE USO\n\n[STATS] METRICAS GENERALES:\n\u2022 Mensajes enviados: 6\n\u2022 Tiempo respuesta promedio: 0.00s\n\u2022 Sesiones: 3\n\u2022 Cache hits: 1 (100.0%)\n\n[SETTINGS] COMANDOS MAS USADOS:\n  \u2022 toggle_dark_mode: 2\n\n[TIME] HORAS MAS ACTIVAS:\n  \u2022 18:00: 1 mensajes\n\n[HELP] PREGUNTAS FRECUENTES:\n  \u2022 hola...: 1\n\n[SAVE] DATOS GUARDADOS:\n\u2022 Conversaciones: 3\n\u2022 Entradas en cache: 1\n\u2022 Archivos analytics: 1\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_190005540459",
+      "timestamp": "2025-12-06T19:00:05.547151",
+      "sender": "Ania",
+      "text": "[FILES] ARCHIVOS CARGADOS:\n\n1. ania_memory_advanced.json\n   [STATS] Patrones: 3\n   [HELP] Preguntas: 3\n   [HELP] Respuestas: 3\n\n2. 20251206_183503.json\n   [STATS] Patrones: 3\n   [HELP] Preguntas: 3\n   [HELP] Respuestas: 3\n\n3. 20251206_183712.json\n   [STATS] Patrones: 2\n   [HELP] Preguntas: 2\n   [HELP] Respuestas: 2\n\n4. AliceAnia.json\n   [STATS] Patrones: 4\n   [HELP] Preguntas: 4\n   [HELP] Respuestas: 4\n\n5. ania_ciberseguridad_cuba_v1.json\n   [STATS] Patrones: 6\n   [HELP] Preguntas: 6\n   [HELP] Respuestas: 6\n\n6. ania_conocimientos_fundamentales_v1.json\n   [STATS] Patrones: 7\n   [HELP] Preguntas: 7\n   [HELP] Respuestas: 7\n\n7. ania_conocimiento_completo_v3.json\n   [STATS] Patrones: 7\n   [HELP] Preguntas: 7\n   [HELP] Respuestas: 7\n\n8. ania_dataset.json\n   [STATS] Patrones: 2\n   [HELP] Preguntas: 2\n   [HELP] Respuestas: 2\n\n9. ania_fotografia_edicion_v1.json\n   [STATS] Patrones: 6\n   [HELP] Preguntas: 6\n   [HELP] Respuestas: 6\n\n10. ania_knowledge_base_humana_312.json\n   [STATS] Patrones: 4\n   [HELP] Preguntas: 4\n   [HELP] Respuestas: 4\n\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_190014924927",
+      "timestamp": "2025-12-06T19:00:14.931371",
+      "sender": "Ania",
+      "text": "[HISTORY] HISTORIAL DE CONVERSACIONES:\n\n1. 20251206_183503.json\n   [TIME] 2025-12-06 | [STATS] 9 mensajes\n\n2. 20251206_183712.json\n   [TIME] 2025-12-06 | [STATS] 10 mensajes\n\n3. 20251206_185907.json\n   [TIME] 2025-12-06 | [STATS] 5 mensajes\n\n\n[HELP] Usa /load [numero] para cargar una conversacion",
+      "is_bot": true
+    },
+    {
+      "id": "msg_190019012008",
+      "timestamp": "2025-12-06T19:00:19.022545",
+      "sender": "Ania",
+      "text": "\n[SETTINGS] CONFIGURACION - v10.4\n\n\u25d1 TEMA:\n\u2022 Actual: {self.get_icon('light')} Claro\n\u2022 Cambiar: /dark o /light\n\u2022 Fondo superior: Blanco\n\u2022 Area escritura: Blanco (siempre)\n\n[SETTINGS] SISTEMA:\n\u2022 Plataforma: PyDroid 3\n\u2022 Chatbot: {self.get_icon('warning')} Simulado\n\u2022 Modo incognito: {self.get_icon('error')} OFF\n\u2022 Auto-save: \u2713 ACTIVADO\n\u2022 Scroll tactil: {self.get_icon('check')} ACTIVADO\n\n[SAVE] CACHE:\n\u2022 Entradas: 1\n\u2022 Hit rate: 100.0%\n\n[ANALYTICS] ANALYTICS:\n\u2022 Sesiones: 3\n\u2022 Mensajes totales: 9\n\u2022 Comandos usados: 2\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_190024147234",
+      "timestamp": "2025-12-06T19:00:24.161696",
+      "sender": "Ania",
+      "text": "\n[HELP] AYUDA - COMANDOS v10.4\n\n[STATS] CHAT BASICO:\n\u2022 /help, /ayuda - Esta ayuda\n\u2022 /clear, /limpiar - Limpiar chat\n\u2022 /stats, /estadisticas - Estadisticas\n\n[ANALYTICS] ANALYTICS Y DATOS:\n\u2022 /analytics - Metricas de uso\n\u2022 /save - Guardar conversacion\n\u2022 /export - Exportar a PDF\n\u2022 /history - Ver historial\n\n[SETTINGS] CONFIGURACION:\n\u2022 /config, /configuracion - Configuracion\n\u2022 /dark, /oscuro - Modo oscuro\n\u2022 /light, /claro - Modo claro\n\u2022 /incognito - Modo incognito\n\n[HELP] MATEMATICAS:\n\u2022 /math [expresion] - Calculadora\n  Ej: /math 5+3*2\n  Ej: /math sqrt(25)\n\n[SETTINGS] ATAJOS DE TECLADO (PC):\n\u2022 Ctrl+D - Cambiar tema\n\u2022 Ctrl+L - Limpiar chat\n\u2022 Ctrl+S - Guardar chat\n\u2022 Ctrl+P - Exportar PDF\n\u2022 Ctrl+I - Modo incognito\n\u2022 Ctrl+M - Menu lateral\n\n[HELP] SCROLL TACTIL (MOVIL):\n\u2022 Desliza con el dedo para hacer scroll\n\u2022 Natural como WhatsApp\n\u2022 Sin barra de scroll visible\n",
+      "is_bot": true
+    }
+  ],
+  "message_count": 11
+}

@@ -1,0 +1,93 @@
+Historial de Chat - Ania Vπ
+Fecha: 07/12/2025 10:28:00
+Usuario: Viajero
+==================================================
+
+[10:23] Ania Vπ: ¡Hola! Soy Ania Vπ. ¿En qué puedo ayudarte hoy? Usa /ayuda para ver comandos disponibles.
+[10:23] Sistema: Ventana fijada sobre otras ✓
+[10:23] Sistema: Ventana desfijada sobre otras ✓
+[10:23] Tú: hola
+[10:23] Ania Vπ: *se activa con energía* ¡Hola! Soy tu asistente personal ChatGPT-4o. ¿En qué puedo ayudarte hoy? 📝✨
+[10:23] Tú: como estas
+[10:23] Ania Vπ: ¿Podrías reformular tu pregunta, Viajero? [parpadea]
+[10:24] Tú: me llamo carlos
+[10:24] Ania Vπ: Interesante, Viajero. [asiente] ¿Podrías contarme más?
+[10:24] Ania Vπ: ✅ No hay tareas pendientes.
+[10:24] Sistema: 📊 Estadísticas de Ania Vπ:
+━━━━━━━━━━━━━━━━━━
+• Mensajes: 10
+• Usuario: Viajero
+• Modo: ☀️ Claro
+• Plataforma: 💻 PC
+━━━━━━━━━━━━━━━━━━
+[10:24] Sistema: ⚙️ Configuración Actual:
+━━━━━━━━━━━━━━━━━━
+• Tema: ☀️ Claro
+• Ventana: 🔓 Normal
+━━━━━━━━━━━━━━━━━━
+Usa /mode para cambiar tema.
+[10:24] Sistema: Modo oscuro activado ✓
+[10:24] Sistema: Modo claro activado ✓
+[10:24] Sistema: 📖 Comandos Rápidos:
+━━━━━━━━━━━━━━━━━━
+/calcula 5+5 - Calculadora
+/hora - Hora actual
+/fecha - Fecha actual
+/limpiar - Limpiar chat
+/historial - Ver historial
+/guardar - Guardar chat
+━━━━━━━━━━━━━━━━━━
+[10:24] Tú: /hora
+[10:24] Ania Vπ: Son las 10:24
+[10:25] Tú: /fecha
+[10:25] Ania Vπ: Hoy es 07/12/2025
+[10:25] Tú: /math 5+6
+[10:25] Ania Vπ: 🧮 Resultado: 5+6 = 11
+[10:25] Sistema: 🤖 Ania Vπ Chatbot
+━━━━━━━━━━━━━━━━━━
+Versión: 10.0
+Creado por: Carlos Lorenzo Marros
+
+Características:
+• Personalidad completa
+• Sistema de comandos
+• Interfaz optimizada
+• Base de conocimientos extensible
+━━━━━━━━━━━━━━━━━━
+✨ ¡Gracias por usar Ania Vπ!
+[10:25] Sistema: ❓ Ayuda - Comandos:
+━━━━━━━━━━━━━━━━━━
+/ayuda - Muestra esta ayuda
+/calcula [expresión] - Calculadora
+/estadisticas - Estadísticas
+/config - Configuración
+/tareas - Tareas pendientes
+/historial - Historial de chat
+/modo - Cambiar tema
+/limpiar - Limpiar chat
+/guardar - Guardar conversación
+/cargar - Cargar conocimientos
+/info - Acerca de Ania
+━━━━━━━━━━━━━━━━━━
+[10:26] Sistema: ✅ Conocimientos cargados desde: ania_conocimientos_fundamentales_v1.json
+[10:26] Tú: hola
+[10:26] Ania Vπ: *sonríe digitalmente* ¡Buenos días! Listo para organizar tu día, resolver problemas o crear contenido. ¿Por dónde empezamos?
+[10:26] Tú: como estas
+[10:26] Ania Vπ: Eso suena fascinante. [se inclina]
+[10:27] Sistema: 📊 Estadísticas de Ania Vπ:
+━━━━━━━━━━━━━━━━━━
+• Mensajes: 28
+• Usuario: Viajero
+• Modo: ☀️ Claro
+• Plataforma: 💻 PC
+━━━━━━━━━━━━━━━━━━
+[10:27] Sistema: ✅ Conocimientos cargados desde: AliceAnia.json
+[10:27] Sistema: ✅ Conocimientos cargados desde: ania_ciberseguridad_cuba_v1.json
+[10:27] Tú: hola
+[10:27] Ania Vπ: *prepara recursos* ¡Hola! ChatGPT-4o a tu servicio. Puedo ayudarte con tareas, ideas, planeación o cualquier proyecto. ☕
+[10:27] Tú: /tareas
+[10:27] Ania Vπ: ✅ No hay tareas pendientes.
+[10:27] Sistema: Ventana fijada sobre otras ✓
+[10:27] Sistema: Ventana desfijada sobre otras ✓
+
+==================================================

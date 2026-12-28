@@ -1,0 +1,77 @@
+{
+  "id": "20251206_183712",
+  "timestamp": "2025-12-06T18:39:43.597912",
+  "messages": [
+    {
+      "id": "msg_183714760869",
+      "timestamp": "2025-12-06T18:37:14.787209",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\n\u2705 Sistema inicializado correctamente\n\ud83d\udcca Conocimiento cargado: 107 patrones\n\ud83d\udcc1 Archivos procesados: 37\n\ud83d\udcbe Cache cargado: 1 entradas\n\n\ud83d\udca1 Caracter\u00edsticas nuevas:\n\u2022 \u2705 Analytics de uso\n\u2022 \u2705 Exportaci\u00f3n a PDF\n\u2022 \u2705 Reacciones a mensajes\n\u2022 \u2705 Cache inteligente\n\u2022 \u2705 Guardado autom\u00e1tico\n\u2022 \u2705 Animaciones suaves\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn qu\u00e9 puedo ayudarte hoy?",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183737905975",
+      "timestamp": "2025-12-06T18:37:37.910889",
+      "sender": "Ania",
+      "text": "Error mostrando analytics: division by zero",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183815165852",
+      "timestamp": "2025-12-06T18:38:15.187346",
+      "sender": "Ania",
+      "text": "\ud83d\udcc1 ARCHIVOS CARGADOS:\n\n1. ania_memory_advanced.json\n   \u2192 Patrones: 3\n   \u2192 Preguntas: 3\n   \u2192 Respuestas: 3\n\n2. 20251206_183503.json\n   \u2192 Patrones: 3\n   \u2192 Preguntas: 3\n   \u2192 Respuestas: 3\n\n3. AliceAnia.json\n   \u2192 Patrones: 4\n   \u2192 Preguntas: 4\n   \u2192 Respuestas: 4\n\n4. ania_ciberseguridad_cuba_v1.json\n   \u2192 Patrones: 6\n   \u2192 Preguntas: 6\n   \u2192 Respuestas: 6\n\n5. ania_conocimientos_fundamentales_v1.json\n   \u2192 Patrones: 7\n   \u2192 Preguntas: 7\n   \u2192 Respuestas: 7\n\n6. ania_conocimiento_completo_v3.json\n   \u2192 Patrones: 7\n   \u2192 Preguntas: 7\n   \u2192 Respuestas: 7\n\n7. ania_dataset.json\n   \u2192 Patrones: 2\n   \u2192 Preguntas: 2\n   \u2192 Respuestas: 2\n\n8. ania_fotografia_edicion_v1.json\n   \u2192 Patrones: 6\n   \u2192 Preguntas: 6\n   \u2192 Respuestas: 6\n\n9. ania_knowledge_base_humana_312.json\n   \u2192 Patrones: 4\n   \u2192 Preguntas: 4\n   \u2192 Respuestas: 4\n\n10. ania_knowledge_base_humana_v4.json\n   \u2192 Patrones: 4\n   \u2192 Preguntas: 4\n   \u2192 Respuestas: 4\n\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183822068424",
+      "timestamp": "2025-12-06T18:38:22.101245",
+      "sender": "Ania",
+      "text": "\u274c Error exportando PDF: division by zero",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183858445953",
+      "timestamp": "2025-12-06T18:38:58.449697",
+      "sender": "T\u00fa",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_183858654188",
+      "timestamp": "2025-12-06T18:38:58.658862",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183903375866",
+      "timestamp": "2025-12-06T18:39:03.383412",
+      "sender": "Ania",
+      "text": "\u2705 PDF exportado como: exports/conversation_20251206_183712.html",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183909748534",
+      "timestamp": "2025-12-06T18:39:09.806355",
+      "sender": "Ania",
+      "text": "\n\ud83d\udcca ESTAD\u00cdSTICAS DETALLADAS\n\n\ud83d\udcc1 ARCHIVOS JSON:\n\u2022 Total: 37\n\u2022 Patrones: 107\n\u2022 Preguntas: 107\n\u2022 Respuestas: 107\n\u2022 Entradas: 311\n\n\u2753 CONOCIMIENTO:\n\u2022 Tags \u00fanicos: 0\n\u2022 Categor\u00edas: 0\n\n\u26a1 SISTEMA:\n\u2022 Mensajes: 7\n\u2022 Modo: \u2600\ufe0f Claro\n\u2022 Chatbot: \u26a0\ufe0f Simulado\n\u2022 Modo inc\u00f3gnito: \u274c DESACTIVADO\n\n\ud83d\udcbe CACHE Y DATOS:\n\u2022 Entradas cache: 1\n\u2022 Hit rate: 100.0%\n\u2022 Conversaciones guardadas: 2\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183916283950",
+      "timestamp": "2025-12-06T18:39:16.287937",
+      "sender": "Ania",
+      "text": "\ud83c\udf19 Modo oscuro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183923529228",
+      "timestamp": "2025-12-06T18:39:23.534481",
+      "sender": "Ania",
+      "text": "\u2600\ufe0f Modo claro activado",
+      "is_bot": true
+    }
+  ],
+  "message_count": 10
+}

@@ -1,0 +1,138 @@
+=== EXPORTACIÓN DE CHAT ANIA π ===
+Fecha: 2025-12-06 14:26:01
+========================================
+
+
+Ania: 📂 Cargados 1 archivos de conocimiento
+
+Ania: ✅ Sistema π inicializado correctamente
+¡Estoy lista para ayudarte! 😊
+
+Ania: ¡Hola! Soy Ania π, tu asistente personal inteligente. 😊
+
+Estoy equipada con:
+• Procesamiento de lenguaje avanzado
+• Sistema de memoria y contexto
+• Gestor de tareas y recordatorios
+• Capacidades matemáticas
+• Modo oscuro/claro personalizable
+
+¿En qué puedo ayudarte hoy?
+
+Ania: 📊 GENERANDO ESTADÍSTICAS COMPLETAS...
+
+Ania: 
+📈 ESTADÍSTICAS DEL SISTEMA π:
+
+• Mensajes enviados: 0
+• Respuestas generadas: 4
+• Archivos cargados: 1
+• Tareas pendientes: 1
+
+⏱️ TIEMPO DE ACTIVIDAD:
+  0h 0m 13s
+
+🎯 RENDIMIENTO:
+  • Sistema: ✅ Óptimo
+  • Memoria: ✅ Activa
+  • NLP: ✅ Activo
+
+🔧 CONFIGURACIÓN:
+  • Modo: ☀️ Claro
+  • Plataforma: 📱 PyDroid
+        
+
+Ania: 📎 Función de adjuntar archivos en desarrollo...
+(Disponible en próximas actualizaciones)
+
+Ania: 📎 Función de adjuntar archivos en desarrollo...
+(Disponible en próximas actualizaciones)
+
+Ania: 📋 TAREAS PENDIENTES:
+
+1. Revisar configuración del sistema
+
+
+Ania: 📁 ARCHIVOS CARGADOS:
+
+• ania_memory_advanced.json (8 entradas)
+
+
+Ania: 🧠 ANALIZANDO BASE DE CONOCIMIENTO...
+
+Ania: 
+🧠 BASE DE CONOCIMIENTO π:
+
+• Preguntas almacenadas: 199
+• Respuestas disponibles: 225
+• Categorías: 6
+
+📚 DISTRIBUCIÓN:
+  • General: 48%
+  • Matemáticas: 26%
+  • Tecnología: 22%
+  • Personal: 11%
+  • Otros: 19%
+
+⚡ EFICIENCIA:
+  • Precisión: 89%
+  • Velocidad: 91%
+  • Coherencia: 89%
+        
+
+Tú: hola
+
+Ania: Interesante, Viajero. ¿Podrías contarme más? [toma café]
+
+Ania: 
+⚙️ CONFIGURACIÓN DEL SISTEMA π:
+
+ACTUAL:
+• Modo: ☀️ Claro
+• Plataforma: 📱 PyDroid
+• Chatbot: ✅ Real
+
+OPCIONES DISPONIBLES:
+1. Cambiar modo oscuro/claro
+2. Ver estadísticas completas
+3. Gestionar archivos de conocimiento
+4. Configurar recordatorios
+5. Personalizar respuestas
+
+🔧 Para acceder a más opciones, usa los comandos:
+• /config - Configuración avanzada
+• /help - Ver todos los comandos
+• /reset - Reiniciar configuración
+        
+
+Ania: 
+❓ AYUDA - COMANDOS DISPONIBLES:
+
+CHAT GENERAL:
+• /help - Muestra esta ayuda
+• /clear - Limpia el chat
+• /stats - Muestra estadísticas
+• /tasks - Ver tareas pendientes
+• /files - Archivos cargados
+
+CONFIGURACIÓN:
+• /dark - Modo oscuro
+• /light - Modo claro
+• /config - Configuración
+• /reset - Reiniciar
+
+FUNCIONES AVANZADAS:
+• /math [operación] - Calculadora
+• /remind [mensaje] - Recordatorio
+• /task [tarea] - Añadir tarea
+• /memory - Ver memoria
+• /learn - Aprender nueva respuesta
+
+EJEMPLOS:
+• /math 5+3*2
+• /remind Reunión a las 15:00
+• /task Comprar leche
+• ¿Cómo estás?
+• Cuéntame un chiste
+        
+

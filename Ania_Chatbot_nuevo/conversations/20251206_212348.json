@@ -1,0 +1,49 @@
+{
+  "id": "20251206_212348",
+  "timestamp": "2025-12-06T21:24:18.751858",
+  "messages": [
+    {
+      "id": "msg_212349589546",
+      "timestamp": "2025-12-06T21:23:49.694452",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\u2705 Sistema inicializado correctamente\n\ud83d\udcca Conocimiento cargado: 323 patrones\n\ud83d\udcc1 Archivos procesados: 261\n\ud83d\udcbe Cache cargado: 2 entradas\n\u2753 Caracter\u00edsticas nuevas:\n\u2022 \u2705 Analytics de uso\n\u2022 \u2705 Exportaci\u00f3n a PDF\n\u2022 \u2705 Reacciones a mensajes\n\u2022 \u2705 Cache inteligente\n\u2022 \u2705 Guardado autom\u00e1tico\n\u2022 \u2705 Animaciones suaves\n\u2022 \u2705 Scroll t\u00e1ctil para m\u00f3vil\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn qu\u00e9 puedo ayudarte hoy?",
+      "is_bot": true
+    },
+    {
+      "id": "msg_212401321851",
+      "timestamp": "2025-12-06T21:24:01.338801",
+      "sender": "Ania",
+      "text": "\n\ud83d\udcca ESTADISTICAS DETALLADAS\n\n\ud83d\udcc1 ARCHIVOS JSON:\n\u2022 Total: 261\n\u2022 Patrones: 323\n\u2022 Preguntas: 319\n\u2022 Respuestas: 319\n\u2022 Entradas: 913\n\n\u2753 CONOCIMIENTO:\n\u2022 Tags unicos: 0\n\u2022 Categorias: 0\n\n\u2699\ufe0f SISTEMA:\n\u2022 Mensajes: 1\n\u2022 Modo: \u2600\ufe0f Claro\n\u2022 Chatbot: \u26a0\ufe0f Simulado\n\u2022 Modo incognito: \u274c DESACTIVADO\n\n\ud83d\udcbe CACHE Y DATOS:\n\u2022 Entradas cache: 2\n\u2022 Hit rate: 0.0%\n\u2022 Conversaciones guardadas: 8\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_212410327669",
+      "timestamp": "2025-12-06T21:24:10.328667",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_212410332670",
+      "timestamp": "2025-12-06T21:24:10.341660",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? \ud83d\udd50 (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_212417271701",
+      "timestamp": "2025-12-06T21:24:17.272701",
+      "sender": "Tu",
+      "text": "que hora es",
+      "is_bot": false
+    },
+    {
+      "id": "msg_212417280709",
+      "timestamp": "2025-12-06T21:24:17.283704",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 323 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico?",
+      "is_bot": true
+    }
+  ],
+  "message_count": 6
+}

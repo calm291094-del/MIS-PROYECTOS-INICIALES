@@ -1,0 +1,114 @@
+{
+  "id": "20251206_211425",
+  "timestamp": "2025-12-06T21:16:35.263905",
+  "title": "Conversación 2025-12-06 21:16",
+  "messages": [
+    {
+      "id": "msg_211426693025",
+      "timestamp": "2025-12-06T21:14:26.831911",
+      "sender": "Ania",
+      "text": "¡Hola! Soy Ania π, tu asistente personal.\n✅ Sistema inicializado correctamente\n📊 Conocimiento cargado: 115 patrones\n📁 Archivos procesados: 113\n💾 Cache cargado: 1 entradas\n❓ Características nuevas:\n• ✅ Analytics de uso\n• ✅ Exportación a PDF\n• ✅ Reacciones a mensajes\n• ✅ Cache inteligente\n• ✅ Guardado automático\n• ✅ Animaciones suaves\n• ✅ Scroll táctil para móvil\n\nEscribe /help para ver todos los comandos.\n\n¿En qué puedo ayudarte hoy?",
+      "is_bot": true,
+      "reactions": [
+        "❤️"
+      ]
+    },
+    {
+      "id": "msg_211441318669",
+      "timestamp": "2025-12-06T21:14:41.320636",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_211441323638",
+      "timestamp": "2025-12-06T21:14:41.332628",
+      "sender": "Ania",
+      "text": "Basándome en mis 104 patrones, ¿podrías ser más específico? 🕐 (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211450336486",
+      "timestamp": "2025-12-06T21:14:50.341483",
+      "sender": "Ania",
+      "text": "🌙 Modo oscuro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211454911872",
+      "timestamp": "2025-12-06T21:14:54.917868",
+      "sender": "Ania",
+      "text": "☀️ Modo claro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211457464427",
+      "timestamp": "2025-12-06T21:14:57.474408",
+      "sender": "Ania",
+      "text": "\n📊 ESTADISTICAS DETALLADAS\n\n📁 ARCHIVOS JSON:\n• Total: 113\n• Patrones: 115\n• Preguntas: 111\n• Respuestas: 111\n• Entradas: 319\n\n❓ CONOCIMIENTO:\n• Tags unicos: 0\n• Categorias: 0\n\n⚙️ SISTEMA:\n• Mensajes: 5\n• Modo: ☀️ Claro\n• Chatbot: ⚠️ Simulado\n• Modo incognito: ❌ DESACTIVADO\n\n💾 CACHE Y DATOS:\n• Entradas cache: 1\n• Hit rate: 100.0%\n• Conversaciones guardadas: 4\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211511305509",
+      "timestamp": "2025-12-06T21:15:11.316502",
+      "sender": "Ania",
+      "text": "\n📈 ANALYTICS DE USO\n\n📊 MÉTRICAS GENERALES:\n• Mensajes enviados: 6\n• Tiempo respuesta promedio: 0.00s\n• Sesiones: 4\n• Cache hits: 1 (100.0%)\n\n⚙️ COMANDOS MÁS USADOS:\n • toggle_dark_mode: 2\n\n🕐 HORAS MÁS ACTIVAS:\n • 21:00: 1 mensajes\n\n❓ PREGUNTAS FRECUENTES:\n • hola...: 1\n\n💾 DATOS GUARDADOS:\n• Conversaciones: 4\n• Entradas en cache: 1\n• Archivos analytics: 1\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211526003146",
+      "timestamp": "2025-12-06T21:15:26.008111",
+      "sender": "Ania",
+      "text": "📁 ARCHIVOS CARGADOS:\n\n1. ania_memory_advanced.json\n   📊 Patrones: 3\n   ❓ Preguntas: 3\n   ❓ Respuestas: 3\n\n2. analytics.json\n   📊 Patrones: 0\n   ❓ Preguntas: 0\n   ❓ Respuestas: 0\n\n3. 20251206_183503.json\n   📊 Patrones: 3\n   ❓ Preguntas: 3\n   ❓ Respuestas: 3\n\n4. 20251206_183712.json\n   📊 Patrones: 2\n   ❓ Preguntas: 2\n   ❓ Respuestas: 2\n\n5. 20251206_185907.json\n   📊 Patrones: 2\n   ❓ Preguntas: 2\n   ❓ Respuestas: 2\n\n6. AliceAnia.json\n   📊 Patrones: 4\n   ❓ Preguntas: 4\n   ❓ Respuestas: 4\n\n7. ania_ciberseguridad_cuba_v1.json\n   📊 Patrones: 6\n   ❓ Preguntas: 6\n   ❓ Respuestas: 6\n\n8. ania_conocimientos_fundamentales_v1.json\n   📊 Patrones: 7\n   ❓ Preguntas: 7\n   ❓ Respuestas: 7\n\n9. ania_conocimiento_completo_v3.json\n   📊 Patrones: 7\n   ❓ Preguntas: 7\n   ❓ Respuestas: 7\n\n10. ania_dataset.json\n   📊 Patrones: 2\n   ❓ Preguntas: 2\n   ❓ Respuestas: 2\n\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211547994551",
+      "timestamp": "2025-12-06T21:15:47.998550",
+      "sender": "Ania",
+      "text": "📋 HISTORIAL DE CONVERSACIONES:\n\n1. 20251206_183503.json\n   🕐 2025-12-06 | 📊 9 mensajes\n\n2. 20251206_183712.json\n   🕐 2025-12-06 | 📊 10 mensajes\n\n3. 20251206_185907.json\n   🕐 2025-12-06 | 📊 11 mensajes\n\n4. 20251206_211425.json\n   🕐 2025-12-06 | 📊 5 mensajes\n\n\n❓ Usa /load [número] para cargar una conversación",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211553607346",
+      "timestamp": "2025-12-06T21:15:53.611343",
+      "sender": "Ania",
+      "text": "\n⚙️ CONFIGURACION - v10.4\n\n🌙 TEMA:\n• Actual: ☀️ Claro\n• Cambiar: /dark o /light\n• Fondo superior: Blanco\n• Area escritura: Blanco (siempre)\n\n⚙️ SISTEMA:\n• Plataforma: PC\n• Chatbot: ⚠️ Simulado\n• Modo incognito: ❌ OFF\n• Auto-save: ✅ ACTIVADO\n• Scroll tactil: ❌ DESACTIVADO\n\n💾 CACHE:\n• Entradas: 1\n• Hit rate: 100.0%\n\n📈 ANALYTICS:\n• Sesiones: 4\n• Mensajes totales: 9\n• Comandos usados: 2\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211609422313",
+      "timestamp": "2025-12-06T21:16:09.427309",
+      "sender": "Ania",
+      "text": "\n❓ AYUDA - COMANDOS v10.4\n\n📊 CHAT BASICO:\n• /help, /ayuda - Esta ayuda\n• /clear, /limpiar - Limpiar chat\n• /stats, /estadisticas - Estadísticas\n\n📈 ANALYTICS Y DATOS:\n• /analytics - Métricas de uso\n• /save - Guardar conversación\n• /export - Exportar a PDF\n• /history - Ver historial\n\n⚙️ CONFIGURACION:\n• /config, /configuracion - Configuración\n• /dark, /oscuro - Modo oscuro\n• /light, /claro - Modo claro\n• /incognito - Modo incógnito\n\n❓ MATEMATICAS:\n• /math [expresion] - Calculadora\nEj: /math 5+3*2\nEj: /math sqrt(25)\n\n⚙️ ATAJOS DE TECLADO (PC):\n• Ctrl+D - Cambiar tema\n• Ctrl+L - Limpiar chat\n• Ctrl+S - Guardar chat\n• Ctrl+P - Exportar PDF\n• Ctrl+I - Modo incógnito\n• Ctrl+M - Menu lateral\n\n❓ SCROLL TACTIL (MOVIL):\n• Desliza con el dedo para hacer scroll\n• Natural como WhatsApp\n• Sin barra de scroll visible\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211631457080",
+      "timestamp": "2025-12-06T21:16:31.460078",
+      "sender": "Ania",
+      "text": "✅ Conversación guardada como: conversations/20251206_211425.json",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211631460078",
+      "timestamp": "2025-12-06T21:16:31.467074",
+      "sender": "Ania",
+      "text": "🔄 REINICIANDO SISTEMA ANIA π...",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211633978672",
+      "timestamp": "2025-12-06T21:16:33.988638",
+      "sender": "Ania",
+      "text": "✅ Sistema reiniciado correctamente\n¡Lista para nuevas conversaciones!",
+      "is_bot": true
+    }
+  ],
+  "message_count": 14,
+  "analytics": {
+    "cache_hits": 1,
+    "cache_misses": 0,
+    "response_times_avg": 0.0
+  }
+}

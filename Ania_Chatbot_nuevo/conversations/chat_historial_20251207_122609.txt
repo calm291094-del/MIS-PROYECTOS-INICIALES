@@ -1,0 +1,74 @@
+============================================================
+HISTORIAL DE CHAT - ANIA Vπ
+Fecha: 07/12/2025 12:26:09
+Usuario: Viajero
+Mensajes totales: 24
+============================================================
+
+[12:25] Ania Vπ: ¡Hola! Soy Ania Vπ. ¿En qué puedo ayudarte hoy? Usa /ayuda para ver comandos disponibles.
+[12:25] Sistema: Modo oscuro activado
+[12:25] Sistema: 🔍 Escaneando 58 archivos JSON...
+[12:25] Sistema: ✅ CARGA DE CARPETA COMPLETADA
+[12:25] Sistema: ━━━━━━━━━━━━━━━━━━━━━━
+[12:25] Sistema: 📁 Archivos procesados: 58
+[12:25] Sistema: ✅ Patrones nuevos: +0
+[12:25] Sistema: ✅ Respuestas nuevas: +0
+[12:25] Sistema: ⚠️ Archivos con error: 81
+[12:25] Sistema: ⏭️ Patrones omitidos (duplicados): 0
+[12:25] Sistema: 📊 Patrones totales: 15
+[12:25] Sistema: 📊 Respuestas totales: 60
+[12:25] Sistema: ━━━━━━━━━━━━━━━━━━━━━━
+[12:25] Sistema: Modo claro activado
+[12:25] Sistema: Modo oscuro activado
+[12:25] Sistema: 🔄 Reiniciando chatbot...
+[12:25] Sistema: ✅ Chatbot reiniciado
+[12:25] Ania Vπ: ¡Hola de nuevo! He sido reiniciada y estoy lista para ayudarte.
+[12:25] Sistema: 📚 AYUDA - COMANDOS DISPONIBLES
+━━━━━━━━━━━━━━━━━━━━━━
+Español              English
+━━━━━━━━━━━━━━━━━━━━━━
+/ayuda                 /help
+/comandos              /commands
+/calcula [expresión]   /math [expression]
+/estadisticas          /stats
+/patrones              /patterns
+/config                /settings
+/tareas                /tasks
+/historial             /history
+/modo                  /mode
+/oscuro /claro         /dark /light
+/limpiar               /clear
+/guardar               /save
+/exportar              /export
+/cargararchivo         /loadfile
+/cargarcarpeta         /loadfolder
+/info                  /about
+/hora                  /time
+/fecha                 /date
+/reiniciar             /restart
+
+Carga de conocimiento:
+• /cargararchivo - Cargar un archivo JSON
+• /cargarcarpeta - Cargar todos los JSON de una carpeta
+
+Comandos avanzados:
+• Ctrl+S - Guardar conversación
+• Ctrl+L - Cambiar tema oscuro/claro
+• Ctrl+O - Cargar carpeta
+• Esc - Cerrar menú
+
+Ejemplos útiles:
+• /calcula 5+5*2
+• /estadisticas
+• /cargarcarpeta (selecciona carpeta)
+━━━━━━━━━━━━━━━━━━━━━━
+[12:26] Sistema: Exportación a PDF
+[12:26] Sistema: Para usar esta función necesitas instalar:
+[12:26] Sistema: 1. pip install reportlab
+[12:26] Sistema: 2. pip install fpdf (opcional)
+[12:26] Sistema: Usa /guardar para exportar en formato texto.
+
+============================================================
+Fin del historial
+Exportado por Ania Vπ Chatbot v10.0
+============================================================

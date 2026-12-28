@@ -1,0 +1,42 @@
+{
+  "id": "20251206_211653",
+  "timestamp": "2025-12-06T21:17:20.564044",
+  "messages": [
+    {
+      "id": "msg_211653342579",
+      "timestamp": "2025-12-06T21:16:53.343578",
+      "sender": "Ania",
+      "text": "Chat limpiado. \u00a1Hola de nuevo!\nNueva conversaci\u00f3n iniciada. \u2705",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211658654555",
+      "timestamp": "2025-12-06T21:16:58.656554",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_211658658542",
+      "timestamp": "2025-12-06T21:16:58.661542",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? \ud83d\udd50 (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211715790785",
+      "timestamp": "2025-12-06T21:17:15.791769",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_211715793755",
+      "timestamp": "2025-12-06T21:17:15.796753",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? \ud83d\udd50 (desde cache)",
+      "is_bot": true
+    }
+  ],
+  "message_count": 5
+}

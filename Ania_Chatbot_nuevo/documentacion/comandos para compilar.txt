@@ -1,0 +1,20 @@
+# Instalar Buildozer (solo una vez)
+pip install buildozer cython virtualenv
+
+# Inicializar Buildozer (solo primera vez)
+buildozer init
+
+# Compilar para Android (debug)
+buildozer android debug
+
+# Compilar para Android (release)
+buildozer android release
+
+# Instalar en dispositivo conectado
+buildozer android deploy run logcat
+
+# Limpiar construcción
+buildozer android clean
+
+# Ver todas las opciones
+buildozer --help

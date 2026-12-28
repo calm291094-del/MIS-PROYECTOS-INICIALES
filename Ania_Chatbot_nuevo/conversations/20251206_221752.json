@@ -1,0 +1,28 @@
+{
+  "id": "20251206_221752",
+  "timestamp": "2025-12-06T22:18:06.270117",
+  "messages": [
+    {
+      "id": "msg_221753625511",
+      "timestamp": "2025-12-06T22:17:53.728421",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\u2705 Sistema inicializado correctamente\n\ud83d\udcca Conocimiento cargado: 346 patrones\n\ud83d\udcc1 Archivos procesados: 269\n\ud83d\udcbe Cache cargado: 3 entradas\n\u2753 Caracter\u00edsticas nuevas:\n\u2022 \u2705 Analytics de uso\n\u2022 \u2705 Exportaci\u00f3n a PDF\n\u2022 \u2705 Reacciones a mensajes\n\u2022 \u2705 Cache inteligente\n\u2022 \u2705 Guardado autom\u00e1tico\n\u2022 \u2705 Animaciones suaves\n\u2022 \u2705 Scroll t\u00e1ctil para m\u00f3vil\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn qu\u00e9 puedo ayudarte hoy?",
+      "is_bot": true
+    },
+    {
+      "id": "msg_221802474177",
+      "timestamp": "2025-12-06T22:18:02.476174",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_221802478186",
+      "timestamp": "2025-12-06T22:18:02.488180",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? \ud83d\udd50 (desde cache)",
+      "is_bot": true
+    }
+  ],
+  "message_count": 3
+}

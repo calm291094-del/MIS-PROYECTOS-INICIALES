@@ -1,0 +1,175 @@
+{
+  "id": "20251207_071021",
+  "timestamp": "2025-12-07T07:13:57.728402",
+  "messages": [
+    {
+      "id": "msg_071023698538",
+      "timestamp": "2025-12-07T07:10:23.741644",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\u2713 Sistema inicializado correctamente\n[STATS] Conocimiento cargado: 349 patrones\n[FILES] Archivos procesados: 271\n[SAVE] Cache cargado: 3 entradas\n[HELP] Caracter\u00edsticas nuevas:\n\u2022 \u2713 Analytics de uso\n\u2022 \u2713 Exportaci\u00f3n a PDF\n\u2022 \u2713 Reacciones a mensajes\n\u2022 \u2713 Cache inteligente\n\u2022 \u2713 Guardado autom\u00e1tico\n\u2022 \u2713 Animaciones suaves\n\u2022 \u2713 Scroll t\u00e1ctil para m\u00f3vil\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn qu\u00e9 puedo ayudarte hoy?",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071035273116",
+      "timestamp": "2025-12-07T07:10:35.321893",
+      "sender": "Ania",
+      "text": "\n[STATS] ESTADISTICAS DETALLADAS\n\n[FILES] ARCHIVOS JSON:\n\u2022 Total: 271\n\u2022 Patrones: 349\n\u2022 Preguntas: 345\n\u2022 Respuestas: 345\n\u2022 Entradas: 933\n\n[HELP] CONOCIMIENTO:\n\u2022 Tags unicos: 0\n\u2022 Categorias: 0\n\n[SETTINGS] SISTEMA:\n\u2022 Mensajes: 1\n\u2022 Modo: \u263c Claro\n\u2022 Chatbot: \u2713 Conectado\n\u2022 Modo incognito: \u2717 DESACTIVADO\n\n[SAVE] CACHE Y DATOS:\n\u2022 Entradas cache: 3\n\u2022 Hit rate: 0.0%\n\u2022 Conversaciones guardadas: 13\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071045138558",
+      "timestamp": "2025-12-07T07:10:45.144774",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_071045152719",
+      "timestamp": "2025-12-07T07:10:45.159791",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? [TIME] (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071048909460",
+      "timestamp": "2025-12-07T07:10:48.920022",
+      "sender": "Ania",
+      "text": "\u25d1 Modo oscuro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071050501380",
+      "timestamp": "2025-12-07T07:10:50.505583",
+      "sender": "Ania",
+      "text": "\u263c Modo claro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071053531242",
+      "timestamp": "2025-12-07T07:10:53.541359",
+      "sender": "Ania",
+      "text": "\n[ANALYTICS] ANALYTICS DE USO\n\n[STATS] M\u00c9TRICAS GENERALES:\n\u2022 Mensajes enviados: 6\n\u2022 Tiempo respuesta promedio: 0.00s\n\u2022 Sesiones: 12\n\u2022 Cache hits: 1 (100.0%)\n\n[SETTINGS] COMANDOS M\u00c1S USADOS:\n \u2022 toggle_dark_mode: 2\n\n[TIME] HORAS M\u00c1S ACTIVAS:\n \u2022 7:00: 1 mensajes\n\n[HELP] PREGUNTAS FRECUENTES:\n \u2022 hola...: 1\n\n[SAVE] DATOS GUARDADOS:\n\u2022 Conversaciones: 14\n\u2022 Entradas en cache: 3\n\u2022 Archivos analytics: 1\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071112225979",
+      "timestamp": "2025-12-07T07:11:12.231134",
+      "sender": "Tu",
+      "text": "/math 5+7*3",
+      "is_bot": false
+    },
+    {
+      "id": "msg_071112232740",
+      "timestamp": "2025-12-07T07:11:12.241117",
+      "sender": "Ania",
+      "text": "Calculando: 5+7*3",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071112253398",
+      "timestamp": "2025-12-07T07:11:12.259376",
+      "sender": "Ania",
+      "text": "\u2713 Resultado: 26",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071127305956",
+      "timestamp": "2025-12-07T07:11:27.307950",
+      "sender": "Tu",
+      "text": "/math cos43",
+      "is_bot": false
+    },
+    {
+      "id": "msg_071127308539",
+      "timestamp": "2025-12-07T07:11:27.315388",
+      "sender": "Ania",
+      "text": "Calculando: cos43",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071127316800",
+      "timestamp": "2025-12-07T07:11:27.324966",
+      "sender": "Ania",
+      "text": "\u2717 Error: 'NoneType' object is not subsc",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071139053127",
+      "timestamp": "2025-12-07T07:11:39.057301",
+      "sender": "Tu",
+      "text": "/math cos(89)",
+      "is_bot": false
+    },
+    {
+      "id": "msg_071139057626",
+      "timestamp": "2025-12-07T07:11:39.062501",
+      "sender": "Ania",
+      "text": "Calculando: cos(89)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071139066343",
+      "timestamp": "2025-12-07T07:11:39.072454",
+      "sender": "Ania",
+      "text": "\u2713 Resultado: 0.5101770449416689",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071223204155",
+      "timestamp": "2025-12-07T07:12:23.209006",
+      "sender": "Tu",
+      "text": "/math 7-6+9*cos(2)",
+      "is_bot": false
+    },
+    {
+      "id": "msg_071223209494",
+      "timestamp": "2025-12-07T07:12:23.214465",
+      "sender": "Ania",
+      "text": "Calculando: 7-6+9*cos(2)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071223215828",
+      "timestamp": "2025-12-07T07:12:23.220546",
+      "sender": "Ania",
+      "text": "\u2713 Resultado: -2.745321528924282",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071240366418",
+      "timestamp": "2025-12-07T07:12:40.369537",
+      "sender": "Tu",
+      "text": "/help",
+      "is_bot": false
+    },
+    {
+      "id": "msg_071240370373",
+      "timestamp": "2025-12-07T07:12:40.378643",
+      "sender": "Ania",
+      "text": "\n[HELP] AYUDA - COMANDOS v10.4\n\n[STATS] CHAT BASICO:\n\u2022 /help, /ayuda - Esta ayuda\n\u2022 /clear, /limpiar - Limpiar chat\n\u2022 /stats, /estadisticas - Estad\u00edsticas\n\n[ANALYTICS] ANALYTICS Y DATOS:\n\u2022 /analytics - M\u00e9tricas de uso\n\u2022 /save - Guardar conversaci\u00f3n\n\u2022 /export - Exportar a PDF\n\u2022 /history - Ver historial\n\n[SETTINGS] CONFIGURACION:\n\u2022 /config, /configuracion - Configuraci\u00f3n\n\u2022 /dark, /oscuro - Modo oscuro\n\u2022 /light, /claro - Modo claro\n\u2022 /incognito - Modo inc\u00f3gnito\n\n[HELP] MATEMATICAS:\n\u2022 /math [expresion] - Calculadora\nEj: /math 5+3*2\nEj: /math sqrt(25)\n\n[SETTINGS] ATAJOS DE TECLADO (PC):\n\u2022 Ctrl+D - Cambiar tema\n\u2022 Ctrl+L - Limpiar chat\n\u2022 Ctrl+S - Guardar chat\n\u2022 Ctrl+P - Exportar PDF\n\u2022 Ctrl+I - Modo inc\u00f3gnito\n\u2022 Ctrl+M - Menu lateral\n\n[HELP] SCROLL TACTIL (MOVIL):\n\u2022 Desliza con el dedo para hacer scroll\n\u2022 Natural como WhatsApp\n\u2022 Sin barra de scroll visible\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071301691409",
+      "timestamp": "2025-12-07T07:13:01.699908",
+      "sender": "Ania",
+      "text": "\n[HELP] AYUDA - COMANDOS v10.4\n\n[STATS] CHAT BASICO:\n\u2022 /help, /ayuda - Esta ayuda\n\u2022 /clear, /limpiar - Limpiar chat\n\u2022 /stats, /estadisticas - Estad\u00edsticas\n\n[ANALYTICS] ANALYTICS Y DATOS:\n\u2022 /analytics - M\u00e9tricas de uso\n\u2022 /save - Guardar conversaci\u00f3n\n\u2022 /export - Exportar a PDF\n\u2022 /history - Ver historial\n\n[SETTINGS] CONFIGURACION:\n\u2022 /config, /configuracion - Configuraci\u00f3n\n\u2022 /dark, /oscuro - Modo oscuro\n\u2022 /light, /claro - Modo claro\n\u2022 /incognito - Modo inc\u00f3gnito\n\n[HELP] MATEMATICAS:\n\u2022 /math [expresion] - Calculadora\nEj: /math 5+3*2\nEj: /math sqrt(25)\n\n[SETTINGS] ATAJOS DE TECLADO (PC):\n\u2022 Ctrl+D - Cambiar tema\n\u2022 Ctrl+L - Limpiar chat\n\u2022 Ctrl+S - Guardar chat\n\u2022 Ctrl+P - Exportar PDF\n\u2022 Ctrl+I - Modo inc\u00f3gnito\n\u2022 Ctrl+M - Menu lateral\n\n[HELP] SCROLL TACTIL (MOVIL):\n\u2022 Desliza con el dedo para hacer scroll\n\u2022 Natural como WhatsApp\n\u2022 Sin barra de scroll visible\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071320069782",
+      "timestamp": "2025-12-07T07:13:20.073956",
+      "sender": "Ania",
+      "text": "\u25d1 Modo oscuro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_071327041328",
+      "timestamp": "2025-12-07T07:13:27.045589",
+      "sender": "Ania",
+      "text": "\u263c Modo claro activado",
+      "is_bot": true
+    }
+  ],
+  "message_count": 24
+}

@@ -1,0 +1,55 @@
+{
+  "id": "20251206_211635",
+  "timestamp": "2025-12-06T21:16:53.331586",
+  "title": "Conversación 2025-12-06 21:16",
+  "messages": [
+    {
+      "id": "msg_211635273899",
+      "timestamp": "2025-12-06T21:16:35.275898",
+      "sender": "Ania",
+      "text": "Chat limpiado. ¡Hola de nuevo!\nNueva conversación iniciada. ✅",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211642222965",
+      "timestamp": "2025-12-06T21:16:42.224929",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_211642225928",
+      "timestamp": "2025-12-06T21:16:42.228927",
+      "sender": "Ania",
+      "text": "Basándome en mis 104 patrones, ¿podrías ser más específico? 🕐 (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211645106283",
+      "timestamp": "2025-12-06T21:16:45.109281",
+      "sender": "Ania",
+      "text": "🌙 Modo oscuro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211646014764",
+      "timestamp": "2025-12-06T21:16:46.017763",
+      "sender": "Ania",
+      "text": "☀️ Modo claro activado",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211647865708",
+      "timestamp": "2025-12-06T21:16:47.869705",
+      "sender": "Ania",
+      "text": "\n📈 ANALYTICS DE USO\n\n📊 MÉTRICAS GENERALES:\n• Mensajes enviados: 20\n• Tiempo respuesta promedio: 0.00s\n• Sesiones: 4\n• Cache hits: 2 (100.0%)\n\n⚙️ COMANDOS MÁS USADOS:\n • toggle_dark_mode: 4\n\n🕐 HORAS MÁS ACTIVAS:\n • 21:00: 2 mensajes\n\n❓ PREGUNTAS FRECUENTES:\n • hola...: 2\n\n💾 DATOS GUARDADOS:\n• Conversaciones: 4\n• Entradas en cache: 1\n• Archivos analytics: 1\n",
+      "is_bot": true
+    }
+  ],
+  "message_count": 6,
+  "analytics": {
+    "cache_hits": 2,
+    "cache_misses": 0,
+    "response_times_avg": 0.0
+  }
+}

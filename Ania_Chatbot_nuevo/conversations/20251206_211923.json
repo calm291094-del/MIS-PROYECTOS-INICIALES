@@ -1,0 +1,49 @@
+{
+  "id": "20251206_211923",
+  "timestamp": "2025-12-06T21:21:02.465233",
+  "messages": [
+    {
+      "id": "msg_211924917972",
+      "timestamp": "2025-12-06T21:19:25.020879",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\u2705 Sistema inicializado correctamente\n\ud83d\udcca Conocimiento cargado: 125 patrones\n\ud83d\udcc1 Archivos procesados: 121\n\ud83d\udcbe Cache cargado: 1 entradas\n\u2753 Caracter\u00edsticas nuevas:\n\u2022 \u2705 Analytics de uso\n\u2022 \u2705 Exportaci\u00f3n a PDF\n\u2022 \u2705 Reacciones a mensajes\n\u2022 \u2705 Cache inteligente\n\u2022 \u2705 Guardado autom\u00e1tico\n\u2022 \u2705 Animaciones suaves\n\u2022 \u2705 Scroll t\u00e1ctil para m\u00f3vil\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn qu\u00e9 puedo ayudarte hoy?",
+      "is_bot": true
+    },
+    {
+      "id": "msg_211935775769",
+      "timestamp": "2025-12-06T21:19:35.780733",
+      "sender": "Ania",
+      "text": "\ud83d\udcc1 ARCHIVOS CARGADOS:\n\n1. ania_memory_advanced.json\n   \ud83d\udcca Patrones: 3\n   \u2753 Preguntas: 3\n   \u2753 Respuestas: 3\n\n2. analytics.json\n   \ud83d\udcca Patrones: 0\n   \u2753 Preguntas: 0\n   \u2753 Respuestas: 0\n\n3. 20251206_183503.json\n   \ud83d\udcca Patrones: 3\n   \u2753 Preguntas: 3\n   \u2753 Respuestas: 3\n\n4. 20251206_183712.json\n   \ud83d\udcca Patrones: 2\n   \u2753 Preguntas: 2\n   \u2753 Respuestas: 2\n\n5. 20251206_185907.json\n   \ud83d\udcca Patrones: 2\n   \u2753 Preguntas: 2\n   \u2753 Respuestas: 2\n\n6. 20251206_211425.json\n   \ud83d\udcca Patrones: 3\n   \u2753 Preguntas: 3\n   \u2753 Respuestas: 3\n\n7. 20251206_211635.json\n   \ud83d\udcca Patrones: 3\n   \u2753 Preguntas: 3\n   \u2753 Respuestas: 3\n\n8. 20251206_211653.json\n   \ud83d\udcca Patrones: 2\n   \u2753 Preguntas: 2\n   \u2753 Respuestas: 2\n\n9. 20251206_211801.json\n   \ud83d\udcca Patrones: 2\n   \u2753 Preguntas: 2\n   \u2753 Respuestas: 2\n\n10. AliceAnia.json\n   \ud83d\udcca Patrones: 4\n   \u2753 Preguntas: 4\n   \u2753 Respuestas: 4\n\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_212039703223",
+      "timestamp": "2025-12-06T21:20:39.704220",
+      "sender": "Tu",
+      "text": "hola",
+      "is_bot": false
+    },
+    {
+      "id": "msg_212039708218",
+      "timestamp": "2025-12-06T21:20:39.716213",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 104 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico? \ud83d\udd50 (desde cache)",
+      "is_bot": true
+    },
+    {
+      "id": "msg_212045039209",
+      "timestamp": "2025-12-06T21:20:45.041172",
+      "sender": "Tu",
+      "text": "q hora es",
+      "is_bot": false
+    },
+    {
+      "id": "msg_212045045186",
+      "timestamp": "2025-12-06T21:20:45.049167",
+      "sender": "Ania",
+      "text": "Bas\u00e1ndome en mis 125 patrones, \u00bfpodr\u00edas ser m\u00e1s espec\u00edfico?",
+      "is_bot": true
+    }
+  ],
+  "message_count": 6
+}

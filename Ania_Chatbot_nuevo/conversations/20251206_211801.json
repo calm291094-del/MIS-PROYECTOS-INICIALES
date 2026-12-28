@@ -1,0 +1,14 @@
+{
+  "id": "20251206_211801",
+  "timestamp": "2025-12-06T21:19:00.473648",
+  "messages": [
+    {
+      "id": "msg_211802571069",
+      "timestamp": "2025-12-06T21:18:02.656987",
+      "sender": "Ania",
+      "text": "\u00a1Hola! Soy Ania \u03c0, tu asistente personal.\n\u2705 Sistema inicializado correctamente\n\ud83d\udcca Conocimiento cargado: 123 patrones\n\ud83d\udcc1 Archivos procesados: 119\n\ud83d\udcbe Cache cargado: 1 entradas\n\u2753 Caracter\u00edsticas nuevas:\n\u2022 \u2705 Analytics de uso\n\u2022 \u2705 Exportaci\u00f3n a PDF\n\u2022 \u2705 Reacciones a mensajes\n\u2022 \u2705 Cache inteligente\n\u2022 \u2705 Guardado autom\u00e1tico\n\u2022 \u2705 Animaciones suaves\n\u2022 \u2705 Scroll t\u00e1ctil para m\u00f3vil\n\nEscribe /help para ver todos los comandos.\n\n\u00bfEn qu\u00e9 puedo ayudarte hoy?",
+      "is_bot": true
+    }
+  ],
+  "message_count": 1
+}

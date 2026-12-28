@@ -1,0 +1,91 @@
+{
+  "id": "20251206_183503",
+  "timestamp": "2025-12-06T18:36:23.692268",
+  "title": "Conversación 2025-12-06 18:36",
+  "messages": [
+    {
+      "id": "msg_183505459666",
+      "timestamp": "2025-12-06T18:35:05.485068",
+      "sender": "Ania",
+      "text": "¡Hola! Soy Ania π, tu asistente personal.\n\n✅ Sistema inicializado correctamente\n📊 Conocimiento cargado: 104 patrones\n📁 Archivos procesados: 35\n💾 Cache cargado: 0 entradas\n\n💡 Características nuevas:\n• ✅ Analytics de uso\n• ✅ Exportación a PDF\n• ✅ Reacciones a mensajes\n• ✅ Cache inteligente\n• ✅ Guardado automático\n• ✅ Animaciones suaves\n\nEscribe /help para ver todos los comandos.\n\n¿En qué puedo ayudarte hoy?",
+      "is_bot": true,
+      "reactions": [
+        "👍",
+        "❤️",
+        "😂"
+      ]
+    },
+    {
+      "id": "msg_183528598897",
+      "timestamp": "2025-12-06T18:35:28.604788",
+      "sender": "Ania",
+      "text": "Error mostrando analytics: division by zero",
+      "is_bot": true,
+      "reactions": [
+        "👍",
+        "❤️",
+        "😂"
+      ]
+    },
+    {
+      "id": "msg_183535527377",
+      "timestamp": "2025-12-06T18:35:35.539291",
+      "sender": "Ania",
+      "text": "📁 ARCHIVOS CARGADOS:\n\n1. ania_memory_advanced.json\n   → Patrones: 3\n   → Preguntas: 3\n   → Respuestas: 3\n\n2. AliceAnia.json\n   → Patrones: 4\n   → Preguntas: 4\n   → Respuestas: 4\n\n3. ania_ciberseguridad_cuba_v1.json\n   → Patrones: 6\n   → Preguntas: 6\n   → Respuestas: 6\n\n4. ania_conocimientos_fundamentales_v1.json\n   → Patrones: 7\n   → Preguntas: 7\n   → Respuestas: 7\n\n5. ania_conocimiento_completo_v3.json\n   → Patrones: 7\n   → Preguntas: 7\n   → Respuestas: 7\n\n6. ania_dataset.json\n   → Patrones: 2\n   → Preguntas: 2\n   → Respuestas: 2\n\n7. ania_fotografia_edicion_v1.json\n   → Patrones: 6\n   → Preguntas: 6\n   → Respuestas: 6\n\n8. ania_knowledge_base_humana_312.json\n   → Patrones: 4\n   → Preguntas: 4\n   → Respuestas: 4\n\n9. ania_knowledge_base_humana_v4.json\n   → Patrones: 4\n   → Preguntas: 4\n   → Respuestas: 4\n\n10. ania_knowledge_base_v3.json\n   → Patrones: 5\n   → Preguntas: 5\n   → Respuestas: 5\n\n",
+      "is_bot": true,
+      "reactions": [
+        "👍",
+        "❤️",
+        "😂"
+      ]
+    },
+    {
+      "id": "msg_183546732908",
+      "timestamp": "2025-12-06T18:35:46.740905",
+      "sender": "Ania",
+      "text": "✅ Conversación guardada como: conversations/20251206_183503.json",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183553310098",
+      "timestamp": "2025-12-06T18:35:53.358054",
+      "sender": "Ania",
+      "text": "❌ Error exportando PDF: division by zero",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183558792619",
+      "timestamp": "2025-12-06T18:35:58.803970",
+      "sender": "Ania",
+      "text": "📋 HISTORIAL DE CONVERSACIONES:\n\n1. 20251206_183503.json\n   📅 2025-12-06 | 💬 3 mensajes\n\n\n💡 Usa /load [número] para cargar una conversación",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183605951296",
+      "timestamp": "2025-12-06T18:36:05.957702",
+      "sender": "Ania",
+      "text": "🔒 Modo incógnito ACTIVADO\nNo se guardará el historial de esta conversación.",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183610488358",
+      "timestamp": "2025-12-06T18:36:10.498835",
+      "sender": "Ania",
+      "text": "\n❓ AYUDA - COMANDOS v10.3\n\nCHAT BÁSICO:\n• /help, /ayuda - Esta ayuda\n• /clear, /limpiar - Limpiar chat\n• /stats, /estadisticas - Estadísticas\n\nANALYTICS Y DATOS:\n• /analytics - Métricas de uso\n• /save - Guardar conversación\n• /export - Exportar a PDF\n• /history - Ver historial\n\nCONFIGURACIÓN:\n• /config, /configuracion - Configuración\n• /dark, /oscuro - Modo oscuro\n• /light, /claro - Modo claro\n• /incognito - Modo incógnito\n\nMATEMÁTICAS:\n• /math [expresión] - Calculadora\n  Ej: /math 5+3*2\n  Ej: /math sqrt(25)\n\nATAJOS DE TECLADO:\n• Ctrl+D - Cambiar tema\n• Ctrl+L - Limpiar chat\n• Ctrl+S - Guardar chat\n• Ctrl+P - Exportar PDF\n• Ctrl+I - Modo incógnito\n• Ctrl+M - Menú lateral\n",
+      "is_bot": true
+    },
+    {
+      "id": "msg_183614962002",
+      "timestamp": "2025-12-06T18:36:14.969460",
+      "sender": "Ania",
+      "text": "\n❓ AYUDA - COMANDOS v10.3\n\nCHAT BÁSICO:\n• /help, /ayuda - Esta ayuda\n• /clear, /limpiar - Limpiar chat\n• /stats, /estadisticas - Estadísticas\n\nANALYTICS Y DATOS:\n• /analytics - Métricas de uso\n• /save - Guardar conversación\n• /export - Exportar a PDF\n• /history - Ver historial\n\nCONFIGURACIÓN:\n• /config, /configuracion - Configuración\n• /dark, /oscuro - Modo oscuro\n• /light, /claro - Modo claro\n• /incognito - Modo incógnito\n\nMATEMÁTICAS:\n• /math [expresión] - Calculadora\n  Ej: /math 5+3*2\n  Ej: /math sqrt(25)\n\nATAJOS DE TECLADO:\n• Ctrl+D - Cambiar tema\n• Ctrl+L - Limpiar chat\n• Ctrl+S - Guardar chat\n• Ctrl+P - Exportar PDF\n• Ctrl+I - Modo incógnito\n• Ctrl+M - Menú lateral\n",
+      "is_bot": true
+    }
+  ],
+  "message_count": 9,
+  "analytics": {
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "response_times_avg": 0
+  }
+}
