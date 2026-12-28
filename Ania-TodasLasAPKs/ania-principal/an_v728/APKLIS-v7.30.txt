@@ -1,0 +1,35 @@
+Título: Ania — Tu asistente personal con IA local incluida
+
+Resumen corto (80 chars):
+IA neuronal YA INCLUIDA y offline: habla, agenda, mapa de Cuba y 20 juegos
+
+Descripción completa:
+Tu móvil sabe más de lo que crees. ANIA convierte tu teléfono en un asistente personal COMPLETO que vive y piensa 100% DENTRO del dispositivo: te escucha, te responde con voz, despierta contigo, lleva tu negocio, juega contigo y hasta conoce la calle donde vives. Sin internet, sin cuentas, sin anuncios. Sin excusas.
+
+🧠 CEREBRO NEURONAL YA INCLUIDO — A UN TOQUE (novedad v7.29)
+Hasta ahora tenías que buscar y copiar un modelo de IA a tu móvil. Ya no: Ania v7.29 TRAE SU PROPIO CEREBRO DENTRO DE LA APK (SmolLM2-135M Instruct, 100 MB, licencia Apache, pensado para móviles de 2 GB de RAM). Abre Ajustes → Cerebro Local GGUF, pulsa "CARGAR EL MODELO INCLUIDO" y Ania lo analiza, decide si tu móvil puede usarlo y responde el chat con esa IA neuronal real — sin internet, sin configurar nada. ¿Quieres un cerebro mayor? Sigue pudiendo conectar tus propios modelos .gguf: Ania los analiza (arquitectura, cuantización, memoria), te dice con honestidad si tu móvil puede con ellos y sugiere modelos concretos si no.
+
+🗣 HABLA CON ELLA, DE VERDAD
+Voz y oído nativos de Android en español. "Ania, qué hora es", "Ania, enciende la linterna", "Ania, programa alarma a las 6". MODO ESCUCHA 24/7 para los apagones: sigue oyendo con la pantalla bloqueada, aunque la app esté cerrada. Aprende tu vida: gustos, trabajo, estudios, favoritos — y te responde con contexto, no con respuestas de robot.
+
+📅 TU NEGOCIO EN ORDEN (AGENDAVIVA DENTRO)
+Clientes, citas, servicios, pagos, gastos e informes con avisos que suenan a la hora exacta. Agrega clientes directo desde los CONTACTOS DEL MÓVIL con un toque, y los botones de WhatsApp abren LA APP de WhatsApp con el chat del cliente listo — no un navegador.
+
+🎮 20 JUEGOS TUYOS, TODOS OFFLINE
+Zombie Kalm Survival (3D, oleadas de zombies), Mugen Dungeon Kalm v2.3.1 (RPG isekai de 100 pisos con pueblo vivo), Slime Bubbles v1.4 (210 niveles), Dama y Ajedrez contra la IA de Ania, World Kalm, HLG-Z, Perímetro, Holguín Rush, Nitro Fury, Aeroholguín, Tempest x Nazarick, IEAI, clásicos de cartas y más. Joystick táctil en todos.
+
+🗺 CUBA ENTERA, SIN DATOS MÓVILES
+Mapa OFFLINE del mundo entero (241 países) con Cuba a todo detalle, del planeta a tu barrio, con GPS, lugares y rutas guardadas. Directorio telefónico de Cuba (ETECSA, UNE, urgencias, las 16 provincias): escribe un número y Ania te dice qué es; si te llama un desconocido, te avisa quién puede ser. Códigos ETECSA con marcado al tocar.
+
+🛡 GUARDIÁN DE TU MÓVIL — AHORA CON GALERÍA (v7.29)
+Anti-intrusos: si alguien pone mal tu patrón, Ania le toma una foto con la cámara frontal y te deja el reporte con día y hora. NUEVO: los reportes ya NO quedan atrapados dentro de la app — el botón "EXPORTAR A LA GALERÍA DEL MÓVIL" copia tus fotos, audios y vídeos ocultos a Galería → Ania (Pictures/Movies/Music), donde quieras revisarlos, compartirlos o respaldarlos. Visión por cámara: reconoce caras y gestos. Linterna, batería, llamadas y mensajes por voz, música, transcribir audio, documentos de estudio, diario, metas, terapia y hasta cine para elegir qué ver.
+
+✨ MÁS LIMPIA Y ESTABLE (v7.29 + v7.30)
+Quitamos el cartelito de versión que aparecía al encender la app y ARREGLAMOS la notificación "comprobando la puerta" que se quedaba pegada: ahora cualquier comprobación de la cámara se apaga sola en segundos y sin icono en la barra. Además, la app BLOQUEA cualquier intento de cargar contenido de internet dentro de sus pantallas: el mapa solo usa sus tiles internos, así que ya es imposible ver errores 403 o "error de api" — el mapa entero de Cuba y el mundo viven en tu móvil y así se queda.
+
+☁️ TUS DATOS SON TUYOS
+Todo se guarda localmente y sobrevive a reinicios. Si quieres, respalda tu conocimiento en TU propio GitHub — nadie más lo ve. Permisos claros y justificados: contactos (clientes), cámara y micrófono (visión y voz), ubicación (mapa), SMS y teléfono (opcional, por voz). Nada sale del móvil sin tu permiso.
+
+Descárgala y pruébala HOY: en 5 minutos la tendrás hablando contigo con su IA neuronal incluida, con tus alarmas puestas y tu primer juego abierto. La asistente que otros prometen en la nube, Ania la cumple en tu bolsillo — donde las conexiones sobran y las respuestas no se van.
+
+Desarrollada por Carlos Andrés Lorenzo Marro — con ☕ café, 🎌 anime e 🤖 IA.
