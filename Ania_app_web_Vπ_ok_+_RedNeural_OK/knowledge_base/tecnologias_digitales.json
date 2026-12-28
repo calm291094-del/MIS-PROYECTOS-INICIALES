@@ -1,0 +1,194 @@
+{
+  "faq_digital_technologies": [
+    {
+      "id": "DT-01",
+      "pregunta": "Como afectan las tecnologias digitales al desarrollo sostenible?",
+      "pregunta_variantes": [
+        "q impacto tienen las tecnologias digitales en los objetivos desarrollo sostenible",
+        "tecnologias digitales y ODS",
+        "las tecnologias ayudan a lograr desarrollo sostenible?"
+      ],
+      "respuesta": "Las tecnologías digitales pueden apoyar y acelerar el logro de los 17 Objetivos de Desarrollo Sostenible. Desde reducir la pobreza extrema hasta mejorar la salud materno-infantil, promover agricultura sostenible y trabajo decente, y lograr alfabetización universal. Sin embargo, también pueden amenazar privacidad, seguridad y aumentar desigualdades.",
+      "fuente": "ONU - Impacto de tecnologías digitales"
+    },
+    {
+      "id": "DT-02",
+      "pregunta": "Quienes se quedan atras en la era digital?",
+      "pregunta_variantes": [
+        "brecha digital quienes afectados",
+        "q grupos no acceden tecnologia",
+        "desigualdad acceso internet"
+      ],
+      "respuesta": "Los grupos que más se quedan atrás son: mujeres, ancianos, personas con discapacidad, minorías étnicas o lingüísticas, pueblos indígenas y residentes de zonas pobres o remotas. A nivel global, la proporción de mujeres que usan Internet es 12% inferior a la de hombres, y en países menos adelantados esta brecha aumentó del 30% al 33% entre 2013-2017.",
+      "fuente": "ONU - ¿Un futuro digital para todos?"
+    }
+  ],
+  "faq_ia_impacto": [
+    {
+      "id": "IA-01",
+      "pregunta": "q es la inteligencia artificial?",
+      "pregunta_variantes": [
+        "definicion inteligencia artificial",
+        "como se define la IA",
+        "que significa IA"
+      ],
+      "respuesta": "La inteligencia artificial se interpreta en sentido amplio: son sistemas con capacidad para procesar datos de forma similar a un comportamiento inteligente. La UNESCO utiliza esta definición amplia para evitar que quede obsoleta con los rápidos cambios tecnológicos.",
+      "fuente": "UNESCO - Ética de la inteligencia artificial"
+    },
+    {
+      "id": "IA-02",
+      "pregunta": "cuales son los principales hitos de la IA?",
+      "pregunta_variantes": [
+        "logros importantes IA",
+        "hitos historicos inteligencia artificial",
+        "fechas clave desarrollo IA"
+      ],
+      "respuesta": "Los principales hitos incluyen: 1997 - Deep Blue vence a Kasparov en ajedrez; 2005 - Primer vehículo autónomo completa DARPA Challenge; 2011 - Watson gana en Jeopardy!; 2016 - AlphaGo vence a Lee Sedol en Go; 2017 - Libratus gana a humanos en póker; 2018 - Sistema de Alibaba supera humanos en comprensión lectora.",
+      "fuente": "ELLIS Alicante - IA hoy en día"
+    }
+  ],
+  "faq_trabajo_tecnologia": [
+    {
+      "id": "TR-01",
+      "pregunta": "la automatizacion destruira empleos?",
+      "pregunta_variantes": [
+        "robotizacion y desempleo",
+        "cuantos trabajos perdera la IA",
+        "futuro empleo automatizacion"
+      ],
+      "respuesta": "Los informes como McKinsey sugieren que 800 millones de personas podrían perder empleos por automatización para 2030. Sin embargo, la transición a economía verde podría crear 24 millones de nuevos empleos. Es crucial recapacitar a trabajadores y enfatizar educación en STEM, habilidades interpersonales y resiliencia.",
+      "fuente": "ONU - El futuro del trabajo"
+    },
+    {
+      "id": "TR-02",
+      "pregunta": "q habilidades se necesitan para el futuro laboral?",
+      "pregunta_variantes": [
+        "formacion para trabajos del futuro",
+        "que estudiar para empleos futuros",
+        "habilidades necesarias era digital"
+      ],
+      "respuesta": "Se requiere: mayor énfasis en ciencia, tecnología, ingeniería y matemáticas (STEM); enseñanza de aptitudes interpersonales y resiliencia; capacidad de recapacitación continua; habilidades para trabajos de cuidado no remunerados (crianza, cuidados a ancianos), cuya demanda aumentará con el envejecimiento poblacional.",
+      "fuente": "ONU - El futuro del trabajo"
+    }
+  ],
+  "faq_educacion_tecnologia": [
+    {
+      "id": "ED-01",
+      "pregunta": "q es la educacion en tecnologia?",
+      "pregunta_variantes": [
+        "ensenanza de tecnologia en escuelas",
+        "definicion educacion tecnologica",
+        "como enseñar tecnologia"
+      ],
+      "respuesta": "La Educación en Tecnología conjuga aspectos técnico-científicos, culturales y valorativos. Involucra en la actividad escolar tanto aspectos técnicos como culturales de la tecnología en relación teórico-práctica. Contribuye a desmitificar y democratizar la ciencia y tecnología, y es instrumento de integración curricular.",
+      "fuente": "RIE - Ciencia, Tecnología y Sociedad: mirada desde Educación en Tecnología"
+    },
+    {
+      "id": "ED-02",
+      "pregunta": "la tecnologia es mas antigua q la ciencia?",
+      "pregunta_variantes": [
+        "que surgio primero tecnologia o ciencia",
+        "historia tecnologia vs ciencia",
+        "tecnologia antigua sin ciencia"
+      ],
+      "respuesta": "Sí, la tecnología es más antigua que la ciencia. La manufactura de útiles de piedra floreció hace 2 millones de años, mucho antes de la mineralogía o geología. Arquitectura monumental antigua y catedrales medievales se crearon sin base científica formal. La tecnología no auxiliada por la ciencia puede crear estructuras complejas.",
+      "fuente": "RIE - Aproximación histórica"
+    }
+  ],
+  "faq_etica_ia": [
+    {
+      "id": "ET-01",
+      "pregunta": "cuales son los principios eticos de la IA segun UNESCO?",
+      "pregunta_variantes": [
+        "etica inteligencia artificial UNESCO",
+        "valores IA eticos",
+        "recomendacion etica IA"
+      ],
+      "respuesta": "La Recomendación de la UNESCO se basa en: 1) Respeto, protección y promoción de derechos humanos; 2) Entornos inclusivos y equitativos; 3) Sociedades pacíficas y contribución al desarrollo sostenible; 4) Diversidad y privacidad. Además establece 10 principios básicos centrados en derechos humanos y 11 ámbitos de acción política.",
+      "fuente": "UNESCO - Ética de la inteligencia artificial"
+    },
+    {
+      "id": "ET-02",
+      "pregunta": "como afectan los algoritmos a la desigualdad?",
+      "pregunta_variantes": [
+        "sesgos algoritmicos discriminacion",
+        "algoritmos reproducen prejuicios",
+        "IA y desigualdad social"
+      ],
+      "respuesta": "Los algoritmos pueden reproducir y amplificar sesgos humanos y sistémicos cuando funcionan con datos no suficientemente diversos. La falta de diversidad en el sector tecnológico agrava este problema. Los sistemas de IA pueden reproducir prejuicios, contribuir a degradación climática y amenazar derechos humanos, perjudicando especialmente a grupos históricamente marginados.",
+      "fuente": "ONU y UNESCO sobre sesgos algorítmicos"
+    }
+  ],
+  "faq_estudios_cts": [
+    {
+      "id": "CTS-01",
+      "pregunta": "q son los estudios Ciencia-Tecnologia-Sociedad?",
+      "pregunta_variantes": [
+        "definicion estudios CTS",
+        "campo CTS que estudia",
+        "ciencia tecnologia sociedad significado"
+      ],
+      "respuesta": "Los estudios CTS (Ciencia, Tecnología y Sociedad) son un campo interdisciplinario que estudia los efectos culturales, éticos y políticos del conocimiento científico y la innovación tecnológica. Colocan énfasis en interpretación de utilidades, apropiaciones e impactos en vida cotidiana, rompiendo barreras tradicionales de investigación científico-técnica.",
+      "fuente": "Wikipedia - Estudios de ciencia, tecnología y sociedad"
+    },
+    {
+      "id": "CTS-02",
+      "pregunta": "cuando surgieron los estudios CTS?",
+      "pregunta_variantes": [
+        "historia estudios ciencia tecnologia sociedad",
+        "origen campo CTS",
+        "cuando empezo CTS"
+      ],
+      "respuesta": "Los estudios CTS surgieron principalmente desde los años 60, como respuesta a eventos como el holocausto y la amenaza nuclear. Se consolidaron en período de 'Gran Ciencia' posterior a Segunda Guerra Mundial, cuando aumentó la escala y costo de investigaciones, creando dependencia entre científicos, estados e industrias.",
+      "fuente": "Wikipedia - Conformación como campo de estudio"
+    }
+  ],
+  "faq_aplicaciones_ia": [
+    {
+      "id": "AP-01",
+      "pregunta": "en q areas se usa la IA actualmente?",
+      "pregunta_variantes": [
+        "aplicaciones inteligencia artificial hoy",
+        "donde se aplica IA",
+        "usos practicos IA"
+      ],
+      "respuesta": "La IA se usa en: salud (diagnóstico automático, análisis imágenes médicas); finanzas (compraventa acciones, créditos); transporte (vehículos autónomos); entretenimiento (recomendadores Netflix, Spotify); administración pública (vigilancia, soporte decisiones judiciales); educación (clasificación alumnado); investigación científica (diseño fármacos, predicción estructuras proteínas).",
+      "fuente": "ELLIS Alicante y Biblioteca UA"
+    },
+    {
+      "id": "AP-02",
+      "pregunta": "la IA consume mucha energia?",
+      "pregunta_variantes": [
+        "impacto ambiental inteligencia artificial",
+        "consumo energetico IA",
+        "IA sostenible medio ambiente"
+      ],
+      "respuesta": "Sí, la IA consume energía significativa. Según estudios, si no mejoramos la eficiencia energética, en 2025 la industria TIC podría consumir 20% de toda electricidad mundial y emitir 5.5% de CO₂. Centros de datos podrían producir 1.9 Gigatoneladas de CO₂ (3.2% total emisiones). Es crucial desarrollar soluciones sostenibles ambientalmente.",
+      "fuente": "ELLIS Alicante - ¿Un planeta inteligente pero poco sostenible?"
+    }
+  ],
+  "faq_desafios_futuro": [
+    {
+      "id": "DF-01",
+      "pregunta": "cuales son los principales desafios de las redes sociales?",
+      "pregunta_variantes": [
+        "problemas medios sociales digitales",
+        "redes sociales riesgos",
+        "desinformacion plataformas digitales"
+      ],
+      "respuesta": "Los medios sociales pueden reforzar prejuicios y sembrar discordia, dando plataforma a incitación al odio y desinformación, amplificando 'cámaras de eco'. Sus algoritmos pueden alimentar fragmentación social. Casi mitad de población mundial está conectada en redes sociales, lo que genera preocupaciones sobre polarización y cohesión social.",
+      "fuente": "ONU - El futuro de los medios sociales"
+    },
+    {
+      "id": "DF-02",
+      "pregunta": "q es la cooperacion digital internacional?",
+      "pregunta_variantes": [
+        "colaboracion mundial tecnologia",
+        "ONU cooperacion digital",
+        "ciberespacio normas globales"
+      ],
+      "respuesta": "Es la colaboración entre Estados para crear un ciberespacio universal que refleje normas globales para paz, seguridad, derechos humanos y desarrollo sostenible. Ante riesgo de 'gran fractura digital' con muros de Berlín digitales, la cooperación se considera crucial para garantizar un mundo unido. El Panel de Alto Nivel de la ONU recomienda un 'compromiso global para la cooperación digital'.",
+      "fuente": "ONU - El futuro del ciberespacio"
+    }
+  ]
+}

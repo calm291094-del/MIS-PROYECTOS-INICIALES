@@ -1,0 +1,290 @@
+[
+  {
+    "titulo": "Historia de Cuba: Período precolombino",
+    "contenido": "Antes de la llegada de los españoles, Cuba estaba habitada por tres grupos indígenas: los guanahatabeyes, los siboneyes y los taínos.",
+    "categoria": "Historia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Historia de Cuba: Colonización española",
+    "contenido": "Cuba fue colonizada por España desde 1492 hasta 1898. Durante este período se desarrolló la industria azucarera basada en el trabajo esclavo.",
+    "categoria": "Historia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Historia de Cuba: Guerras de independencia",
+    "contenido": "Cuba luchó por su independencia en tres guerras: la Guerra de los Diez Años (1868-1878), la Guerra Chiquita (1879-1880) y la Guerra del 95 (1895-1898).",
+    "categoria": "Historia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Historia de Cuba: Intervención norteamericana",
+    "contenido": "Tras la guerra hispano-cubano-norteamericana, Cuba pasó a ser ocupada por Estados Unidos desde 1898 hasta 1902.",
+    "categoria": "Historia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Historia de Cuba: República neocolonial",
+    "contenido": "Desde 1902 hasta 1959, Cuba fue una república formalmente independiente pero bajo fuerte influencia estadounidense.",
+    "categoria": "Historia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Historia de Cuba: Revolución Cubana",
+    "contenido": "El movimiento revolucionario liderado por Fidel Castro triunfó el 1 de enero de 1959, estableciendo un gobierno socialista.",
+    "categoria": "Historia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Geografía de Cuba: Ubicación y superficie",
+    "contenido": "Cuba es el país más grande del Caribe, con 109,884 km². Está ubicada a la entrada del golfo de México.",
+    "categoria": "Geografía",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Geografía de Cuba: Relieve",
+    "contenido": "Predominan las llanuras, con tres sistemas montañosos principales: Cordillera de Guaniguanico, Macizo de Guamuhaya y Sierra Maestra.",
+    "categoria": "Geografía",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Geografía de Cuba: Clima",
+    "contenido": "Clima tropical, con estación lluviosa de mayo a octubre y seca de noviembre a abril. Afectada por huracanes.",
+    "categoria": "Geografía",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Geografía de Cuba: Provincias",
+    "contenido": "15 provincias: Pinar del Río, Artemisa, La Habana, Mayabeque, Matanzas, Cienfuegos, Villa Clara, Sancti Spíritus, Ciego de Ávila, Camagüey, Las Tunas, Holguín, Granma, Santiago de Cuba, Guantánamo.",
+    "categoria": "Geografía",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Geografía de Cuba: Ríos",
+    "contenido": "Los ríos son cortos y caudalosos. Los principales: Cauto, Sagua la Grande, Toa y Zaza.",
+    "categoria": "Geografía",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Cultura Cubana: Música",
+    "contenido": "Géneros musicales cubanos: son, salsa, mambo, cha-cha-chá, rumba, danzón, trova, guaguancó.",
+    "categoria": "Cultura",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Cultura Cubana: Literatura",
+    "contenido": "Escritores destacados: José Martí, Alejo Carpentier, Nicolás Guillén, Dulce María Loynaz, Guillermo Cabrera Infante.",
+    "categoria": "Cultura",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Cultura Cubana: Arte",
+    "contenido": "Pintores reconocidos: Wifredo Lam, Amelia Peláez, René Portocarrero, Servando Cabrera Moreno.",
+    "categoria": "Cultura",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Cultura Cubana: Cine",
+    "contenido": "Directores importantes: Tomás Gutiérrez Alea, Humberto Solás, Fernando Pérez, Juan Carlos Tabío.",
+    "categoria": "Cultura",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Cultura Cubana: Gastronomía",
+    "contenido": "Platos típicos: congrí, ropa vieja, yuca con mojo, lechón asado, tostones, arroz con pollo.",
+    "categoria": "Cultura",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Cultura Cubana: Deportes",
+    "contenido": "Deportes populares: béisbol, boxeo, voleibol, atletismo. Atletas destacados: Javier Sotomayor, Ana Fidelia Quirot.",
+    "categoria": "Cultura",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Ciencia en Cuba: Educación",
+    "contenido": "Cuba tiene un sistema educativo gratuito en todos los niveles. Tasa de alfabetización del 99.8%.",
+    "categoria": "Ciencia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Ciencia en Cuba: Salud",
+    "contenido": "Sistema de salud universal y gratuito. Expectativa de vida: 78 años. Médicos por habitante: uno de los índices más altos del mundo.",
+    "categoria": "Ciencia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Ciencia en Cuba: Biotecnología",
+    "contenido": "Desarrollo de vacunas (Soberana, Abdala), medicamentos como el interferón, y centros de investigación como el CIGB.",
+    "categoria": "Ciencia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Ciencia en Cuba: Científicos destacados",
+    "contenido": "Carlos J. Finlay (descubridor del mosquito transmisor de la fiebre amarilla), Tomás Romay (introdujo la vacunación en Cuba).",
+    "categoria": "Ciencia",
+    "fuente": "Conocimiento General"
+  },
+  {
+    "titulo": "Personalidad: José Martí",
+    "contenido": "Poeta, escritor y político. Héroe nacional de Cuba. Organizó la Guerra del 95. Obras: \"Versos Sencillos\", \"La Edad de Oro\".",
+    "categoria": "Personalidades",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Personalidad: Fidel Castro",
+    "contenido": "Líder de la Revolución Cubana. Primer ministro (1959-1976) y presidente (1976-2008).",
+    "categoria": "Personalidades",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Personalidad: Ernesto Che Guevara",
+    "contenido": "Revolucionario argentino-cubano. Guerrillero y líder de la Revolución. Ministro de Industria.",
+    "categoria": "Personalidades",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Personalidad: Celia Sánchez",
+    "contenido": "Revolucionaria y política. Secretaria de la Presidencia y fundadora del Archivo Histórico de la Revolución.",
+    "categoria": "Personalidades",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Personalidad: Antonio Maceo",
+    "contenido": "General del Ejército Libertador. Conocido como el \"Titán de Bronce\". Héroe de las guerras de independencia.",
+    "categoria": "Personalidades",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Personalidad: Haydée Santamaría",
+    "contenido": "Revolucionaria y política. Fundadora de la Casa de las Américas. Participante del asalto al Moncada.",
+    "categoria": "Personalidades",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 1 de enero",
+    "contenido": "El 1 de enero: Triunfo de la Revolución Cubana (1959)",
+    "fecha": "1 de enero",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 28 de enero",
+    "contenido": "El 28 de enero: Natalicio de José Martí (1853)",
+    "fecha": "28 de enero",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 24 de febrero",
+    "contenido": "El 24 de febrero: Inicio de la Guerra de Independencia (1895)",
+    "fecha": "24 de febrero",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 8 de marzo",
+    "contenido": "El 8 de marzo: Día Internacional de la Mujer",
+    "fecha": "8 de marzo",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 13 de marzo",
+    "contenido": "El 13 de marzo: Asalto al Palacio Presidencial (1957)",
+    "fecha": "13 de marzo",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 19 de abril",
+    "contenido": "El 19 de abril: Derrota de la invasión mercenaria en Playa Girón (1961)",
+    "fecha": "19 de abril",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 1 de mayo",
+    "contenido": "El 1 de mayo: Día Internacional de los Trabajadores",
+    "fecha": "1 de mayo",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 17 de mayo",
+    "contenido": "El 17 de mayo: Día del Campesino Cubano",
+    "fecha": "17 de mayo",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 30 de julio",
+    "contenido": "El 30 de julio: Día de los Mártires de la Revolución",
+    "fecha": "30 de julio",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 8 de octubre",
+    "contenido": "El 8 de octubre: Caída en combate del Che Guevara (1967)",
+    "fecha": "8 de octubre",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 10 de octubre",
+    "contenido": "El 10 de octubre: Inicio de las Guerras de Independencia (1868)",
+    "fecha": "10 de octubre",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 28 de octubre",
+    "contenido": "El 28 de octubre: Desaparición física de Camilo Cienfuegos (1959)",
+    "fecha": "28 de octubre",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 27 de noviembre",
+    "contenido": "El 27 de noviembre: Fusilamiento de los estudiantes de medicina (1871)",
+    "fecha": "27 de noviembre",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Efeméride: 7 de diciembre",
+    "contenido": "El 7 de diciembre: Muerte de Antonio Maceo (1896)",
+    "fecha": "7 de diciembre",
+    "categoria": "Efemérides",
+    "fuente": "Historia de Cuba"
+  },
+  {
+    "titulo": "Historia de Cuba",
+    "contenido": "Historia de Cuba. El proceso histórico de la nación transitó por tres períodos: colonial, neocolonial y revolucionario. Respondiendo al criterio de la formación nacional, diferenciando en su desarrollo el Período de gestación de la nacionalidad bajo el colonialismo español; el siguiente se abre con la Creación del estado nacional cubano aunque en una evidente situación de dependencia respecto a los Estados Unidos y finalmente, el Período Revolucionario. En esta última etapa la nación caribeña alcanza una existencia plenamente soberana, tras el triunfo de la Revolución el 1 de enero de 1959. Los primeros habitantes de la isla de Cuba llegaron alrededor del 10 000 a. n. e. En medio de muy diferentes condiciones climáticas, con mayor cantidad de tierras emergidas en el área de Centroamérica que en la actualidad, diversos grupos de indios de la Gran Isla de Bahamas, existente en el aquel período, y, luego, del sur del Mississippi y la Florida, bajaron hacia Cuba, asentándose en ella. Más tarde, oleadas procedentes de Venezuela, ya fuese vía Nicaragua-Honduras, o a través del archipiélago antillano, arribaron a la Isla, trayendo sus costumbres araucas originales. Resulta bastante compleja la denominación asignada a cada grupo aborigen por los estudiosos de diferentes épocas. En líneas generales, puede decirse que estos han sido llamados guanahatabeyes, ciboneyes o taínos, según, algunos; taínos o subtaínos, según otros; y cazadores, pescadores-recolectores, protoagricultores y agricultores, en estudios más veraces y recientes, en función de su estadío de desarrollo. Lo importante, en verdad, estriba en precisar que los primitivos pobladores del archipiélago no llegaron a este de una vez por todas, sino que aún continuaban asentándose en el mismo a fines del siglo XV, y la conquista y colonización españolas paralizó su evolución cultural en Cuba. Dichas culturas estuvieron muy lejos de alcanzar el grado de desarrollo y complejidad observables en Tierra Firme. Ciertos grup",
+    "url": "https://www.ecured.cu/Historia_de_Cuba",
+    "fecha": "2025-12-16",
+    "categoria": "EcuRed"
+  },
+  {
+    "titulo": "Geografía de Cuba",
+    "contenido": "Cuba es un archipiélago constituido por la mayor isla de las Antillas llamada Cuba, la Isla de la Juventud (anteriormente llamada Isla de Pinos), y otros 4.195 cayos, islotes e islas adyacentes. Tiene un área de 109 886,19 km2. Limita al norte con el Estrecho de la Florida, al este con el Paso de los Vientos, al sur con el mar Caribe y el oeste con el golfo de México. Cuba es un archipiélago con un área de 109 886,19 km2, de los cuales 107 466,92 km2 pertenecen a la isla de Cuba, 2 419,27 km2 a la Isla de la Juventud y el resto a los cayos adyacentes.[1] La isla de Cuba es una franja larga y estrecha, cuya parte más ancha (Playa Tararaco Punta Ganado - Punta Camarón Grande) mide 191 km y la más estrecha (Mariel - Majana) apenas 31 km, con una longitud de costas de 3 209 km al Norte y 2 537 km al Sur. El archipiélago cubano está formado, además, por 4 grupos insulares que son:Los Colorados, Sabana–Camagüey (Jardines del Rey), Jardines de la Reina y Los Canarreos, considerado este último el de mayor importancia debido a que en él se encuentra la Isla de la Juventud, segunda en extensión después de la isla de Cuba, con 2.204 km2. Hasta 1978 se denominaba Isla de Pinos, nombre con que se conoció desde los últimos años del Siglo XIX, antes tuvo otros, como Siguanea o Camaraco, antes de la conquista española; El Evangelista, así la denominó Cristóbal Colón en 1493; Isla del Tesoro, de los Piratas, de las Cotorras, fueron varios de los seudónimos con que se conoció hasta que en 1830 la corona española la llamó Colonia Reina Amalia. Como parte del archipiélago de los Canarreos se encuentra Cayo Largo del Sur, una pequeña isla–balneario, de gran atractivo turístico, con espléndidas playas e instalaciones hoteleras. Las restantes islas de este grupo, de dimensiones muy pequeñas son, entre otras: los Cayos de San Felipe, de Mangles, San Juan, Cantiles, del Rosario, del Hombre, Cayería Las Cayamas, Cayos Blancos del Sur y el Cayo Ernest Thaelman. Este archipiélago se extiende a",
+    "url": "https://www.ecured.cu/Geografía_de_Cuba",
+    "fecha": "2025-12-16",
+    "categoria": "EcuRed"
+  },
+  {
+    "titulo": "Cultura de Cuba",
+    "contenido": "La cultura cubana es el resultado de la fusión de dos raíces esenciales, procedentes una de España y otra de África ―ambas caracterizadas por la pluriculturalidad―. Es un ejemplo de transculturación, debido a que es un proceso que durante varios siglos, por asimilación en algunos casos y rechazo en otros, los diferentes componentes etnoculturales fueron conformando una identidad cultural cubana. Hubo otras influencias pero mucho menos pronunciadas. Tanto lo español como lo africano tenían raíces inmediatas y profundamente populares. Lo auténticamente cubano es en gran medida, una combinación de lo popular español y de los elementos culturales de la población negra. Por todo ello se afirma que la cultura cubana tiene lo mejor de la cultura española y de la cultura africana. La aparición en Cuba de una población diferente a la mundial es producto de la esclavitud. Primero con la casi desaparición de los indios derivados al rigor de trabajo y segundo por la escasez de mujeres españolas se produjo el mestizaje. Con la revolución haitiana se destruyen las plantaciones del azúcar y el café, donde Cuba logra ocupar ese mercado, con la introducción del negro africano, que era capaz de resistir largas horas de trabajo duro, donde entonces surge un segundo mestizaje entre españoles y africanos e indios. Formándose la unión de tres culturas en una sola, la cubana. A mediados de los años 50 del siglo XVI nace el criollo. La nacionalidad cubana se forma desde que se enfrentan dos culturas la aborigen y la española, se enriquece más con la llegada del africano y surge el criollo, ama a su tierra y se enfrenta con los españoles. Hay una modificación del idioma, pues ya no se habla como los españoles. La cultura cubana adquiere una forma caracterizada por la forma de vestir, de proyectarse, entre otras manifestaciones. Conjunto de rasgos distintivos, espirituales y materiales, intelectuales y afectivos, que caracterizan a una sociedad o grupo social en un período determinado. El té",
+    "url": "https://www.ecured.cu/Cultura_de_Cuba",
+    "fecha": "2025-12-16",
+    "categoria": "EcuRed"
+  },
+  {
+    "titulo": "Deporte en Cuba",
+    "contenido": "Deporte en Cuba. Antes del triunfo de la Revolución carecía de apoyo estatal la práctica masiva del deporte, no existían planes de infraestructura deportiva o escuelas especializadas en esta esfera. Solo constituía privilegio de algunos, la práctica de alguna especialidad deportiva. A partir del triunfo revolucionario de 1959, el deporte cubano experimenta un giro total, viéndose en la Actividad física, la Recreación y la práctica masiva de deportes un legítimo derecho del pueblo. Creándose el INDER el 23 de febrero de 1961. El deporte es, hoy en día, una de las actividades sociales que generan mayor interés de la población en todo el mundo, lo cual se ha manifestado en la creciente expectación que genera este ante las multitudes, y que puede interpretarse como uno de los rasgos más auténticos de identidad nacional. Actualmente el deporte es analizado y estudiado desde muchos ámbitos como el escolar, el educativo, el competitivo, deporte para todos, deporte adaptado, etc., de este modo nos encontramos con definiciones del término “deporte” desde una perspectiva más integradora. La Carta Europea del Deporte define éste como “todas las formas de actividades que, a través de una participación, organizada o no, tienen como objetivo la expresión o la mejora de la condición física o psíquica, el desarrollo de las relaciones sociales y la obtención de resultados en competición de todos los niveles”. El término deporte significa “recreación, pasatiempo, placer, diversión o ejercicio físico, por lo común al aire libre'”, aunque también se refiere a la \"actividad física, ejercida como juego o competición, cuya práctica supone entrenamiento y sujeción a normas\". Como podemos comprobar, este término se caracteriza por los siguientes aspectos: actividad física y mental, reglas o normas, competición, diversión, juego. De esta manera, el deporte se practica en: disciplinas deportivas, la escuela, ámbitos higiénicos y sanitarios (deporte recreación, deporte de compensación, etc.), ",
+    "url": "https://www.ecured.cu/Deporte_en_Cuba",
+    "fecha": "2025-12-16",
+    "categoria": "EcuRed"
+  }
+]

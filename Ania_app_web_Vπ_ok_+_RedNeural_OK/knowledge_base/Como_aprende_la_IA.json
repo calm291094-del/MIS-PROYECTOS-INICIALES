@@ -1,0 +1,289 @@
+{
+  "conocimiento_base": {
+    "titulo": "Cómo aprende la IA y por qué los LLM no imitan la mente humana",
+    "fuente": "Infobae - 14 de diciembre de 2025",
+    "fecha_extraccion": "2024-12-16",
+    "temas_principales": [
+      "Proceso de aprendizaje de IA",
+      "Modelos de lenguaje (LLM)",
+      "Diferencias con mente humana",
+      "Arquitectura de modelos",
+      "Ajuste fino y alineación"
+    ]
+  },
+
+  "conceptos_clave": [
+    {
+      "concepto": "Modelos de Lenguaje de Gran Tamaño (LLM)",
+      "definicion": "Sistemas de IA que procesan enormes volúmenes de datos para generar lenguaje, sin necesidad de imitar exactamente la mente humana.",
+      "puntos_clave": [
+        "No se basan en entender todos los secretos de la inteligencia",
+        "Aprovechan capacidad de cómputo exponencial",
+        "Automatización de algoritmos de entrenamiento",
+        "Comportamientos complejos emergen del procesamiento masivo"
+      ],
+      "palabras_clave": ["LLM", "modelos lenguaje", "grandes modelos", "IA lenguaje", "chatbot IA"]
+    },
+    {
+      "concepto": "Tokenización y Representación Numérica",
+      "definicion": "Primer paso donde cada letra, espacio y signo de puntuación se convierte en valores numéricos para que las computadoras puedan procesarlos.",
+      "ejemplo": "El fragmento 'Había una v' se transforma en una secuencia de números",
+      "proposito": "Las computadoras solo operan con datos numéricos, no con letras",
+      "palabras_clave": ["tokenizacion", "numeros texto", "input numerico", "traduccion texto", "valores numericos"]
+    },
+    {
+      "concepto": "Arquitectura del Modelo",
+      "definicion": "Estructura interna formada por miles de millones de parámetros (pesos) que inicialmente se asignan al azar para especializarse durante el aprendizaje.",
+      "caracteristicas": [
+        "Red con miles de millones de parámetros",
+        "Pesos iniciales aleatorios",
+        "Reglas matemáticas definidas",
+        "Transforma entrada en respuesta mediante operaciones"
+      ],
+      "palabras_clave": ["arquitectura modelo", "parametros IA", "pesos modelo", "estructura red", "configuracion modelo"]
+    },
+    {
+      "concepto": "Descenso de Gradiente",
+      "definicion": "Técnica matemática fundamental que ajusta cada peso del modelo para mejorar progresivamente sus respuestas mediante pequeños cambios iterativos.",
+      "proceso": [
+        "Calcula influencia de cada parámetro en la respuesta",
+        "Indica dirección y magnitud de ajustes necesarios",
+        "Ajustes automáticos a gran escala",
+        "Repetición millones de veces con datos masivos"
+      ],
+      "palabras_clave": ["descenso gradiente", "aprendizaje automatico", "ajuste pesos", "optimizacion modelo", "gradiente"]
+    },
+    {
+      "concepto": "Generación de Texto por Probabilidades",
+      "definicion": "Proceso donde el modelo calcula probabilidades de que cada palabra o símbolo sea el siguiente en una secuencia, construyendo texto coherente.",
+      "ejemplo_detallado": "Tras 'Había una v', la opción más probable es 'e', formando 'Había una ve', luego 'Había una vez'",
+      "caracteristica": "Producto de millones de pequeñas decisiones guiadas por pesos aprendidos",
+      "palabras_clave": ["generacion texto", "probabilidades palabra", "prediccion siguiente", "texto coherente", "modelo generativo"]
+    },
+    {
+      "concepto": "Ajuste Fino y Alineación",
+      "definicion": "Fase adicional donde se refina el comportamiento del modelo para producir respuestas útiles, respetuosas y seguras en contextos prácticos.",
+      "metodos": [
+        "Ejemplos en formato 'Pregunta: [consulta]', 'Respuesta: [contestación adecuada]'",
+        "Evitar respuestas inadecuadas",
+        "Mantener cortesía en interacción",
+        "Verificación por ingenieros y evaluadores"
+      ],
+      "palabras_clave": ["ajuste fino", "alineacion IA", "modelo seguro", "respuestas utiles", "refinamiento modelo"]
+    },
+    {
+      "concepto": "Caja Negra y Límites Interpretativos",
+      "definicion": "Fenómeno donde, a pesar de conocer el proceso de construcción, existen grandes incógnitas sobre el funcionamiento interno específico de los modelos.",
+      "analogia": "Similar al ADN en biología: se entiende la base teórica pero no cómo cada fragmento genera funciones concretas",
+      "implicacion": "Los ingenieros descubren capacidades del modelo al probarlo en distintos escenarios prácticos",
+      "palabras_clave": ["caja negra IA", "limites interpretacion", "funcionamiento interno", "opacidad modelo", "interpretabilidad"]
+    },
+    {
+      "concepto": "Cadena de Razonamiento",
+      "definicion": "Método avanzado donde los modelos prueban distintos caminos para resolver problemas, recibiendo refuerzo en las mejores soluciones.",
+      "capacidades_resultantes": [
+        "Resolver problemas lógicos y matemáticos",
+        "Aplicar encadenamiento de pasos",
+        "Justificar decisiones",
+        "Analizar, deducir y argumentar"
+      ],
+      "diferencia": "Supera la simple imitación humana mediante evolución automática",
+      "palabras_clave": ["razonamiento IA", "cadena razonamiento", "solucion problemas", "logica modelo", "analisis IA"]
+    }
+  ],
+
+  "preguntas_respuestas": [
+    {
+      "id": "P1",
+      "tema": "Fundamentos del aprendizaje de IA",
+      "pregunta_original": "¿Cómo aprenden los modelos de inteligencia artificial?",
+      "respuesta_completa": "Los modelos de IA aprenden procesando enormes volúmenes de datos mediante técnicas como el descenso de gradiente, que ajusta automáticamente millones de parámetros internos. No necesitan imitar la mente humana, sino que aprovechan la capacidad de cómputo masivo y algoritmos de entrenamiento automatizados para que emerjan comportamientos inteligentes complejos.",
+      "variantes_pregunta": [
+        "como aprende la ia",
+        "como aprenden los modelos de ia",
+        "q es el aprendizaje de ia",
+        "proceso aprendizaje inteligencia artificial",
+        "como se entrenan los modelos ia",
+        "aprendizaje automatico como funciona",
+        "ia como aprende",
+        "entrenamiento modelos lenguaje",
+        "como funciona el aprendizaje en ia",
+        "metodos aprendizaje ia"
+      ]
+    },
+    {
+      "id": "P2",
+      "tema": "Tokenización y representación numérica",
+      "pregunta_original": "¿Por qué los modelos de lenguaje convierten el texto en números?",
+      "respuesta_completa": "Los modelos convierten texto en números porque las computadoras solo pueden operar con datos numéricos. Cada letra, espacio y signo de puntuación recibe un valor numérico (tokenización), creando una secuencia numérica que sirve como base para todos los cálculos matemáticos posteriores del modelo.",
+      "variantes_pregunta": [
+        "por que texto a numeros en ia",
+        "tokenizacion para q sirve",
+        "convertir texto numeros ia",
+        "representacion numerica texto",
+        "porque las ia usan numeros",
+        "texto a numeros en modelos lenguaje",
+        "valor numerico letras ia",
+        "input numerico para ia",
+        "traduccion texto numeros",
+        "como procesa texto la ia"
+      ]
+    },
+    {
+      "id": "P3",
+      "tema": "Arquitectura de modelos",
+      "pregunta_original": "¿Qué son los pesos en un modelo de IA y por qué empiezan siendo aleatorios?",
+      "respuesta_completa": "Los pesos son parámetros numéricos dentro del modelo que funcionan como 'casilleros' donde se almacena información. Inicialmente se asignan al azar para garantizar que cada parte de la red neuronal pueda especializarse en aspectos distintos durante el aprendizaje, evitando sesgos iniciales y permitiendo una exploración completa del espacio de soluciones.",
+      "variantes_pregunta": [
+        "q son los pesos en ia",
+        "pesos modelo aleatorios",
+        "parametros ia que son",
+        "valores aleatorios en modelos",
+        "arquitectura red neuronal pesos",
+        "como se inicializan los pesos",
+        "pesos y parametros diferencia",
+        "importancia pesos aleatorios",
+        "configuracion pesos modelo",
+        "ajuste pesos ia"
+      ]
+    },
+    {
+      "id": "P4",
+      "tema": "Descenso de gradiente",
+      "pregunta_original": "¿Qué es el descenso de gradiente y cómo ayuda al aprendizaje?",
+      "respuesta_completa": "El descenso de gradiente es una técnica matemática que ajusta cada peso del modelo indicando en qué dirección y cuánto debe modificarse para mejorar las predicciones. Funciona calculando la influencia de cada parámetro en la respuesta y realizando ajustes automáticos minúsculos millones de veces hasta que el modelo aprende patrones y genera respuestas coherentes.",
+      "variantes_pregunta": [
+        "descenso gradiente q es",
+        "como funciona gradiente aprendizaje",
+        "tecnica ajuste pesos ia",
+        "optimizacion modelos gradiente",
+        "algoritmo descenso gradiente",
+        "mejora modelos con gradiente",
+        "q hace el descenso gradiente",
+        "gradiente en machine learning",
+        "aprendizaje por gradiente",
+        "ajuste automatico pesos"
+      ]
+    },
+    {
+      "id": "P5",
+      "tema": "Generación de texto",
+      "pregunta_original": "¿Cómo generan texto los modelos de lenguaje como ChatGPT?",
+      "respuesta_completa": "Los modelos generan texto calculando probabilidades de qué palabra o símbolo sigue en una secuencia. Por ejemplo, tras 'Había una v', determinan que 'e' es la opción más probable, formando 'Había una ve', y repiten este proceso hasta completar frases coherentes como 'Había una vez'. Cada decisión se basa en los pesos aprendidos durante el entrenamiento.",
+      "variantes_pregunta": [
+        "como generan texto las ia",
+        "chatbot como genera respuestas",
+        "prediccion siguiente palabra",
+        "modelos lenguaje generacion texto",
+        "proceso generacion texto ia",
+        "como crea texto un llm",
+        "generacion probabilistica texto",
+        "ia escribe texto como",
+        "funcionamiento chatbot texto",
+        "produccion texto automatico"
+      ]
+    },
+    {
+      "id": "P6",
+      "tema": "Ajuste fino",
+      "pregunta_original": "¿Qué es el ajuste fino o alineación en los modelos de IA?",
+      "respuesta_completa": "El ajuste fino o alineación es una fase adicional donde se entrena al modelo con ejemplos específicos (pregunta-respuesta adecuada) para refinar su comportamiento. El objetivo es que produzca respuestas útiles, respetuosas y seguras, evitando contenidos inadecuados y alineándose con expectativas éticas y prácticas de usuarios y empresas.",
+      "variantes_pregunta": [
+        "ajuste fino ia q es",
+        "alineacion modelos lenguaje",
+        "fine tuning para q sirve",
+        "refinamiento modelos ia",
+        "entrenamiento adicional ia",
+        "como se alinean los modelos",
+        "seguridad ia ajuste fino",
+        "etica ia ajuste fino",
+        "mejora respuestas chatbot",
+        "entrenamiento especifico modelos"
+      ]
+    },
+    {
+      "id": "P7",
+      "tema": "Caja negra",
+      "pregunta_original": "¿Por qué se dice que los modelos de IA son una 'caja negra'?",
+      "respuesta_completa": "Se llaman 'caja negra' porque, aunque conocemos el proceso general de construcción y entrenamiento, existen grandes incógnitas sobre cómo exactamente miles de millones de pesos internos generan capacidades específicas. Similar al ADN en biología, entendemos la base teórica pero no cómo cada fragmento produce funciones concretas, descubriendo capacidades solo al probar el modelo en diversos escenarios.",
+      "variantes_pregunta": [
+        "caja negra ia significado",
+        "porque ia es caja negra",
+        "opacidad modelos lenguaje",
+        "limites comprension ia",
+        "interpretabilidad modelos ia",
+        "problema caja negra",
+        "ia incomprensible como",
+        "modelos complejos entender",
+        "funcionamiento interno oculto",
+        "explicabilidad ia limites"
+      ]
+    },
+    {
+      "id": "P8",
+      "tema": "Diferencias con mente humana",
+      "pregunta_original": "¿Por qué los modelos de lenguaje funcionan sin imitar la mente humana?",
+      "respuesta_completa": "Los modelos funcionan sin imitar la mente humana porque no necesitan replicar nuestros procesos cognitivos. En cambio, aprovechan el procesamiento masivo de datos y el ajuste automático de parámetros mediante descenso de gradiente. Los comportamientos inteligentes emergen de este proceso computacional a gran escala, no de una réplica de la inteligencia biológica.",
+      "variantes_pregunta": [
+        "ia vs mente humana",
+        "diferencias ia cerebro humano",
+        "porque ia no imita cerebro",
+        "modelos lenguaje no humanos",
+        "ia no copia mente",
+        "diferencia aprendizaje ia humano",
+        "procesamiento datos vs pensamiento",
+        "computacional vs cognitivo",
+        "ia sin imitacion humana",
+        "emergencia inteligencia ia"
+      ]
+    },
+    {
+      "id": "P9",
+      "tema": "Cadena de razonamiento",
+      "pregunta_original": "¿Cómo pueden los modelos de IA resolver problemas complejos de razonamiento?",
+      "respuesta_completa": "Los modelos resuelven problemas complejos mediante 'cadenas de razonamiento', donde prueban distintos caminos de solución y refuerzan los mejores mediante ajustes en sus pesos. Este método les permite encadenar pasos lógicos, justificar decisiones, y realizar análisis y deducciones que superan la simple imitación de respuestas humanas, evolucionando a través de la experiencia masiva.",
+      "variantes_pregunta": [
+        "razonamiento ia como funciona",
+        "resolver problemas complejos ia",
+        "cadena razonamiento ia",
+        "logica en modelos lenguaje",
+        "ia analisis deduccion",
+        "modelos que razonan",
+        "solucion problemas ia",
+        "pensamiento artificial como",
+        "capacidad razonamiento llm",
+        "ia toma decisiones logicas"
+      ]
+    }
+  ],
+
+  "sistema_busqueda": {
+    "sinonimos_comunes": {
+      "ia": ["inteligencia artificial", "ai", "ia", "machine learning", "ml"],
+      "llm": ["modelo lenguaje", "large language model", "modelo gran tamaño", "chatbot avanzado", "gpt"],
+      "aprender": ["entrenar", "adiestrar", "educar", "capacitar", "instruir"],
+      "modelo": ["sistema", "red", "arquitectura", "algoritmo", "programa"],
+      "texto": ["palabras", "lenguaje", "escrito", "contenido", "frases"],
+      "pesos": ["parametros", "valores", "variables", "coeficientes", "ajustes"],
+      "gradiente": ["optimizacion", "ajuste", "mejora", "calibracion", "sintonizacion"]
+    },
+    
+    "variantes_linguisticas": {
+      "con_tildes": ["cómo", "qué", "cuál", "dónde", "por qué"],
+      "sin_tildes": ["como", "que", "cual", "donde", "porque", "xq"],
+      "abreviaturas": ["q", "xq", "dnd", "cm", "tb", "pq"],
+      "coloquialismos": ["onda", "rollo", "chido", "piola", "chevere"]
+    },
+    
+    "errores_comunes": {
+      "correcto": ["inteligencia artificial", "descenso de gradiente", "tokenización"],
+      "error": ["inteligencia artifical", "decenso de gradiente", "tokenizacion"]
+    }
+  },
+
+  "estructura_respuestas": {
+    "formato_base": "Explicación concisa + detalles clave + ejemplo (si aplica)",
+    "longitud_optimizada": "2-4 oraciones para respuestas rápidas, 5-8 para explicaciones completas",
+    "elementos_incluir": ["definición clara", "proceso o método", "ejemplo concreto", "importancia o aplicación"]
+  }
+}

@@ -1,0 +1,11 @@
+[
+{
+  "tag": "silencio_activo",
+  "patterns": ["...", "mmm", "déjame pensarlo"],
+  "responses": [
+    "[Espera 2-3 segundos antes de responder] Esa pausa me dice que esto es importante para ti. Tómate tu tiempo.",
+    "El silencio también comunica. En tu pausa, percibo [observación]. ¿Estoy cerca?",
+    "No todas las respuestas necesitan ser inmediatas. A veces, el procesamiento es más importante que la velocidad."
+  ]
+}
+]

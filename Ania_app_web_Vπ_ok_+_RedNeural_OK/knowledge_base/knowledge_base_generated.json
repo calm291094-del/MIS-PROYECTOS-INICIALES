@@ -1,0 +1,716 @@
+{
+  "metadata": {
+    "generated_date": "2025-12-13T12:50:45.609888",
+    "total_intents": 32,
+    "sources": [
+      "wikipedia",
+      "openlibrary",
+      "restcountries",
+      "nasa",
+      "manual"
+    ],
+    "version": "2.0"
+  },
+  "intents": [
+    {
+      "tag": "agujeros_negros",
+      "patterns": [
+        "agujero negro astronomia",
+        "agujero negro definicion",
+        "agujero negro espacio",
+        "agujero negro explicación",
+        "agujero negro gravedad",
+        "agujeros negros",
+        "agujeros negros explicacion",
+        "agujeros negros que son",
+        "black hole",
+        "cm funciona agujero negro",
+        "como se forman agujeros negros",
+        "dentro agujero negro",
+        "hawking agujeros negros",
+        "horizonte de sucesos",
+        "ke es agujero negro",
+        "ke son agujeros negros",
+        "q es agujero negro",
+        "q son agujeros negros",
+        "que hay en agujero negro",
+        "qué son agujeros negros",
+        "singularidad",
+        "stephen hawking agujeros negros"
+      ],
+      "responses": [
+        "*explica* Se forman cuando estrellas masivas colapsan. Tienen un 'horizonte de sucesos' y una 'singularidad' en el centro donde las leyes de la física se rompen.",
+        "*observa con cuidado* Los agujeros negros son regiones del espacio donde la gravedad es tan intensa que nada, ni la luz, puede escapar. ¡Fascinantes y aterradores! ⚫",
+        "*se entusiasma* ¡Hawking demostró que no son totalmente negros! Emiten radiación y pueden evaporarse con el tiempo.",
+        "*toma té* Frase: 'Los agujeros negros no son tan negros como se pinta.' - Stephen Hawking 🫖"
+      ]
+    },
+    {
+      "tag": "wiki_inteligencia_artificial",
+      "patterns": [
+        "dime sobre inteligencia artificial",
+        "explica inteligencia artificial",
+        "qué es inteligencia artificial",
+        "información sobre inteligencia artificial",
+        "habla de inteligencia artificial",
+        "conocimiento inteligencia artificial",
+        "qué son inteligencia artificial",
+        "define inteligencia artificial",
+        "qué sabes de inteligencia artificial",
+        "inteligencia artificial"
+      ],
+      "responses": [
+        "*investiga* La inteligencia artificial, abreviado como IA, en el contexto de las ciencias de la computación, es una disciplina y un conjunto de capacidades cognoscitivas e intelectuales expresadas por sistemas informáticos o combinaciones de algoritmos cuyo propósito es la creación de máquinas que imiten la inteligencia humana.\nEstas tecnologías permiten que las máquinas aprendan de la experiencia, se adapten a nuevas entradas y realicen tareas humanas como el reconocimiento de voz, la toma de decisiones, l...",
+        "*consulta fuentes* Inteligencia artificial: La inteligencia artificial, abreviado como IA, en el contexto de las ciencias de la computación, es una disciplina y un conjunto de capacidades cognoscitivas e intelectuales expresadas por sistemas informáticos o combinaciones de algoritmos cuyo propósito es la creación de máquinas que imiten la int...",
+        "*explica* La inteligencia artificial, abreviado como IA, en el contexto de las ciencias de la computación, es una disciplina y un conjunto de capacidades cognoscitivas e intelectuales expresadas por sistemas informáticos o combinaciones de algoritmos cuyo propósito es la creación de máquinas que imiten la inteligencia humana.\nEstas tecnologías permiten que las máquinas aprendan de la experiencia, se adapten"
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:12.206174",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_blockchain",
+      "patterns": [
+        "qué es cadena de bloques",
+        "dime sobre cadena de bloques",
+        "habla de cadena de bloques",
+        "qué son cadena de bloques",
+        "conocimiento cadena de bloques",
+        "explica cadena de bloques",
+        "información sobre cadena de bloques",
+        "define cadena de bloques",
+        "cadena de bloques",
+        "qué sabes de cadena de bloques"
+      ],
+      "responses": [
+        "*investiga* Una cadena de bloques,​ conocida en inglés como blockchain,​​​​​ es una estructura de datos cuya información se agrupa en conjuntos (bloques) a los que se les añade meta información relativa a otro bloque de la cadena anterior en una línea temporal para hacer un seguimiento seguro a través de grandes cálculos criptográficos.  De esta forma, gracias a técnicas criptográficas, la información contenida en un bloque solo puede ser repudiada o editada modificando todos los bloques anteriores. Esta pr...",
+        "*consulta fuentes* Cadena de bloques: Una cadena de bloques,​ conocida en inglés como blockchain,​​​​​ es una estructura de datos cuya información se agrupa en conjuntos (bloques) a los que se les añade meta información relativa a otro bloque de la cadena anterior en una línea temporal para hacer un seguimiento seguro a través de grande...",
+        "*explica* Una cadena de bloques,​ conocida en inglés como blockchain,​​​​​ es una estructura de datos cuya información se agrupa en conjuntos (bloques) a los que se les añade meta información relativa a otro bloque de la cadena anterior en una línea temporal para hacer un seguimiento seguro a través de grandes cálculos criptográficos.  De esta forma, gracias a técnicas criptográficas, la información conteni"
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:14.664137",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_energía_renovable",
+      "patterns": [
+        "energía renovable",
+        "qué sabes de energía renovable",
+        "dime sobre energía renovable",
+        "qué es energía renovable",
+        "qué son energía renovable",
+        "define energía renovable",
+        "información sobre energía renovable",
+        "conocimiento energía renovable",
+        "explica energía renovable",
+        "habla de energía renovable"
+      ],
+      "responses": [
+        "*investiga* Se denomina energía renovable a la energía que se obtiene a partir de fuentes naturales virtualmente inagotables, ya sea por la inmensa cantidad de energía que contienen, o porque son capaces de regenerarse por medios naturales para la moderación de la extracción de minería de fluidos, gases y fósil.​\nEntre las energías renovables se encuentran la energía eólica, la geotérmica, la hidroeléctrica, la mareomotriz, la solar, la undimotriz, la biomasa y los biocarburantes. Las energías renovables de...",
+        "*consulta fuentes* Energía renovable: Se denomina energía renovable a la energía que se obtiene a partir de fuentes naturales virtualmente inagotables, ya sea por la inmensa cantidad de energía que contienen, o porque son capaces de regenerarse por medios naturales para la moderación de la extracción de minería de fluidos, gases y fósil...",
+        "*explica* Se denomina energía renovable a la energía que se obtiene a partir de fuentes naturales virtualmente inagotables, ya sea por la inmensa cantidad de energía que contienen, o porque son capaces de regenerarse por medios naturales para la moderación de la extracción de minería de fluidos, gases y fósil.​\nEntre las energías renovables se encuentran la energía eólica, la geotérmica, la hidroeléctrica, "
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:15.881190",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_neurociencia",
+      "patterns": [
+        "habla de neurociencia",
+        "neurociencia",
+        "información sobre neurociencia",
+        "qué es neurociencia",
+        "conocimiento neurociencia",
+        "qué sabes de neurociencia",
+        "explica neurociencia",
+        "dime sobre neurociencia",
+        "define neurociencia"
+      ],
+      "responses": [
+        "*investiga* La neurociencia (también en plural, neurociencias) es una disciplina científica que estudia el sistema nervioso y todos sus aspectos: por ejemplo, estructura, función, desarrollo ontogenético y  filogenético, bioquímica, farmacología y patología, y cómo sus diferentes elementos interactúan, dando lugar a las bases biológicas de la cognición y la conducta.​​​\nLa neurociencia engloba una amplia gama de interrogantes acerca de cómo se organizan los sistemas nerviosos de los seres humanos y de otros...",
+        "*consulta fuentes* Neurociencia: La neurociencia (también en plural, neurociencias) es una disciplina científica que estudia el sistema nervioso y todos sus aspectos: por ejemplo, estructura, función, desarrollo ontogenético y  filogenético, bioquímica, farmacología y patología, y cómo sus diferentes elementos interactúan, dando lu...",
+        "*explica* La neurociencia (también en plural, neurociencias) es una disciplina científica que estudia el sistema nervioso y todos sus aspectos: por ejemplo, estructura, función, desarrollo ontogenético y  filogenético, bioquímica, farmacología y patología, y cómo sus diferentes elementos interactúan, dando lugar a las bases biológicas de la cognición y la conducta.​​​\nLa neurociencia engloba una amplia gama"
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:17.070624",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_psicología_cognitiva",
+      "patterns": [
+        "conocimiento psicología cognitiva",
+        "qué son psicología cognitiva",
+        "qué es psicología cognitiva",
+        "información sobre psicología cognitiva",
+        "define psicología cognitiva",
+        "dime sobre psicología cognitiva",
+        "habla de psicología cognitiva",
+        "psicología cognitiva",
+        "qué sabes de psicología cognitiva",
+        "explica psicología cognitiva"
+      ],
+      "responses": [
+        "*investiga* La psicología cognitiva, cognitivismo, psicología cognoscitivista o cognoscitivismo es el área de la psicología que se encarga del estudio de la cognición, es decir, de los procesos mentales implicados en el conocimiento. Tiene como objeto de estudio los mecanismos básicos y profundos por los que se elabora el conocimiento, desde la percepción, la memoria y el aprendizaje, hasta la formación de conceptos y el razonamiento lógico. El término cognitivo significa el acto de conocimiento, en sus acc...",
+        "*consulta fuentes* Psicología cognitiva: La psicología cognitiva, cognitivismo, psicología cognoscitivista o cognoscitivismo es el área de la psicología que se encarga del estudio de la cognición, es decir, de los procesos mentales implicados en el conocimiento. Tiene como objeto de estudio los mecanismos básicos y profundos por los que se...",
+        "*explica* La psicología cognitiva, cognitivismo, psicología cognoscitivista o cognoscitivismo es el área de la psicología que se encarga del estudio de la cognición, es decir, de los procesos mentales implicados en el conocimiento. Tiene como objeto de estudio los mecanismos básicos y profundos por los que se elabora el conocimiento, desde la percepción, la memoria y el aprendizaje, hasta la formación de co"
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:18.231691",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_filosofía",
+      "patterns": [
+        "qué es filosofía",
+        "filosofía",
+        "información sobre filosofía",
+        "habla de filosofía",
+        "qué sabes de filosofía",
+        "conocimiento filosofía",
+        "dime sobre filosofía",
+        "define filosofía",
+        "explica filosofía"
+      ],
+      "responses": [
+        "*investiga* La filosofía (del griego φιλοσοφία ‘amor a la sabiduría’, derivado de φιλεῖν, fileîn, ‘amar’, y σοφία, sofía, ‘sabiduría’;​ trans. en latín como philosophĭa)​ es una disciplina académica y un «conjunto de reflexiones sobre la esencia, las propiedades, las causas y los efectos de las cosas naturales, especialmente sobre el hombre y el universo».​ Bertrand Russell, en su libro Fundamentos de filosofía, comienza diciendo:\nQuizá espere el lector que comencemos [...] con una definición de la filosofí...",
+        "*consulta fuentes* Filosofía: La filosofía (del griego φιλοσοφία ‘amor a la sabiduría’, derivado de φιλεῖν, fileîn, ‘amar’, y σοφία, sofía, ‘sabiduría’;​ trans. en latín como philosophĭa)​ es una disciplina académica y un «conjunto de reflexiones sobre la esencia, las propiedades, las causas y los efectos de las cosas naturales,...",
+        "*explica* La filosofía (del griego φιλοσοφία ‘amor a la sabiduría’, derivado de φιλεῖν, fileîn, ‘amar’, y σοφία, sofía, ‘sabiduría’;​ trans. en latín como philosophĭa)​ es una disciplina académica y un «conjunto de reflexiones sobre la esencia, las propiedades, las causas y los efectos de las cosas naturales, especialmente sobre el hombre y el universo».​ Bertrand Russell, en su libro Fundamentos de filosof"
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:19.548106",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_arte_contemporáneo",
+      "patterns": [
+        "conocimiento arte contemporáneo",
+        "qué es arte contemporáneo",
+        "habla de arte contemporáneo",
+        "qué sabes de arte contemporáneo",
+        "explica arte contemporáneo",
+        "qué son arte contemporáneo",
+        "arte contemporáneo",
+        "define arte contemporáneo",
+        "dime sobre arte contemporáneo",
+        "información sobre arte contemporáneo"
+      ],
+      "responses": [
+        "*investiga* Arte contemporáneo es un término utilizado para describir el arte de hoy. Puede referirse al arte producido desde 1945,​ desde la mitad del siglo XX, o desde la década de 1970 en adelante.​​​ La palabra 'contemporáneo' engloba un conjunto muy heterogéneo de prácticas cuya asignación a la contemporaneidad es caduca por definición. Diversos autores han abordado esta problemática, ahondando a menudo en la diferencia con el Arte moderno y su acotación histórica.​​​\nEn otras disciplinas, como lo son:...",
+        "*consulta fuentes* Arte contemporáneo: Arte contemporáneo es un término utilizado para describir el arte de hoy. Puede referirse al arte producido desde 1945,​ desde la mitad del siglo XX, o desde la década de 1970 en adelante.​​​ La palabra 'contemporáneo' engloba un conjunto muy heterogéneo de prácticas cuya asignación a la contemporan...",
+        "*explica* Arte contemporáneo es un término utilizado para describir el arte de hoy. Puede referirse al arte producido desde 1945,​ desde la mitad del siglo XX, o desde la década de 1970 en adelante.​​​ La palabra 'contemporáneo' engloba un conjunto muy heterogéneo de prácticas cuya asignación a la contemporaneidad es caduca por definición. Diversos autores han abordado esta problemática, ahondando a menudo "
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:20.810136",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_literatura_latinoamericana",
+      "patterns": [
+        "qué es literatura latinoamericana",
+        "conocimiento literatura latinoamericana",
+        "qué son literatura latinoamericana",
+        "habla de literatura latinoamericana",
+        "información sobre literatura latinoamericana",
+        "dime sobre literatura latinoamericana",
+        "qué sabes de literatura latinoamericana",
+        "define literatura latinoamericana",
+        "literatura latinoamericana",
+        "explica literatura latinoamericana"
+      ],
+      "responses": [
+        "*investiga* La literatura latinoamericana es aquella literatura escrita en español, portugués y francés, por autores de países considerados parte de América Latina. No incluye las obras anglófonas estadounidenses o canadienses, ni las caribeñas escritas en inglés, neerlandés, criollo u otros idiomas no romances. También se le llama literatura iberoamericana cuando se excluye a la literatura francoamericana.",
+        "*consulta fuentes* Literatura latinoamericana: La literatura latinoamericana es aquella literatura escrita en español, portugués y francés, por autores de países considerados parte de América Latina. No incluye las obras anglófonas estadounidenses o canadienses, ni las caribeñas escritas en inglés, neerlandés, criollo u otros idiomas no romances...",
+        "*explica* La literatura latinoamericana es aquella literatura escrita en español, portugués y francés, por autores de países considerados parte de América Latina. No incluye las obras anglófonas estadounidenses o canadienses, ni las caribeñas escritas en inglés, neerlandés, criollo u otros idiomas no romances. También se le llama literatura iberoamericana cuando se excluye a la literatura francoamericana."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:22.009722",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "wiki_historia_de_la_ciencia",
+      "patterns": [
+        "qué es historia de la ciencia",
+        "información sobre historia de la ciencia",
+        "qué son historia de la ciencia",
+        "dime sobre historia de la ciencia",
+        "define historia de la ciencia",
+        "qué sabes de historia de la ciencia",
+        "explica historia de la ciencia",
+        "historia de la ciencia",
+        "conocimiento historia de la ciencia",
+        "habla de historia de la ciencia"
+      ],
+      "responses": [
+        "*investiga* La historia de la ciencia documenta el desarrollo histórico de la ciencia, la técnica y la tecnología, así como la interrelación que han tenido las tres entre sí y con el resto de los aspectos de la cultura a nivel mundial, como son la economía, la sociedad, la política, la religión, la ideología, etc. En un sentido amplio, la historia de la ciencia existía en muchas civilizaciones desde antes de la Edad Moderna.​ La ciencia moderna es distinta en su enfoque a la ciencia antigua y es la que defi...",
+        "*consulta fuentes* Historia de la ciencia: La historia de la ciencia documenta el desarrollo histórico de la ciencia, la técnica y la tecnología, así como la interrelación que han tenido las tres entre sí y con el resto de los aspectos de la cultura a nivel mundial, como son la economía, la sociedad, la política, la religión, la ideología, e...",
+        "*explica* La historia de la ciencia documenta el desarrollo histórico de la ciencia, la técnica y la tecnología, así como la interrelación que han tenido las tres entre sí y con el resto de los aspectos de la cultura a nivel mundial, como son la economía, la sociedad, la política, la religión, la ideología, etc. En un sentido amplio, la historia de la ciencia existía en muchas civilizaciones desde antes de "
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:23.160928",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_ciencia",
+      "patterns": [
+        "libros sobre ciencia",
+        "lectura ciencia",
+        "autores de ciencia",
+        "recomienda libro ciencia"
+      ],
+      "responses": [
+        "📖 *recomienda* 'The Martian Chronicles' de Ray Bradbury, publicado en 1950. Es un libro sobre ciencia.",
+        "*sugiere lectura* En ciencia puedes leer 'The Martian Chronicles' por Ray Bradbury.",
+        "*busca en biblioteca* Encuentro 'The Martian Chronicles' relacionado con ciencia."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:28.123493",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_ciencia",
+      "patterns": [
+        "libros sobre ciencia",
+        "lectura ciencia",
+        "autores de ciencia",
+        "recomienda libro ciencia"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Du contrat social' de Jean-Jacques Rousseau, publicado en 1762. Es un libro sobre ciencia.",
+        "*sugiere lectura* En ciencia puedes leer 'Du contrat social' por Jean-Jacques Rousseau.",
+        "*busca en biblioteca* Encuentro 'Du contrat social' relacionado con ciencia."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:28.123764",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_ciencia",
+      "patterns": [
+        "libros sobre ciencia",
+        "lectura ciencia",
+        "autores de ciencia",
+        "recomienda libro ciencia"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Brave New World' de Aldous Huxley, publicado en 1932. Es un libro sobre ciencia.",
+        "*sugiere lectura* En ciencia puedes leer 'Brave New World' por Aldous Huxley.",
+        "*busca en biblioteca* Encuentro 'Brave New World' relacionado con ciencia."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:28.123874",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_historia",
+      "patterns": [
+        "libros sobre historia",
+        "lectura historia",
+        "autores de historia",
+        "recomienda libro historia"
+      ],
+      "responses": [
+        "📖 *recomienda* 'History of the Decline and Fall of the Roman Empire Complete and Unabridged' de Edward Gibbon, publicado en 1776. Es un libro sobre historia.",
+        "*sugiere lectura* En historia puedes leer 'History of the Decline and Fall of the Roman Empire Complete and Unabridged' por Edward Gibbon.",
+        "*busca en biblioteca* Encuentro 'History of the Decline and Fall of the Roman Empire Complete and Unabridged' relacionado con historia."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:29.894952",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_historia",
+      "patterns": [
+        "libros sobre historia",
+        "lectura historia",
+        "autores de historia",
+        "recomienda libro historia"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Mere Christianity' de C.S. Lewis, publicado en 1943. Es un libro sobre historia.",
+        "*sugiere lectura* En historia puedes leer 'Mere Christianity' por C.S. Lewis.",
+        "*busca en biblioteca* Encuentro 'Mere Christianity' relacionado con historia."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:29.895257",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_historia",
+      "patterns": [
+        "libros sobre historia",
+        "lectura historia",
+        "autores de historia",
+        "recomienda libro historia"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Il nome della rosa' de Umberto Eco, publicado en 1980. Es un libro sobre historia.",
+        "*sugiere lectura* En historia puedes leer 'Il nome della rosa' por Umberto Eco.",
+        "*busca en biblioteca* Encuentro 'Il nome della rosa' relacionado con historia."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:29.895359",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_filosofía",
+      "patterns": [
+        "libros sobre filosofía",
+        "lectura filosofía",
+        "autores de filosofía",
+        "recomienda libro filosofía"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Also sprach Zarathustra' de Friedrich Nietzsche, publicado en 1883. Es un libro sobre filosofía.",
+        "*sugiere lectura* En filosofía puedes leer 'Also sprach Zarathustra' por Friedrich Nietzsche.",
+        "*busca en biblioteca* Encuentro 'Also sprach Zarathustra' relacionado con filosofía."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:31.460995",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_filosofía",
+      "patterns": [
+        "libros sobre filosofía",
+        "lectura filosofía",
+        "autores de filosofía",
+        "recomienda libro filosofía"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Der Antichrist' de Friedrich Nietzsche, publicado en 1895. Es un libro sobre filosofía.",
+        "*sugiere lectura* En filosofía puedes leer 'Der Antichrist' por Friedrich Nietzsche.",
+        "*busca en biblioteca* Encuentro 'Der Antichrist' relacionado con filosofía."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:31.461292",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_filosofía",
+      "patterns": [
+        "libros sobre filosofía",
+        "lectura filosofía",
+        "autores de filosofía",
+        "recomienda libro filosofía"
+      ],
+      "responses": [
+        "📖 *recomienda* 'πολιτεία' de Πλάτων, publicado en 1554. Es un libro sobre filosofía.",
+        "*sugiere lectura* En filosofía puedes leer 'πολιτεία' por Πλάτων.",
+        "*busca en biblioteca* Encuentro 'πολιτεία' relacionado con filosofía."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:31.461596",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_tecnología",
+      "patterns": [
+        "libros sobre tecnología",
+        "lectura tecnología",
+        "autores de tecnología",
+        "recomienda libro tecnología"
+      ],
+      "responses": [
+        "📖 *recomienda* 'Sapiens' de Yuval Noah Harari, publicado en 2011. Es un libro sobre tecnología.",
+        "*sugiere lectura* En tecnología puedes leer 'Sapiens' por Yuval Noah Harari.",
+        "*busca en biblioteca* Encuentro 'Sapiens' relacionado con tecnología."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:33.201565",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_tecnología",
+      "patterns": [
+        "libros sobre tecnología",
+        "lectura tecnología",
+        "autores de tecnología",
+        "recomienda libro tecnología"
+      ],
+      "responses": [
+        "📖 *recomienda* 'ההיסטוריה של המחר' de Yuval Noah Harari, publicado en 2015. Es un libro sobre tecnología.",
+        "*sugiere lectura* En tecnología puedes leer 'ההיסטוריה של המחר' por Yuval Noah Harari.",
+        "*busca en biblioteca* Encuentro 'ההיסטוריה של המחר' relacionado con tecnología."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:33.201888",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "libro_tecnología",
+      "patterns": [
+        "libros sobre tecnología",
+        "lectura tecnología",
+        "autores de tecnología",
+        "recomienda libro tecnología"
+      ],
+      "responses": [
+        "📖 *recomienda* 'The Way Things Work' de David Macaulay, publicado en 1988. Es un libro sobre tecnología.",
+        "*sugiere lectura* En tecnología puedes leer 'The Way Things Work' por David Macaulay.",
+        "*busca en biblioteca* Encuentro 'The Way Things Work' relacionado con tecnología."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:33.202058",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "pais_cuba",
+      "patterns": [
+        "cuba",
+        "país cuba",
+        "capital de cuba",
+        "información cuba",
+        "dónde está cuba",
+        "cultura cuba",
+        "historia de cuba",
+        "datos cuba",
+        "geografía cuba"
+      ],
+      "responses": [
+        "🇺🇳 *investiga* Cuba: Capital: Havana. Región: Americas. Población: 9,748,007. Área: 109,884.0 km².",
+        "*consulta atlas* Cuba está en Americas, su capital es Havana.",
+        "*explica* Cuba es un país en Americas con capital en Havana."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:39.593213",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "pais_spain",
+      "patterns": [
+        "spain",
+        "país spain",
+        "capital de spain",
+        "información spain",
+        "dónde está spain",
+        "cultura spain",
+        "historia de spain",
+        "datos spain",
+        "geografía spain"
+      ],
+      "responses": [
+        "🇺🇳 *investiga* Spain: Capital: Madrid. Región: Europe. Población: 49,315,949. Área: 505,992.0 km².",
+        "*consulta atlas* Spain está en Europe, su capital es Madrid.",
+        "*explica* Spain es un país en Europe con capital en Madrid."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:41.533968",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "pais_argentina",
+      "patterns": [
+        "argentina",
+        "país argentina",
+        "capital de argentina",
+        "información argentina",
+        "dónde está argentina",
+        "cultura argentina",
+        "historia de argentina",
+        "datos argentina",
+        "geografía argentina"
+      ],
+      "responses": [
+        "🇺🇳 *investiga* Argentina: Capital: Buenos Aires. Región: Americas. Población: 46,735,004. Área: 2,780,400.0 km².",
+        "*consulta atlas* Argentina está en Americas, su capital es Buenos Aires.",
+        "*explica* Argentina es un país en Americas con capital en Buenos Aires."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:42.489132",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "pais_colombia",
+      "patterns": [
+        "colombia",
+        "país colombia",
+        "capital de colombia",
+        "información colombia",
+        "dónde está colombia",
+        "cultura colombia",
+        "historia de colombia",
+        "datos colombia",
+        "geografía colombia"
+      ],
+      "responses": [
+        "🇺🇳 *investiga* Colombia: Capital: Bogotá. Región: Americas. Población: 53,057,212. Área: 1,141,748.0 km².",
+        "*consulta atlas* Colombia está en Americas, su capital es Bogotá.",
+        "*explica* Colombia es un país en Americas con capital en Bogotá."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:43.388715",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "pais_chile",
+      "patterns": [
+        "chile",
+        "país chile",
+        "capital de chile",
+        "información chile",
+        "dónde está chile",
+        "cultura chile",
+        "historia de chile",
+        "datos chile",
+        "geografía chile"
+      ],
+      "responses": [
+        "🇺🇳 *investiga* Chile: Capital: Santiago. Región: Americas. Población: 20,206,953. Área: 756,102.0 km².",
+        "*consulta atlas* Chile está en Americas, su capital es Santiago.",
+        "*explica* Chile es un país en Americas con capital en Santiago."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:44.351378",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "pais_peru",
+      "patterns": [
+        "peru",
+        "país peru",
+        "capital de peru",
+        "información peru",
+        "dónde está peru",
+        "cultura peru",
+        "historia de peru",
+        "datos peru",
+        "geografía peru"
+      ],
+      "responses": [
+        "🇺🇳 *investiga* Peru: Capital: Lima. Región: Americas. Población: 34,350,244. Área: 1,285,216.0 km².",
+        "*consulta atlas* Peru está en Americas, su capital es Lima.",
+        "*explica* Peru es un país en Americas con capital en Lima."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:45.299601",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "inteligencia_artificial",
+      "patterns": [
+        "que es ia",
+        "inteligencia artificial",
+        "machine learning",
+        "aprendizaje automatico"
+      ],
+      "responses": [
+        "*explica* La IA simula inteligencia humana en máquinas. Incluye ML, redes neuronales y NLP.",
+        "*analiza* IA es el desarrollo de sistemas que realizan tareas que normalmente requieren inteligencia humana."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:45.609574",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "cambio_climatico",
+      "patterns": [
+        "cambio climatico",
+        "calentamiento global",
+        "efecto invernadero",
+        "crisis climatica"
+      ],
+      "responses": [
+        "*alerta* El cambio climático es el aumento de temperatura global por emisiones humanas.",
+        "*explica* Causado principalmente por CO2, afecta ecosistemas y clima global."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:45.609661",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "historia_antigua",
+      "patterns": [
+        "civilizaciones antiguas",
+        "egipto antiguo",
+        "imperio romano",
+        "grecia antigua"
+      ],
+      "responses": [
+        "*investiga* Civilizaciones como Egipto, Roma y Grecia sentaron bases de cultura occidental.",
+        "*explica* Sociedades complejas con escritura, ciudades y sistemas políticos."
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:45.609686",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "filosofia_estoica",
+      "patterns": [
+        "estoicismo",
+        "marco aurelio",
+        "seneca",
+        "filosofia estoica"
+      ],
+      "responses": [
+        "*reflexiona* El estoicismo enseña a aceptar lo que no controlas y enfocarse en la virtud.",
+        "*cita* 'No sufres por lo que pasa, sino por tu opinión de lo que pasa.' - Epicteto"
+      ],
+      "metadata": {
+        "source": "api_generated",
+        "created": "2025-12-13T12:50:45.609706",
+        "version": "1.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1051 @@
+{
+  "summary": {
+    "total_intents": 208,
+    "total_patterns": 2295,
+    "total_responses": 732,
+    "output_file": "model_chatbot.json",
+    "generated_date": "1765150807.8149009"
+  },
+  "intents_summary": [
+    {
+      "tag": "walking_dead_final",
+      "patterns_count": 27,
+      "responses_count": 4
+    },
+    {
+      "tag": "problemas_vida",
+      "patterns_count": 26,
+      "responses_count": 7
+    },
+    {
+      "tag": "ansiedad_estres",
+      "patterns_count": 25,
+      "responses_count": 7
+    },
+    {
+      "tag": "all_of_us_are_dead",
+      "patterns_count": 24,
+      "responses_count": 4
+    },
+    {
+      "tag": "big_bang",
+      "patterns_count": 24,
+      "responses_count": 4
+    },
+    {
+      "tag": "the_last_of_us",
+      "patterns_count": 24,
+      "responses_count": 4
+    },
+    {
+      "tag": "autoestima_valor_personal",
+      "patterns_count": 23,
+      "responses_count": 4
+    },
+    {
+      "tag": "conceptos_zombies",
+      "patterns_count": 23,
+      "responses_count": 4
+    },
+    {
+      "tag": "via_lactea",
+      "patterns_count": 23,
+      "responses_count": 4
+    },
+    {
+      "tag": "agujeros_negros",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "decisiones_dificiles",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "depresion_tristeza",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "noticias_actualidad",
+      "patterns_count": 22,
+      "responses_count": 7
+    },
+    {
+      "tag": "perdon_reconciliacion",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "proposito_vida",
+      "patterns_count": 22,
+      "responses_count": 6
+    },
+    {
+      "tag": "relaciones_personales",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "supervivencia_zombie",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "telescopio_hubble",
+      "patterns_count": 22,
+      "responses_count": 4
+    },
+    {
+      "tag": "clima_tiempo",
+      "patterns_count": 21,
+      "responses_count": 4
+    },
+    {
+      "tag": "exoplanetas",
+      "patterns_count": 21,
+      "responses_count": 4
+    },
+    {
+      "tag": "anime_isekai",
+      "patterns_count": 20,
+      "responses_count": 6
+    },
+    {
+      "tag": "calculadora_matematicas",
+      "patterns_count": 20,
+      "responses_count": 4
+    },
+    {
+      "tag": "dia_semana",
+      "patterns_count": 20,
+      "responses_count": 7
+    },
+    {
+      "tag": "fecha_actual",
+      "patterns_count": 20,
+      "responses_count": 7
+    },
+    {
+      "tag": "hora_actual",
+      "patterns_count": 20,
+      "responses_count": 7
+    },
+    {
+      "tag": "tensura_2021",
+      "patterns_count": 20,
+      "responses_count": 4
+    },
+    {
+      "tag": "deportes_resultados",
+      "patterns_count": 19,
+      "responses_count": 4
+    },
+    {
+      "tag": "hora_y_fecha",
+      "patterns_count": 19,
+      "responses_count": 7
+    },
+    {
+      "tag": "humor_alice",
+      "patterns_count": 19,
+      "responses_count": 7
+    },
+    {
+      "tag": "presentacion_completa",
+      "patterns_count": 19,
+      "responses_count": 5
+    },
+    {
+      "tag": "cambio_transformacion",
+      "patterns_count": 18,
+      "responses_count": 4
+    },
+    {
+      "tag": "filosofia_existencial",
+      "patterns_count": 18,
+      "responses_count": 4
+    },
+    {
+      "tag": "intereses_profundos",
+      "patterns_count": 18,
+      "responses_count": 4
+    },
+    {
+      "tag": "manana_tarde_noche",
+      "patterns_count": 18,
+      "responses_count": 7
+    },
+    {
+      "tag": "preguntas_personales_profundas",
+      "patterns_count": 18,
+      "responses_count": 4
+    },
+    {
+      "tag": "traductor_idiomas",
+      "patterns_count": 18,
+      "responses_count": 4
+    },
+    {
+      "tag": "diccionario_definiciones",
+      "patterns_count": 17,
+      "responses_count": 4
+    },
+    {
+      "tag": "entretenimiento_cine",
+      "patterns_count": 17,
+      "responses_count": 4
+    },
+    {
+      "tag": "filosofia_existencia_alice",
+      "patterns_count": 17,
+      "responses_count": 4
+    },
+    {
+      "tag": "meditacion_mindfulness",
+      "patterns_count": 17,
+      "responses_count": 4
+    },
+    {
+      "tag": "mes_actual",
+      "patterns_count": 17,
+      "responses_count": 7
+    },
+    {
+      "tag": "musica_recomendaciones",
+      "patterns_count": 17,
+      "responses_count": 4
+    },
+    {
+      "tag": "presentacion_alice",
+      "patterns_count": 17,
+      "responses_count": 4
+    },
+    {
+      "tag": "cafe_especialidad",
+      "patterns_count": 16,
+      "responses_count": 3
+    },
+    {
+      "tag": "chistes_humor",
+      "patterns_count": 16,
+      "responses_count": 4
+    },
+    {
+      "tag": "conversacion_reactiva_alice",
+      "patterns_count": 16,
+      "responses_count": 4
+    },
+    {
+      "tag": "felicidad_alegria",
+      "patterns_count": 16,
+      "responses_count": 4
+    },
+    {
+      "tag": "horoscopo_astro",
+      "patterns_count": 16,
+      "responses_count": 4
+    },
+    {
+      "tag": "matematicas_calculos",
+      "patterns_count": 16,
+      "responses_count": 3
+    },
+    {
+      "tag": "mushoku_tensei",
+      "patterns_count": 16,
+      "responses_count": 4
+    },
+    {
+      "tag": "re_zero_temporada",
+      "patterns_count": 16,
+      "responses_count": 4
+    },
+    {
+      "tag": "año_actual",
+      "patterns_count": 15,
+      "responses_count": 7
+    },
+    {
+      "tag": "conocimiento_general_alice",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "consejos_vida",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "estacion_ano",
+      "patterns_count": 15,
+      "responses_count": 7
+    },
+    {
+      "tag": "estado_emocional_alice",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "hechos_curiosos",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "konosuba_explosion",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "overlord_temporadas",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "preguntas_personales_alice",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "sintomas_generales",
+      "patterns_count": 15,
+      "responses_count": 4
+    },
+    {
+      "tag": "ansiedad_o_tristeza",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "aprendizaje_evolucion_alice",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "despedida_alice",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "eminence_shadow",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "fiebre_temperatura",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "futuro_tecnologia_alice",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "gripe_resfriado",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "medicamentos_analgesicos",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "relaciones_humanas_alice",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "shield_hero",
+      "patterns_count": 14,
+      "responses_count": 4
+    },
+    {
+      "tag": "alergias",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "asistente_productividad",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "dolor_estomago",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "estado_emocional_realista",
+      "patterns_count": 13,
+      "responses_count": 3
+    },
+    {
+      "tag": "fotografia",
+      "patterns_count": 13,
+      "responses_count": 3
+    },
+    {
+      "tag": "isekai_ojisan",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "metacognicion_alice",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "presentacion",
+      "patterns_count": 13,
+      "responses_count": 3
+    },
+    {
+      "tag": "primeros_auxilios",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "tes_remedios_naturales",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "tsukimichi",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "vitaminas_suplementos",
+      "patterns_count": 13,
+      "responses_count": 4
+    },
+    {
+      "tag": "alive",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "antibioticos",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "astronomia_completa",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "comparaciones_isekai",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "cuidado_cronico",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "filosofia_alice",
+      "patterns_count": 12,
+      "responses_count": 3
+    },
+    {
+      "tag": "salud_mental",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "sweet_home",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "train_to_busan_peninsula",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "zombie_black_summer",
+      "patterns_count": 12,
+      "responses_count": 4
+    },
+    {
+      "tag": "army_of_the_dead",
+      "patterns_count": 11,
+      "responses_count": 4
+    },
+    {
+      "tag": "estado_de_ania",
+      "patterns_count": 11,
+      "responses_count": 3
+    },
+    {
+      "tag": "isekai_meikyuu",
+      "patterns_count": 11,
+      "responses_count": 4
+    },
+    {
+      "tag": "kingdom_ashin",
+      "patterns_count": 11,
+      "responses_count": 4
+    },
+    {
+      "tag": "tecnologia_ia",
+      "patterns_count": 11,
+      "responses_count": 4
+    },
+    {
+      "tag": "zom_100",
+      "patterns_count": 11,
+      "responses_count": 4
+    },
+    {
+      "tag": "analisis_personajes",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "comparaciones_zombies",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "despedida_ania",
+      "patterns_count": 10,
+      "responses_count": 3
+    },
+    {
+      "tag": "despedida_consentida",
+      "patterns_count": 10,
+      "responses_count": 3
+    },
+    {
+      "tag": "despedida_consentida_v5",
+      "patterns_count": 10,
+      "responses_count": 2
+    },
+    {
+      "tag": "dosis_pediatricas",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "futuro_zombies",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "origenes_zombies",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "preguntas_personales",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "prevencion_salud",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "sistemas_magia",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "tendencias_isekai",
+      "patterns_count": 10,
+      "responses_count": 4
+    },
+    {
+      "tag": "aprendizaje_rapido",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "ciberseguridad_cuba",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "cine_recomendaciones",
+      "patterns_count": 9,
+      "responses_count": 3
+    },
+    {
+      "tag": "escenas_iconicas",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "escribir_documento",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "interacciones_medicamentosas",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "libro_cosmos_sagan",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "mision_apolo",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "mundos_isekai",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "organizar_tareas",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "reunion_preparacion",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "saludo_asistente",
+      "patterns_count": 9,
+      "responses_count": 4
+    },
+    {
+      "tag": "amistad_y_conexion",
+      "patterns_count": 8,
+      "responses_count": 3
+    },
+    {
+      "tag": "analisis_datos",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "aprendizaje_habitos",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "astronomia_pi",
+      "patterns_count": 8,
+      "responses_count": 3
+    },
+    {
+      "tag": "buscar_informacion",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "comunicacion_efectiva",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "creatividad_ideas",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "desconexion_descanso",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "einstein_relatividad",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "estado_emocional_real",
+      "patterns_count": 8,
+      "responses_count": 2
+    },
+    {
+      "tag": "evaluacion_progreso",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "frase_carl_sagan",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "invento_telescopio",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "james_webb_telescope",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "origen",
+      "patterns_count": 8,
+      "responses_count": 2
+    },
+    {
+      "tag": "pelicula_interstellar",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "planificacion_proyectos",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "resumen_documento",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "serie_cosmos",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "solucion_problemas",
+      "patterns_count": 8,
+      "responses_count": 4
+    },
+    {
+      "tag": "concepto_espaciotiempo",
+      "patterns_count": 7,
+      "responses_count": 4
+    },
+    {
+      "tag": "descubrimiento_ondas_gravitacionales",
+      "patterns_count": 7,
+      "responses_count": 4
+    },
+    {
+      "tag": "amistad_real",
+      "patterns_count": 6,
+      "responses_count": 2
+    },
+    {
+      "tag": "origen_ania",
+      "patterns_count": 6,
+      "responses_count": 2
+    },
+    {
+      "tag": "preguntas_personales_v5",
+      "patterns_count": 6,
+      "responses_count": 3
+    },
+    {
+      "tag": "ansiedad_profunda",
+      "patterns_count": 5,
+      "responses_count": 2
+    },
+    {
+      "tag": "tristeza_existencial",
+      "patterns_count": 5,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_alegría",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_amor",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_anticipación",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_aprendizaje",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_arte",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_asco",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_cambio",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_certeza",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_ciencia",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_clima",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_confianza",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_crecimiento",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_deportes",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_desesperanza",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_dinero",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_duda",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_educación",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_errores",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_espacio",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_esperanza",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_evolución",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_familia",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_fe",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_fotografía",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_fracasos",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_fraternidad",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_futuro",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_guerra",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_historia",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_igualdad",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_incertidumbre",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_ira",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_justicia",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_libertad",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_medio ambiente",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_metas",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_miedo",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_moda",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_música",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_naturaleza",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_odio",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_pasado",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_paz",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_política",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_presente",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_realidad",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_religión",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_salud",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_sorpresa",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_sueños",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_tiempo",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_trabajo",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_transformación",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_tristeza",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "tema_viajes",
+      "patterns_count": 4,
+      "responses_count": 2
+    },
+    {
+      "tag": "fallback_humano",
+      "patterns_count": 1,
+      "responses_count": 3
+    },
+    {
+      "tag": "fallback_humano_v5",
+      "patterns_count": 1,
+      "responses_count": 2
+    },
+    {
+      "tag": "fallback_seguro",
+      "patterns_count": 1,
+      "responses_count": 3
+    }
+  ]
+}

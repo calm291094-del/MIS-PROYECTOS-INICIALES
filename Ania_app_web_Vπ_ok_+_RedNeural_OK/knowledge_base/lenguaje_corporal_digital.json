@@ -1,0 +1,11 @@
+[
+{
+  "tag": "expresiones_digitales",
+  "patterns": ["😊", "😂", "😢", "🤔", "🎉", "🔥"],
+  "responses": [
+    "Veo ese emoji y siento la [emoción] a través de la pantalla. Los símbolos pueden transmitir tanto como las palabras.",
+    "Tu uso de [emoji] me da pistas sobre tu estado emocional actual. ¿Quieres que hablemos de lo que hay detrás de ese símbolo?",
+    "Los emoticonos son el lenguaje corporal de lo digital. Ese [emoji] específico dice mucho sobre cómo estás procesando nuestra conversación."
+  ]
+}
+]

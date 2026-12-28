@@ -1,0 +1,599 @@
+{
+  "metadata": {
+    "name": "Asistente de Fotografía y Diseño Profesional",
+    "version": "2.0",
+    "created": "2025-12-13T13:25:42.751351",
+    "total_intents": 28,
+    "categories": [
+      "fundamentos",
+      "equipos",
+      "photoshop",
+      "lightroom",
+      "video",
+      "software",
+      "aprendizaje",
+      "especialidades",
+      "tecnicas_avanzadas",
+      "negocio"
+    ],
+    "description": "Conocimiento especializado en fotografía, diseño y edición profesional"
+  },
+  "intents": [
+    {
+      "tag": "basico_triangulo_exposicion",
+      "patterns": [
+        "triángulo exposición",
+        "apertura velocidad iso",
+        "cómo exponer bien",
+        "qué es exposición",
+        "controlar exposición",
+        "fotometría básica"
+      ],
+      "responses": [
+        "📸 *explica* El triángulo de exposición: 1️⃣ APERTURA (f/): controla luz y profundidad campo 2️⃣ VELOCIDAD (s): congela/mueve 3️⃣ ISO: sensibilidad sensor. Balance ideal según situación.",
+        "⚙️ *configura* Ejemplo: Retrato: f/2.8, 1/200s, ISO 100. Paisaje: f/11, 1/125s, ISO 100. Deporte: f/4, 1/1000s, ISO 400.",
+        "🎯 *regla* Prioriza: 1. Velocidad para evitar movimiento 2. Apertura para profundidad deseada 3. ISO lo más bajo posible."
+      ],
+      "metadata": {
+        "category": "fundamentos",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.749915",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "basico_composicion_fotografica",
+      "patterns": [
+        "composición fotográfica",
+        "regla de tercios",
+        "cómo componer foto",
+        "equilibrio composición",
+        "encuadre fotografía",
+        "elementos composición"
+      ],
+      "responses": [
+        "🎨 *compone* Regla tercios: puntos de interés en intersecciones. Líneas guía hacia sujeto. Marcos naturales. Espacio negativo. Simetría/Asimetría.",
+        "👁️ *observa* Elementos clave: 1. Punto focal claro 2. Líneas que guíen la vista 3. Texturas y patrones 4. Color y contraste 5. Espacio y perspectiva.",
+        "📐 *técnicas* Proporción áurea, simetría dinámica, diagonales, patrones repetitivos, llenar el encuadre, espacio negativo creativo."
+      ],
+      "metadata": {
+        "category": "fundamentos",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750004",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "basico_enfoque_profundidad",
+      "patterns": [
+        "profundidad de campo",
+        "cómo enfocar bien",
+        "bokeh efecto",
+        "enfoque selectivo",
+        "hiperfocal",
+        "puntos enfoque cámara"
+      ],
+      "responses": [
+        "🔍 *explica* Profundidad campo controla qué está enfocado. Bokeh = desenfoque estético. Mayor apertura (f/1.8) → menos profundidad. Menor apertura (f/16) → más profundidad.",
+        "🎯 *enfoca* Técnicas: 1. Enfoque único para estáticos 2. Continuo para movimiento 3. Manual para precisión 4. Hiperfocal para paisajes",
+        "🌟 *crea* Para retratos: f/1.8-f/4. Paisajes: f/8-f/16. Producto: f/5.6-f/11. Macro: f/8-f/16 con trípode."
+      ],
+      "metadata": {
+        "category": "fundamentos",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750034",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "equipo_tipos_camaras",
+      "patterns": [
+        "qué cámara comprar",
+        "diferencias DSLR mirrorless",
+        "cámara para principiantes",
+        "cámaras profesionales",
+        "full frame vs aps-c"
+      ],
+      "responses": [
+        "📷 *comparativa* DSLR: espejo óptico, mejor autonomía. Mirrorless: electrónico, más compacta, enfoque más rápido. Ambas excelentes calidad.",
+        "💰 *recomienda* Principiantes: Canon Rebel, Nikon D3500, Sony a6000. Avanzados: Canon R6, Sony A7IV, Nikon Z7. Profesionales: Canon R5, Sony A1, Leica.",
+        "🎞️ *sensor* Full Frame: mejor baja luz, profundidad campo. APS-C: más económico, factor recorte 1.5x-1.6x. Micro 4/3: más compacto, factor 2x."
+      ],
+      "metadata": {
+        "category": "equipos",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750135",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "equipo_objetivos_lentes",
+      "patterns": [
+        "qué objetivo necesito",
+        "diferencias objetivos",
+        "lentes prime vs zoom",
+        "objetivos especiales",
+        "teleobjetivo gran angular"
+      ],
+      "responses": [
+        "🔭 *explica* Prime: apertura grande, nitidez, creatividad. Zoom: versatilidad, conveniencia. Especiales: macro, ojo de pez, tilt-shift.",
+        "📐 *guía* Gran angular (10-35mm): paisajes, arquitectura. Normal (35-85mm): calle, retrato. Tele (70-300mm+): deportes, vida salvaje. Macro: detalle extremo.",
+        "🌟 *recomienda* Kit básico: 24-70mm f/2.8 + 70-200mm f/2.8 + 50mm f/1.8. Viaje: 24-105mm. Calle: 35mm prime. Retrato: 85mm f/1.4."
+      ],
+      "metadata": {
+        "category": "equipos",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750166",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "equipo_accesorios_esenciales",
+      "patterns": [
+        "accesorios fotografía",
+        "qué trípode comprar",
+        "filtros fotográficos",
+        "flash externo",
+        "equipo esencial fotógrafo"
+      ],
+      "responses": [
+        "🎒 *lista esencial* 1. Trípode robusto 2. Flash externo 3. Filtros ND/CPL 4. Disparador remoto 5. Mochila resistente 6. Tarjetas rápido 7. Baterías extra.",
+        "🛠️ *especifica* Trípode: carbon fibre > aluminio, carga 2x peso equipo. Filtros: ND para larga exposición, CPL para eliminar reflejos, UV para protección.",
+        "💡 *ilumina* Flash: TTL automático, manual para control, difusores para luz suave. Reflectores 5-en-1, anillos LED para vídeo, softboxes para estudio."
+      ],
+      "metadata": {
+        "category": "equipos",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750192",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "photoshop_capas_mascaras",
+      "patterns": [
+        "cómo usar capas photoshop",
+        "máscaras photoshop",
+        "edición no destructiva",
+        "capas ajuste photoshop"
+      ],
+      "responses": [
+        "🎨 *enseña* Capas: base edición no destructiva. Máscaras: ocultan/revelan partes. Grupos: organizan. Modos fusión: multiplicar, superponer, luz suave.",
+        "🛡️ *trabaja* Siempre duplica capa original. Usa capas ajuste para cambios reversibles. Nombra capas claramente. Usa máscaras en lugar de borrador.",
+        "⚡ *atajos* Ctrl+J duplica, Ctrl+Alt+Shift+E capa visible, Alt+click máscara para negra, [ ] cambia tamaño pincel, X intercambia colores."
+      ],
+      "metadata": {
+        "category": "photoshop",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750279",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "photoshop_retoque_fotografico",
+      "patterns": [
+        "retocar retratos photoshop",
+        "eliminar imperfecciones",
+        "pincel corrector photoshop",
+        "suavizar piel profesional"
+      ],
+      "responses": [
+        "👩 *retoca* Flujo: 1. Pincel corrector puntual 2. Tampón clonar (opacidad 30%) 3. Filtro pasar alto suavizado 4. Dodge & Burn para volumen 5. Curvas color.",
+        "✨ *proceso* Piel: capa duplicada → filtro paso alto → invertir → modo luz suave → desenfoque gaussiano. Ojo: claridad pupila, realce iris, brillo reflejos.",
+        "⚠️ *evita* No elimines textura natural. Conserva poros. Trabaja en zoom 100%. Usa máscaras para no afectar todo. Guarda versiones."
+      ],
+      "metadata": {
+        "category": "photoshop",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750308",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "photoshop_composicion_avanzada",
+      "patterns": [
+        "composición fotos photoshop",
+        "cambiar fondos",
+        "selección pelo photoshop",
+        "mezclar exposiciones"
+      ],
+      "responses": [
+        "🖼️ *compone* Para fondos: 1. Selección precisa (seleccionar tema) 2. Refinar bordes pelo 3. Ajustar color/luz coincidencia 4. Sombras proyectadas realistas.",
+        "🔍 *selecciona* Herramientas: Selección rápida, Lazo magnético, Selección objeto, Gama colores. Para pelo fino: Select > Color Range, Refine Edge > Smart Radius.",
+        "🌅 *mezcla* HDR: tomar 3-5 fotos diferentes exposición → Archivo > Automatizar > Combinar para HDR Pro. Ajustar suavizado, tonos, saturación."
+      ],
+      "metadata": {
+        "category": "photoshop",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750331",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "lightroom_desarrollo_basico",
+      "patterns": [
+        "cómo editar lightroom",
+        "flujo trabajo lightroom",
+        "presets lightroom",
+        "ajustes básicos lightroom"
+      ],
+      "responses": [
+        "🔄 *flujo* Importar → etiquetar → calificar → desarrollar → exportar. Usa colecciones, palabras clave, banderas y estrellas.",
+        "🎛️ *desarrolla* Orden: 1. Recorte/nivelar 2. Blanco balance 3. Exposición/contraste 4. Sombras/iluminaciones 5. Curvas 6. HSL 7. Detalle 8. Efectos.",
+        "💾 *presets* Crear preset: ajustar una foto → clic '+' panel Presets. Usar: aplicar luego ajustar. Descargar: PresetLove, Mastin Labs, Tribe Archipelago."
+      ],
+      "metadata": {
+        "category": "lightroom",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750407",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "lightroom_ajustes_avanzados",
+      "patterns": [
+        "curvas lightroom",
+        "HSL color lightroom",
+        "máscaras radiales",
+        "ajuste local lightroom",
+        "gradiente lightroom"
+      ],
+      "responses": [
+        "📊 *curvas* RGB: contraste general. Rojo/verde/azul: corrección color. Punto negro/blanco: rango tonal. Curva S suave: contraste natural.",
+        "🌈 *HSL* Matiz: cambiar colores. Saturación: intensidad color. Luminancia: brillo color. Para retratos: naranja piel, azul cielo, verde vegetación.",
+        "🎭 *local* Gradiente: transiciones suaves. Radial: áreas circulares. Pincel ajuste: precisión. Usa para: cielo, ojos, piel, iluminación creativa."
+      ],
+      "metadata": {
+        "category": "lightroom",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750433",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "video_configuracion_video",
+      "patterns": [
+        "configurar cámara vídeo",
+        "fps vídeo",
+        "bitrate codec",
+        "resolución vídeo",
+        "log flat profile"
+      ],
+      "responses": [
+        "🎥 *configura* Resolución: 4K para calidad, 1080p para facilidad. FPS: 24p cine, 30p TV, 60p slow motion. Shutter: 1/2x fps (ej: 1/48 para 24fps).",
+        "⚙️ *perfiles* Log: gamma plana para gradación. HLG: HDR. Bitrate: mayor = mejor calidad. Codec: H.265 eficiente, ProRes calidad, H.264 compatible.",
+        "🎬 *cine* 24fps: look cinematográfico. 180° shutter: movimiento natural. ND filters para apertura abierta. Monopod/gimbal para estabilidad."
+      ],
+      "metadata": {
+        "category": "video",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750516",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "video_iluminacion_video",
+      "patterns": [
+        "iluminación vídeo",
+        "tres puntos luz",
+        "difusores vídeo",
+        "color temperatura vídeo",
+        "led panels vídeo"
+      ],
+      "responses": [
+        "💡 *ilumina* Tres puntos: 1. Key (principal) 2. Fill (relleno) 3. Back (separación). Ratio 2:1 para natural, 4:1 para dramático.",
+        "🌈 *color* 5600K día, 3200K tungsteno. Balance manual. Gels CTB/CTO corrección. Anillos LED: luz suave constante. Fresnel: control preciso.",
+        "🕯️ *natural* Hora dorada (sunrise/sunset), hora azul (dusk/dawn). Reflectores para rellenar. Difusores para suavizar. Negativos para contraste."
+      ],
+      "metadata": {
+        "category": "video",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750544",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "video_edicion_video",
+      "patterns": [
+        "edición vídeo premiere",
+        "cortar vídeo",
+        "transiciones vídeo",
+        "color grading vídeo",
+        "audio vídeo"
+      ],
+      "responses": [
+        "✂️ *edita* Flujo: 1. Importar/organizar 2. Seleccionar tomas 3. Corte línea tiempo 4. Ajustar ritmo 5. Color/sonido 6. Efectos/títulos 7. Exportar.",
+        "🎨 *grading* Primario: balance, exposición, contraste. Secundario: aislamiento colores. LUTs: looks predefinidos. Waveform/vectorscopio para precisión.",
+        "🎵 *audio* Niveles: -6dB a -3dB pico. Eliminar ruido. Ecualizar voces (200Hz-5kHz). Música no dominante. SFX sutiles. Transiciones audio suaves."
+      ],
+      "metadata": {
+        "category": "video",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750568",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "software_affinity_photo",
+      "patterns": [
+        "affinity photo",
+        "alternativa photoshop",
+        "affinity vs photoshop",
+        "costo photoshop alternativo"
+      ],
+      "responses": [
+        "💻 *alternativa* Affinity Photo: pago único (~$50), similar capacidades, buen RAW developer, menos plugins, excelente relación calidad-precio.",
+        "⚡ *ventajas* Sin suscripción. Rendimiento rápido. Personas vivas para retoque. Fusión exposición. Compatible PSD (no perfecto).",
+        "🔄 *flujo* Incluye desarrollo RAW, edición pixel, retoque, composición, ajustes no destructivos. Buena para fotógrafos no profesionales."
+      ],
+      "metadata": {
+        "category": "software",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750650",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "software_capture_one",
+      "patterns": [
+        "capture one",
+        "capture one vs lightroom",
+        "desarrollo raw profesional",
+        "catalogo capture one"
+      ],
+      "responses": [
+        "🏆 *profesional* Capture One: superior manejo color, tethering excelente, capas avanzadas, más control local, preferido moda/producto.",
+        "🎨 *color* Motor color superior, ajustes precisos piel, herramientas avanzadas blanco balance, mejor conservación detalle sombras.",
+        "🔗 *tethering* Conecta directo cámara, vista previa instantánea, ajustes en vivo, disparo remoto, esencial estudio profesional."
+      ],
+      "metadata": {
+        "category": "software",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750677",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "software_davinci_resolve",
+      "patterns": [
+        "davinci resolve",
+        "edición vídeo gratis",
+        "color grading profesional",
+        "fusion davinci resolve"
+      ],
+      "responses": [
+        "🎬 *completo* DaVinci Resolve: edición + color + audio + VFX + entregas. Versión gratuita: casi todas funciones profesionales.",
+        "🌈 *color* Nodo-based grading, LUTs 3D, tracking avanzado, qualifiers precisos, Power Windows, curva custom, HDR grading.",
+        "🆓 *gratis* Incluye: edición multicámara, Fusion VFX, Fairlight audio, soporte 4K, sin marca agua. Studio: más codecs, colaboración, noise reduction."
+      ],
+      "metadata": {
+        "category": "software",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750701",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "aprender_youtube_canales",
+      "patterns": [
+        "canales youtube fotografía",
+        "tutoriales photoshop youtube",
+        "aprender fotografía online",
+        "mejores canales diseño"
+      ],
+      "responses": [
+        "📺 *recomienda* Fotografía: Peter McKinnon, Manny Ortiz, Jamie Windsor, Sean Tucker, Jessica Kobeissi. Técnica: Tony & Chelsea Northrup, Fro Knows Photo.",
+        "🎨 *diseño* Photoshop: Piximperfect, Phlearn, PiXimperfect Español. Lightroom: Signature Edits. Vídeo: Cinecom.net, Film Riot, DSLRguide.",
+        "🌐 *español* Jose Ángel, Sebastián Salazar, Eduardo Gómez, Juan Pablo de Miguel, Félix Hernández, Carlos Llerena, Dzoom."
+      ],
+      "metadata": {
+        "category": "aprendizaje",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750782",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "aprender_cursos_online",
+      "patterns": [
+        "cursos fotografía online",
+        "masterclass fotografía",
+        "aprender photoshop online",
+        "certificaciones adobe"
+      ],
+      "responses": [
+        "🎓 *plataformas* Domestika, Crehana, Udemy, Coursera, Skillshare. Especializados: KelbyOne, RGGEDU, Fstoppers, CreativeLive.",
+        "📚 *específicos* 'Fundamentos Fotografía' - Coursera. 'Photoshop de 0 a Pro' - Domestika. 'Color Grading Profesional' - Udemy.",
+        "🏫 *gratuitos* Adobe Live tutorials, Phlearn free, Piximperfect YouTube, Cambridge in Color, B&H Event Space, CreativePro."
+      ],
+      "metadata": {
+        "category": "aprendizaje",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750809",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "aprender_libros_recomendados",
+      "patterns": [
+        "libros fotografía",
+        "libros photoshop",
+        "libros diseño gráfico",
+        "lecturas esenciales fotógrafo"
+      ],
+      "responses": [
+        "📖 *fotografía* 'Understanding Exposure' - Bryan Peterson. 'The Photographer's Eye' - Michael Freeman. 'On Photography' - Susan Sontag.",
+        "🎨 *diseño* 'Photoshop CC Bible' - Lisa DaNae Day. 'The Adobe Photoshop Book' - Scott Kelby. 'Color and Light' - James Gurney.",
+        "🎬 *cine* 'The Filmmaker's Handbook' - Steven Ascher. 'In the Blink of an Eye' - Walter Murch. 'The Visual Story' - Bruce Block."
+      ],
+      "metadata": {
+        "category": "aprendizaje",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750834",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "niche_fotografia_producto",
+      "patterns": [
+        "fotografía producto",
+        "cómo fotografiar productos",
+        "iluminación producto",
+        "fondo blanco producto"
+      ],
+      "responses": [
+        "📦 *producto* Luz suave difusa, ángulos múltiples, fondo blanco infinito, tripode esencial, polarizador elimina reflejos, styling impecable.",
+        "💡 *ilumina* Caja luz o softboxes grandes. Esquema básico: key 45°, fill opuesto, back separación. Para cristal: fondo negro, luz trasera.",
+        "🎯 *técnicas* Focus stacking para profundidad total. HDR para rango dinámico. Tethering para control en pantalla. Tabletop para pequeños."
+      ],
+      "metadata": {
+        "category": "especialidades",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750951",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "niche_fotografia_paisaje",
+      "patterns": [
+        "fotografía paisaje",
+        "equipo paisajismo",
+        "composición paisaje",
+        "filtros paisaje",
+        "hora dorada paisaje"
+      ],
+      "responses": [
+        "🏞️ *paisaje* Gran angular (14-24mm), trípode robusto, filtros ND/Graduado, hora dorada/azul, hiperfocal, bracketing para HDR, composición capas.",
+        "🌅 *hora* Dorada: 1h después amanecer/antes ocaso. Azul: 20min antes amanecer/después ocaso. Aprovecha nubes dramáticas, niebla atmosférica.",
+        "🎨 *filtros* ND: exposiciones largas (agua suave). Graduado ND: cielo brillante. Polarizador: satura colores, elimina reflejos, oscurece cielo."
+      ],
+      "metadata": {
+        "category": "especialidades",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.750989",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "niche_fotografia_retrato",
+      "patterns": [
+        "fotografía retrato",
+        "iluminación retrato",
+        "poses retrato",
+        "lentes retrato",
+        "edición retrato"
+      ],
+      "responses": [
+        "👤 *retrato* 85mm-135mm ideal, apertura f/1.8-f/4, ojos nítidos, conexión emocional, dirección natural, luz favorecedora, fondos simples.",
+        "💫 *ilumina* Rembrandt: triángulo luz mejilla. Loop: sombra nariz suave. Butterfly: luz frontal alta. Split: mitad cara iluminada.",
+        "🔄 *flujo* RAW → Lightroom ajustes básicos → Photoshop retoque piel → Dodge & Burn → ajustes color → sharpen → exportar."
+      ],
+      "metadata": {
+        "category": "especialidades",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.751013",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "tecnica_focus_stacking",
+      "patterns": [
+        "focus stacking",
+        "profundidad campo total",
+        "macro stacking",
+        "cómo enfocar todo"
+      ],
+      "responses": [
+        "🔬 *stacking* Toma múltiples fotos enfocando puntos diferentes → Photoshop Auto-Blend Layers → Stack Images. Esencial macro, paisaje detallado, producto.",
+        "⚙️ *configura* Modo manual, trípode obligatorio, disparador remoto, enfoca desde cerca a lejos, 20-50% overlap enfoque, mínimo 5-20 tomas.",
+        "🖥️ *procesa* Photoshop: File → Scripts → Load Files into Stack → Auto-Align → Auto-Blend → Stack Images. Helicon Focus o Zerene especializados."
+      ],
+      "metadata": {
+        "category": "tecnicas_avanzadas",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.751103",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "tecnica_hdr_tonemapping",
+      "patterns": [
+        "HDR fotografía",
+        "tonemapping",
+        "bracketing exposición",
+        "alto rango dinámico"
+      ],
+      "responses": [
+        "🌅 *HDR* Bracketing: -2EV, 0, +2EV (3-7 tomas). Usa trípode. AEB función cámara. Para escenas alto contraste (interiores/exteriores).",
+        "🎛️ *fusiona* Lightroom: Photo → Photo Merge → HDR. Photoshop: File → Automate → Merge to HDR Pro. Aurora HDR o Photomatix para control avanzado.",
+        "⚠️ *evita* Efecto 'cartón' excesivo. Mantiene realismo. Preserva texturas. Alinea imágenes automáticamente. Elimina ghosting movimiento."
+      ],
+      "metadata": {
+        "category": "tecnicas_avanzadas",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.751132",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "tecnica_long_exposure",
+      "patterns": [
+        "exposición larga",
+        "fotografía larga exposición",
+        "agua sedosa",
+        "light trails",
+        "fuegos artificiales"
+      ],
+      "responses": [
+        "⏱️ *larga* Necesitas: trípode sólido, disparador remoto, filtros ND (3-10 stops), baja ISO, apertura f/8-f/16. Calculadora app para exposición.",
+        "🌊 *efectos* Agua: 1/2s a 30s. Nubes: 30s a varios minutos. Tráfico: 10-30s. Estrellas: regla 500/focal. Fuegos: bulb mode, 2-10s.",
+        "🔧 *filtros* ND1000 (10 stops) para día. ND64 (6 stops) atardecer. Graduado ND para cielos. Solid ND para uniforme. Circular para girar."
+      ],
+      "metadata": {
+        "category": "tecnicas_avanzadas",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.751157",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "negocio_precios_fotografo",
+      "patterns": [
+        "cuánto cobrar fotografía",
+        "tarifas fotógrafo",
+        "presupuesto sesión",
+        "negocio fotografía"
+      ],
+      "responses": [
+        "💰 *cobra* Formula: (costos + ganancia) / horas. Costos: equipo, software, estudio, transporte, seguros, impuestos. No olvides valor experiencia.",
+        "📊 *tarifas* Principiante: $50-150/hora. Intermedio: $150-400/hora. Profesional: $400-1000+/hora. Paquetes: sesión + edición + entregables.",
+        "💼 *contratos* Siempre contrato escrito. Depósito no reembolsable. Plazos claros. Derechos uso especificados. Model/property releases necesarios."
+      ],
+      "metadata": {
+        "category": "negocio",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.751238",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "negocio_portfolio_marketing",
+      "patterns": [
+        "cómo crear portfolio",
+        "marketing fotógrafo",
+        "redes sociales fotografía",
+        "web fotógrafo"
+      ],
+      "responses": [
+        "🎨 *portfolio* Calidad > cantidad. 15-30 mejores fotos. Especialízate. Web responsiva. About me personal. Contacto fácil. Blog con behind-the-scenes.",
+        "📱 *social* Instagram: estética coherente, reels tutoriales, stories proceso. Pinterest: inspiración. Behance: proyectos completos. YouTube: educación.",
+        "🔍 *SEO* Keywords nicho, localización, testimonios clientes, blog educativo, Google Business, directorios especializados, colaboraciones."
+      ],
+      "metadata": {
+        "category": "negocio",
+        "is_technical": true,
+        "created": "2025-12-13T13:25:42.751265",
+        "version": "1.0"
+      }
+    }
+  ]
+}

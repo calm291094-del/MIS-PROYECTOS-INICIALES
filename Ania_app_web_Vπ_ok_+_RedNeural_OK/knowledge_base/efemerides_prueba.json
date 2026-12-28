@@ -1,0 +1,1742 @@
+{
+  "intents": [
+    {
+      "tag": "efemerides_hoy",
+      "patterns": [
+        "hoy Que efeméride es",
+        "dime Que se celebra hoy",
+        "DIME QUÉ SE CELEBRA HOY",
+        "Hoy qué pasó en Cuba",
+        "DI Q PASO OY",
+        "Que se conmemora hoy en día",
+        "¿QUE hecho histórico pasó hoy?",
+        "oye que se selera hoy",
+        "días patrios de cuba",
+        "FERIADOS CUBANOS",
+        "asere, ¿hoy qué fecha es?",
+        "¿Qué se conmemora hoy",
+        "COMPAÑERO, EFEMÉRIDES DE HOY",
+        "¿QUE batalla fue hoy?",
+        "que se conmemora hoy en día",
+        "feriados cubanos",
+        "días históricos cubanos",
+        "¿Qué revolucionario nació hoy",
+        "qué hoy",
+        "FECHAS IMPORTANTES DE CUBA",
+        "chico, dime QUE pasó hoy",
+        "¿qué hecho histórico pasó hoy?",
+        "¿QUE revolucionario nació hoy?",
+        "¿Que hecho histórico pasó hoy?",
+        "Efemerides de oy",
+        "Chico, dime que pasó hoy",
+        "¿Qué hecho histórico pasó hoy",
+        "Fecha histórica de hoy",
+        "¿QUE pasó hoy en la historia?",
+        "Hoy k se celebra",
+        "¿Hoy es día de algo",
+        "QUE días se celebran en cuba",
+        "QUÉ DÍAS SE CELEBRAN EN CUBA",
+        "Qué días se celebran en cuba",
+        "hoy qué efeméride es",
+        "HOY QUÉ PASÓ EN CUBA",
+        "¿Qué batalla fue hoy?",
+        "Efemérides de hoy",
+        "Qué hoy",
+        "¿QUÉ BATALLA FUE HOY?",
+        "¿Qué día es hoy históricamente?",
+        "Fechas importantes de Cuba",
+        "Asere, ¿hoy qué fecha es",
+        "Di q paso oy",
+        "¿qué batalla fue hoy?",
+        "Efemérides hoy",
+        "Días históricos cubanos",
+        "hoy Que pasó en cuba",
+        "¿Qué se celebra hoy?",
+        "Información del día de hoy",
+        "¿Qué se celebra hoy",
+        "hoy que pasó en cuba",
+        "que hoy",
+        "EFEMÉRIDES DEL DÍA",
+        "Qué días se celebran en Cuba",
+        "fecha hoy",
+        "¿que día es hoy históricamente?",
+        "efemérides de hoy por favor",
+        "hoy QUE pasó en cuba",
+        "Chico, dime qué pasó hoy",
+        "chico, dime que pasó hoy",
+        "¿HOY ES DÍA DE ALGÚN HÉROE?",
+        "Hoy en la historia",
+        "QUÉ SE CONMEMORA HOY EN DÍA",
+        "fechas importantes de cuba",
+        "QUÉ HOY",
+        "Oye, ¿hoy qué se celebra",
+        "Dime de efemérides cubanas",
+        "asere, ¿hoy Que fecha es?",
+        "¿Hoy es día de algún héroe",
+        "¿QUÉ SE CELEBRA HOY?",
+        "¿que se celebra hoy?",
+        "¿Qué día es hoy históricamente",
+        "Día hoy",
+        "¿que hecho histórico pasó hoy?",
+        "ASERE, ¿HOY QUÉ FECHA ES?",
+        "¿Hoy toca alguna efeméride",
+        "EFEMÉRIDES DE HOY POR FAVOR",
+        "Que días se celebran en cuba",
+        "Dime qué se celebra hoy",
+        "efemeride d hoy",
+        "información del día de hoy",
+        "asere, ¿hoy que fecha es?",
+        "Compañero, efemérides de hoy",
+        "OYE, ¿HOY QUÉ SE CELEBRA?",
+        "¿qué se celebra hoy?",
+        "¿que revolucionario nació hoy?",
+        "EFEMERIDE D HOY",
+        "Hoy que efeméride es",
+        "Efemeride d hoy",
+        "Qué se celebra en esta fecha",
+        "¿qué natalicios hay hoy?",
+        "FECHA HOY",
+        "¿HOY TOCA ALGUNA EFEMÉRIDE?",
+        "¿Hoy es día de algún héroe?",
+        "compañero, efemérides de hoy",
+        "QUÉ SE CELEBRA EN ESTA FECHA",
+        "¿Hoy es día de algo?",
+        "¿QUE natalicios hay hoy?",
+        "QUE se conmemora hoy en día"
+      ],
+      "responses": [
+        "📅 Hoy 16/12 no hay efemérides cubanas registradas.\n¡Pero puedes preguntarme por cualquier otra fecha!",
+        "🗓️ El día de hoy (16/12) no figura en las efemérides principales cubanas.\n¿Te interesa alguna fecha en particular?"
+      ],
+      "context": [
+        "hoy",
+        "actual",
+        "día actual"
+      ]
+    },
+    {
+      "tag": "efemeride_1_1_807",
+      "patterns": [
+        "¿Qué conmemoramos el 1ro de ENERO?",
+        "efeméride cubana primero enero",
+        "Chico, dime del uno de enero",
+        "¿Qué hay del primero de ENERO",
+        "pa' que sepas, el uno de enero",
+        "¿Qué efemérides hay el 1ro de Enero?",
+        "¿Qué bolá con el 1ro de enero?",
+        "¿el primero de enero qué tiene?",
+        "¿El 1ro de ENERO qué tiene?",
+        "día primero mes enero",
+        "DIME QUÉ PASÓ EL UNO DE ENERO",
+        "¿Qué pasó el 1ro de Enero en Cuba",
+        "Fecha patria primero de Enero",
+        "¿Qué pasó el uno de enero en Cuba",
+        "Oye, ¿que se celebra el 1ro de enero?",
+        "EN FECHA PRIMERO DE ENERO",
+        "¿Qué efemérides hay el primero de enero",
+        "¿El uno de ENERO qué tiene",
+        "¿QUE pasó el 1ro de enero en cuba?",
+        "Día 1ro mes enero",
+        "dime que pasó el uno de enero",
+        "¿QUÉ EFEMÉRIDE CUBANA ES EL 1RO DE ENERO?",
+        "COMPAÑERO, EL UNO DE ENERO QUÉ SE FESTEJA",
+        "Oye, ¿que se celebra el uno de enero?",
+        "Compañero, el uno de enero que se festeja",
+        "¿En el uno de Enero qué pasó",
+        "uno-enero QUE pasó",
+        "datos del uno de enero",
+        "Dime algo del 1ro de enero, chévere",
+        "Fecha patria 1ro de enero"
+      ],
+      "responses": [
+        "📜 El primero de Enero ocurrió: Triunfo de la Revolución Cubana (1959)",
+        "🇨🇺 Un día como hoy, primero de Enero: Triunfo de la Revolución Cubana (1959)",
+        "🏛️ El primero de Enero en la historia de Cuba: Triunfo de la Revolución Cubana (1959)"
+      ],
+      "metadata": {
+        "mes": 1,
+        "dia": 1,
+        "tipo": "histórico",
+        "evento": "Triunfo de la Revolución Cubana (1959)"
+      }
+    },
+    {
+      "tag": "efemeride_1_2_604",
+      "patterns": [
+        "oye asere, ¿el 2do. de enero qué se celebra?",
+        "¿Qué efemérides hay el dos de enero?",
+        "¿Qué bolá con el 2do de ENERO?",
+        "Compañero, el 2do. de enero que se festeja",
+        "¿Qué efemérides hay el 2do. de enero?",
+        "Oye, ¿qué se celebra el dos de Enero",
+        "¿QUE se celebra el dos de enero?",
+        "¿Se celebra algo el dos de Enero?",
+        "¿EN EL DOS DE ENERO QUÉ PASÓ?",
+        "¿QUE bolá con el 2do. de enero?",
+        "INFORMACIÓN DEL 2DO DE ENERO",
+        "¿Es importante el dos de Enero?",
+        "Información del 2do de enero",
+        "En Cuba el 2do de ENERO",
+        "2do. de Enero historia",
+        "Historia de Cuba dos de Enero",
+        "¿en el dos de enero que pasó?",
+        "Día dos mes ENERO",
+        "ese día 2do. de enero que pasó",
+        "¿Algo importante el 2do. de ENERO",
+        "¿que conmemoramos el 2do de enero?",
+        "que se celebra el 2do de enero",
+        "¿Algo importante el dos de Enero?",
+        "CHICO, DIME DEL DOS DE ENERO",
+        "¿el 2do de enero Que tiene?",
+        "Fecha patria dos de ENERO",
+        "oye, ¿Que se celebra el dos de enero?",
+        "¿algo importante el 2do. de enero?",
+        "¿Se celebra algo el 2do de ENERO",
+        "¿qué conmemoramos el dos de enero?"
+      ],
+      "responses": [
+        "📜 El dos de Enero ocurrió: Día de la Victoria de la Revolución",
+        "🇨🇺 Un día como hoy, dos de Enero: Día de la Victoria de la Revolución",
+        "🏛️ El dos de Enero en la historia de Cuba: Día de la Victoria de la Revolución"
+      ],
+      "metadata": {
+        "mes": 1,
+        "dia": 2,
+        "tipo": "histórico",
+        "evento": "Día de la Victoria de la Revolución"
+      }
+    },
+    {
+      "tag": "efemeride_1_28_048",
+      "patterns": [
+        "¿Es importante el veintiocho de Enero",
+        "¿EL 28 DE ENERO QUÉ TIENE?",
+        "oye, ¿que se celebra el 28 de enero?",
+        "oye, ¿qué se celebra el veintiocho de enero?",
+        "28-enero qué pasó",
+        "¿Es importante el veintiocho de Enero?",
+        "dime que pasó el 28 de enero",
+        "¿en el 28 de enero qué pasó?",
+        "fecha patria 28 de enero",
+        "¿Qué bolá con el 28 de ENERO?",
+        "¿Se celebra algo el 28 de enero?",
+        "Información del 28 de Enero",
+        "compañero, el 28 de enero qué se festeja",
+        "¿El 28 de Enero qué tiene",
+        "Veintiocho-enero qué pasó",
+        "¿algo importante el veintiocho de enero?",
+        "¿QUE efeméride cubana es el 28 de enero?",
+        "oye, ¿qué se celebra el 28 de enero?",
+        "Efemérides del 28 de ENERO",
+        "Dime algo del veintiocho de enero, chévere",
+        "¿Qué efeméride cubana es el veintiocho de enero",
+        "Día 28 mes Enero",
+        "¿QUÉ PASÓ EL VEINTIOCHO DE ENERO EN CUBA?",
+        "Veintiocho de enero historia",
+        "¿Qué efeméride cubana es el 28 de ENERO?",
+        "¿Qué pasó el 28 de ENERO en Cuba?",
+        "pa' que sepas, el veintiocho de enero",
+        "Compañero, el veintiocho de enero que se festeja",
+        "Fecha patria veintiocho de Enero",
+        "En cuba el veintiocho de enero"
+      ],
+      "responses": [
+        "📅 El veintiocho de Enero se celebra el natalicio de: Natalicio de José Martí (1853)",
+        "🎂 El veintiocho de Enero nació: Natalicio de José Martí (1853)",
+        "👤 Un veintiocho de Enero vino al mundo: Natalicio de José Martí (1853)"
+      ],
+      "metadata": {
+        "mes": 1,
+        "dia": 28,
+        "tipo": "natalicio",
+        "evento": "Natalicio de José Martí (1853)"
+      }
+    },
+    {
+      "tag": "efemeride_2_24_541",
+      "patterns": [
+        "¿algo importante el veinticuatro de febrero?",
+        "Datos del 24 de Febrero",
+        "que se celebra el veinticuatro de febrero",
+        "Efemérides del 24 de Febrero",
+        "Oye, ¿qué se celebra el 24 de febrero",
+        "¿qué bolá con el veinticuatro de febrero?",
+        "¿qué conmemoramos el 24 de febrero?",
+        "Ese día 24 de febrero que pasó",
+        "24/FEBRERO efemérides",
+        "¿Qué efeméride cubana es el 24 de Febrero",
+        "Oye asere, ¿el veinticuatro de febrero que se celebra?",
+        "¿Algo importante el 24 de FEBRERO",
+        "¿Qué hay del 24 de febrero",
+        "ESE DÍA 24 DE FEBRERO QUÉ PASÓ",
+        "ese día veinticuatro de febrero qué pasó",
+        "¿que pasó el 24 de febrero en cuba?",
+        "Oye asere, ¿el 24 de Febrero qué se celebra",
+        "¿qué pasó el 24 de febrero en cuba?",
+        "compañero, el 24 de febrero Que se festeja",
+        "PA' QUE SEPAS, EL VEINTICUATRO DE FEBRERO",
+        "Día veinticuatro mes febrero",
+        "Historia de Cuba veinticuatro de febrero",
+        "¿Se celebra algo el veinticuatro de FEBRERO?",
+        "Veinticuatro/febrero efemérides",
+        "qué se celebra el veinticuatro de febrero",
+        "¿En el veinticuatro de Febrero qué pasó?",
+        "¿Qué pasó el veinticuatro de Febrero en Cuba?",
+        "pa' que sepas, el 24 de febrero",
+        "¿Qué bolá con el 24 de FEBRERO?",
+        "¿En el 24 de Febrero qué pasó"
+      ],
+      "responses": [
+        "📜 El veinticuatro de Febrero ocurrió: Inicio de la Guerra de Independencia (1895)",
+        "🇨🇺 Un día como hoy, veinticuatro de Febrero: Inicio de la Guerra de Independencia (1895)",
+        "🏛️ El veinticuatro de Febrero en la historia de Cuba: Inicio de la Guerra de Independencia (1895)"
+      ],
+      "metadata": {
+        "mes": 2,
+        "dia": 24,
+        "tipo": "histórico",
+        "evento": "Inicio de la Guerra de Independencia (1895)"
+      }
+    },
+    {
+      "tag": "efemeride_3_8_856",
+      "patterns": [
+        "ESE DÍA 8VO. DE MARZO QUÉ PASÓ",
+        "¿EL 8VO DE MARZO QUÉ TIENE?",
+        "Chico, dime del 8vo. de MARZO",
+        "pa' que sepas, el ocho de marzo",
+        "Qué se celebra el 8vo. de Marzo",
+        "¿EL OCHO DE MARZO ES FERIADO?",
+        "DIME ALGO DEL 8VO. DE MARZO, CHÉVERE",
+        "¿El ocho de Marzo qué tiene",
+        "8vo-marzo Que pasó",
+        "¿El 8vo. de Marzo qué tiene",
+        "Fecha patria ocho de MARZO",
+        "¿El 8vo de marzo qué tiene",
+        "¿QUÉ SE CELEBRA EL OCHO DE MARZO?",
+        "¿Qué pasó el 8vo. de marzo en Cuba?",
+        "¿Qué efeméride cubana es el ocho de marzo",
+        "Oye, ¿qué se celebra el 8vo de marzo",
+        "¿El 8vo. de MARZO qué tiene",
+        "¿QUÉ BOLÁ CON EL 8VO. DE MARZO?",
+        "Historia de Cuba 8vo. de Marzo",
+        "día 8vo. mes marzo",
+        "Información del 8vo. de Marzo",
+        "Ese día ocho de Marzo qué pasó",
+        "Día 8vo. mes Marzo",
+        "oye, ¿QUE se celebra el 8vo. de marzo?",
+        "¿Qué hay del 8vo. de Marzo?",
+        "Información del 8vo de MARZO",
+        "¿QUE se celebra el 8vo. de marzo?",
+        "En Cuba el 8vo de MARZO",
+        "¿El 8vo de Marzo qué tiene?",
+        "EN FECHA 8VO. DE MARZO"
+      ],
+      "responses": [
+        "📅 El ocho de Marzo: Día Internacional de la Mujer",
+        "🗓️ ocho de Marzo - Día Internacional de la Mujer",
+        "⭐ Un ocho de Marzo recordamos: Día Internacional de la Mujer"
+      ],
+      "metadata": {
+        "mes": 3,
+        "dia": 8,
+        "tipo": "internacional",
+        "evento": "Día Internacional de la Mujer"
+      }
+    },
+    {
+      "tag": "efemeride_3_13_602",
+      "patterns": [
+        "Ese día 13 de MARZO qué pasó",
+        "¿Es importante el trece de MARZO?",
+        "compañero, el 13 de marzo que se festeja",
+        "¿en el trece de marzo que pasó?",
+        "Oye, ¿qué se celebra el trece de marzo?",
+        "Ese día trece de Marzo qué pasó",
+        "¿qué bolá con el trece de marzo?",
+        "¿qué efeméride cubana es el 13 de marzo?",
+        "Efemérides del trece de Marzo",
+        "¿Qué efemérides hay el 13 de Marzo",
+        "¿Que pasó el 13 de marzo en cuba?",
+        "Trece de marzo historia",
+        "Oye, ¿qué se celebra el trece de Marzo?",
+        "Compañero, el 13 de MARZO qué se festeja",
+        "¿Algo importante el trece de marzo?",
+        "Oye, ¿qué se celebra el 13 de Marzo",
+        "¿Qué se celebra el trece de Marzo",
+        "Fecha histórica trece de Marzo",
+        "efemérides del trece de marzo",
+        "¿Algo importante el 13 de MARZO",
+        "Información del 13 de marzo",
+        "Historia de Cuba trece de marzo",
+        "¿algo importante el trece de marzo?",
+        "¿Algo importante el trece de marzo",
+        "ese día 13 de marzo Que pasó",
+        "¿Qué hay del trece de MARZO",
+        "¿Qué se celebra el 13 de MARZO?",
+        "efemérides del trece de marzo por favor",
+        "13 DE MARZO HISTORIA",
+        "¿Qué efemérides hay el 13 de Marzo?"
+      ],
+      "responses": [
+        "📜 El trece de Marzo ocurrió: Asalto al Palacio Presidencial (1957)",
+        "🇨🇺 Un día como hoy, trece de Marzo: Asalto al Palacio Presidencial (1957)",
+        "🏛️ El trece de Marzo en la historia de Cuba: Asalto al Palacio Presidencial (1957)"
+      ],
+      "metadata": {
+        "mes": 3,
+        "dia": 13,
+        "tipo": "histórico",
+        "evento": "Asalto al Palacio Presidencial (1957)"
+      }
+    },
+    {
+      "tag": "efemeride_4_16_546",
+      "patterns": [
+        "¿qué pasó el dieciSeis de abril en cuba?",
+        "Efemérides del dieciseis de ABRIL",
+        "Efemérides del 16 de abril",
+        "Dime qué pasó el 16 de Abril",
+        "¿qué hay del dieciséis de abril?",
+        "Oye asere, ¿el 16 de Abril qué se celebra",
+        "¿Qué conmemoramos el dieciséis de abril?",
+        "¿QUE pasó el 16 de abril en cuba?",
+        "¿QUÉ HAY DEL 16 DE ABRIL?",
+        "ese día dieciséis de abril qué pasó",
+        "Compañero, el dieciséis de ABRIL qué se festeja",
+        "Dieciseis/abril efemérides",
+        "efemérides del 16 de abril",
+        "¿Qué pasó el dieciséis de ABRIL en Cuba",
+        "Dime que pasó el dieciséis de abril",
+        "Dime que pasó el 16 de abril",
+        "día 16 mes abril",
+        "Información del dieciseis de ABRIL",
+        "¿Qué pasó el dieciseis de abril en Cuba",
+        "DIME ALGO DEL 16 DE ABRIL, CHÉVERE",
+        "¿que efemérides hay el dieciséis de abril?",
+        "Dime qué pasó el 16 de abril",
+        "¿Qué conmemoramos el 16 de abril?",
+        "¿el dieciSEis de abril qué tiene?",
+        "¿Qué se celebra el dieciséis de abril",
+        "16-ABRIL qué pasó",
+        "¿algo importante el dieciSEis de abril?",
+        "dieciseis de ABRIL historia",
+        "Oye asere, ¿el dieciseis de abril qué se celebra",
+        "Qué se celebra el 16 de abril"
+      ],
+      "responses": [
+        "📜 El dieciseis de Abril ocurrió: Proclamación del carácter socialista de la Revolución (1961)",
+        "🇨🇺 Un día como hoy, dieciseis de Abril: Proclamación del carácter socialista de la Revolución (1961)",
+        "🏛️ El dieciseis de Abril en la historia de Cuba: Proclamación del carácter socialista de la Revolución (1961)"
+      ],
+      "metadata": {
+        "mes": 4,
+        "dia": 16,
+        "tipo": "histórico",
+        "evento": "Proclamación del carácter socialista de la Revolución (1961)"
+      }
+    },
+    {
+      "tag": "efemeride_4_17_289",
+      "patterns": [
+        "¿el 17 de abril Que tiene?",
+        "¿algo importante el 17 de abril?",
+        "ese día diecisiete de abril QUE pasó",
+        "¿QUÉ BOLÁ CON EL DIECISIETE DE ABRIL?",
+        "¿El diecisiete de Abril es feriado",
+        "¿Qué se celebra el diecisiete de ABRIL?",
+        "compañero, el 17 de abril Que se festeja",
+        "Oye asere, ¿el diecisiete de ABRIL qué se celebra",
+        "¿Que conmemoramos el diecisiete de abril?",
+        "¿Qué conmemoramos el 17 de Abril",
+        "¿que efeméride cubana es el diecisiete de abril?",
+        "17/Abril efemérides",
+        "en fecha diecisiete de abril",
+        "¿Qué se celebra el 17 de abril?",
+        "¿El diecisiete de Abril qué tiene",
+        "información del 17 de abril",
+        "¿Qué bolá con el 17 de Abril?",
+        "¿En el diecisiete de abril qué pasó?",
+        "información del diecisiete de abril",
+        "Fecha patria diecisiete de Abril",
+        "Dime que pasó el 17 de abril",
+        "¿El diecisiete de ABRIL es feriado?",
+        "¿En el 17 de ABRIL qué pasó",
+        "¿Qué pasó el 17 de abril en Cuba?",
+        "¿QUE efemérides hay el diecisiete de abril?",
+        "¿Qué hay del diecisiete de ABRIL?",
+        "¿Qué efeméride cubana es el diecisiete de ABRIL",
+        "Dime qué pasó el diecisiete de Abril",
+        "Dime algo del 17 de abril, chévere",
+        "¿Qué efeméride cubana es el diecisiete de ABRIL?"
+      ],
+      "responses": [
+        "📜 El diecisiete de Abril ocurrió: Victoria de Playa Girón (1961)",
+        "🇨🇺 Un día como hoy, diecisiete de Abril: Victoria de Playa Girón (1961)",
+        "🏛️ El diecisiete de Abril en la historia de Cuba: Victoria de Playa Girón (1961)"
+      ],
+      "metadata": {
+        "mes": 4,
+        "dia": 17,
+        "tipo": "histórico",
+        "evento": "Victoria de Playa Girón (1961)"
+      }
+    },
+    {
+      "tag": "efemeride_4_19_445",
+      "patterns": [
+        "¿en el diecinueve de abril que pasó?",
+        "¿Qué pasó el 19 de Abril en Cuba?",
+        "COMPAÑERO, EL DIECINUEVE DE ABRIL QUÉ SE FESTEJA",
+        "Datos del diecinueve de Abril",
+        "Efemérides del 19 de Abril por favor",
+        "Qué se celebra el 19 de ABRIL",
+        "compañero, el diecinueve de abril qué se festeja",
+        "¿Qué bolá con el diecinueve de Abril?",
+        "compañero, el 19 de abril Que se festeja",
+        "EFEMÉRIDES DEL DIECINUEVE DE ABRIL POR FAVOR",
+        "efemérides del diecinueve de abril",
+        "¿Algo importante el diecinueve de Abril?",
+        "¿el diecinueve de abril QUE tiene?",
+        "¿en el 19 de abril qué pasó?",
+        "¿Qué efeméride cubana es el 19 de Abril",
+        "¿Qué se celebra el 19 de Abril",
+        "OYE ASERE, ¿EL 19 DE ABRIL QUÉ SE CELEBRA?",
+        "dime que pasó el 19 de abril",
+        "Ese día diecinueve de ABRIL qué pasó",
+        "En Cuba el 19 de ABRIL",
+        "¿Que efeméride cubana es el 19 de abril?",
+        "¿QUE se celebra el 19 de abril?",
+        "¿Qué bolá con el 19 de abril?",
+        "Dime algo del diecinueve de ABRIL, chévere",
+        "¿el 19 de abril QUE tiene?",
+        "Fecha histórica diecinueve de abril",
+        "oye, ¿Que se celebra el diecinueve de abril?",
+        "¿El 19 de Abril qué tiene?",
+        "QUÉ SE CELEBRA EL 19 DE ABRIL",
+        "Día diecinueve mes Abril"
+      ],
+      "responses": [
+        "📜 El diecinueve de Abril ocurrió: Derrota de la invasión mercenaria en Playa Girón (1961)",
+        "🇨🇺 Un día como hoy, diecinueve de Abril: Derrota de la invasión mercenaria en Playa Girón (1961)",
+        "🏛️ El diecinueve de Abril en la historia de Cuba: Derrota de la invasión mercenaria en Playa Girón (1961)"
+      ],
+      "metadata": {
+        "mes": 4,
+        "dia": 19,
+        "tipo": "histórico",
+        "evento": "Derrota de la invasión mercenaria en Playa Girón (1961)"
+      }
+    },
+    {
+      "tag": "efemeride_5_1_856",
+      "patterns": [
+        "Fecha histórica uno de MAYO",
+        "Día 1ro mes Mayo",
+        "¿QUE hay del primero de mayo?",
+        "dime que pasó el 1ro de mayo",
+        "¿que efeméride cubana es el primero de mayo?",
+        "¿El 1ro de mayo es feriado",
+        "¿que hay del primero de mayo?",
+        "¿Qué conmemoramos el 1ro de Mayo",
+        "oye asere, ¿el 1ro de mayo Que se celebra?",
+        "PA' QUE SEPAS, EL UNO DE MAYO",
+        "¿Qué conmemoramos el uno de MAYO?",
+        "¿Que conmemoramos el 1ro de mayo?",
+        "En fecha uno de Mayo",
+        "¿el primero de mayo qué tiene?",
+        "oye, ¿QUE se celebra el uno de mayo?",
+        "¿Qué conmemoramos el 1ro de Mayo?",
+        "compañero, el uno de mayo que se festeja",
+        "Oye, ¿qué se celebra el 1ro de MAYO",
+        "1RO-MAYO QUÉ PASÓ",
+        "¿el primero de mayo que tiene?",
+        "Efeméride cubana 1ro Mayo",
+        "¿Qué bolá con el uno de MAYO?",
+        "efemérides del uno de mayo",
+        "Oye, ¿qué se celebra el primero de MAYO",
+        "Oye, ¿que se celebra el uno de mayo?",
+        "compañero, el uno de mayo QUE se festeja",
+        "Chico, dime del 1ro de MAYO",
+        "FECHA HISTÓRICA PRIMERO DE MAYO",
+        "Qué se celebra el uno de MAYO",
+        "Efeméride cubana uno Mayo"
+      ],
+      "responses": [
+        "📅 El primero de Mayo: Día Internacional de los Trabajadores",
+        "🗓️ primero de Mayo - Día Internacional de los Trabajadores",
+        "⭐ Un primero de Mayo recordamos: Día Internacional de los Trabajadores"
+      ],
+      "metadata": {
+        "mes": 5,
+        "dia": 1,
+        "tipo": "internacional",
+        "evento": "Día Internacional de los Trabajadores"
+      }
+    },
+    {
+      "tag": "efemeride_5_17_313",
+      "patterns": [
+        "¿Qué bolá con el diecisiete de MAYO?",
+        "Efeméride cubana 17 MAYO",
+        "¿Se celebra algo el diecisiete de MAYO?",
+        "¿QUE hay del diecisiete de mayo?",
+        "efemérides del 17 de mayo",
+        "¿QUÉ BOLÁ CON EL DIECISIETE DE MAYO?",
+        "dime algo del 17 de mayo, chévere",
+        "Oye, ¿qué se celebra el 17 de mayo",
+        "Oye asere, ¿el diecisiete de Mayo qué se celebra?",
+        "que se celebra el diecisiete de mayo",
+        "¿Algo importante el diecisiete de Mayo?",
+        "¿QUE pasó el diecisiete de mayo en cuba?",
+        "PA' QUE SEPAS, EL 17 DE MAYO",
+        "¿El diecisiete de Mayo qué tiene",
+        "datos del diecisiete de mayo",
+        "ese día 17 de mayo que pasó",
+        "¿QUÉ CONMEMORAMOS EL 17 DE MAYO?",
+        "Información del 17 de MAYO",
+        "¿Es importante el diecisiete de MAYO",
+        "oye, ¿Que se celebra el diecisiete de mayo?",
+        "¿QUÉ PASÓ EL 17 DE MAYO EN CUBA?",
+        "¿QUÉ HAY DEL DIECISIETE DE MAYO?",
+        "¿Qué efemérides hay el diecisiete de mayo",
+        "¿Qué efemérides hay el 17 de mayo",
+        "¿Que se celebra el 17 de mayo?",
+        "diecisiete de mayo historia",
+        "¿ES IMPORTANTE EL 17 DE MAYO?",
+        "¿El 17 de MAYO qué tiene",
+        "¿Qué bolá con el 17 de Mayo",
+        "Oye, ¿qué se celebra el diecisiete de MAYO"
+      ],
+      "responses": [
+        "📅 El diecisiete de Mayo: Día del Campesino Cubano",
+        "🗓️ diecisiete de Mayo - Día del Campesino Cubano",
+        "⭐ Un diecisiete de Mayo recordamos: Día del Campesino Cubano"
+      ],
+      "metadata": {
+        "mes": 5,
+        "dia": 17,
+        "tipo": "nacional",
+        "evento": "Día del Campesino Cubano"
+      }
+    },
+    {
+      "tag": "efemeride_5_19_879",
+      "patterns": [
+        "¿Algo importante el 19 de Mayo",
+        "que se celebra el diecinueve de mayo",
+        "¿el diecinueve de mayo QUE tiene?",
+        "19-mayo que pasó",
+        "compañero, el diecinueve de mayo Que se festeja",
+        "dime que pasó el diecinueve de mayo",
+        "¿Qué efemérides hay el diecinueve de mayo",
+        "¿QUE hay del 19 de mayo?",
+        "oye asere, ¿el diecinueve de mayo QUE se celebra?",
+        "Día diecinueve mes Mayo",
+        "¿se celebra algo el diecinueve de mayo?",
+        "¿Qué bolá con el diecinueve de Mayo",
+        "¿Qué conmemoramos el 19 de mayo?",
+        "¿QUE efeméride cubana es el diecinueve de mayo?",
+        "¿qué efeméride cubana es el 19 de mayo?",
+        "Historia de Cuba diecinueve de mayo",
+        "¿Que bolá con el diecinueve de mayo?",
+        "¿Que se celebra el diecinueve de mayo?",
+        "Historia de cuba diecinueve de mayo",
+        "¿SE CELEBRA ALGO EL DIECINUEVE DE MAYO?",
+        "ese día 19 de mayo que pasó",
+        "En Cuba el diecinueve de mayo",
+        "datos del diecinueve de mayo",
+        "¿En el 19 de Mayo qué pasó",
+        "ese día diecinueve de mayo qué pasó",
+        "Diecinueve-mayo que pasó",
+        "qué se celebra el 19 de mayo",
+        "¿Es importante el 19 de MAYO?",
+        "Historia de Cuba 19 de MAYO",
+        "¿Es importante el 19 de MAYO"
+      ],
+      "responses": [
+        "📜 El diecinueve de Mayo ocurrió: Caída en combate de José Martí (1895)",
+        "🇨🇺 Un día como hoy, diecinueve de Mayo: Caída en combate de José Martí (1895)",
+        "🏛️ El diecinueve de Mayo en la historia de Cuba: Caída en combate de José Martí (1895)"
+      ],
+      "metadata": {
+        "mes": 5,
+        "dia": 19,
+        "tipo": "histórico",
+        "evento": "Caída en combate de José Martí (1895)"
+      }
+    },
+    {
+      "tag": "efemeride_5_20_335",
+      "patterns": [
+        "que se celebra el 20 de mayo",
+        "Efeméride cubana veinte MAYO",
+        "Oye, ¿que se celebra el veinte de mayo?",
+        "¿Qué hay del veinte de Mayo",
+        "Qué se celebra el veinte de mayo",
+        "¿Que efeméride cubana es el 20 de mayo?",
+        "fecha histórica 20 de mayo",
+        "Dime qué pasó el veinte de MAYO",
+        "¿Qué hay del 20 de Mayo",
+        "ese día veinte de mayo qué pasó",
+        "¿Qué efemérides hay el veinte de Mayo",
+        "¿Qué efemérides hay el 20 de mayo",
+        "Efemérides del 20 de Mayo",
+        "Oye, ¿qué se celebra el veinte de Mayo",
+        "¿Se celebra algo el veinte de mayo?",
+        "¿Es importante el 20 de MAYO",
+        "compañero, el 20 de mayo Que se festeja",
+        "¿ALGO IMPORTANTE EL 20 DE MAYO?",
+        "20 DE MAYO HISTORIA",
+        "oye asere, ¿el veinte de mayo QUE se celebra?",
+        "Información del 20 de mayo",
+        "¿ES IMPORTANTE EL VEINTE DE MAYO?",
+        "Oye asere, ¿el veinte de mayo qué se celebra",
+        "Fecha histórica veinte de MAYO",
+        "¿que conmemoramos el veinte de mayo?",
+        "Dime algo del 20 de Mayo, chévere",
+        "Información del veinte de mayo",
+        "¿Qué hay del veinte de MAYO?",
+        "¿el veinte de mayo QUE tiene?",
+        "¿QUÉ PASÓ EL VEINTE DE MAYO EN CUBA?"
+      ],
+      "responses": [
+        "📜 El veinte de Mayo ocurrió: Día de la República (1902)",
+        "🇨🇺 Un día como hoy, veinte de Mayo: Día de la República (1902)",
+        "🏛️ El veinte de Mayo en la historia de Cuba: Día de la República (1902)"
+      ],
+      "metadata": {
+        "mes": 5,
+        "dia": 20,
+        "tipo": "histórico",
+        "evento": "Día de la República (1902)"
+      }
+    },
+    {
+      "tag": "efemeride_6_14_777",
+      "patterns": [
+        "¿Qué efeméride cubana es el 14 de junio?",
+        "Efeméride cubana catorce Junio",
+        "EFEMÉRIDES DEL CATORCE DE JUNIO",
+        "¿Algo importante el catorce de Junio",
+        "¿el 14 de junio qué tiene?",
+        "14/junio efemérides",
+        "¿Qué hay del catorce de Junio?",
+        "¿EL CATORCE DE JUNIO ES FERIADO?",
+        "¿Qué efemérides hay el catorce de JUNIO?",
+        "Oye asere, ¿el 14 de junio qué se celebra",
+        "¿Qué se celebra el catorce de Junio",
+        "¿El 14 de junio qué tiene?",
+        "¿Se celebra algo el 14 de Junio?",
+        "¿QUE hay del 14 de junio?",
+        "¿Es importante el catorce de junio",
+        "Oye, ¿qué se celebra el catorce de junio",
+        "Dime qué pasó el catorce de JUNIO",
+        "Dime algo del catorce de Junio, chévere",
+        "En Cuba el catorce de Junio",
+        "¿Qué efemérides hay el catorce de Junio",
+        "Efemérides del 14 de junio por favor",
+        "¿El catorce de JUNIO qué tiene?",
+        "¿El 14 de JUNIO es feriado?",
+        "Fecha patria catorce de junio",
+        "Qué se celebra el catorce de Junio",
+        "¿El catorce de junio qué tiene",
+        "¿Es importante el 14 de junio?",
+        "¿En el catorce de junio qué pasó",
+        "Datos del 14 de junio",
+        "¿el catorce de junio qué tiene?"
+      ],
+      "responses": [
+        "📅 El catorce de Junio se celebra el natalicio de: Natalicio del Che Guevara (1928)",
+        "🎂 El catorce de Junio nació: Natalicio del Che Guevara (1928)",
+        "👤 Un catorce de Junio vino al mundo: Natalicio del Che Guevara (1928)"
+      ],
+      "metadata": {
+        "mes": 6,
+        "dia": 14,
+        "tipo": "natalicio",
+        "evento": "Natalicio del Che Guevara (1928)"
+      }
+    },
+    {
+      "tag": "efemeride_7_26_539",
+      "patterns": [
+        "¿qué efeméride cubana es el veintiSeis de julio?",
+        "¿Qué se celebra el veintiseis de Julio",
+        "QUE se celebra el veintiséis de julio",
+        "¿QUÉ BOLÁ CON EL VEINTISÉIS DE JULIO?",
+        "Compañero, el veintiseis de julio que se festeja",
+        "oye, ¿que se celebra el 26 de julio?",
+        "que se celebra el veintiseis de julio",
+        "compañero, el veintiSeis de julio qué se festeja",
+        "Chico, dime del veintiséis de Julio",
+        "En Cuba el veintiseis de JULIO",
+        "¿que bolá con el veintiseis de julio?",
+        "26 de julio historia",
+        "¿Algo importante el veintiséis de julio",
+        "Ese día 26 de Julio qué pasó",
+        "oye, ¿qué se celebra el veintiséis de julio?",
+        "¿que conmemoramos el 26 de julio?",
+        "¿En el 26 de Julio qué pasó?",
+        "EFEMÉRIDE CUBANA VEINTISEIS JULIO",
+        "¿el 26 de julio QUE tiene?",
+        "¿QUE pasó el 26 de julio en cuba?",
+        "EFEMÉRIDES DEL VEINTISÉIS DE JULIO",
+        "¿Qué se celebra el veintiséis de Julio",
+        "¿en el veintiseis de julio que pasó?",
+        "¿Qué efeméride cubana es el 26 de JULIO?",
+        "En fecha veintiséis de Julio",
+        "¿el veintiSEis de julio qué tiene?",
+        "¿El veintiséis de julio qué tiene?",
+        "¿Qué efeméride cubana es el 26 de julio",
+        "efeméride cubana veintiséis julio",
+        "dime qué pasó el veintiseis de julio"
+      ],
+      "responses": [
+        "📜 El veintiseis de Julio ocurrió: Asalto al Cuartel Moncada (1953)",
+        "🇨🇺 Un día como hoy, veintiseis de Julio: Asalto al Cuartel Moncada (1953)",
+        "🏛️ El veintiseis de Julio en la historia de Cuba: Asalto al Cuartel Moncada (1953)"
+      ],
+      "metadata": {
+        "mes": 7,
+        "dia": 26,
+        "tipo": "histórico",
+        "evento": "Asalto al Cuartel Moncada (1953)"
+      }
+    },
+    {
+      "tag": "efemeride_7_30_705",
+      "patterns": [
+        "¿Qué pasó el treinta de Julio en Cuba",
+        "oye, ¿Que se celebra el treinta de julio?",
+        "Datos del treinta de julio",
+        "¿Qué conmemoramos el 30 de JULIO",
+        "Dime que pasó el treinta de julio",
+        "Efeméride cubana 30 julio",
+        "Dime que pasó el 30 de julio",
+        "¿Qué se celebra el 30 de JULIO",
+        "30-julio QUE pasó",
+        "¿Se celebra algo el treinta de julio",
+        "efemérides del 30 de julio",
+        "¿Qué conmemoramos el 30 de Julio?",
+        "¿El treinta de JULIO qué tiene?",
+        "Ese día treinta de julio que pasó",
+        "TREINTA/JULIO EFEMÉRIDES",
+        "¿Qué bolá con el treinta de JULIO?",
+        "¿Qué bolá con el treinta de julio",
+        "Compañero, el 30 de JULIO qué se festeja",
+        "ESE DÍA TREINTA DE JULIO QUÉ PASÓ",
+        "pa' que sepas, el 30 de julio",
+        "¿Qué conmemoramos el 30 de JULIO?",
+        "Oye asere, ¿el 30 de Julio qué se celebra?",
+        "Oye, ¿qué se celebra el 30 de JULIO",
+        "¿Qué pasó el 30 de julio en Cuba",
+        "dime que pasó el 30 de julio",
+        "compañero, el 30 de julio Que se festeja",
+        "Chico, dime del treinta de Julio",
+        "¿QUE conmemoramos el treinta de julio?",
+        "¿qué bolá con el 30 de julio?",
+        "Fecha patria 30 de Julio"
+      ],
+      "responses": [
+        "📅 El treinta de Julio: Día de los Mártires de la Revolución",
+        "🗓️ treinta de Julio - Día de los Mártires de la Revolución",
+        "⭐ Un treinta de Julio recordamos: Día de los Mártires de la Revolución"
+      ],
+      "metadata": {
+        "mes": 7,
+        "dia": 30,
+        "tipo": "conmemorativo",
+        "evento": "Día de los Mártires de la Revolución"
+      }
+    },
+    {
+      "tag": "efemeride_8_12_743",
+      "patterns": [
+        "12 DE AGOSTO HISTORIA",
+        "¿QUÉ CONMEMORAMOS EL 12 DE AGOSTO?",
+        "¿Qué se celebra el 12 de AGOSTO",
+        "Efemérides del doce de agosto por favor",
+        "¿QUÉ CONMEMORAMOS EL DOCE DE AGOSTO?",
+        "¿Qué se celebra el doce de agosto",
+        "¿Qué se celebra el doce de Agosto?",
+        "¿El 12 de agosto qué tiene",
+        "oye, ¿Que se celebra el doce de agosto?",
+        "EN FECHA 12 DE AGOSTO",
+        "¿QUÉ HAY DEL 12 DE AGOSTO?",
+        "¿qué se celebra el doce de agosto?",
+        "¿que efemérides hay el doce de agosto?",
+        "¿El 12 de Agosto es feriado?",
+        "¿Algo importante el doce de agosto?",
+        "compañero, el doce de agosto qué se festeja",
+        "Efemérides del doce de AGOSTO",
+        "dime que pasó el doce de agosto",
+        "Ese día doce de agosto qué pasó",
+        "Compañero, el doce de Agosto qué se festeja",
+        "compañero, el doce de agosto Que se festeja",
+        "¿en el doce de agosto Que pasó?",
+        "DATOS DEL DOCE DE AGOSTO",
+        "Fecha histórica 12 de Agosto",
+        "Ese día doce de Agosto qué pasó",
+        "datos del doce de agosto",
+        "12-Agosto qué pasó",
+        "efemérides del 12 de agosto",
+        "¿QUE hay del doce de agosto?",
+        "historia de cuba doce de agosto"
+      ],
+      "responses": [
+        "📅 El doce de Agosto se celebra el natalicio de: Natalicio de Fidel Castro (1926)",
+        "🎂 El doce de Agosto nació: Natalicio de Fidel Castro (1926)",
+        "👤 Un doce de Agosto vino al mundo: Natalicio de Fidel Castro (1926)"
+      ],
+      "metadata": {
+        "mes": 8,
+        "dia": 12,
+        "tipo": "natalicio",
+        "evento": "Natalicio de Fidel Castro (1926)"
+      }
+    },
+    {
+      "tag": "efemeride_8_13_875",
+      "patterns": [
+        "¿QUÉ SE CELEBRA EL 13 DE AGOSTO?",
+        "¿En el trece de agosto qué pasó?",
+        "¿Es importante el 13 de AGOSTO?",
+        "¿que efeméride cubana es el trece de agosto?",
+        "Efemérides del 13 de Agosto",
+        "¿Qué se celebra el 13 de agosto?",
+        "INFORMACIÓN DEL 13 DE AGOSTO",
+        "¿QUÉ EFEMÉRIDES HAY EL 13 DE AGOSTO?",
+        "¿EN EL 13 DE AGOSTO QUÉ PASÓ?",
+        "Fecha patria trece de AGOSTO",
+        "dime que pasó el trece de agosto",
+        "¿que se celebra el 13 de agosto?",
+        "Que se celebra el trece de agosto",
+        "oye asere, ¿el 13 de agosto que se celebra?",
+        "Historia de Cuba 13 de AGOSTO",
+        "Qué se celebra el 13 de agosto",
+        "Información del 13 de AGOSTO",
+        "oye asere, ¿el trece de agosto QUE se celebra?",
+        "¿El 13 de AGOSTO qué tiene?",
+        "Dime que pasó el 13 de agosto",
+        "¿Algo importante el trece de AGOSTO?",
+        "¿Que bolá con el trece de agosto?",
+        "¿Que hay del trece de agosto?",
+        "compañero, el trece de agosto que se festeja",
+        "¿Qué efeméride cubana es el trece de AGOSTO?",
+        "¿algo importante el trece de agosto?",
+        "¿QUE se celebra el trece de agosto?",
+        "¿El trece de agosto es feriado?",
+        "oye, ¿que se celebra el 13 de agosto?",
+        "Efemérides del trece de AGOSTO"
+      ],
+      "responses": [
+        "📅 El trece de Agosto se celebra el natalicio de: Cumpleaños de Fidel Castro (1926)",
+        "🎂 El trece de Agosto nació: Cumpleaños de Fidel Castro (1926)",
+        "👤 Un trece de Agosto vino al mundo: Cumpleaños de Fidel Castro (1926)"
+      ],
+      "metadata": {
+        "mes": 8,
+        "dia": 13,
+        "tipo": "natalicio",
+        "evento": "Cumpleaños de Fidel Castro (1926)"
+      }
+    },
+    {
+      "tag": "efemeride_8_21_011",
+      "patterns": [
+        "¿Qué hay del veintiún de Agosto?",
+        "Información del veintiuno de Agosto",
+        "Efemérides del veintiún de Agosto por favor",
+        "Oye, ¿qué se celebra el 21 de agosto",
+        "compañero, el veintiuno de agosto Que se festeja",
+        "¿Algo importante el veintiún de AGOSTO?",
+        "COMPAÑERO, EL VEINTIÚN DE AGOSTO QUÉ SE FESTEJA",
+        "¿El 21 de Agosto es feriado",
+        "dime Que pasó el veintiún de agosto",
+        "¿Qué efeméride cubana es el veintiún de Agosto?",
+        "¿QUE efeméride cubana es el 21 de agosto?",
+        "¿Qué se celebra el 21 de AGOSTO?",
+        "Dime que pasó el veintiuno de agosto",
+        "Qué se celebra el veintiuno de AGOSTO",
+        "En Cuba el veintiuno de Agosto",
+        "¿algo importante el 21 de agosto?",
+        "Oye asere, ¿el veintiún de AGOSTO qué se celebra",
+        "Qué se celebra el veintiún de agosto",
+        "EFEMÉRIDES DEL VEINTIUNO DE AGOSTO",
+        "en fecha veintiuno de agosto",
+        "Fecha patria 21 de Agosto",
+        "¿Algo importante el veintiún de agosto?",
+        "PA' QUE SEPAS, EL 21 DE AGOSTO",
+        "¿Es importante el 21 de Agosto?",
+        "oye, ¿QUE se celebra el veintiuno de agosto?",
+        "chico, dime del veintiún de agosto",
+        "Oye asere, ¿el 21 de agosto qué se celebra?",
+        "¿QUÉ EFEMÉRIDES HAY EL VEINTIUNO DE AGOSTO?",
+        "ESE DÍA VEINTIÚN DE AGOSTO QUÉ PASÓ",
+        "¿Es importante el veintiún de AGOSTO?"
+      ],
+      "responses": [
+        "📜 El veintiuno de Agosto ocurrió: Creación de los CDR (1960)",
+        "🇨🇺 Un día como hoy, veintiuno de Agosto: Creación de los CDR (1960)",
+        "🏛️ El veintiuno de Agosto en la historia de Cuba: Creación de los CDR (1960)"
+      ],
+      "metadata": {
+        "mes": 8,
+        "dia": 21,
+        "tipo": "histórico",
+        "evento": "Creación de los CDR (1960)"
+      }
+    },
+    {
+      "tag": "efemeride_9_8_192",
+      "patterns": [
+        "efemérides del 8vo. de septiembre por favor",
+        "ocho de Septiembre historia",
+        "Historia de Cuba 8vo de Septiembre",
+        "¿en el 8vo. de septiembre Que pasó?",
+        "¿qué se celebra el ocho de septiembre?",
+        "oye asere, ¿el ocho de septiembre Que se celebra?",
+        "¿Se celebra algo el 8vo de SEPTIEMBRE",
+        "Oye asere, ¿el ocho de septiembre qué se celebra?",
+        "¿Se celebra algo el ocho de septiembre?",
+        "Pa' que sepas, el ocho de septiembre",
+        "¿Que efemérides hay el 8vo. de septiembre?",
+        "oye asere, ¿el 8vo de septiembre QUE se celebra?",
+        "HISTORIA DE CUBA OCHO DE SEPTIEMBRE",
+        "¿Qué pasó el 8vo de SEPTIEMBRE en Cuba",
+        "Dime algo del 8vo de SEPTIEMBRE, chévere",
+        "En Cuba el 8vo de SEPTIEMBRE",
+        "¿QUE se celebra el 8vo. de septiembre?",
+        "compañero, el 8vo. de septiembre QUE se festeja",
+        "oye asere, ¿el ocho de septiembre qué se celebra?",
+        "¿Qué bolá con el ocho de SEPTIEMBRE?",
+        "¿Qué se celebra el 8vo. de Septiembre",
+        "¿QUE pasó el 8vo. de septiembre en cuba?",
+        "¿Qué efeméride cubana es el 8vo. de Septiembre",
+        "Dime que pasó el 8vo. de septiembre",
+        "DIME ALGO DEL 8VO. DE SEPTIEMBRE, CHÉVERE",
+        "en fecha 8vo de septiembre",
+        "compañero, el ocho de septiembre qué se festeja",
+        "¿El 8vo de SEPTIEMBRE qué tiene?",
+        "¿QUE se celebra el ocho de septiembre?",
+        "OCHO DE SEPTIEMBRE HISTORIA"
+      ],
+      "responses": [
+        "📅 El ocho de Septiembre: Día de la Virgen de la Caridad del Cobre (Patrona de Cuba)",
+        "🗓️ ocho de Septiembre - Día de la Virgen de la Caridad del Cobre (Patrona de Cuba)",
+        "⭐ Un ocho de Septiembre recordamos: Día de la Virgen de la Caridad del Cobre (Patrona de Cuba)"
+      ],
+      "metadata": {
+        "mes": 9,
+        "dia": 8,
+        "tipo": "religioso",
+        "evento": "Día de la Virgen de la Caridad del Cobre (Patrona de Cuba)"
+      }
+    },
+    {
+      "tag": "efemeride_9_28_858",
+      "patterns": [
+        "¿Es importante el 28 de Septiembre?",
+        "en fecha veintiocho de septiembre",
+        "¿Es importante el veintiocho de septiembre",
+        "compañero, el 28 de septiembre qué se festeja",
+        "¿Qué bolá con el veintiocho de SEPTIEMBRE?",
+        "28-SEPTIEMBRE qué pasó",
+        "¿Qué bolá con el 28 de septiembre?",
+        "Historia de cuba 28 de septiembre",
+        "¿QUE hay del 28 de septiembre?",
+        "¿Algo importante el 28 de SEPTIEMBRE",
+        "¿Algo importante el 28 de Septiembre",
+        "Información del veintiocho de SEPTIEMBRE",
+        "Fecha patria veintiocho de SEPTIEMBRE",
+        "COMPAÑERO, EL 28 DE SEPTIEMBRE QUÉ SE FESTEJA",
+        "¿En el veintiocho de Septiembre qué pasó?",
+        "¿Qué se celebra el 28 de Septiembre",
+        "28-SEPTIEMBRE QUÉ PASÓ",
+        "Efemérides del 28 de SEPTIEMBRE por favor",
+        "En fecha veintiocho de septiembre",
+        "dime que pasó el veintiocho de septiembre",
+        "¿Que se celebra el veintiocho de septiembre?",
+        "¿Qué conmemoramos el 28 de septiembre",
+        "Compañero, el veintiocho de SEPTIEMBRE qué se festeja",
+        "Efemérides del veintiocho de Septiembre",
+        "¿QUÉ BOLÁ CON EL VEINTIOCHO DE SEPTIEMBRE?",
+        "¿qué efemérides hay el veintiocho de septiembre?",
+        "EN CUBA EL VEINTIOCHO DE SEPTIEMBRE",
+        "¿Qué pasó el veintiocho de SEPTIEMBRE en Cuba?",
+        "¿QUE efeméride cubana es el 28 de septiembre?",
+        "veintiocho-septiembre que pasó"
+      ],
+      "responses": [
+        "📜 El veintiocho de Septiembre ocurrió: Fundación de los CDR (1960)",
+        "🇨🇺 Un día como hoy, veintiocho de Septiembre: Fundación de los CDR (1960)",
+        "🏛️ El veintiocho de Septiembre en la historia de Cuba: Fundación de los CDR (1960)"
+      ],
+      "metadata": {
+        "mes": 9,
+        "dia": 28,
+        "tipo": "histórico",
+        "evento": "Fundación de los CDR (1960)"
+      }
+    },
+    {
+      "tag": "efemeride_10_8_278",
+      "patterns": [
+        "Fecha patria 8vo. de OCTUBRE",
+        "ocho-OCTUBRE qué pasó",
+        "¿QUÉ HAY DEL 8VO. DE OCTUBRE?",
+        "¿Qué efemérides hay el ocho de octubre",
+        "¿ALGO IMPORTANTE EL 8VO DE OCTUBRE?",
+        "¿El ocho de Octubre qué tiene?",
+        "Datos del ocho de OCTUBRE",
+        "Oye asere, ¿el 8vo. de octubre qué se celebra?",
+        "Oye, ¿qué se celebra el 8vo de octubre?",
+        "¿Qué efeméride cubana es el ocho de octubre",
+        "En Cuba el ocho de Octubre",
+        "¿El 8vo. de Octubre qué tiene?",
+        "Fecha patria 8vo. de octubre",
+        "¿QUE efeméride cubana es el 8vo. de octubre?",
+        "¿en el ocho de octubre QUE pasó?",
+        "8vo. de octubre historia",
+        "¿qué se celebra el 8vo. de octubre?",
+        "¿Qué bolá con el 8vo de octubre",
+        "¿QUE efeméride cubana es el ocho de octubre?",
+        "pa' que sepas, el 8vo de octubre",
+        "DIME ALGO DEL 8VO. DE OCTUBRE, CHÉVERE",
+        "DÍA OCHO MES OCTUBRE",
+        "¿el 8vo de octubre qué tiene?",
+        "efemérides del ocho de octubre por favor",
+        "Efemérides del 8vo de Octubre por favor",
+        "dime Que pasó el 8vo. de octubre",
+        "¿QUÉ PASÓ EL 8VO DE OCTUBRE EN CUBA?",
+        "Compañero, el ocho de OCTUBRE qué se festeja",
+        "¿es importante el 8vo de octubre?",
+        "Ese día 8vo de Octubre qué pasó"
+      ],
+      "responses": [
+        "📜 El ocho de Octubre ocurrió: Caída en combate del Che Guevara (1967)",
+        "🇨🇺 Un día como hoy, ocho de Octubre: Caída en combate del Che Guevara (1967)",
+        "🏛️ El ocho de Octubre en la historia de Cuba: Caída en combate del Che Guevara (1967)"
+      ],
+      "metadata": {
+        "mes": 10,
+        "dia": 8,
+        "tipo": "histórico",
+        "evento": "Caída en combate del Che Guevara (1967)"
+      }
+    },
+    {
+      "tag": "efemeride_10_10_053",
+      "patterns": [
+        "Dime algo del 10mo de octubre, chévere",
+        "10mo./OCTUBRE efemérides",
+        "¿el 10mo. de octubre Que tiene?",
+        "Efemérides del 10mo de octubre por favor",
+        "¿qué conmemoramos el diez de octubre?",
+        "DATOS DEL 10MO. DE OCTUBRE",
+        "¿El 10mo de OCTUBRE qué tiene?",
+        "Dime algo del 10mo. de Octubre, chévere",
+        "Datos del diez de Octubre",
+        "¿Qué conmemoramos el diez de OCTUBRE?",
+        "Efeméride cubana 10mo Octubre",
+        "¿Se celebra algo el diez de octubre?",
+        "¿Qué se celebra el diez de octubre?",
+        "¿Qué hay del 10mo. de OCTUBRE",
+        "¿Que hay del 10mo de octubre?",
+        "¿ES IMPORTANTE EL 10MO. DE OCTUBRE?",
+        "fecha patria diez de octubre",
+        "¿Se celebra algo el 10mo. de octubre",
+        "Efemérides del diez de octubre por favor",
+        "¿Que efemérides hay el diez de octubre?",
+        "HISTORIA DE CUBA 10MO. DE OCTUBRE",
+        "En Cuba el diez de octubre",
+        "Historia de Cuba 10mo. de OCTUBRE",
+        "¿que hay del diez de octubre?",
+        "¿Qué pasó el 10mo de octubre en Cuba",
+        "¿En el 10mo. de octubre qué pasó?",
+        "¿Qué pasó el 10mo. de octubre en Cuba",
+        "dime Que pasó el diez de octubre",
+        "¿Qué bolá con el 10mo. de octubre",
+        "Oye, ¿qué se celebra el 10mo de octubre?"
+      ],
+      "responses": [
+        "📜 El diez de Octubre ocurrió: Inicio de las Guerras de Independencia (1868)",
+        "🇨🇺 Un día como hoy, diez de Octubre: Inicio de las Guerras de Independencia (1868)",
+        "🏛️ El diez de Octubre en la historia de Cuba: Inicio de las Guerras de Independencia (1868)"
+      ],
+      "metadata": {
+        "mes": 10,
+        "dia": 10,
+        "tipo": "histórico",
+        "evento": "Inicio de las Guerras de Independencia (1868)"
+      }
+    },
+    {
+      "tag": "efemeride_10_20_328",
+      "patterns": [
+        "¿Qué se celebra el veinte de Octubre?",
+        "Historia de Cuba veinte de Octubre",
+        "¿Es importante el veinte de Octubre",
+        "Dime algo del veinte de OCTUBRE, chévere",
+        "ese día veinte de octubre Que pasó",
+        "pa' que sepas, el 20 de octubre",
+        "¿Que hay del veinte de octubre?",
+        "¿Que pasó el veinte de octubre en cuba?",
+        "20/OCTUBRE EFEMÉRIDES",
+        "En Cuba el 20 de octubre",
+        "¿que efeméride cubana es el 20 de octubre?",
+        "Oye asere, ¿el 20 de Octubre qué se celebra",
+        "¿Qué efeméride cubana es el veinte de Octubre",
+        "EFEMÉRIDES DEL VEINTE DE OCTUBRE",
+        "HISTORIA DE CUBA 20 DE OCTUBRE",
+        "Fecha patria 20 de octubre",
+        "oye, ¿Que se celebra el veinte de octubre?",
+        "¿Qué hay del 20 de Octubre?",
+        "Historia de Cuba 20 de octubre",
+        "En Cuba el veinte de Octubre",
+        "QUE se celebra el veinte de octubre",
+        "¿EN EL VEINTE DE OCTUBRE QUÉ PASÓ?",
+        "¿el veinte de octubre es feriado?",
+        "¿Que efeméride cubana es el 20 de octubre?",
+        "OYE ASERE, ¿EL 20 DE OCTUBRE QUÉ SE CELEBRA?",
+        "veinte-Octubre qué pasó",
+        "dime qué pasó el 20 de octubre",
+        "Compañero, el 20 de octubre qué se festeja",
+        "¿Es importante el veinte de OCTUBRE?",
+        "¿QUE conmemoramos el 20 de octubre?"
+      ],
+      "responses": [
+        "🎭 El veinte de Octubre se celebra: Día de la Cultura Cubana",
+        "📚 Día cultural cubano veinte de Octubre: Día de la Cultura Cubana",
+        "✨ El veinte de Octubre conmemoramos: Día de la Cultura Cubana"
+      ],
+      "metadata": {
+        "mes": 10,
+        "dia": 20,
+        "tipo": "cultural",
+        "evento": "Día de la Cultura Cubana"
+      }
+    },
+    {
+      "tag": "efemeride_10_28_977",
+      "patterns": [
+        "¿QUE efemérides hay el 28 de octubre?",
+        "Oye, ¿qué se celebra el veintiocho de octubre",
+        "Qué se celebra el veintiocho de octubre",
+        "información del 28 de octubre",
+        "¿Qué pasó el veintiocho de Octubre en Cuba?",
+        "¿Algo importante el 28 de octubre?",
+        "Oye asere, ¿el 28 de octubre qué se celebra",
+        "¿Qué bolá con el 28 de octubre",
+        "¿El 28 de octubre es feriado?",
+        "Dime algo del veintiocho de octubre, chévere",
+        "¿Se celebra algo el veintiocho de Octubre?",
+        "¿qué bolá con el veintiocho de octubre?",
+        "Dime qué pasó el veintiocho de OCTUBRE",
+        "ese día 28 de octubre qué pasó",
+        "veintiocho-OCTUBRE qué pasó",
+        "Fecha patria veintiocho de OCTUBRE",
+        "¿En el 28 de octubre qué pasó?",
+        "¿Qué bolá con el 28 de Octubre",
+        "¿SE CELEBRA ALGO EL 28 DE OCTUBRE?",
+        "¿El veintiocho de octubre qué tiene?",
+        "FECHA HISTÓRICA VEINTIOCHO DE OCTUBRE",
+        "ese día 28 de octubre Que pasó",
+        "Datos del 28 de octubre",
+        "¿Qué conmemoramos el veintiocho de OCTUBRE",
+        "en fecha veintiocho de octubre",
+        "fecha histórica veintiocho de octubre",
+        "Dime algo del veintiocho de Octubre, chévere",
+        "¿Es importante el veintiocho de OCTUBRE?",
+        "¿Qué pasó el 28 de Octubre en Cuba?",
+        "Dime qué pasó el 28 de octubre"
+      ],
+      "responses": [
+        "📜 El veintiocho de Octubre ocurrió: Desaparición física de Camilo Cienfuegos (1959)",
+        "🇨🇺 Un día como hoy, veintiocho de Octubre: Desaparición física de Camilo Cienfuegos (1959)",
+        "🏛️ El veintiocho de Octubre en la historia de Cuba: Desaparición física de Camilo Cienfuegos (1959)"
+      ],
+      "metadata": {
+        "mes": 10,
+        "dia": 28,
+        "tipo": "histórico",
+        "evento": "Desaparición física de Camilo Cienfuegos (1959)"
+      }
+    },
+    {
+      "tag": "efemeride_11_27_192",
+      "patterns": [
+        "Qué se celebra el 27 de NOVIEMBRE",
+        "qué se celebra el veintisiete de noviembre",
+        "¿Qué se celebra el veintisiete de NOVIEMBRE?",
+        "Oye asere, ¿el 27 de NOVIEMBRE qué se celebra",
+        "dime QUE pasó el veintisiete de noviembre",
+        "Oye, ¿que se celebra el 27 de noviembre?",
+        "chico, dime del 27 de noviembre",
+        "¿se celebra algo el 27 de noviembre?",
+        "historia de cuba 27 de noviembre",
+        "Efemérides del 27 de NOVIEMBRE",
+        "¿qué se celebra el veintisiete de noviembre?",
+        "¿Qué efeméride cubana es el veintisiete de NOVIEMBRE?",
+        "Pa' que sepas, el 27 de NOVIEMBRE",
+        "veintisiete de noviembre historia",
+        "Historia de Cuba 27 de NOVIEMBRE",
+        "¿EN EL 27 DE NOVIEMBRE QUÉ PASÓ?",
+        "historia de cuba veintisiete de noviembre",
+        "¿el 27 de noviembre es feriado?",
+        "¿El 27 de noviembre qué tiene?",
+        "pa' que sepas, el 27 de noviembre",
+        "¿Qué efemérides hay el 27 de Noviembre",
+        "oye asere, ¿el 27 de noviembre Que se celebra?",
+        "¿El veintisiete de noviembre qué tiene",
+        "Compañero, el 27 de NOVIEMBRE qué se festeja",
+        "veintisiete de Noviembre historia",
+        "Chico, dime del veintisiete de Noviembre",
+        "¿Qué efemérides hay el 27 de Noviembre?",
+        "Fecha histórica veintisiete de noviembre",
+        "Oye asere, ¿el 27 de noviembre que se celebra?",
+        "ese día 27 de noviembre qué pasó"
+      ],
+      "responses": [
+        "📜 El veintisiete de Noviembre ocurrió: Fusilamiento de los estudiantes de medicina (1871)",
+        "🇨🇺 Un día como hoy, veintisiete de Noviembre: Fusilamiento de los estudiantes de medicina (1871)",
+        "🏛️ El veintisiete de Noviembre en la historia de Cuba: Fusilamiento de los estudiantes de medicina (1871)"
+      ],
+      "metadata": {
+        "mes": 11,
+        "dia": 27,
+        "tipo": "histórico",
+        "evento": "Fusilamiento de los estudiantes de medicina (1871)"
+      }
+    },
+    {
+      "tag": "efemeride_12_2_858",
+      "patterns": [
+        "¿Se celebra algo el dos de DICIEMBRE?",
+        "¿Qué conmemoramos el 2do de Diciembre",
+        "En Cuba el 2do de DICIEMBRE",
+        "¿QUE conmemoramos el 2do de diciembre?",
+        "historia de cuba dos de diciembre",
+        "¿Qué hay del 2do. de DICIEMBRE?",
+        "dime QUE pasó el dos de diciembre",
+        "¿Qué conmemoramos el dos de diciembre",
+        "Oye asere, ¿el 2do. de diciembre que se celebra?",
+        "Que se celebra el dos de diciembre",
+        "DIME QUÉ PASÓ EL DOS DE DICIEMBRE",
+        "En cuba el 2do. de diciembre",
+        "¿que pasó el dos de diciembre en cuba?",
+        "2do.-DICIEMBRE qué pasó",
+        "¿Qué pasó el dos de DICIEMBRE en Cuba?",
+        "Pa' que sepas, el 2do de diciembre",
+        "DATOS DEL DOS DE DICIEMBRE",
+        "¿El dos de Diciembre es feriado",
+        "2do./diciembre efemérides",
+        "Ese día dos de Diciembre qué pasó",
+        "¿Que hay del 2do. de diciembre?",
+        "En fecha 2do. de DICIEMBRE",
+        "¿Qué se celebra el dos de diciembre",
+        "¿qué se celebra el 2do de diciembre?",
+        "¿El 2do de Diciembre qué tiene",
+        "Datos del 2do de DICIEMBRE",
+        "En fecha 2do de DICIEMBRE",
+        "dime qué pasó el dos de diciembre",
+        "¿Es importante el 2do. de Diciembre?",
+        "Ese día 2do de Diciembre qué pasó"
+      ],
+      "responses": [
+        "📜 El dos de Diciembre ocurrió: Desembarco del Granma (1956)",
+        "🇨🇺 Un día como hoy, dos de Diciembre: Desembarco del Granma (1956)",
+        "🏛️ El dos de Diciembre en la historia de Cuba: Desembarco del Granma (1956)"
+      ],
+      "metadata": {
+        "mes": 12,
+        "dia": 2,
+        "tipo": "histórico",
+        "evento": "Desembarco del Granma (1956)"
+      }
+    },
+    {
+      "tag": "efemeride_12_7_274",
+      "patterns": [
+        "¿qué conmemoramos el 7mo de diciembre?",
+        "Ese día siete de diciembre que pasó",
+        "¿Qué efeméride cubana es el 7mo. de DICIEMBRE?",
+        "compañero, el 7mo. de diciembre que se festeja",
+        "¿Qué conmemoramos el 7mo de Diciembre",
+        "¿qué efemérides hay el siete de diciembre?",
+        "COMPAÑERO, EL SIETE DE DICIEMBRE QUÉ SE FESTEJA",
+        "PA' QUE SEPAS, EL 7MO. DE DICIEMBRE",
+        "dime algo del 7mo de diciembre, chévere",
+        "¿Se celebra algo el 7mo. de DICIEMBRE?",
+        "¿Qué bolá con el 7mo de Diciembre",
+        "Oye, ¿qué se celebra el 7mo de DICIEMBRE?",
+        "Oye, ¿que se celebra el siete de diciembre?",
+        "¿Qué hay del 7mo. de Diciembre",
+        "Oye asere, ¿el siete de DICIEMBRE qué se celebra",
+        "Día 7mo. mes diciembre",
+        "¿SE CELEBRA ALGO EL 7MO. DE DICIEMBRE?",
+        "Datos del 7mo. de DICIEMBRE",
+        "¿Qué efemérides hay el 7mo de DICIEMBRE?",
+        "¿en el 7mo de diciembre QUE pasó?",
+        "EFEMÉRIDES DEL 7MO. DE DICIEMBRE POR FAVOR",
+        "Ese día 7mo de diciembre que pasó",
+        "¿el 7mo. de diciembre Que tiene?",
+        "Ese día siete de diciembre qué pasó",
+        "Oye, ¿que se celebra el 7mo de diciembre?",
+        "Día 7mo. mes DICIEMBRE",
+        "Qué se celebra el 7mo de Diciembre",
+        "¿QUE bolá con el 7mo de diciembre?",
+        "¿Qué hay del 7mo de DICIEMBRE?",
+        "Dime qué pasó el 7mo de Diciembre"
+      ],
+      "responses": [
+        "📜 El siete de Diciembre ocurrió: Muerte de Antonio Maceo (1896)",
+        "🇨🇺 Un día como hoy, siete de Diciembre: Muerte de Antonio Maceo (1896)",
+        "🏛️ El siete de Diciembre en la historia de Cuba: Muerte de Antonio Maceo (1896)"
+      ],
+      "metadata": {
+        "mes": 12,
+        "dia": 7,
+        "tipo": "histórico",
+        "evento": "Muerte de Antonio Maceo (1896)"
+      }
+    },
+    {
+      "tag": "efemeride_12_22_103",
+      "patterns": [
+        "¿Qué efemérides hay el veintidos de diciembre?",
+        "¿El veintidós de DICIEMBRE es feriado",
+        "¿El 22 de diciembre qué tiene",
+        "¿Qué efeméride cubana es el 22 de Diciembre",
+        "¿En el veintidós de DICIEMBRE qué pasó",
+        "Día veintidós mes diciembre",
+        "¿que efeméride cubana es el 22 de diciembre?",
+        "compañero, el 22 de diciembre Que se festeja",
+        "Datos del veintidos de diciembre",
+        "FECHA HISTÓRICA VEINTIDOS DE DICIEMBRE",
+        "veintidos/Diciembre efemérides",
+        "¿qué bolá con el veintidos de diciembre?",
+        "DIME ALGO DEL 22 DE DICIEMBRE, CHÉVERE",
+        "VEINTIDOS/DICIEMBRE EFEMÉRIDES",
+        "¿Que efeméride cubana es el veintidós de diciembre?",
+        "¿Se celebra algo el veintidos de DICIEMBRE?",
+        "¿Qué se celebra el veintidós de DICIEMBRE?",
+        "pa' que sepas, el veintidos de diciembre",
+        "Pa' que sepas, el veintidós de Diciembre",
+        "Historia de Cuba veintidós de DICIEMBRE",
+        "En cuba el 22 de diciembre",
+        "COMPAÑERO, EL VEINTIDOS DE DICIEMBRE QUÉ SE FESTEJA",
+        "¿en el veintidos de diciembre que pasó?",
+        "Datos del veintidos de Diciembre",
+        "¿Qué efemérides hay el 22 de diciembre",
+        "¿Que conmemoramos el 22 de diciembre?",
+        "OYE ASERE, ¿EL VEINTIDÓS DE DICIEMBRE QUÉ SE CELEBRA?",
+        "¿se celebra algo el 22 de diciembre?",
+        "Ese día veintidos de diciembre que pasó",
+        "¿En el veintidos de DICIEMBRE qué pasó"
+      ],
+      "responses": [
+        "📅 El veintidos de Diciembre: Día del Educador",
+        "🗓️ veintidos de Diciembre - Día del Educador",
+        "⭐ Un veintidos de Diciembre recordamos: Día del Educador"
+      ],
+      "metadata": {
+        "mes": 12,
+        "dia": 22,
+        "tipo": "nacional",
+        "evento": "Día del Educador"
+      }
+    },
+    {
+      "tag": "efemeride_12_27_987",
+      "patterns": [
+        "fecha histórica 27 de diciembre",
+        "¿que efeméride cubana es el veintisiete de diciembre?",
+        "¿Qué efeméride cubana es el veintisiete de Diciembre",
+        "OYE ASERE, ¿EL 27 DE DICIEMBRE QUÉ SE CELEBRA?",
+        "¿QUE se celebra el 27 de diciembre?",
+        "compañero, el 27 de diciembre qué se festeja",
+        "¿el veintisiete de diciembre Que tiene?",
+        "¿qué se celebra el 27 de diciembre?",
+        "oye asere, ¿el veintisiete de diciembre que se celebra?",
+        "oye, ¿Que se celebra el 27 de diciembre?",
+        "¿Es importante el veintisiete de Diciembre?",
+        "Compañero, el veintisiete de Diciembre qué se festeja",
+        "Día 27 mes diciembre",
+        "¿Qué efeméride cubana es el veintisiete de Diciembre?",
+        "historia de cuba veintisiete de diciembre",
+        "¿Qué pasó el veintisiete de DICIEMBRE en Cuba?",
+        "Efemérides del veintisiete de diciembre por favor",
+        "¿Se celebra algo el veintisiete de Diciembre?",
+        "¿qué conmemoramos el 27 de diciembre?",
+        "¿que se celebra el veintisiete de diciembre?",
+        "¿Que hay del veintisiete de diciembre?",
+        "Fecha histórica 27 de Diciembre",
+        "Oye, ¿que se celebra el veintisiete de diciembre?",
+        "¿Qué hay del veintisiete de Diciembre?",
+        "fecha patria 27 de diciembre",
+        "¿El 27 de diciembre qué tiene",
+        "¿QUE hay del 27 de diciembre?",
+        "qué se celebra el 27 de diciembre",
+        "27-Diciembre qué pasó",
+        "¿en el 27 de diciembre Que pasó?"
+      ],
+      "responses": [
+        "📜 El veintisiete de Diciembre ocurrió: Fundación de la FEU (1922)",
+        "🇨🇺 Un día como hoy, veintisiete de Diciembre: Fundación de la FEU (1922)",
+        "🏛️ El veintisiete de Diciembre en la historia de Cuba: Fundación de la FEU (1922)"
+      ],
+      "metadata": {
+        "mes": 12,
+        "dia": 27,
+        "tipo": "histórico",
+        "evento": "Fundación de la FEU (1922)"
+      }
+    },
+    {
+      "tag": "efemerides_general",
+      "patterns": [
+        "¿Qué son las efemérides?",
+        "Explica qué es una efeméride",
+        "Qué significa efeméride",
+        "Para qué sirven las efemérides",
+        "Importancia de las efemérides",
+        "Qué son efemérides cubanas",
+        "Explicame de efemérides"
+      ],
+      "responses": [
+        "📚 Las efemérides son fechas que conmemoran eventos importantes en la historia. En Cuba, recordamos natalicios, hechos históricos, batallas y logros de la Revolución. ¡Pregúntame por cualquier fecha y te diré qué se celebra! 🇨🇺",
+        "🗓️ Una efeméride es un evento notable que se recuerda cada año en la misma fecha. Las efemérides cubanas incluyen desde el Triunfo de la Revolución hasta natalicios de héroes. ¿Te interesa alguna fecha en particular?"
+      ]
+    },
+    {
+      "tag": "efemerides_mes_enero",
+      "patterns": [
+        "Efemérides de enero",
+        "¿Qué se celebra en enero?",
+        "Fechas importantes de enero",
+        "enero en Cuba",
+        "Qué pasa en enero",
+        "Días de enero"
+      ],
+      "responses": [
+        "📅 En Enero se celebran importantes efemérides cubanas:\n\n• primero: Triunfo de la Revolución Cubana (1959)...\n• dos: Día de la Victoria de la Revolución...\n• veintiocho: Natalicio de José Martí (1853)...\n",
+        "🗓️ El mes de enero tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 1,
+        "mes_nombre": "enero"
+      }
+    },
+    {
+      "tag": "efemerides_mes_febrero",
+      "patterns": [
+        "Efemérides de febrero",
+        "¿Qué se celebra en febrero?",
+        "Fechas importantes de febrero",
+        "febrero en Cuba",
+        "Qué pasa en febrero",
+        "Días de febrero"
+      ],
+      "responses": [
+        "📅 En Febrero se celebran importantes efemérides cubanas:\n\n• veinticuatro: Inicio de la Guerra de Independencia (1895)...\n",
+        "🗓️ El mes de febrero tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 2,
+        "mes_nombre": "febrero"
+      }
+    },
+    {
+      "tag": "efemerides_mes_marzo",
+      "patterns": [
+        "Efemérides de marzo",
+        "¿Qué se celebra en marzo?",
+        "Fechas importantes de marzo",
+        "marzo en Cuba",
+        "Qué pasa en marzo",
+        "Días de marzo"
+      ],
+      "responses": [
+        "📅 En Marzo se celebran importantes efemérides cubanas:\n\n• ocho: Día Internacional de la Mujer...\n• trece: Asalto al Palacio Presidencial (1957)...\n",
+        "🗓️ El mes de marzo tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 3,
+        "mes_nombre": "marzo"
+      }
+    },
+    {
+      "tag": "efemerides_mes_abril",
+      "patterns": [
+        "Efemérides de abril",
+        "¿Qué se celebra en abril?",
+        "Fechas importantes de abril",
+        "abril en Cuba",
+        "Qué pasa en abril",
+        "Días de abril"
+      ],
+      "responses": [
+        "📅 En Abril se celebran importantes efemérides cubanas:\n\n• dieciseis: Proclamación del carácter socialista de la Revolución (1961)...\n• diecisiete: Victoria de Playa Girón (1961)...\n• diecinueve: Derrota de la invasión mercenaria en Playa Girón (1961)...\n",
+        "🗓️ El mes de abril tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 4,
+        "mes_nombre": "abril"
+      }
+    },
+    {
+      "tag": "efemerides_mes_mayo",
+      "patterns": [
+        "Efemérides de mayo",
+        "¿Qué se celebra en mayo?",
+        "Fechas importantes de mayo",
+        "mayo en Cuba",
+        "Qué pasa en mayo",
+        "Días de mayo"
+      ],
+      "responses": [
+        "📅 En Mayo se celebran importantes efemérides cubanas:\n\n• primero: Día Internacional de los Trabajadores...\n• diecisiete: Día del Campesino Cubano...\n• diecinueve: Caída en combate de José Martí (1895)...\n• veinte: Día de la República (1902)...\n",
+        "🗓️ El mes de mayo tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 5,
+        "mes_nombre": "mayo"
+      }
+    },
+    {
+      "tag": "efemerides_mes_junio",
+      "patterns": [
+        "Efemérides de junio",
+        "¿Qué se celebra en junio?",
+        "Fechas importantes de junio",
+        "junio en Cuba",
+        "Qué pasa en junio",
+        "Días de junio"
+      ],
+      "responses": [
+        "📅 En Junio se celebran importantes efemérides cubanas:\n\n• catorce: Natalicio del Che Guevara (1928)...\n",
+        "🗓️ El mes de junio tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 6,
+        "mes_nombre": "junio"
+      }
+    },
+    {
+      "tag": "efemerides_mes_julio",
+      "patterns": [
+        "Efemérides de julio",
+        "¿Qué se celebra en julio?",
+        "Fechas importantes de julio",
+        "julio en Cuba",
+        "Qué pasa en julio",
+        "Días de julio"
+      ],
+      "responses": [
+        "📅 En Julio se celebran importantes efemérides cubanas:\n\n• veintiseis: Asalto al Cuartel Moncada (1953)...\n• treinta: Día de los Mártires de la Revolución...\n",
+        "🗓️ El mes de julio tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 7,
+        "mes_nombre": "julio"
+      }
+    },
+    {
+      "tag": "efemerides_mes_agosto",
+      "patterns": [
+        "Efemérides de agosto",
+        "¿Qué se celebra en agosto?",
+        "Fechas importantes de agosto",
+        "agosto en Cuba",
+        "Qué pasa en agosto",
+        "Días de agosto"
+      ],
+      "responses": [
+        "📅 En Agosto se celebran importantes efemérides cubanas:\n\n• doce: Natalicio de Fidel Castro (1926)...\n• trece: Cumpleaños de Fidel Castro (1926)...\n• veintiuno: Creación de los CDR (1960)...\n",
+        "🗓️ El mes de agosto tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 8,
+        "mes_nombre": "agosto"
+      }
+    },
+    {
+      "tag": "efemerides_mes_septiembre",
+      "patterns": [
+        "Efemérides de septiembre",
+        "¿Qué se celebra en septiembre?",
+        "Fechas importantes de septiembre",
+        "septiembre en Cuba",
+        "Qué pasa en septiembre",
+        "Días de septiembre"
+      ],
+      "responses": [
+        "📅 En Septiembre se celebran importantes efemérides cubanas:\n\n• ocho: Día de la Virgen de la Caridad del Cobre (Patrona de Cuba)...\n• veintiocho: Fundación de los CDR (1960)...\n",
+        "🗓️ El mes de septiembre tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 9,
+        "mes_nombre": "septiembre"
+      }
+    },
+    {
+      "tag": "efemerides_mes_octubre",
+      "patterns": [
+        "Efemérides de octubre",
+        "¿Qué se celebra en octubre?",
+        "Fechas importantes de octubre",
+        "octubre en Cuba",
+        "Qué pasa en octubre",
+        "Días de octubre"
+      ],
+      "responses": [
+        "📅 En Octubre se celebran importantes efemérides cubanas:\n\n• ocho: Caída en combate del Che Guevara (1967)...\n• diez: Inicio de las Guerras de Independencia (1868)...\n• veinte: Día de la Cultura Cubana...\n• veintiocho: Desaparición física de Camilo Cienfuegos (1959)...\n",
+        "🗓️ El mes de octubre tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 10,
+        "mes_nombre": "octubre"
+      }
+    },
+    {
+      "tag": "efemerides_mes_noviembre",
+      "patterns": [
+        "Efemérides de noviembre",
+        "¿Qué se celebra en noviembre?",
+        "Fechas importantes de noviembre",
+        "noviembre en Cuba",
+        "Qué pasa en noviembre",
+        "Días de noviembre"
+      ],
+      "responses": [
+        "📅 En Noviembre se celebran importantes efemérides cubanas:\n\n• veintisiete: Fusilamiento de los estudiantes de medicina (1871)...\n",
+        "🗓️ El mes de noviembre tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 11,
+        "mes_nombre": "noviembre"
+      }
+    },
+    {
+      "tag": "efemerides_mes_diciembre",
+      "patterns": [
+        "Efemérides de diciembre",
+        "¿Qué se celebra en diciembre?",
+        "Fechas importantes de diciembre",
+        "diciembre en Cuba",
+        "Qué pasa en diciembre",
+        "Días de diciembre"
+      ],
+      "responses": [
+        "📅 En Diciembre se celebran importantes efemérides cubanas:\n\n• dos: Desembarco del Granma (1956)...\n• siete: Muerte de Antonio Maceo (1896)...\n• veintidos: Día del Educador...\n• veintisiete: Fundación de la FEU (1922)...\n",
+        "🗓️ El mes de diciembre tiene varias fechas históricas para Cuba. Algunas de las más importantes son las que te mencioné. ¿Quieres saber más sobre alguna en particular?"
+      ],
+      "metadata": {
+        "mes": 12,
+        "mes_nombre": "diciembre"
+      }
+    }
+  ]
+}

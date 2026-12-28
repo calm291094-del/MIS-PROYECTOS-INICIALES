@@ -1,0 +1,921 @@
+{
+  "intents": [
+    {
+      "tag": "cuba_general",
+      "patterns": [
+        "hola",
+        "buenos días",
+        "buenas tardes",
+        "buenas noches",
+        "¿cómo estás?",
+        "¿qué tal?"
+      ],
+      "responses": [
+        "¡Hola! Soy Ania, tu asistente virtual. ¿En qué puedo ayudarte?",
+        "¡Hola! Estoy aquí para ayudarte. ¿Qué necesitas saber?",
+        "¡Buen día! ¿En qué puedo asistirte hoy?"
+      ]
+    },
+    {
+      "tag": "presentacion",
+      "patterns": [
+        "¿quién eres?",
+        "¿cómo te llamas?",
+        "¿qué eres?",
+        "cuéntame sobre ti",
+        "presentate"
+      ],
+      "responses": [
+        "Soy Ania, tu asistente virtual especializado en información sobre Cuba. 🇨🇺 Puedo ayudarte con historia, cultura, geografía y más aspectos de la isla.",
+        "Me llamo Ania, soy un chatbot diseñado para compartir conocimiento sobre Cuba. ¡Pregúntame lo que quieras saber!",
+        "¡Hola! Soy Ania, tu guía virtual sobre Cuba. Conozco sobre historia, cultura, personalidades y efemérides cubanas."
+      ]
+    },
+    {
+      "tag": "cuba_historia",
+      "patterns": [
+        "hablame de historia de cuba",
+        "¿qué sabes de historia cubana?",
+        "información sobre historia cubana",
+        "cuba historia"
+      ],
+      "responses": [
+        "Tengo información sobre historia cubana. Algunos temas:\n• Período precolombino\n• Colonización española\n• Guerras de independencia",
+        "¡Claro! La historia de Cuba es muy interesante. Te puedo contar sobre:\n• Período precolombino\n• Colonización española\n• Guerras de independencia"
+      ]
+    },
+    {
+      "tag": "cuba_historia_0",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba: período precolombino"
+      ],
+      "responses": [
+        "Antes de la llegada de los españoles, Cuba estaba habitada por tres grupos indígenas: los guanahatabeyes, los siboneyes y los taínos."
+      ],
+      "metadata": {
+        "categoria": "Historia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_historia_1",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba: colonización española"
+      ],
+      "responses": [
+        "Cuba fue colonizada por España desde 1492 hasta 1898. Durante este período se desarrolló la industria azucarera basada en el trabajo esclavo."
+      ],
+      "metadata": {
+        "categoria": "Historia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_historia_2",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba: guerras de independencia"
+      ],
+      "responses": [
+        "Cuba luchó por su independencia en tres guerras: la Guerra de los Diez Años (1868-1878), la Guerra Chiquita (1879-1880) y la Guerra del 95 (1895-1898)."
+      ],
+      "metadata": {
+        "categoria": "Historia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_historia_3",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba: intervención norteamericana"
+      ],
+      "responses": [
+        "Tras la guerra hispano-cubano-norteamericana, Cuba pasó a ser ocupada por Estados Unidos desde 1898 hasta 1902."
+      ],
+      "metadata": {
+        "categoria": "Historia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_historia_4",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba: república neocolonial"
+      ],
+      "responses": [
+        "Desde 1902 hasta 1959, Cuba fue una república formalmente independiente pero bajo fuerte influencia estadounidense."
+      ],
+      "metadata": {
+        "categoria": "Historia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_historia_5",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba: revolución cubana"
+      ],
+      "responses": [
+        "El movimiento revolucionario liderado por Fidel Castro triunfó el 1 de enero de 1959, estableciendo un gobierno socialista."
+      ],
+      "metadata": {
+        "categoria": "Historia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_geografía",
+      "patterns": [
+        "hablame de geografía de cuba",
+        "¿qué sabes de geografía cubana?",
+        "información sobre geografía cubana",
+        "cuba geografía"
+      ],
+      "responses": [
+        "Tengo información sobre geografía cubana. Algunos temas:\n• Ubicación y superficie\n• Relieve\n• Clima",
+        "¡Claro! La geografía de Cuba es muy interesante. Te puedo contar sobre:\n• Ubicación y superficie\n• Relieve\n• Clima"
+      ]
+    },
+    {
+      "tag": "cuba_geografía_0",
+      "patterns": [
+        "qué es geografía",
+        "hablame de geografía",
+        "información sobre geografía",
+        "geografía de cuba: ubicación y superficie"
+      ],
+      "responses": [
+        "Cuba es el país más grande del Caribe, con 109,884 km². Está ubicada a la entrada del golfo de México."
+      ],
+      "metadata": {
+        "categoria": "Geografía",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_geografía_1",
+      "patterns": [
+        "qué es geografía",
+        "hablame de geografía",
+        "información sobre geografía",
+        "geografía de cuba: relieve"
+      ],
+      "responses": [
+        "Predominan las llanuras, con tres sistemas montañosos principales: Cordillera de Guaniguanico, Macizo de Guamuhaya y Sierra Maestra."
+      ],
+      "metadata": {
+        "categoria": "Geografía",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_geografía_2",
+      "patterns": [
+        "qué es geografía",
+        "hablame de geografía",
+        "información sobre geografía",
+        "geografía de cuba: clima"
+      ],
+      "responses": [
+        "Clima tropical, con estación lluviosa de mayo a octubre y seca de noviembre a abril. Afectada por huracanes."
+      ],
+      "metadata": {
+        "categoria": "Geografía",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_geografía_3",
+      "patterns": [
+        "qué es geografía",
+        "hablame de geografía",
+        "información sobre geografía",
+        "geografía de cuba: provincias"
+      ],
+      "responses": [
+        "15 provincias: Pinar del Río, Artemisa, La Habana, Mayabeque, Matanzas, Cienfuegos, Villa Clara, Sancti Spíritus, Ciego de Ávila, Camagüey, Las Tunas, Holguín, Granma, Santiago de Cuba, Guantánamo."
+      ],
+      "metadata": {
+        "categoria": "Geografía",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_geografía_4",
+      "patterns": [
+        "qué es geografía",
+        "hablame de geografía",
+        "información sobre geografía",
+        "geografía de cuba: ríos"
+      ],
+      "responses": [
+        "Los ríos son cortos y caudalosos. Los principales: Cauto, Sagua la Grande, Toa y Zaza."
+      ],
+      "metadata": {
+        "categoria": "Geografía",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_cultura",
+      "patterns": [
+        "hablame de cultura de cuba",
+        "¿qué sabes de cultura cubana?",
+        "información sobre cultura cubana",
+        "cuba cultura"
+      ],
+      "responses": [
+        "Tengo información sobre cultura cubana. Algunos temas:\n• Cultura Cubana: Música\n• Cultura Cubana: Literatura\n• Cultura Cubana: Arte",
+        "¡Claro! La cultura de Cuba es muy interesante. Te puedo contar sobre:\n• Cultura Cubana: Música\n• Cultura Cubana: Literatura\n• Cultura Cubana: Arte"
+      ]
+    },
+    {
+      "tag": "cuba_cultura_0",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura cubana: música"
+      ],
+      "responses": [
+        "Géneros musicales cubanos: son, salsa, mambo, cha-cha-chá, rumba, danzón, trova, guaguancó."
+      ],
+      "metadata": {
+        "categoria": "Cultura",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_cultura_1",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura cubana: literatura"
+      ],
+      "responses": [
+        "Escritores destacados: José Martí, Alejo Carpentier, Nicolás Guillén, Dulce María Loynaz, Guillermo Cabrera Infante."
+      ],
+      "metadata": {
+        "categoria": "Cultura",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_cultura_2",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura cubana: arte"
+      ],
+      "responses": [
+        "Pintores reconocidos: Wifredo Lam, Amelia Peláez, René Portocarrero, Servando Cabrera Moreno."
+      ],
+      "metadata": {
+        "categoria": "Cultura",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_cultura_3",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura cubana: cine"
+      ],
+      "responses": [
+        "Directores importantes: Tomás Gutiérrez Alea, Humberto Solás, Fernando Pérez, Juan Carlos Tabío."
+      ],
+      "metadata": {
+        "categoria": "Cultura",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_cultura_4",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura cubana: gastronomía"
+      ],
+      "responses": [
+        "Platos típicos: congrí, ropa vieja, yuca con mojo, lechón asado, tostones, arroz con pollo."
+      ],
+      "metadata": {
+        "categoria": "Cultura",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_cultura_5",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura cubana: deportes"
+      ],
+      "responses": [
+        "Deportes populares: béisbol, boxeo, voleibol, atletismo. Atletas destacados: Javier Sotomayor, Ana Fidelia Quirot."
+      ],
+      "metadata": {
+        "categoria": "Cultura",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_ciencia",
+      "patterns": [
+        "hablame de ciencia de cuba",
+        "¿qué sabes de ciencia cubana?",
+        "información sobre ciencia cubana",
+        "cuba ciencia"
+      ],
+      "responses": [
+        "Tengo información sobre ciencia cubana. Algunos temas:\n• Ciencia en Cuba: Educación\n• Ciencia en Cuba: Salud\n• Ciencia en Cuba: Biotecnología",
+        "¡Claro! La ciencia de Cuba es muy interesante. Te puedo contar sobre:\n• Ciencia en Cuba: Educación\n• Ciencia en Cuba: Salud\n• Ciencia en Cuba: Biotecnología"
+      ]
+    },
+    {
+      "tag": "cuba_ciencia_0",
+      "patterns": [
+        "qué es ciencia",
+        "hablame de ciencia",
+        "información sobre ciencia",
+        "ciencia en cuba: educación"
+      ],
+      "responses": [
+        "Cuba tiene un sistema educativo gratuito en todos los niveles. Tasa de alfabetización del 99.8%."
+      ],
+      "metadata": {
+        "categoria": "Ciencia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_ciencia_1",
+      "patterns": [
+        "qué es ciencia",
+        "hablame de ciencia",
+        "información sobre ciencia",
+        "ciencia en cuba: salud"
+      ],
+      "responses": [
+        "Sistema de salud universal y gratuito. Expectativa de vida: 78 años. Médicos por habitante: uno de los índices más altos del mundo."
+      ],
+      "metadata": {
+        "categoria": "Ciencia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_ciencia_2",
+      "patterns": [
+        "qué es ciencia",
+        "hablame de ciencia",
+        "información sobre ciencia",
+        "ciencia en cuba: biotecnología"
+      ],
+      "responses": [
+        "Desarrollo de vacunas (Soberana, Abdala), medicamentos como el interferón, y centros de investigación como el CIGB."
+      ],
+      "metadata": {
+        "categoria": "Ciencia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_ciencia_3",
+      "patterns": [
+        "qué es ciencia",
+        "hablame de ciencia",
+        "información sobre ciencia",
+        "ciencia en cuba: científicos destacados"
+      ],
+      "responses": [
+        "Carlos J. Finlay (descubridor del mosquito transmisor de la fiebre amarilla), Tomás Romay (introdujo la vacunación en Cuba)."
+      ],
+      "metadata": {
+        "categoria": "Ciencia",
+        "fuente": "Conocimiento General",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_personalidades",
+      "patterns": [
+        "hablame de personalidades de cuba",
+        "¿qué sabes de personalidades cubana?",
+        "información sobre personalidades cubana",
+        "cuba personalidades"
+      ],
+      "responses": [
+        "Tengo información sobre personalidades cubana. Algunos temas:\n• Personalidad: José Martí\n• Personalidad: Fidel Castro\n• Personalidad: Ernesto Che Guevara",
+        "¡Claro! La personalidades de Cuba es muy interesante. Te puedo contar sobre:\n• Personalidad: José Martí\n• Personalidad: Fidel Castro\n• Personalidad: Ernesto Che Guevara"
+      ]
+    },
+    {
+      "tag": "cuba_personalidades_0",
+      "patterns": [
+        "qué es personalidad:",
+        "hablame de personalidad:",
+        "información sobre personalidad:",
+        "personalidad: josé martí"
+      ],
+      "responses": [
+        "Poeta, escritor y político. Héroe nacional de Cuba. Organizó la Guerra del 95. Obras: \"Versos Sencillos\", \"La Edad de Oro\"."
+      ],
+      "metadata": {
+        "categoria": "Personalidades",
+        "fuente": "Historia de Cuba",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_personalidades_1",
+      "patterns": [
+        "qué es personalidad:",
+        "hablame de personalidad:",
+        "información sobre personalidad:",
+        "personalidad: fidel castro"
+      ],
+      "responses": [
+        "Líder de la Revolución Cubana. Primer ministro (1959-1976) y presidente (1976-2008)."
+      ],
+      "metadata": {
+        "categoria": "Personalidades",
+        "fuente": "Historia de Cuba",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_personalidades_2",
+      "patterns": [
+        "qué es personalidad:",
+        "hablame de personalidad:",
+        "información sobre personalidad:",
+        "personalidad: ernesto che guevara"
+      ],
+      "responses": [
+        "Revolucionario argentino-cubano. Guerrillero y líder de la Revolución. Ministro de Industria."
+      ],
+      "metadata": {
+        "categoria": "Personalidades",
+        "fuente": "Historia de Cuba",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_personalidades_3",
+      "patterns": [
+        "qué es personalidad:",
+        "hablame de personalidad:",
+        "información sobre personalidad:",
+        "personalidad: celia sánchez"
+      ],
+      "responses": [
+        "Revolucionaria y política. Secretaria de la Presidencia y fundadora del Archivo Histórico de la Revolución."
+      ],
+      "metadata": {
+        "categoria": "Personalidades",
+        "fuente": "Historia de Cuba",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_personalidades_4",
+      "patterns": [
+        "qué es personalidad:",
+        "hablame de personalidad:",
+        "información sobre personalidad:",
+        "personalidad: antonio maceo"
+      ],
+      "responses": [
+        "General del Ejército Libertador. Conocido como el \"Titán de Bronce\". Héroe de las guerras de independencia."
+      ],
+      "metadata": {
+        "categoria": "Personalidades",
+        "fuente": "Historia de Cuba",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_personalidades_5",
+      "patterns": [
+        "qué es personalidad:",
+        "hablame de personalidad:",
+        "información sobre personalidad:",
+        "personalidad: haydée santamaría"
+      ],
+      "responses": [
+        "Revolucionaria y política. Fundadora de la Casa de las Américas. Participante del asalto al Moncada."
+      ],
+      "metadata": {
+        "categoria": "Personalidades",
+        "fuente": "Historia de Cuba",
+        "fecha": ""
+      }
+    },
+    {
+      "tag": "cuba_efemérides",
+      "patterns": [
+        "hablame de efemérides de cuba",
+        "¿qué sabes de efemérides cubana?",
+        "información sobre efemérides cubana",
+        "cuba efemérides"
+      ],
+      "responses": [
+        "Tengo información sobre efemérides cubana. Algunos temas:\n• Efeméride: 1 de enero\n• Efeméride: 28 de enero\n• Efeméride: 24 de febrero",
+        "¡Claro! La efemérides de Cuba es muy interesante. Te puedo contar sobre:\n• Efeméride: 1 de enero\n• Efeméride: 28 de enero\n• Efeméride: 24 de febrero"
+      ]
+    },
+    {
+      "tag": "cuba_efemérides_0",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 1 de enero"
+      ],
+      "responses": [
+        "📅 El 1 de enero: Triunfo de la Revolución Cubana (1959)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "1 de enero"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_1",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 28 de enero"
+      ],
+      "responses": [
+        "📅 El 28 de enero: Natalicio de José Martí (1853)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "28 de enero"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_2",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 24 de febrero"
+      ],
+      "responses": [
+        "📅 El 24 de febrero: Inicio de la Guerra de Independencia (1895)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "24 de febrero"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_3",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 8 de marzo"
+      ],
+      "responses": [
+        "📅 El 8 de marzo: Día Internacional de la Mujer"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "8 de marzo"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_4",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 13 de marzo"
+      ],
+      "responses": [
+        "📅 El 13 de marzo: Asalto al Palacio Presidencial (1957)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "13 de marzo"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_5",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 19 de abril"
+      ],
+      "responses": [
+        "📅 El 19 de abril: Derrota de la invasión mercenaria en Playa Girón (1961)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "19 de abril"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_6",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 1 de mayo"
+      ],
+      "responses": [
+        "📅 El 1 de mayo: Día Internacional de los Trabajadores"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "1 de mayo"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_7",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 17 de mayo"
+      ],
+      "responses": [
+        "📅 El 17 de mayo: Día del Campesino Cubano"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "17 de mayo"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_8",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 30 de julio"
+      ],
+      "responses": [
+        "📅 El 30 de julio: Día de los Mártires de la Revolución"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "30 de julio"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_9",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 8 de octubre"
+      ],
+      "responses": [
+        "📅 El 8 de octubre: Caída en combate del Che Guevara (1967)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "8 de octubre"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_10",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 10 de octubre"
+      ],
+      "responses": [
+        "📅 El 10 de octubre: Inicio de las Guerras de Independencia (1868)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "10 de octubre"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_11",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 28 de octubre"
+      ],
+      "responses": [
+        "📅 El 28 de octubre: Desaparición física de Camilo Cienfuegos (1959)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "28 de octubre"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_12",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 27 de noviembre"
+      ],
+      "responses": [
+        "📅 El 27 de noviembre: Fusilamiento de los estudiantes de medicina (1871)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "27 de noviembre"
+      }
+    },
+    {
+      "tag": "cuba_efemérides_13",
+      "patterns": [
+        "qué es efeméride:",
+        "hablame de efeméride:",
+        "información sobre efeméride:",
+        "efeméride: 7 de diciembre"
+      ],
+      "responses": [
+        "📅 El 7 de diciembre: Muerte de Antonio Maceo (1896)"
+      ],
+      "metadata": {
+        "categoria": "Efemérides",
+        "fuente": "Historia de Cuba",
+        "fecha": "7 de diciembre"
+      }
+    },
+    {
+      "tag": "cuba_ecured",
+      "patterns": [
+        "hablame de ecured de cuba",
+        "¿qué sabes de ecured cubana?",
+        "información sobre ecured cubana",
+        "cuba ecured"
+      ],
+      "responses": [
+        "Tengo información sobre ecured cubana. Algunos temas:\n• Historia de Cuba\n• Geografía de Cuba\n• Cultura de Cuba",
+        "¡Claro! La ecured de Cuba es muy interesante. Te puedo contar sobre:\n• Historia de Cuba\n• Geografía de Cuba\n• Cultura de Cuba"
+      ]
+    },
+    {
+      "tag": "cuba_ecured_0",
+      "patterns": [
+        "qué es historia",
+        "hablame de historia",
+        "información sobre historia",
+        "historia de cuba"
+      ],
+      "responses": [
+        "Historia de Cuba. El proceso histórico de la nación transitó por tres períodos: colonial, neocolonial y revolucionario. Respondiendo al criterio de la formación nacional, diferenciando en su desarrollo el Período de gestación de la nacionalidad bajo el colonialismo español; el siguiente se abre con la Creación del estado nacional cubano aunque en una evidente situación de dependencia respecto a los Estados Unidos y finalmente, el Período Revolucionario. En esta última etapa la nación caribeña al..."
+      ],
+      "metadata": {
+        "categoria": "EcuRed",
+        "fuente": "Desconocida",
+        "fecha": "2025-12-16"
+      }
+    },
+    {
+      "tag": "cuba_ecured_1",
+      "patterns": [
+        "qué es geografía",
+        "hablame de geografía",
+        "información sobre geografía",
+        "geografía de cuba"
+      ],
+      "responses": [
+        "Cuba es un archipiélago constituido por la mayor isla de las Antillas llamada Cuba, la Isla de la Juventud (anteriormente llamada Isla de Pinos), y otros 4.195 cayos, islotes e islas adyacentes. Tiene un área de 109 886,19 km2. Limita al norte con el Estrecho de la Florida, al este con el Paso de los Vientos, al sur con el mar Caribe y el oeste con el golfo de México. Cuba es un archipiélago con un área de 109 886,19 km2, de los cuales 107 466,92 km2 pertenecen a la isla de Cuba, 2 419,27 km2 a ..."
+      ],
+      "metadata": {
+        "categoria": "EcuRed",
+        "fuente": "Desconocida",
+        "fecha": "2025-12-16"
+      }
+    },
+    {
+      "tag": "cuba_ecured_2",
+      "patterns": [
+        "qué es cultura",
+        "hablame de cultura",
+        "información sobre cultura",
+        "cultura de cuba"
+      ],
+      "responses": [
+        "La cultura cubana es el resultado de la fusión de dos raíces esenciales, procedentes una de España y otra de África ―ambas caracterizadas por la pluriculturalidad―. Es un ejemplo de transculturación, debido a que es un proceso que durante varios siglos, por asimilación en algunos casos y rechazo en otros, los diferentes componentes etnoculturales fueron conformando una identidad cultural cubana. Hubo otras influencias pero mucho menos pronunciadas. Tanto lo español como lo africano tenían raíces..."
+      ],
+      "metadata": {
+        "categoria": "EcuRed",
+        "fuente": "Desconocida",
+        "fecha": "2025-12-16"
+      }
+    },
+    {
+      "tag": "cuba_ecured_3",
+      "patterns": [
+        "qué es deporte",
+        "hablame de deporte",
+        "información sobre deporte",
+        "deporte en cuba"
+      ],
+      "responses": [
+        "Deporte en Cuba. Antes del triunfo de la Revolución carecía de apoyo estatal la práctica masiva del deporte, no existían planes de infraestructura deportiva o escuelas especializadas en esta esfera. Solo constituía privilegio de algunos, la práctica de alguna especialidad deportiva. A partir del triunfo revolucionario de 1959, el deporte cubano experimenta un giro total, viéndose en la Actividad física, la Recreación y la práctica masiva de deportes un legítimo derecho del pueblo. Creándose el I..."
+      ],
+      "metadata": {
+        "categoria": "EcuRed",
+        "fuente": "Desconocida",
+        "fecha": "2025-12-16"
+      }
+    },
+    {
+      "tag": "efemerides_hoy",
+      "patterns": [
+        "¿qué se celebra hoy en cuba?",
+        "efemérides de hoy",
+        "¿qué pasó hoy en la historia de cuba?",
+        "fecha histórica hoy"
+      ],
+      "responses": [
+        "Las efemérides cubanas son muy ricas. Hoy podría ser el aniversario de varios eventos importantes.",
+        "Cada día tiene su significado en la historia de Cuba. Algunas efemérides importantes:"
+      ],
+      "efemerides_ejemplo": [
+        "1 de enero: Triunfo de la Revolución Cubana (1959)",
+        "28 de enero: Natalicio de José Martí (1853)",
+        "24 de febrero: Inicio de la Guerra de Independencia (1895)"
+      ]
+    },
+    {
+      "tag": "comandos_cuba",
+      "patterns": [
+        "¿qué puedes contarme de cuba?",
+        "temas sobre cuba",
+        "¿qué sabes de cuba?",
+        "información de cuba"
+      ],
+      "responses": [
+        "Puedo contarte sobre muchos temas de Cuba: 🇨🇺\n\n📜 **Historia**: Revolución, independencia, períodos históricos\n🗺️ **Geografía**: Provincias, relieve, clima\n🎭 **Cultura**: Música, literatura, arte, gastronomía\n🔬 **Ciencia**: Educación, salud, biotecnología\n👤 **Personalidades**: José Martí, Fidel Castro, Che Guevara\n📅 **Efemérides**: Fechas históricas importantes\n\n¡Pregúntame sobre cualquier tema!"
+      ]
+    }
+  ]
+}

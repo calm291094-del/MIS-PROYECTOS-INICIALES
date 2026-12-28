@@ -1,0 +1,17 @@
+{
+  "cafe_avanzado": {
+    "metodos_preparacion": {
+      "pour_over": {
+        "descripcion": "Método de vertido para extracción limpia",
+        "tiempo": "3-4 minutos",
+        "equipo": ["V60", "Chemex", "Kalita"],
+        "recomendaciones": ["Etiopía Yirgacheffe", "Colombia Huila"]
+      }
+    },
+    "guia_sabor": {
+      "acidez": ["brillante", "viva", "suave", "plana"],
+      "cuerpo": ["ligero", "sedoso", "redondo", "pesado"],
+      "notas": ["floral", "frutal", "chocolate", "nuces"]
+    }
+  }
+}

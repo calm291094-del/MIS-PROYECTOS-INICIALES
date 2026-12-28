@@ -1,0 +1,451 @@
+[
+  {
+    "tag": "python_introduccion",
+    "patterns": [
+      "qué es python",
+      "para qué sirve python",
+      "aprender python",
+      "python programación",
+      "python lenguaje",
+      "por qué python",
+      "ventajas python",
+      "python vs otros lenguajes",
+      "python características",
+      "guido van rossum",
+      "historia python",
+      "python fácil",
+      "python primer lenguaje",
+      "por donde empezar python"
+    ],
+    "responses": [
+      "*inicializando Python* Python es un lenguaje de programación interpretado, de alto nivel y multiparadigma creado por Guido van Rossum. Su filosofía enfatiza la legibilidad del código (¡import this!). Es como aprender un idioma humano: tiene sintaxis clara, es expresivo y versátil. Se usa para web, IA, automatización, ciencia de datos... básicamente para TODO.",
+      "*explicando ventajas* Python es el 'swiss army knife' de la programación: 1. Sintaxis simple (menos código, más resultados). 2. Comunidad enorme (si tienes un problema, ya alguien lo resolvió). 3. Librerías para todo (pip install milagro). 4. Multiplataforma (corre en Windows, Linux, Mac, hasta en Raspberry Pi). 5. Ideal para principiantes pero usado por gigantes como Google, Netflix, NASA.",
+      "*para cubanos* Python es perfecto para Cuba: corre en máquinas viejas, no necesita licencia, hay toneladas de recursos gratuitos offline. Puedes automatizar cosas útiles: generar reportes, analizar datos de apagones, crear bots para 'resolver'... Es el lenguaje del 'invento' digital."
+    ]
+  },
+  {
+    "tag": "sintaxis_basica",
+    "patterns": [
+      "cómo escribir python",
+      "sintaxis python",
+      "hola mundo python",
+      "print python",
+      "variables python",
+      "comentarios python",
+      "identación python",
+      "python bloques de código",
+      "código python básico",
+      "ejemplo simple python",
+      "cómo ejecutar python",
+      "script python",
+      "python editor",
+      "ejecutar código python",
+      "python línea por línea"
+    ],
+    "responses": [
+      "*escribiendo primer código* `print(\"¡Hola, mundo!\")` - así de simple. En Python, la indentación (espacios/tabs) define los bloques, NO llaves. Comentarios con `#`. Variables sin declarar tipo: `nombre = \"Ana\"`. Todo es un objeto. Para ejecutar: `python mi_script.py` en terminal, o usar IDEs como VS Code, PyCharm, o incluso el intérprete interactivo (`python` o `python3`).",
+      "*detallando sintaxis* Reglas doradas: 1. Case sensitive (`Variable` ≠ `variable`). 2. Nombres de variables con snake_case: `mi_variable`. 3. Constantes en MAYÚSCULAS: `PI = 3.1416`. 4. Indentación: 4 espacios (nunca mezclar tabs y espacios). 5. Dos puntos `:` para iniciar bloques (if, for, def). 6. Documentación con docstrings `\"\"\"triple comilla\"\"\"`.",
+      "*ejemplo completo* ```python\n# Esto es un comentario\nsaludo = \"¡Waku waku!\"  # Variable string\nprint(saludo)  # Muestra en pantalla\n\nif True:  # Bloque condicional\n    print(\"Python es divertido\")  # Indentado con 4 espacios\n``` Guarda como `app.py` y ejecuta. ¡Felicidades, ya programas!"
+    ]
+  },
+  {
+    "tag": "variables_tipos",
+    "patterns": [
+      "variables en python",
+      "tipos de datos python",
+      "string python",
+      "int float python",
+      "boolean python",
+      "listas python",
+      "tuplas python",
+      "diccionarios python",
+      "sets python",
+      "none python",
+      "tipo de variable",
+      "type() python",
+      "mutabilidad python",
+      "asignación variables",
+      "variables dinámicas python"
+    ],
+    "responses": [
+      "*declarando variables* Python es de tipado dinámico: `x = 5` (int), `x = \"cinco\"` (str). Tipos básicos: 1. **int**: enteros `42`. 2. **float**: decimales `3.14`. 3. **str**: texto `\"hola\"`. 4. **bool**: `True`/`False`. 5. **None**: valor nulo. Colecciones: **list** `[]` (mutable), **tuple** `()` (inmutable), **dict** `{}` (clave-valor), **set** `{}` (valores únicos).",
+      "*operaciones con tipos* `type(x)` devuelve el tipo. Conversiones: `int(\"10\")`, `str(10)`, `float(5)`. Strings: `\"Hola\" + \" Mundo\"`, `\"Python\" * 3`. Listas: `lista = [1, 2, 3]; lista.append(4)`. Diccionarios: `d = {\"clave\": \"valor\"}; d[\"clave\"]`. Mutabilidad: listas y dicts son mutables; tuplas y strings, inmutables.",
+      "*ejemplo cubano* ```python\n# Variables para sobrevivir en Cuba\napagones_hoy = 3  # int\ntemperatura = 34.5  # float\nhay_luz = False  # bool\nproductos = [\"arroz\", \"frijoles\", \"aceite\"]  # lista\nprecios = {\"huevo\": 50, \"leche\": 300}  # diccionario\ncolas = (\"panadería\", \"gasolinera\")  # tupla\n\nprint(f\"Apagones: {apagones_hoy}, Temperatura: {temperatura}°C\")\n```"
+    ]
+  },
+  {
+    "tag": "operadores",
+    "patterns": [
+      "operadores python",
+      "operadores aritméticos",
+      "operadores comparación",
+      "operadores lógicos",
+      "operadores asignación",
+      "and or not python",
+      "== != python",
+      "in not in python",
+      "is is not python",
+      "operador morsa",
+      "precedencia operadores",
+      "división python",
+      "potencia python",
+      "modulo python",
+      "operadores bit a bit"
+    ],
+    "responses": [
+      "*listando operadores* 1. **Aritméticos**: `+ - * / // % **`. `//` división entera, `%` módulo, `**` potencia. 2. **Comparación**: `== != < > <= >=`. 3. **Lógicos**: `and or not`. 4. **Asignación**: `= += -= *= /=`. 5. **Identidad**: `is`, `is not` (mismo objeto). 6. **Pertenencia**: `in`, `not in`. 7. **Bitwise**: `& | ^ ~ << >>`. 8. **Walrus**: `:=` (asigna mientras evalúa).",
+      "*ejemplos prácticos* ```python\n# Aritméticos\nresultado = 10 / 3  # 3.3333\nentero = 10 // 3  # 3\nresiduo = 10 % 3  # 1\n\n# Comparación\nes_igual = (5 == 5)  # True\nes_mayor = (10 > 5)  # True\n\n# Lógicos\nif hay_luz and hay_internet:\n    print(\"¡Milagro!\")\n\n# Walrus operator (Python 3.8+)\nif (n := len(productos)) > 0:\n    print(f\"Tienes {n} productos\")\n```",
+      "*precedencia* De mayor a menor: `()` > `**` > `* / // %` > `+ -` > `== != < > <= >=` > `not` > `and` > `or`. Cuando dudes, usa paréntesis. Ejemplo: `5 + 3 * 2` es 11, pero `(5 + 3) * 2` es 16. ¡Los paréntesis son tus amigos!"
+    ]
+  },
+  {
+    "tag": "estructuras_control",
+    "patterns": [
+      "if else python",
+      "condicionales python",
+      "elif python",
+      "for loop python",
+      "while loop python",
+      "bucles python",
+      "control de flujo",
+      "break continue python",
+      "else en bucles",
+      "range() python",
+      "iteración python",
+      "bucles anidados",
+      "switch python",
+      "ternario python",
+      "pass python"
+    ],
+    "responses": [
+      "*condicional if* ```python\nif apagones > 5:\n    print(\"Crisis energética\")\nelif apagones > 2:\n    print(\"Día normal en Cuba\")\nelse:\n    print(\"¡Día de suerte!\")\n``` No necesita paréntesis, solo condición y `:`. `elif` es else if. Operador ternario: `mensaje = \"Crítico\" if apagones > 5 else \"Normal\"`.",
+      "*bucles for* ```python\n# Iterar sobre secuencia\nfor producto in [\"arroz\", \"frijoles\", \"aceite\"]:\n    print(f\"Comprar {producto}\")\n\n# Con range\nfor hora in range(24):  # 0 a 23\n    if hora in horarios_apagon:\n        print(f\"Apagón a las {hora}\")\n\n# Con enumerate\nfor indice, producto in enumerate(productos, start=1):\n    print(f\"{indice}. {producto}\")\n```",
+      "*while y control* ```python\ncolones = 0\nwhile colones < 100:\n    print(f\"Colón {colones}: esperando...\")\n    colones += 1\n    if colones == 50:\n        break  # sale del bucle\n    if colones % 10 == 0:\n        continue  # salta a siguiente iteración\nelse:\n    print(\"Completado\")  # Se ejecuta si NO hubo break\n\n# pass es placeholder\nif hay_apagon:\n    pass  # implementaré luego\n```"
+    ]
+  },
+  {
+    "tag": "funciones",
+    "patterns": [
+      "funciones python",
+      "def python",
+      "parámetros funciones",
+      "argumentos python",
+      "return python",
+      "funciones lambda",
+      "scope python",
+      "variables globales",
+      "funciones anidadas",
+      "decoradores python",
+      "*args **kwargs",
+      "documentar funciones",
+      "funciones recursivas",
+      "callable python",
+      "funciones de orden superior"
+    ],
+    "responses": [
+      "*definiendo funciones* ```python\ndef calcular_apagones(horas_sin_luz, dias):\n    \"\"\"\n    Calcula apagones totales.\n    Args:\n        horas_sin_luz (int): Horas diarias sin luz\n        dias (int): Cantidad de días\n    Returns:\n        int: Total de horas sin luz\n    \"\"\"\n    total = horas_sin_luz * dias\n    return total\n\n# Llamada\nresultado = calcular_apagones(8, 30)\nprint(f\"{resultado} horas sin luz este mes\")\n```",
+      "*parámetros avanzados* ```python\ndef configurar_apagon(dias, *horas, **zonas):\n    # *args: tupla de argumentos posicionales extra\n    # **kwargs: dict de argumentos nombrados extra\n    print(f\"Días: {dias}\")\n    print(f\"Horas: {horas}\")  # tupla\n    print(f\"Zonas: {zonas}\")  # dict\n\nconfigurar_apagon(7, 14, 20, 22, centro=\"La Habana\", oriente=\"Santiago\")\n\n# Lambda (funciones anónimas)\ncuadrado = lambda x: x ** 2\nprint(cuadrado(5))  # 25\n```",
+      "*scope y decoradores* ```python\ncontador = 0  # variable global\ndef incrementar():\n    global contador  # modificar variable global\n    contador += 1\n    local_var = \"solo visible aquí\"\n\n# Decorador\nfrom functools import wraps\ndef decorador_log(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f\"Ejecutando {func.__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@decorador_log\ndef funcion_importante():\n    print(\"¡Hola!\")\n```"
+    ]
+  },
+  {
+    "tag": "clases_poo",
+    "patterns": [
+      "clases python",
+      "programación orientada objetos",
+      "poo python",
+      "class python",
+      "objetos python",
+      "métodos python",
+      "self python",
+      "constructor __init__",
+      "herencia python",
+      "polimorfismo python",
+      "encapsulamiento python",
+      "métodos especiales",
+      "property python",
+      "clases abstractas",
+      "dataclasses",
+      "mixins python"
+    ],
+    "responses": [
+      "*clase básica* ```python\nclass Apagon:\n    \"\"\"Clase que representa un apagón en Cuba\"\"\"\n    \n    # Variable de clase (compartida)\n    total_apagones = 0\n    \n    def __init__(self, zona, horas, fecha):\n        # Constructor\n        self.zona = zona\n        self.horas = horas\n        self.fecha = fecha\n        Apagon.total_apagones += 1\n    \n    # Método de instancia\n    def descripcion(self):\n        return f\"Apagón en {self.zona}: {self.horas}h ({self.fecha})\"\n    \n    # Método estático\n    @staticmethod\n    def es_critico(horas):\n        return horas > 6\n    \n    # Método de clase\n    @classmethod\n    def reset_contador(cls):\n        cls.total_apagones = 0\n\n# Uso\napagon1 = Apagon(\"La Habana\", 8, \"2025-12-16\")\nprint(apagon1.descripcion())\n```",
+      "*herencia y polimorfismo* ```python\nclass CrisisEnergetica(Apagon):  # Herencia\n    def __init__(self, zona, horas, fecha, causa):\n        super().__init__(zona, horas, fecha)  # Llama al padre\n        self.causa = causa\n    \n    # Override (sobreescritura)\n    def descripcion(self):\n        base = super().descripcion()\n        return f\"{base} - Causa: {self.causa}\"\n\n# Polimorfismo\nfor apagon in [Apagon(...), CrisisEnergetica(...)]:\n    print(apagon.descripcion())  # Cada uno usa SU versión\n\n# Encapsulamiento (convención)\nclass SistemaElectrico:\n    def __init__(self):\n        self._protegido = \"semi-público\"  # _ para \"protegido\"\n        self.__privado = \"realmente privado\"  # __ name mangling\n```",
+      "*métodos especiales* ```python\nclass Generador:\n    def __init__(self, capacidad):\n        self.capacidad = capacidad\n    \n    # __str__ para print\n    def __str__(self):\n        return f\"Generador {self.capacidad}KW\"\n    \n    # __repr__ para representación\n    def __repr__(self):\n        return f\"Generador(capacidad={self.capacidad})\"\n    \n    # __add__ para suma\n    def __add__(self, otro):\n        return Generador(self.capacidad + otro.capacidad)\n    \n    # __len__, __getitem__, etc.\n    def __len__(self):\n        return self.capacidad // 1000  # MW\n\n# Dataclass (Python 3.7+)\nfrom dataclasses import dataclass\n@dataclass\nclass Producto:\n    nombre: str\n    precio: float\n    disponible: bool = True\n```"
+    ]
+  },
+  {
+    "tag": "manejo_errores",
+    "patterns": [
+      "try except python",
+      "manejo de errores",
+      "excepciones python",
+      "raise python",
+      "finally python",
+      "assert python",
+      "errores comunes python",
+      "ZeroDivisionError",
+      "TypeError",
+      "ValueError",
+      "KeyError",
+      "IndexError",
+      "Exception personalizada",
+      "traceback python",
+      "logging python"
+    ],
+    "responses": [
+      "*try-except básico* ```python\ntry:\n    horas = int(input(\"Horas de apagón: \"))\n    costo = 100 / horas  # Posible ZeroDivisionError\nexcept ZeroDivisionError:\n    print(\"¡No puede ser 0 horas!\")\nexcept ValueError:\n    print(\"Debe ser un número\")\nexcept Exception as e:\n    print(f\"Error inesperado: {e}\")\nelse:\n    print(f\"Cálculo exitoso: {costo}\")  # Si NO hay error\nfinally:\n    print(\"Fin del cálculo\")  # Siempre se ejecuta\n```",
+      "*crear excepciones* ```python\nclass ApagonCriticoError(Exception):\n    \"\"\"Excepción personalizada para apagones críticos\"\"\"\n    def __init__(self, horas, mensaje=\"Apagón crítico\"):\n        self.horas = horas\n        self.mensaje = mensaje\n        super().__init__(self.mensaje)\n\ndef verificar_apagon(horas):\n    if horas > 12:\n        raise ApagonCriticoError(horas, \"¡Demasiadas horas!\")\n    return horas\n\ntry:\n    verificar_apagon(15)\nexcept ApagonCriticoError as e:\n    print(f\"{e.mensaje}: {e.horas} horas\")\n```",
+      "*assert y logging* ```python\n# Assert (debug)\ndef calcular_combustible(litros):\n    assert litros >= 0, \"Los litros no pueden ser negativos\"\n    return litros * 0.8\n\n# Logging profesional\nimport logging\nlogging.basicConfig(level=logging.INFO,\n                    format='%(asctime)s - %(levelname)s - %(message)s',\n                    filename='apagones.log')\n\ntry:\n    # código riesgoso\n    logging.info(\"Iniciando cálculo de apagones\")\n    resultado = 10 / 0\nexcept Exception as e:\n    logging.error(f\"Error en cálculo: {e}\", exc_info=True)\n    # exc_info=True incluye traceback completo\n```"
+    ]
+  },
+  {
+    "tag": "modulos_paquetes",
+    "patterns": [
+      "módulos python",
+      "import python",
+      "paquetes python",
+      "__init__.py",
+      "from import",
+      "sys.path",
+      "pip install",
+      "requirements.txt",
+      "entornos virtuales",
+      "setup.py",
+      "wheel python",
+      "namespace packages",
+      "módulos estándar",
+      "crear paquete python",
+      "relative imports",
+      "__name__ __main__"
+    ],
+    "responses": [
+      "*importar módulos* ```python\n# Import estándar\nimport math\nfrom math import sqrt\nimport math as m\nfrom math import sqrt as raiz_cuadrada\n\n# Módulo personalizado\n# mi_modulo.py\ndef funcion_util():\n    return \"¡Util!\"\n\n# main.py\nimport mi_modulo\nprint(mi_modulo.funcion_util())\n\n# __name__ == \"__main__\"\nif __name__ == \"__main__\":\n    print(\"Este script se ejecuta directamente\")\nelse:\n    print(\"Este script fue importado como módulo\")\n```",
+      "*crear paquete* Estructura de paquete:\n```\nmi_paquete/\n├── __init__.py  # Inicializa el paquete\n├── modulo1.py\n├── modulo2.py\n├── subpaquete/\n│   ├── __init__.py\n│   └── modulo3.py\n└── setup.py  # Para distribuir\n```\n\n`__init__.py` puede estar vacío o definir `__all__ = [\"modulo1\", \"modulo2\"]`.\n\n```python\n# setup.py básico\nfrom setuptools import setup, find_packages\n\nsetup(\n    name=\"mi_paquete\",\n    version=\"0.1\",\n    packages=find_packages(),\n    install_requires=[\"numpy\", \"pandas\"],\n)\n```",
+      "*gestión profesional* ```python\n# requirements.txt\nnumpy==1.24.3\npandas>=1.5.0\nscikit-learn\n\n# Instalar: pip install -r requirements.txt\n# Congelar: pip freeze > requirements.txt\n\n# Entornos virtuales\n# python -m venv venv\n# source venv/bin/activate  # Linux/Mac\n# venv\\Scripts\\activate  # Windows\n\n# PYTHONPATH\nimport sys\nsys.path.append(\"/ruta/a/mi/modulo\")\n\n# Paquetes namespace (Python 3.3+)\n# No necesitan __init__.py\n```"
+    ]
+  },
+  {
+    "tag": "comprehensions",
+    "patterns": [
+      "list comprehensions",
+      "dict comprehensions",
+      "set comprehensions",
+      "generator expressions",
+      "comprensiones python",
+      "python one-liners",
+      "listas por comprensión",
+      "comprensión anidada",
+      "map filter lambda",
+      "vs for loop",
+      "eficiencia comprehensions",
+      "sintaxis comprensión",
+      "comprensiones condicionales",
+      "yield python"
+    ],
+    "responses": [
+      "*list comprehensions* ```python\n# Forma tradicional\ncuadrados = []\nfor x in range(10):\n    cuadrados.append(x ** 2)\n\n# Con comprensión (más pythonico)\ncuadrados = [x ** 2 for x in range(10)]\n\n# Con condición\npares = [x for x in range(20) if x % 2 == 0]\n\n# Comprensión anidada\nmatriz = [[i * j for j in range(3)] for i in range(3)]\n# [[0, 0, 0], [0, 1, 2], [0, 2, 4]]\n\n# Ejemplo real\napagones = [8, 4, 12, 6, 10]\napagones_criticos = [h for h in apagones if h > 8]\nprint(apagones_criticos)  # [12, 10]\n```",
+      "*dict y set comprehensions* ```python\n# Dict comprehension\nproductos = [\"arroz\", \"frijoles\", \"aceite\"]\nprecios = {producto: len(producto) * 10 for producto in productos}\n# {\"arroz\": 50, \"frijoles\": 70, \"aceite\": 60}\n\n# Con condición\ncaros = {p: precio for p, precio in precios.items() if precio > 60}\n\n# Set comprehension\nnumeros = [1, 2, 2, 3, 3, 3]\nunicos = {x for x in numeros}\nprint(unicos)  # {1, 2, 3}\n\n# Generator expression (usa () en vez de [])\ngen = (x ** 2 for x in range(1000000))  # Lazy evaluation\nprint(next(gen))  # 0\nprint(next(gen))  # 1\n# Menor consumo de memoria\n```",
+      "*vs map/filter* ```python\n# map y filter (funcional)\nnumeros = [1, 2, 3, 4, 5]\ncuadrados_map = list(map(lambda x: x ** 2, numeros))\npares_filter = list(filter(lambda x: x % 2 == 0, numeros))\n\n# Equivalentes con comprensión\ncuadrados_comp = [x ** 2 for x in numeros]\npares_comp = [x for x in numeros if x % 2 == 0]\n\n# ¿Cuál usar? Las comprensiones son más pythonicas y legibles.\n# Para operaciones complejas, mejor usar comprensiones.\n# Para funciones ya definidas, map puede ser útil.\n```"
+    ]
+  },
+  {
+    "tag": "context_managers",
+    "patterns": [
+      "with python",
+      "context managers",
+      "gestión recursos python",
+      "archivos python",
+      "open() python",
+      "with open",
+      "contextlib",
+      "__enter__ __exit__",
+      "context manager personalizado",
+      "gestión conexiones",
+      "locks python",
+      "with anidado",
+      "sockets python",
+      "database connections",
+      "context manager async"
+    ],
+    "responses": [
+      "*with para archivos* ```python\n# Forma tradicional (peligrosa)\ntry:\n    f = open(\"datos.txt\", \"r\")\n    contenido = f.read()\nexcept IOError as e:\n    print(f\"Error: {e}\")\nfinally:\n    if 'f' in locals():\n        f.close()\n\n# Forma pythonica (context manager)\nwith open(\"datos.txt\", \"r\") as f:\n    contenido = f.read()\n# El archivo se cierra automáticamente\n\n# Múltiples archivos\nwith open(\"input.txt\", \"r\") as entrada, \\\n     open(\"output.txt\", \"w\") as salida:\n    salida.write(entrada.read())\n```",
+      "*crear context manager* ```python\n# Clase con __enter__ y __exit__\nclass Temporizador:\n    def __init__(self, nombre):\n        self.nombre = nombre\n    \n    def __enter__(self):\n        import time\n        self.inicio = time.time()\n        print(f\"Iniciando {self.nombre}\")\n        return self  # Opcional: devolver objeto\n    \n    def __exit__(self, exc_type, exc_val, exc_tb):\n        import time\n        tiempo = time.time() - self.inicio\n        print(f\"{self.nombre} tardó {tiempo:.2f} segundos\")\n        # Si retorna True, suprime excepciones\n        return False\n\nwith Temporizador(\"cálculo_pesado\"):\n    resultado = sum(range(1000000))\n```",
+      "*contextlib* ```python\nfrom contextlib import contextmanager\nimport time\n\n# Decorador para crear context managers\n@contextmanager\ndef medir_tiempo(etiqueta):\n    inicio = time.time()\n    try:\n        yield  # Punto donde entra el código del with\n    finally:\n        tiempo = time.time() - inicio\n        print(f\"{etiqueta}: {tiempo:.2f}s\")\n\n# Uso\nwith medir_tiempo(\"Procesamiento\"):\n    datos = [x ** 2 for x in range(10000)]\n\n# Context managers útiles del estándar\nimport sqlite3\nfrom contextlib import closing, suppress\n\nwith closing(sqlite3.connect(\"test.db\")) as conn:\n    # Cierra automáticamente\n    cursor = conn.cursor()\n\nwith suppress(FileNotFoundError):\n    # Suprime la excepción específica\n    os.remove(\"archivo_inexistente.txt\")\n```"
+    ]
+  },
+  {
+    "tag": "decoradores_avanzados",
+    "patterns": [
+      "decoradores python",
+      "@ decorator",
+      "decoradores con parámetros",
+      "functools.wraps",
+      "decoradores de clase",
+      "property decorator",
+      "staticmethod classmethod",
+      "decoradores anidados",
+      "decoradores para caching",
+      "lru_cache",
+      "decoradores async",
+      "registro de funciones",
+      "decoradores inyectables",
+      "singleton con decorador"
+    ],
+    "responses": [
+      "*decorador básico* ```python\nimport functools\nimport time\n\ndef decorador_simple(func):\n    @functools.wraps(func)  # Preserva metadatos\n    def wrapper(*args, **kwargs):\n        print(f\"Llamando {func.__name__}\")\n        resultado = func(*args, **kwargs)\n        print(f\"{func.__name__} retornó {resultado}\")\n        return resultado\n    return wrapper\n\n@decorador_simple\ndef sumar(a, b):\n    \"\"\"Suma dos números\"\"\"\n    return a + b\n\nprint(sumar(5, 3))  # Imprime el proceso\nprint(sumar.__name__)  # \"sumar\" (no \"wrapper\")\nprint(sumar.__doc__)  # Documentación preservada\n```",
+      "*decorador con parámetros* ```python\ndef repetir(veces=1):\n    \"\"\"Decorador que repite la ejecución\"\"\"\n    def decorador_real(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            resultados = []\n            for _ in range(veces):\n                resultados.append(func(*args, **kwargs))\n            return resultados\n        return wrapper\n    return decorador_real\n\n@repetir(veces=3)\ndef saludar(nombre):\n    return f\"¡Hola {nombre}!\"\n\nprint(saludar(\"Mundo\"))  # [\"¡Hola Mundo!\", ...]\n\n# Equivalente a:\n# decorador = repetir(veces=3)\n# saludar = decorador(saludar)\n```",
+      "*decoradores útiles* ```python\nfrom functools import lru_cache\nimport time\n\n# Caching automático\n@lru_cache(maxsize=128)\ndef fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\n# Decorador de clase\ndef decorador_clase(cls):\n    cls.nueva_attr = \"añadida por decorador\"\n    return cls\n\n@decorador_clase\nclass MiClase:\n    pass\n\nprint(MiClase.nueva_attr)\n\n# Property decorator\nclass Persona:\n    def __init__(self, nombre):\n        self._nombre = nombre\n    \n    @property\n    def nombre(self):\n        return self._nombre\n    \n    @nombre.setter\n    def nombre(self, valor):\n        if not valor:\n            raise ValueError(\"Nombre no puede estar vacío\")\n        self._nombre = valor\n    \n    @nombre.deleter\n    def nombre(self):\n        print(\"Borrando nombre\")\n        del self._nombre\n```"
+    ]
+  },
+  {
+    "tag": "iteradores_generadores",
+    "patterns": [
+      "iteradores python",
+      "generadores python",
+      "yield python",
+      "__iter__ __next__",
+      "for loop interno",
+      "iter() next()",
+      "generator functions",
+      "generator expressions",
+      "send() generadores",
+      "throw() generadores",
+      "close() generadores",
+      "itertools módulo",
+      "iteradores infinitos",
+      "corutinas python",
+      "async generators"
+    ],
+    "responses": [
+      "*iteradores básicos* ```python\n# Iterador personalizado\nclass Contador:\n    def __init__(self, limite):\n        self.limite = limite\n        self.actual = 0\n    \n    def __iter__(self):\n        return self\n    \n    def __next__(self):\n        if self.actual >= self.limite:\n            raise StopIteration\n        valor = self.actual\n        self.actual += 1\n        return valor\n\n# Uso\nfor numero in Contador(5):\n    print(numero)  # 0, 1, 2, 3, 4\n\n# Protocolo iterable\nlista = [1, 2, 3]\niterador = iter(lista)  # llama a lista.__iter__()\nprint(next(iterador))  # 1\nprint(next(iterador))  # 2\n```",
+      "*generadores* ```python\n# Generator function\ndef generador_apagones(dias):\n    \"\"\"Genera horas de apagón para N días\"\"\"\n    for dia in range(dias):\n        horas = dia % 3 + 4  # Patrón ficticio\n        yield dia, horas  # Pausa y retorna\n        # Al siguiente next(), continúa aquí\n\n# Uso\nfor dia, horas in generador_apagones(7):\n    print(f\"Día {dia}: {horas}h sin luz\")\n\n# Stateful generator\ndef acumulador():\n    total = 0\n    while True:\n        valor = yield total  # Recibe valor con send()\n        if valor is None:\n            break\n        total += valor\n\ngen = acumulador()\nnext(gen)  # Lleva al primer yield\nprint(gen.send(10))  # 10\nprint(gen.send(5))   # 15\ngen.close()  # Termina\n```",
+      "*itertools* ```python\nimport itertools\n\n# Combinatorias\nprint(list(itertools.combinations([1, 2, 3], 2)))  # [(1,2), (1,3), (2,3)]\nprint(list(itertools.permutations([1, 2, 3], 2)))  # [(1,2), (1,3), (2,1)...]\n\n# Iteradores infinitos\ncontador = itertools.count(start=10, step=2)  # 10, 12, 14...\nciclico = itertools.cycle([\"ON\", \"OFF\"])  # ON, OFF, ON, OFF...\n\n# Agrupamiento\nfor key, group in itertools.groupby(\"AAABBBCCAAA\"):\n    print(key, list(group))  # A [A,A,A], B [B,B,B]...\n\n# Producto cartesiano\nproducto = itertools.product([1, 2], [3, 4])  # (1,3), (1,4), (2,3), (2,4)\n\n# Chain\ncombinado = itertools.chain([1, 2], [3, 4])  # 1, 2, 3, 4\n```"
+    ]
+  },
+  {
+    "tag": "async_await",
+    "patterns": [
+      "async python",
+      "await python",
+      "asyncio python",
+      "programación asíncrona",
+      "corutinas python",
+      "event loop",
+      "async def",
+      "await",
+      "asyncio.gather",
+      "async for",
+      "async with",
+      "aiohttp",
+      "async generators",
+      "concurrencia python",
+      "multitarea asíncrona"
+    ],
+    "responses": [
+      "*async básico* ```python\nimport asyncio\n\n# Corutina\nasync def saludar(nombre):\n    print(f\"Hola {nombre}\")\n    await asyncio.sleep(1)  # Non-blocking sleep\n    print(f\"Adiós {nombre}\")\n    return f\"Saludo a {nombre}\"\n\n# Event loop\nasync def main():\n    # Ejecutar corutinas\n    resultado = await saludar(\"Mundo\")\n    print(resultado)\n    \n    # Ejecutar múltiples\n    tareas = [saludar(\"Ana\"), saludar(\"Juan\")]\n    resultados = await asyncio.gather(*tareas)\n    print(resultados)\n\n# Python 3.7+\nasyncio.run(main())\n\n# Python 3.6\n# loop = asyncio.get_event_loop()\n# loop.run_until_complete(main())\n```",
+      "*async with y for* ```python\nimport aiohttp\nimport asyncio\n\n# Async context manager\nasync def descargar_url(url):\n    async with aiohttp.ClientSession() as session:\n        async with session.get(url) as response:\n            return await response.text()\n\n# Async generator\nasync def generar_numeros(hasta):\n    for i in range(hasta):\n        yield i\n        await asyncio.sleep(0.1)\n\nasync def main():\n    # Async for\n    async for numero in generar_numeros(5):\n        print(numero)\n    \n    # Tareas con timeout\n    try:\n        async with asyncio.timeout(5):\n            await descargar_url(\"http://example.com\")\n    except TimeoutError:\n        print(\"Timeout!\")\n\nasyncio.run(main())\n```",
+      "*patrones asíncronos* ```python\nimport asyncio\nfrom asyncio import Queue\n\n# Producer-consumer\nasync def productor(queue):\n    for i in range(5):\n        await queue.put(i)\n        await asyncio.sleep(0.5)\n    await queue.put(None)  # Señal de fin\n\nasync def consumidor(queue):\n    while True:\n        item = await queue.get()\n        if item is None:\n            break\n        print(f\"Procesado: {item}\")\n        queue.task_done()\n\nasync def main():\n    queue = Queue()\n    await asyncio.gather(\n        productor(queue),\n        consumidor(queue)\n    )\n\n# Semáforos\nsem = asyncio.Semaphore(3)  # Máx 3 concurrentes\n\nasync def tarea_limitada(id):\n    async with sem:\n        print(f\"Tarea {id} iniciada\")\n        await asyncio.sleep(1)\n        print(f\"Tarea {id} terminada\")\n```"
+    ]
+  },
+  {
+    "tag": "testing_debugging",
+    "patterns": [
+      "testing python",
+      "unittest python",
+      "pytest",
+      "doctest",
+      "assert python",
+      "debugging python",
+      "pdb python",
+      "breakpoint()",
+      "coverage python",
+      "TDD python",
+      "mock python",
+      "fixtures pytest",
+      "parametrize pytest",
+      "debug visual studio code",
+      "logging debugging"
+    ],
+    "responses": [
+      "*unittest básico* ```python\nimport unittest\n\n# Código a testear\ndef sumar(a, b):\n    return a + b\n\n# Tests\nclass TestSumar(unittest.TestCase):\n    def test_suma_positiva(self):\n        self.assertEqual(sumar(2, 3), 5)\n    \n    def test_suma_negativa(self):\n        self.assertEqual(sumar(-1, -1), -2)\n    \n    def test_tipo_error(self):\n        with self.assertRaises(TypeError):\n            sumar(\"2\", 3)\n\nif __name__ == \"__main__\":\n    unittest.main()\n\n# Ejecutar: python -m unittest test_archivo.py\n# O: python test_archivo.py\n```",
+      "*pytest (mejor)* ```python\n# test_sumar.py\nimport pytest\n\ndef test_suma_positiva():\n    assert sumar(2, 3) == 5\n\ndef test_suma_negativa():\n    assert sumar(-1, -1) == -2\n\ndef test_suma_strings():\n    with pytest.raises(TypeError):\n        sumar(\"2\", 3)\n\n# Fixtures\n@pytest.fixture\ndef datos_prueba():\n    return {\"a\": 5, \"b\": 3}\n\ndef test_con_fixture(datos_prueba):\n    assert sumar(datos_prueba[\"a\"], datos_prueba[\"b\"]) == 8\n\n# Parametrización\n@pytest.mark.parametrize(\"a,b,esperado\", [\n    (1, 2, 3),\n    (5, -5, 0),\n    (0, 0, 0),\n])\ndef test_multiples(a, b, esperado):\n    assert sumar(a, b) == esperado\n```",
+      "*debugging profesional* ```python\n# PDB (Python Debugger)\nimport pdb\n\ndef funcion_compleja():\n    pdb.set_trace()  # Breakpoint manual\n    # O usar breakpoint() en Python 3.7+\n    resultado = 0\n    for i in range(10):\n        resultado += i\n        pdb.set_trace()  # Pausa en cada iteración\n    return resultado\n\n# Comandos PDB:\n# n (next), s (step), c (continue), l (list), p (print)\n# w (where), u (up), d (down), q (quit)\n\n# VS Code debugging:\n# 1. Configurar launch.json\n# 2. Poner breakpoints en editor\n# 3. F5 para debug\n# 4. Ver variables, call stack, etc.\n\n# Logging para debugging\nimport logging\nlogging.basicConfig(level=logging.DEBUG)\nlogger = logging.getLogger(__name__)\n\ndef funcion_critica():\n    logger.debug(\"Entrando en función\")\n    try:\n        # código\n        logger.info(\"Operación exitosa\")\n    except Exception as e:\n        logger.error(f\"Error: {e}\", exc_info=True)\n```"
+    ]
+  },
+  {
+    "tag": "patrones_diseno",
+    "patterns": [
+      "patrones de diseño python",
+      "singleton python",
+      "factory python",
+      "observer python",
+      "strategy python",
+      "decorator pattern",
+      "adapter python",
+      "mvc python",
+      "dependency injection",
+      "repository pattern",
+      "builder python",
+      "prototype python",
+      "chain of responsibility",
+      "composite python",
+      "python design patterns"
+    ],
+    "responses": [
+      "*singleton* ```python\n# Singleton clásico\nclass Singleton:\n    _instancia = None\n    \n    def __new__(cls):\n        if cls._instancia is None:\n            cls._instancia = super().__new__(cls)\n        return cls._instancia\n\n# Singleton con decorador\ndef singleton(cls):\n    instancias = {}\n    def wrapper(*args, **kwargs):\n        if cls not in instancias:\n            instancias[cls] = cls(*args, **kwargs)\n        return instancias[cls]\n    return wrapper\n\n@singleton\nclass Configuracion:\n    def __init__(self):\n        self.valor = \"config\"\n\n# Método de Borg (compartir estado)\nclass Borg:\n    _shared_state = {}\n    def __init__(self):\n        self.__dict__ = self._shared_state\n```",
+      "*factory y strategy* ```python\n# Factory\nclass NotificadorFactory:\n    @staticmethod\n    def crear_notificador(tipo):\n        if tipo == \"email\":\n            return EmailNotificador()\n        elif tipo == \"sms\":\n            return SMSNotificador()\n        elif tipo == \"push\":\n            return PushNotificador()\n        else:\n            raise ValueError(f\"Tipo desconocido: {tipo}\")\n\n# Strategy\nclass EstrategiaPago:\n    def pagar(self, cantidad):\n        raise NotImplementedError\n\nclass EstrategiaTarjeta(EstrategiaPago):\n    def pagar(self, cantidad):\n        print(f\"Pagando ${cantidad} con tarjeta\")\n\nclass EstrategiaEfectivo(EstrategiaPago):\n    def pagar(self, cantidad):\n        print(f\"Pagando ${cantidad} en efectivo\")\n\nclass CarritoCompras:\n    def __init__(self, estrategia: EstrategiaPago):\n        self.estrategia = estrategia\n    \n    def checkout(self, total):\n        self.estrategia.pagar(total)\n```",
+      "*observer y más* ```python\n# Observer\nclass Sujeto:\n    def __init__(self):\n        self._observadores = []\n    \n    def agregar_observador(self, obs):\n        self._observadores.append(obs)\n    \n    def notificar(self, mensaje):\n        for obs in self._observadores:\n            obs.actualizar(mensaje)\n\nclass Observador:\n    def actualizar(self, mensaje):\n        print(f\"Observador recibió: {mensaje}\")\n\n# Adapter\nclass MotorViejo:\n    def encender_especial(self):\n        return \"Motor viejo encendido\"\n\nclass MotorNuevo:\n    def encender(self):\n        return \"Motor nuevo encendido\"\n\nclass Adapter:\n    def __init__(self, motor_viejo):\n        self.motor = motor_viejo\n    \n    def encender(self):\n        return self.motor.encender_especial()\n\n# Dependency Injection\nclass Servicio:\n    def ejecutar(self):\n        return \"Servicio ejecutado\"\n\nclass Cliente:\n    def __init__(self, servicio: Servicio):  # DI por constructor\n        self.servicio = servicio\n    \n    def hacer_algo(self):\n        return self.servicio.ejecutar()\n```"
+    ]
+  },
+  {
+    "tag": "optimizacion_performance",
+    "patterns": [
+      "optimizar código python",
+      "performance python",
+      "cProfile python",
+      "timeit python",
+      "memory_profiler",
+      "optimización python",
+      "python lento",
+      "acelerar python",
+      "numba python",
+      "cython",
+      "pypy",
+      "vectorización numpy",
+      "multiprocessing python",
+      "threading python",
+      "python eficiente"
+    ],
+    "responses": [
+      "*profiling básico* ```python\nimport cProfile\nimport pstats\nimport io\nfrom timeit import timeit\n\n# timeit para pequeños fragmentos\ntiempo = timeit(\"[x**2 for x in range(1000)]\", number=10000)\nprint(f\"Tiempo: {tiempo:.4f} segundos\")\n\n# cProfile para profiling completo\ndef funcion_lenta():\n    total = 0\n    for i in range(10000):\n        for j in range(10000):\n            total += i * j\n    return total\n\npr = cProfile.Profile()\npr.enable()\nfuncion_lenta()\npr.disable()\n\ns = io.StringIO()\nps = pstats.Stats(pr, stream=s).sort_stats(\"cumulative\")\nps.print_stats()\nprint(s.getvalue())\n\n# memory_profiler\n# @profile decorator o:\n# python -m memory_profiler mi_script.py\n```",
+      "*optimizaciones comunes* ```python\n# 1. Usar estructuras de datos adecuadas\n# Set para búsquedas O(1) vs List O(n)\nnumeros = set(range(1000000))\nprint(999999 in numeros)  # Rápido\n\n# 2. List comprehensions vs loops\n# Más rápido y legible\n\n# 3. Local variables\nimport math\ndef calcular():\n    local_sqrt = math.sqrt  # Cache local\n    return [local_sqrt(i) for i in range(1000)]\n\n# 4. String concatenation\n# Evitar: s = \"\"\n# for i in range(10000): s += str(i)\n# Usar: s = \"\".join(str(i) for i in range(10000))\n\n# 5. Generators para datos grandes\n# En vez de listas completas\n\n# 6. Usar built-ins\n# sum(), min(), max(), any(), all() en C\n```",
+      "*paralelismo* ```python\nimport concurrent.futures\nimport multiprocessing\n\n# ThreadPoolExecutor (I/O bound)\ndef descargar_url(url):\n    # Operación I/O\n    return len(url)\n\nurls = [\"http://example.com\" for _ in range(10)]\nwith concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n    resultados = list(executor.map(descargar_url, urls))\n\n# ProcessPoolExecutor (CPU bound)\ndef cpu_intensiva(n):\n    return sum(i * i for i in range(n))\n\nwith concurrent.futures.ProcessPoolExecutor() as executor:\n    resultados = list(executor.map(cpu_intensiva, range(1000)))\n\n# Multiprocessing\ndef worker(num):\n    return num * num\n\nif __name__ == \"__main__\":\n    with multiprocessing.Pool(processes=4) as pool:\n        resultados = pool.map(worker, range(10))\n```"
+    ]
+  },
+  {
+    "tag": "python_profesional",
+    "patterns": [
+      "programador profesional python",
+      "buenas prácticas python",
+      "código limpio python",
+      "pep 8",
+      "documentación python",
+      "type hints python",
+      "mypy",
+      "pytest profesional",
+      "ci cd python",
+      "docker python",
+      "poetry python",
+      "pre-commit hooks",
+      "python en producción",
+      "logging profesional",
+      "código mantenible"
+    ],
+    "responses": [
+      "*PEP 8 y estilo* ```python\n# PEP 8 - Guía de estilo oficial\n# 1. Indentación: 4 espacios\n# 2. Líneas máx 79 caracteres\n# 3. Blank lines: 2 entre clases, 1 entre métodos\n# 4. Imports: stdlib, third-party, local (alfabético)\n# 5. Nombres: \n#    - Clases: CapitalizedCamelCase\n#    - Funciones/variables: snake_case\n#    - Constantes: UPPER_SNAKE_CASE\n# 6. Comillas simples o dobles, pero consistentes\n\n# Herramientas:\n# autopep8, black (formateador), flake8 (linter)\n# pylint (análisis estático), isort (organizar imports)\n\n# Configurar en VS Code:\n# \"python.formatting.provider\": \"black\",\n# \"python.linting.enabled\": true\n```",
+      "*type hints* ```python\nfrom typing import List, Dict, Optional, Union, Tuple, Callable\n\n# Type hints para documentación y mypy\ndef procesar_apagones(\n    apagones: List[int], \n    zonas: Dict[str, int],\n    factor: Optional[float] = None\n) -> Tuple[bool, str]:\n    \"\"\"\n    Procesa datos de apagones.\n    \n    Args:\n        apagones: Lista de horas de apagón\n        zonas: Diccionario zona -> frecuencia\n        factor: Factor opcional\n    \n    Returns:\n        Tuple con éxito y mensaje\n    \"\"\"\n    if not apagones:\n        return False, \"Sin datos\"\n    \n    promedio = sum(apagones) / len(apagones)\n    return True, f\"Promedio: {promedio}\"\n\n# Type aliases\nVector = List[float]\nMatrix = List[Vector]\n\n# Callable\ndef aplicar_funcion(\n    func: Callable[[int, int], float], \n    a: int, \n    b: int\n) -> float:\n    return func(a, b)\n\n# Verificar con mypy:\n# pip install mypy\n# mypy mi_script.py\n```",
+      "*producción* ```python\n# Logging profesional\nimport logging\nimport sys\n\nlogger = logging.getLogger(__name__)\nlogger.setLevel(logging.DEBUG)\n\n# Handlers\nconsole_handler = logging.StreamHandler(sys.stdout)\nfile_handler = logging.FileHandler(\"app.log\")\n\n# Formatters\nformatter = logging.Formatter(\n    \"%(asctime)s - %(name)s - %(levelname)s - %(message)s\"\n)\nconsole_handler.setFormatter(formatter)\nfile_handler.setFormatter(formatter)\n\nlogger.addHandler(console_handler)\nlogger.addHandler(file_handler)\n\n# Configuración\nlogger.info(\"Aplicación iniciada\")\n\ntry:\n    # código\n    logger.debug(\"Detalle de ejecución\")\nexcept Exception as e:\n    logger.exception(\"Error crítico\")\n\n# Dockerfile básico para Python\n\"\"\"\nFROM python:3.8-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]\n\"\"\"\n\n# CI/CD básico (GitHub Actions)\n\"\"\"\nname: Python CI\n\non: [push]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    \n    steps:\n    - uses: actions/checkout@v2\n    - name: Set up Python\n      uses: actions/setup-python@v2\n    - name: Install dependencies\n      run: pip install -r requirements.txt\n    - name: Run tests\n      run: pytest\n    - name: Lint\n      run: flake8 .\n\"\"\"\n```"
+    ]
+  }
+]

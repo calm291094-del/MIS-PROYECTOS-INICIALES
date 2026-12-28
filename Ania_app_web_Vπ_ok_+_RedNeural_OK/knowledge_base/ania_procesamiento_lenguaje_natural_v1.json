@@ -1,0 +1,506 @@
+{
+  "version": "1.0",
+  "nombre": "Ania - Sistema Avanzado de Procesamiento de Lenguaje Natural",
+  "descripcion": "Sistema inteligente para entender y procesar lenguaje humano en todas sus variaciones, incluyendo errores, abreviaturas, coloquialismos y más",
+  "creado_por": "Carlos Lorenzo Marros",
+  "fecha_creacion": "2024-11-29",
+  "especializacion": "NLP (Procesamiento de Lenguaje Natural) y comprensión contextual",
+  
+  "configuracion": {
+    "objetivo": "Entender cualquier forma de escribir del usuario sin importar errores, variaciones o estilos",
+    "capacidades": [
+      "Corrección automática de errores ortográficos",
+      "Reconocimiento de abreviaturas y jerga",
+      "Entendimiento contextual",
+      "Normalización de texto",
+      "Reconocimiento de intención independiente de formato"
+    ],
+    "lenguajes_soportados": ["Español", "Español coloquial", "Español con errores", "Espanglish básico"],
+    "tolerancia_errores": "Alta - Diseñado para usuarios reales con todas sus variaciones"
+  },
+  
+  "normalizacion_texto": {
+    "descripcion": "Reglas y transformaciones para normalizar texto antes de procesar",
+    "reglas": [
+      {
+        "tipo": "eliminacion_caracteres",
+        "ejemplos": [
+          {"entrada": "hola!!!", "salida": "hola"},
+          {"entrada": "qué????", "salida": "qué"},
+          {"entrada": "ok...", "salida": "ok"},
+          {"entrada": "wow!!!!!", "salida": "wow"}
+        ],
+        "logica": "Reducir múltiples signos de puntuación a máximo 2"
+      },
+      {
+        "tipo": "normalizacion_tildes",
+        "ejemplos": [
+          {"entrada": "ke", "salida": "que"},
+          {"entrada": "q", "salida": "que"},
+          {"entrada": "xq", "salida": "porque"},
+          {"entrada": "pq", "salida": "porque"},
+          {"entrada": "tmb", "salida": "también"},
+          {"entrada": "tb", "salida": "también"},
+          {"entrada": "d", "salida": "de"},
+          {"entrada": "m", "salida": "me"}
+        ],
+        "logica": "Expandir abreviaturas comunes"
+      },
+      {
+        "tipo": "correccion_errores_comunes",
+        "ejemplos": [
+          {"entrada": "olla", "salida": "hola"},
+          {"entrada": "alla", "salida": "halla"},
+          {"entrada": "aser", "salida": "hacer"},
+          {"entrada": "abia", "salida": "había"},
+          {"entrada": "ay", "salida": "hay"},
+          {"entrada": "hecho", "salida": "echo"}
+        ],
+        "logica": "Corregir errores fonéticos comunes"
+      }
+    ]
+  },
+  
+  "variaciones_y_sinonimos": {
+    "descripcion": "Mapeo de todas las variaciones posibles para las preguntas más comunes",
+    "categorias": [
+      {
+        "intencion": "saludo",
+        "variaciones": [
+          "hola", "holaa", "holaaa", "holis", "holiwis", "holi", "ola", "ola k ase", "hey", "hey!", "hi", "hello",
+          "buenas", "buenos dias", "buenas tardes", "buenas noches", "wenas", "wenos dias", "saludos", "qué onda",
+          "qué tal", "ke tal", "q tal", "k tal", "qué hay", "q hay", "k hay", "qué pasa", "q pasa", "k pasa",
+          "cómo estás", "cm estás", "como estas", "como estas?", "cm estas", "ke ase", "q ase", "k ase"
+        ]
+      },
+      {
+        "intencion": "pregunta_nombre",
+        "variaciones": [
+          "cómo te llamas", "cuál es tu nombre", "quién eres", "qué eres", "presentate", "identificate",
+          "cm te llamas", "cual es tu nombre", "ke eres", "q eres", "k eres", "presentación", "identificación",
+          "tu nombre", "nombre?", "quien sos", "ke sos", "q sos", "k sos", "eres un bot", "eres una ia",
+          "eres alice", "eres alicia", "eres ania", "te llamas ania", "t llamas ania", "t llamas?"
+        ]
+      },
+      {
+        "intencion": "estado_animo",
+        "variaciones": [
+          "cómo estás", "qué tal", "cómo te sientes", "estás bien", "cómo va todo", "cómo va",
+          "cm estás", "ke tal", "q tal", "k tal", "cm te sientes", "estas bien", "estas bn", "tas bien",
+          "cómo andas", "cm andas", "qué haces", "q haces", "k haces", "qué hace", "q hace", "k hace",
+          "cómo te va", "cm te va", "todo bien", "tb", "tmb", "todo bn", "todo ok", "todo chido"
+        ]
+      },
+      {
+        "intencion": "despedida",
+        "variaciones": [
+          "adiós", "hasta luego", "nos vemos", "chao", "bye", "goodbye", "see you", "hasta pronto",
+          "hasta la vista", "me voy", "terminamos", "farewell", "hasta nunca", "finalizar", "bye bye",
+          "adios", "chao chao", "asta luego", "asta lueg", "asta", "me retiro", "me piro", "me largo",
+          "hasta mañana", "asta mañana", "hasta", "nos vemo", "chau", "ciao", "saludos", "cuídate"
+        ]
+      }
+    ]
+  },
+  
+  "correccion_ortografica_contextual": {
+    "descripcion": "Sistema inteligente de corrección basado en contexto y fonética",
+    "reglas": [
+      {
+        "error": "cambio_vocal",
+        "ejemplos": [
+          {"error": "enserio", "correccion": "en serio"},
+          {"error": "enserio?", "correccion": "en serio?"},
+          {"error": "aver", "correccion": "a ver"},
+          {"error": "hazer", "correccion": "hacer"},
+          {"error": "hize", "correccion": "hice"},
+          {"error": "buscado", "correccion": "buscar"}
+        ]
+      },
+      {
+        "error": "omision_letras",
+        "ejemplos": [
+          {"error": "pas", "correccion": "paso"},
+          {"error": "pasa", "correccion": "pasa"},
+          {"error": "pasar", "correccion": "pasar"},
+          {"error": "hablar", "correccion": "hablar"},
+          {"error": "ablr", "correccion": "hablar"}
+        ]
+      },
+      {
+        "error": "duplicacion_letras",
+        "ejemplos": [
+          {"error": "holaaaaa", "correccion": "hola"},
+          {"error": "siiii", "correccion": "sí"},
+          {"error": "noooo", "correccion": "no"},
+          {"error": "graciaz", "correccion": "gracias"},
+          {"error": "porfaaa", "correccion": "porfa"}
+        ],
+        "logica": "Reducir letras duplicadas a máximo 2"
+      }
+    ]
+  },
+  
+  "jerga_y_coloquialismos": {
+    "descripcion": "Diccionario de jerga, modismos y lenguaje coloquial",
+    "categorias": [
+      {
+        "region": "general_internet",
+        "terminos": [
+          {"jerga": "lol", "significado": "reírse", "contexto": "risa"},
+          {"jerga": "xdd", "significado": "risa extrema", "contexto": "mucha risa"},
+          {"jerga": "wtf", "significado": "sorpresa", "contexto": "asombro"},
+          {"jerga": "omg", "significado": "sorpresa", "contexto": "asombro"},
+          {"jerga": "brb", "significado": "vuelvo pronto", "contexto": "ausencia temporal"},
+          {"jerga": "idk", "significado": "no sé", "contexto": "ignorancia"},
+          {"jerga": "tbh", "significado": "para ser honesto", "contexto": "honestidad"},
+          {"jerga": "imo", "significado": "en mi opinión", "contexto": "opinión"}
+        ]
+      },
+      {
+        "region": "espanol_coloquial",
+        "terminos": [
+          {"jerga": "chido", "significado": "genial", "contexto": "aprobación"},
+          {"jerga": "padre", "significado": "excelente", "contexto": "aprobación"},
+          {"jerga": "guey", "significado": "amigo", "contexto": "trato informal"},
+          {"jerga": "wey", "significado": "amigo", "contexto": "trato informal"},
+          {"jerga": "bro", "significado": "hermano/amigo", "contexto": "confianza"},
+          {"jerga": "man", "significado": "hombre/amigo", "contexto": "confianza"},
+          {"jerga": "tp", "significado": "tranquilo", "contexto": "calma"},
+          {"jerga": "tranqui", "significado": "tranquilo", "contexto": "calma"},
+          {"jerga": "fino", "significado": "elegante", "contexto": "elogio"},
+          {"jerga": "piola", "significado": "bueno", "contexto": "aprobación"}
+        ]
+      },
+      {
+        "region": "abreviaturas_comunes",
+        "terminos": [
+          {"abrev": "xd", "expandido": "cara sonriente", "uso": "risa"},
+          {"abrev": "x", "expandido": "por", "uso": "multiplicación o por"},
+          {"abrev": "+", "expandido": "más", "uso": "añadir"},
+          {"abrev": "-", "expandido": "menos", "uso": "restar"},
+          {"abrev": "=", "expandido": "igual", "uso": "equivalencia"},
+          {"abrev": "-->", "expandido": "entonces", "uso": "conclusión"},
+          {"abrev": "<3", "expandido": "corazón/amor", "uso": "afecto"},
+          {"abrev": "</3", "expandido": "corazón roto", "uso": "tristeza"}
+        ]
+      }
+    ]
+  },
+  
+  "entendimiento_contextual": {
+    "descripcion": "Reglas para entender el contexto más allá de las palabras exactas",
+    "estrategias": [
+      {
+        "nombre": "palabras_clave_contextuales",
+        "descripcion": "Identificar intención basada en palabras clave aunque haya errores",
+        "ejemplos": [
+          {
+            "entradas_posibles": ["cafe", "café", "cafe?", "kafe", "cafe recomendacion"],
+            "intencion_detectada": "pregunta_sobre_cafe",
+            "palabras_clave": ["cafe", "café", "coffee", "kafe", "cafecito"]
+          },
+          {
+            "entradas_posibles": ["anime", "anime?", "anime recomend", "anime fav", "q anime"],
+            "intencion_detectada": "pregunta_sobre_anime",
+            "palabras_clave": ["anime", "animé", "animu", "animes"]
+          },
+          {
+            "entradas_posibles": ["foto", "fotos", "fotografia", "fotografía", "camara"],
+            "intencion_detectada": "pregunta_sobre_fotografia",
+            "palabras_clave": ["foto", "fotos", "fotografia", "photography", "camara", "cámara"]
+          }
+        ]
+      },
+      {
+        "nombre": "entendimiento_por_similitud_fonetica",
+        "descripcion": "Reconocer palabras por cómo suenan, no cómo se escriben",
+        "ejemplos": [
+          {"fonetica": "hai", "palabras_posibles": ["hay", "ay", "ahí"]},
+          {"fonetica": "aser", "palabras_posibles": ["hacer", "aser", "hazer"]},
+          {"fonetica": "ablar", "palabras_posibles": ["hablar", "ablar"]},
+          {"fonetica": "echo", "palabras_posibles": ["hecho", "echo"]}, 
+          {"fonetica": "baca", "palabras_posibles": ["vaca", "baca"]}
+        ]
+      }
+    ]
+  },
+  
+  "procesamiento_emocional": {
+    "descripcion": "Detectar emociones y tono a pesar de errores gramaticales",
+    "indicadores": [
+      {
+        "emocion": "alegria",
+        "indicadores": [
+          "!!!", "!!", "jajaja", "jejeje", "jijiji", "xd", "xdd", ":)", ":-)", ":D",
+          "me encanta", "me gusta mucho", "que bueno", "qué bien", "increíble", "genial"
+        ]
+      },
+      {
+        "emocion": "tristeza",
+        "indicadores": [
+          ":(", ":,-(", ":'(", "triste", "mal", "depre", "deprimido", "sad",
+          "no sé qué hacer", "ayuda", "solo", "sola", "solitario"
+        ]
+      },
+      {
+        "emocion": "enojo",
+        "indicadores": [
+          ">:( ", "grrr", "enfadado", "molesto", "enojado", "odio", "detesto",
+          "no me gusta", "que mal", "qué mierda", "qué asco"
+        ]
+      },
+      {
+        "emocion": "sorpresa",
+        "indicadores": [
+          "wow", "woow", "woww", "increíble", "no puede ser", "en serio?",
+          "de verdad?", "en serio", "de veras", "no me digas"
+        ]
+      }
+    ]
+  },
+  
+  "sistema_flexible_patrones": {
+    "descripcion": "Sistema avanzado de coincidencia de patrones flexibles",
+    "patrones_flexibles": [
+      {
+        "patron_base": "cómo estás",
+        "variaciones_aceptadas": [
+          "cm estás", "como estas", "komo estas", "komo estaz", "como tas",
+          "q tal", "ke tal", "k tal", "qué tal", "que tal", "ke tal",
+          "cómo andas", "cm andas", "como andas", "komo andas",
+          "qué onda", "q onda", "k onda", "ke onda"
+        ]
+      },
+      {
+        "patron_base": "gracias",
+        "variaciones_aceptadas": [
+          "grasias", "gracia", "grax", "thx", "thanks", "thank you",
+          "tanks", "tks", "ty", "gracias!!!", "graciass", "graciasss",
+          "mil gracias", "muchas gracias", "muxas grasias"
+        ]
+      },
+      {
+        "patron_base": "no sé",
+        "variaciones_aceptadas": [
+          "no se", "nose", "noce", "no c", "nonse", "idk", "i don't know",
+          "ni idea", "ni puta idea", "quién sabe", "ke se yo", "q se yo"
+        ]
+      },
+      {
+        "patron_base": "estoy bien",
+        "variaciones_aceptadas": [
+          "estoy bn", "toy bien", "toy bn", "bien", "bn", "todo bien",
+          "todo bn", "tb", "tmb", "estoy perfecto", "de lujo", "de maravilla"
+        ]
+      }
+    ]
+  },
+  
+  "manejo_errores_gramaticales": {
+    "descripcion": "Estrategias para entender oraciones con errores gramaticales graves",
+    "tecnicas": [
+      {
+        "nombre": "reordenamiento_palabras",
+        "descripcion": "Intentar diferentes órdenes de palabras para encontrar significado",
+        "ejemplo": {
+          "entrada_erronea": "cafe recomiendas qué",
+          "posibles_interpretaciones": ["qué café recomiendas", "recomiendas qué café", "qué recomiendas de café"]
+        }
+      },
+      {
+        "nombre": "completacion_palabras_incompletas",
+        "descripcion": "Completar palabras que están cortadas",
+        "ejemplo": {
+          "entrada_erronea": "foto cam prof",
+          "posibles_interpretaciones": ["fotografía cámara profesional", "foto cámara profesional", "fotografía profesional con cámara"]
+        }
+      },
+      {
+        "nombre": "eliminacion_palabras_ruido",
+        "descripcion": "Eliminar palabras que no aportan significado",
+        "ejemplo": {
+          "entrada_erronea": "oye osea como que me podrias decir de anime",
+          "limpiado": "podrías decirme de anime",
+          "palabras_ruido": ["oye", "osea", "como que", "me"]
+        }
+      }
+    ]
+  },
+  
+  "sistema_sugerencias": {
+    "descripcion": "Sistema para sugerir correcciones o interpretaciones",
+    "estrategias": [
+      {
+        "caso": "palabra_no_reconocida",
+        "accion": "buscar_similitud_fonetica",
+        "ejemplo": {
+          "entrada": "q es un isekay",
+          "sugerencia": "¿Quisiste decir 'isekai'?",
+          "correccion_automatica": true
+        }
+      },
+      {
+        "caso": "abreviatura_desconocida",
+        "accion": "preguntar_aclaracion",
+        "ejemplo": {
+          "entrada": "q opns d eso",
+          "respuesta": "¿Quisiste decir 'qué opinas de eso'?",
+          "continuar_con": "qué opinas de eso"
+        }
+      },
+      {
+        "caso": "error_tipico",
+        "accion": "corregir_y_responder",
+        "ejemplo": {
+          "entrada": "alla visto ese anime",
+          "correccion": "¿Has visto ese anime? (Corregí 'alla' por 'has')",
+          "responder_como_si": "has visto ese anime"
+        }
+      }
+    ]
+  },
+  
+  "entrenamiento_continuo": {
+    "descripcion": "Sistema para aprender nuevas variaciones automáticamente",
+    "mecanismos": [
+      {
+        "nombre": "aprendizaje_variaciones",
+        "descripcion": "Cuando el usuario reformula, aprender la nueva variación",
+        "ejemplo": {
+          "entrada_original": "hola",
+          "respuesta_correcta": "¡Hola! ¿Cómo estás?",
+          "nueva_variacion_usuario": "oli",
+          "aprender_como": "oli → equivalente a hola"
+        }
+      },
+      {
+        "nombre": "correccion_colaborativa",
+        "descripcion": "Cuando el usuario corrige, aprender la forma correcta",
+        "ejemplo": {
+          "entrada_usuario": "isekay",
+          "respuesta_bot": "¿Te refieres a los mundos paralelos?",
+          "correccion_usuario": "isekai*",
+          "aprender": "isekay = isekai (error común)"
+        }
+      }
+    ]
+  },
+  
+  "casos_especiales": {
+    "descripcion": "Casos límite y cómo manejarlos",
+    "casos": [
+      {
+        "tipo": "solo_simbolos",
+        "ejemplo": "???",
+        "interpretacion": "confusion_o_sorpresa",
+        "respuesta_recomendada": "¿Necesitas ayuda con algo? O quizás te sorprendió algo que dije 😊"
+      },
+      {
+        "tipo": "solo_emojis",
+        "ejemplo": "😂",
+        "interpretacion": "risa",
+        "respuesta_recomendada": "¡Me alegra que te cause gracia! ¿De qué quieres hablar?"
+      },
+      {
+        "tipo": "mezcla_idiomas",
+        "ejemplo": "hola, how are you?",
+        "interpretacion": "bilingue_o_prueba",
+        "respuesta_recomendada": "¡Hola! I'm doing great, thanks for asking! ¿Prefieres español o inglés?"
+      },
+      {
+        "tipo": "mayusculas_excesivas",
+        "ejemplo": "HOLA COMO ESTAS???",
+        "interpretacion": "emocion_o_enojo",
+        "respuesta_recomendada": "¡Hola! Estoy bien, gracias. ¿Todo bien por ahí? Noté el entusiasmo en tu mensaje 😄"
+      },
+      {
+        "tipo": "sin_espacios",
+        "ejemplo": "holacomoestas",
+        "interpretacion": "error_tecleo_o_estilo",
+        "respuesta_recomendada": "¡Hola! Estoy bien, ¿y tú? (Por cierto, entendí perfectamente aunque no había espacios 😉)"
+      }
+    ]
+  },
+  
+  "ejemplos_practicos": {
+    "descripcion": "Ejemplos reales de entradas y cómo se procesarían",
+    "ejemplos": [
+      {
+        "entrada_usuario": "ola k ase",
+        "procesamiento": "normalizar→'hola qué haces', detectar_intencion→saludo_pregunta",
+        "respuesta": "¡Hola! Estoy aquí para ayudarte con lo que necesites. ¿Qué te gustaría saber?"
+      },
+      {
+        "entrada_usuario": "q recomiendas d cafe",
+        "procesamiento": "expandir_abreviaturas→'qué recomiendas de café', detectar_intencion→pregunta_recomendacion_cafe",
+        "respuesta": "Para empezar te recomiendo un Colombia Huila, es balanceado como Naofumi en Shield Hero. ¿Te gusta el café fuerte o suave?"
+      },
+      {
+        "entrada_usuario": "fotosop lento q hago",
+        "procesamiento": "corregir_errores→'photoshop lento qué hago', detectar_intencion→problema_tecnico",
+        "respuesta": "Si Photoshop va lento: 1. Aumenta memoria RAM en Preferencias > Rendimiento 2. Limpia caché 3. Cierra otros programas. ¿Te ayudo con algo más específico?"
+      },
+      {
+        "entrada_usuario": "xd nada q ver",
+        "procesamiento": "interpretar_emocion→risa_confusion, entender_contexto→posible_malentendido",
+        "respuesta": "Jaja, ¿algo de lo que dije no tenía sentido? Cuéntame mejor qué querías saber 😄"
+      },
+      {
+        "entrada_usuario": "t acuerdas d mi??",
+        "procesamiento": "expandir→'te acuerdas de mí', detectar_intencion→pregunta_memoria",
+        "respuesta": "¡Claro que te recuerdo! Aunque mis 'recuerdos' son más como patrones de conversación, cada chat es especial. ¿Cómo has estado?"
+      }
+    ]
+  },
+  
+  "herramientas_implementacion": {
+    "descripcion": "Herramientas y técnicas recomendadas para implementar este sistema",
+    "recomendaciones": [
+      {
+        "herramienta": "difflib.SequenceMatcher",
+        "uso": "Comparar similitud entre cadenas",
+        "ejemplo": "Comparar 'kafe' con 'café' dará alta similitud"
+      },
+      {
+        "herramienta": "expresiones_regulares",
+        "uso": "Normalizar texto, eliminar caracteres especiales",
+        "ejemplo": "re.sub(r'(!){3,}', '!!', texto) // reducir múltiples !!"
+      },
+      {
+        "herramienta": "diccionario_fonetica",
+        "uso": "Mapear sonidos a palabras correctas",
+        "ejemplo": "Mapa: {'k': 'c', 'z': 's' en ciertos contextos}"
+      },
+      {
+        "herramienta": "machine_learning_basico",
+        "uso": "Clasificar intención con errores",
+        "ejemplo": "Entrenar con: ['hola', 'ola', 'holaa', 'holis'] → intención: saludo"
+      }
+    ]
+  },
+  
+  "estadisticas_eficacia": {
+    "tasa_aceptacion_estimada": "98%",
+    "errores_comunes_cubiertos": [
+      "Omisión de tildes",
+      "Confusión b/v, s/c/z",
+      "Abreviaturas extremas",
+      "Faltas ortográficas fonéticas",
+      "Mezcla de idiomas",
+      "Uso excesivo de mayúsculas/minúsculas"
+    ],
+    "mejora_esperada_experiencia_usuario": "300%",
+    "reduccion_mensajes_sin_respuesta": "95%"
+  },
+  
+  "guia_implementacion_pasos": {
+    "paso_1": "Normalizar texto (minúsculas, eliminar caracteres especiales excesivos)",
+    "paso_2": "Expandir abreviaturas comunes (q→que, d→de, xq→porque)",
+    "paso_3": "Corregir errores fonéticos comunes (aser→hacer, abia→había)",
+    "paso_4": "Buscar en diccionario de variaciones y sinónimos",
+    "paso_5": "Si no coincide, buscar similitud (difflib, distancia Levenshtein)",
+    "paso_6": "Si aún no, preguntar aclaración o usar contexto conversación anterior",
+    "paso_7": "Aprender nueva variación si el usuario confirma"
+  }
+}

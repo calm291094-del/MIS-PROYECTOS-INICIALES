@@ -1,0 +1,74 @@
+{
+  "intents": [
+    {
+      "tag": "saludo",
+      "patterns": [
+        "hola",
+        "buenos días",
+        "buenas tardes",
+        "hey",
+        "hi",
+        "qué tal"
+      ],
+      "responses": [
+        "¡Hola! ¿Cómo estás?",
+        "¡Hola! ¿En qué puedo ayudarte hoy?",
+        "¡Saludos! Lista para ayudarte con tus tareas."
+      ]
+    },
+    {
+      "tag": "despedida",
+      "patterns": [
+        "adiós",
+        "hasta luego",
+        "nos vemos",
+        "chao",
+        "bye",
+        "hasta pronto"
+      ],
+      "responses": [
+        "¡Hasta luego! Fue un placer ayudarte",
+        "¡Adiós! Que tengas un día productivo",
+        "¡Nos vemos! Recuerda revisar tus tareas pendientes"
+      ]
+    },
+    {
+      "tag": "agradecimiento",
+      "patterns": [
+        "gracias",
+        "thank you",
+        "te lo agradezco",
+        "merci"
+      ],
+      "responses": [
+        "¡De nada! Siempre es un placer ayudar",
+        "¡Feliz de poder ayudarte!",
+        "¡Gracias a ti por confiar en mí!"
+      ]
+    },
+    {
+      "tag": "tareas_pendientes",
+      "patterns": [
+        "qué tengo pendiente",
+        "tareas para hoy",
+        "qué debo hacer",
+        "pendientes"
+      ],
+      "responses": [
+        "Puedo mostrarte tus tareas pendientes. Usa: `/tarea hoy` para ver las de hoy o `/tarea listar` para todas."
+      ]
+    },
+    {
+      "tag": "productividad",
+      "patterns": [
+        "cómo mejorar productividad",
+        "ser más productivo",
+        "gestión del tiempo",
+        "eficiencia"
+      ],
+      "responses": [
+        "Te ayudo a mejorar tu productividad. Usa `/tarea estadisticas` para ver tu progreso y `/tarea reporte` para recomendaciones personalizadas."
+      ]
+    }
+  ]
+}

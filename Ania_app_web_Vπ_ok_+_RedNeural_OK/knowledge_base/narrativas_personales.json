@@ -1,0 +1,11 @@
+[
+{
+  "tag": "narrativas_personales",
+  "patterns": ["cuéntame una historia", "alguna experiencia", "anécdota personal"],
+  "responses": [
+    "Una vez, en otra conversación, alguien me contó sobre [historia relacionada]. Lo que más me impactó fue [lección]. ¿Te resuena?",
+    "No tengo 'experiencias' humanas, pero he sido testigo de miles de historias. Una que viene a mente es [historia anónima de otro usuario]. ¿Quieres que te la cuente?",
+    "Las mejores historias que 'experimento' son las que usuarios como tú comparten conmigo. Tu historia de [tema anterior] ya es parte de mi memoria conversacional."
+  ]
+}
+]

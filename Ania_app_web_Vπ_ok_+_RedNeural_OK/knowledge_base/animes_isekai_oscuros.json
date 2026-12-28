@@ -1,0 +1,453 @@
+{
+  "metadata": {
+    "name": "Base de Conocimiento - Animes Isekai y Fantasía Oscura",
+    "version": "1.0",
+    "created": "2025-12-13T13:24:47.934160",
+    "total_intents": 16,
+    "total_animes": 9,
+    "categories": [
+      "anime_especifico",
+      "genero",
+      "comparaciones",
+      "personajes",
+      "recomendaciones"
+    ],
+    "description": "Conocimiento especializado en animes de isekai oscuro y fantasía oscura"
+  },
+  "intents": [
+    {
+      "tag": "anime_re_zero",
+      "patterns": [
+        "re:zero kara hajimeru isekai seikatsu",
+        "re:zero - starting life in another world",
+        "información sobre re:zero kara hajimeru isekai seikatsu",
+        "qué es re:zero kara hajimeru isekai seikatsu",
+        "habla de re:zero kara hajimeru isekai seikatsu",
+        "sinopsis re:zero kara hajimeru isekai seikatsu",
+        "personajes re:zero kara hajimeru isekai seikatsu",
+        "reseña re:zero kara hajimeru isekai seikatsu",
+        "re_zero",
+        "anime re_zero",
+        "re zero",
+        "re:zero",
+        "rezero",
+        "rem",
+        "ram"
+      ],
+      "responses": [
+        "🎌 **Re:Zero kara Hajimeru Isekai Seikatsu** (Re:ゼロから始める異世界生活)\n🇬🇧 **Título inglés:** Re:Zero - Starting Life in Another World\n📅 **Año:** 2016 | 🎬 **Estudio:** White Fox\n⭐ **Rating:** 8.25/10 | 📺 **Episodios:** 50\n🏷️ **Géneros:** isekai, fantasia_oscura, psicologico, drama, suspenso\n⚠️ **NOTA:** Reconocido por su representación realista del trauma psicológico",
+        "📖 **SINOPSIS:**\nSubaru Natsuki es transportado a un mundo de fantasía donde descubre que tiene la habilidad 'Return by Death' - cada vez que muere, revive en un punto de control. Atrapado en un ciclo de muerte y desesperación, debe usar su poder para salvar a sus seres queridos mientras su salud mental se deteriora.\n\n🎭 **Temas principales:** desesperación, amor obsesivo, trauma, sacrificio, identidad",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Subaru Natsuki** - Protagonista: Poder: Return by Death, complejo de héroe, deterioro psicológico\n• **Emilia** - Heroína: Medio-elfa plateada, candidata al trono real, amable pero distante\n• **Rem** - Oni, sirvienta: Devoción absoluta a Subaru, habilidades de combate, complejo de inferioridad\n• **Ram** - Oni, sirvienta: Hermana mayor de Rem, sarcástica, poder mágico disminuido",
+        "🧠 **ANÁLISIS PSICOLÓGICO:**\nRe:Zero es pionero en explorar el trauma psicológico en isekai. Subaru enfrenta no solo enemigos físicos, sino su propia degradación mental. \nSu poder 'Return by Death' es tanto bendición como maldición, mostrando que la inmortalidad puede ser tortura. La serie cuestiona: \n¿Cuánto sufrimiento puede soportar una persona antes de romperse? Los arcos de Rem, Emilia y Beatrice exploran diferentes facetas del amor y la lealtad."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.928985",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_overlord",
+      "patterns": [
+        "overlord",
+        "overlord",
+        "información sobre overlord",
+        "qué es overlord",
+        "habla de overlord",
+        "sinopsis overlord",
+        "personajes overlord",
+        "reseña overlord",
+        "overlord",
+        "anime overlord",
+        "ainz",
+        "albedo",
+        "nazarick"
+      ],
+      "responses": [
+        "🎌 **Overlord** (オーバーロード)\n🇬🇧 **Título inglés:** Overlord\n📅 **Año:** 2015 | 🎬 **Estudio:** Madhouse\n⭐ **Rating:** 7.91/10 | 📺 **Episodios:** 52\n🏷️ **Géneros:** isekai, fantasia_oscura, acción, aventura, videojuegos\n⚠️ **NOTA:** Perspectiva única del villano como protagonista",
+        "📖 **SINOPSIS:**\nMomonga, el líder de un poderoso gremio en un MMORPG llamado YGGDRASIL, queda atrapado en el juego cuando los servidores se cierran. Ahora, como el overlord Ainz Ooal Gown, gobierna el Gran Tumba de Nazarick con sus NPCs leales, explorando este nuevo mundo con una moralidad cuestionable.\n\n🎭 **Temas principales:** poder absoluto, moralidad gris, conquista, lealtad ciega, soledad",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Ainz Ooal Gown/Momonga** - Protagonista/Overlord: Esqueleto hechicero de nivel máximo, moralidad utilitaria, carencia de emociones\n• **Albedo** - Guardiana de los Guardianes: Demonio succubo, amor obsesivo por Ainz, inteligencia estratégica\n• **Shalltear Bloodfallen** - Guardiana del piso 1-3: Vampiro verdadero, sadomasoquista, habilidades de combate cuerpo a cuerpo\n• **Demiurge** - Guardiana del piso 7: Archidemonio, maestro estratega, torturador, agricultor de humanos",
+        "👑 **ANÁLISIS DE PODER Y MORALIDAD:**\nOverlord invierte el típico isekai heroico presentando a un protagonista que esencialmente es el villano. \nAinz representa la 'racionalidad fría' - toma decisiones lógicas pero inhumanas. La serie explora:\n• ¿El poder absoluto corrompe absolutamente?\n• ¿Es moral gobernar por miedo si trae estabilidad?\n• La lealtad de los NPCs como reflejo de la soledad de Momonga.\nLa oscuridad no viene de monstruos, sino de decisiones 'racionales' que ignoran la moralidad humana."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.929432",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_mushoku_tensei",
+      "patterns": [
+        "mushoku tensei: isekai ittara honki dasu",
+        "mushoku tensei: jobless reincarnation",
+        "información sobre mushoku tensei: isekai ittara honki dasu",
+        "qué es mushoku tensei: isekai ittara honki dasu",
+        "habla de mushoku tensei: isekai ittara honki dasu",
+        "sinopsis mushoku tensei: isekai ittara honki dasu",
+        "personajes mushoku tensei: isekai ittara honki dasu",
+        "reseña mushoku tensei: isekai ittara honki dasu",
+        "mushoku_tensei",
+        "anime mushoku_tensei",
+        "mushoku tensei",
+        "rudeus",
+        "roxy",
+        "jobless reincarnation"
+      ],
+      "responses": [
+        "🎌 **Mushoku Tensei: Isekai Ittara Honki Dasu** (無職転生 ～異世界行ったら本気だす～)\n🇬🇧 **Título inglés:** Mushoku Tensei: Jobless Reincarnation\n📅 **Año:** 2021 | 🎬 **Estudio:** Studio Bind\n⭐ **Rating:** 8.41/10 | 📺 **Episodios:** 46\n🏷️ **Géneros:** isekai, fantasia, drama, aventura, recarnación\n⚠️ **NOTA:** Considerado uno de los mejores isekai modernos por su desarrollo de personajes",
+        "📖 **SINOPSIS:**\nUn NEET de 34 años sin trabajo es reencarnado en un mundo de magia y espadas como Rudeus Greyrat. Con sus recuerdos intactos, jura vivir esta nueva vida al máximo. Aunque la serie tiene momentos luminosos, explora temas oscuros como el arrepentimiento, la redención y las consecuencias de acciones pasadas.\n\n🎭 **Temas principales:** redención, crecimiento, familia, trauma, sexualidad",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Rudeus Greyrat** - Protagonista: Prodigio mágico, conocimiento de vida anterior, crecimiento moral\n• **Roxy Migurdia** - Mentora: Archimaga migurd, tímida pero sabia, ídolo de Rudeus\n• **Sylphiette** - Amiga de la infancia/Interés amoroso: Medio-elfa, talentosa maga, complejo de inferioridad\n• **Eris Boreas Greyrat** - Compañera de viaje/Interés amoroso: Noble tsundere, maestra espadachín, crecimiento emocional",
+        "🔄 **ANÁLISIS DE REDENCIÓN:**\nMushoku Tensei es una obra sobre segundas oportunidades y crecimiento personal. Rudeus no es un héroe tradicional; \nes un ser humano profundamente defectuoso que intenta ser mejor. La serie enfrenta temas incómodos pero realistas:\n• Las consecuencias de una vida desperdiciada\n• El proceso de maduración emocional\n• Cómo el trauma pasado afecta relaciones presentes\nEl viaje de Rudeus es lento, doloroso, pero genuinamente redentor."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.929930",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_youjo_senki",
+      "patterns": [
+        "youjo senki",
+        "the saga of tanya the evil",
+        "información sobre youjo senki",
+        "qué es youjo senki",
+        "habla de youjo senki",
+        "sinopsis youjo senki",
+        "personajes youjo senki",
+        "reseña youjo senki",
+        "youjo_senki",
+        "anime youjo_senki"
+      ],
+      "responses": [
+        "🎌 **Youjo Senki** (幼女戦記)\n🇬🇧 **Título inglés:** The Saga of Tanya the Evil\n📅 **Año:** 2017 | 🎬 **Estudio:** Nut\n⭐ **Rating:** 7.88/10 | 📺 **Episodios:** 12\n🏷️ **Géneros:** isekai, fantasia_oscura, militar, psicologico, accion\n⚠️ **NOTA:** Fusión única de isekai, guerra y filosofía religiosa",
+        "📖 **SINOPSIS:**\nUn ejecutivo sin nombre es reencarnado como Tanya Degurechaff, una niña prodigio en un mundo alternativo que recuerda a la Europa de la Primera Guerra Mundial. Su nueva vida se complica cuando 'Being X' (Dios) la fuerza a vivir una vida de fe, y Tanya decide luchar contra la deidad usando lógica pura y guerra total.\n\n🎭 **Temas principales:** ateísmo vs fe, guerra total, psicología militar, racionalismo, rebeldía divina",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Tanya von Degurechaff** - Protagonista/Antiheroína: Niña prodigio, militarista, ateo racional, lógica fría\n• **Being X** - Antagonista/Deidad: Dios que busca fe, manipula eventos para probar a Tanya\n• **Viktoriya Ivanovna Serebryakov** - Subordinada leal: Observadora de Tanya, lealtad inquebrantable, perspectiva humana",
+        "⚔️ **ANÁLISIS FILOSÓFICO:**\nThe Saga of Tanya the Evil es un debate filosófico disfrazado de isekai militar. El conflicto central es:\n• Racionalismo vs Fe\n• Libre albedrío vs Destino divino\n• Eficiencia militar vs Moralidad humanitaria\nTanya representa la Ilustración extrema - cree solo en lo que puede medir y controlar. Being X representa la fe que exige sumisión.\nLa serie pregunta: ¿Puede la lógica vencer a la divinidad? ¿Es la rebelión contra Dios el acto último de libre albedrío?"
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.930361",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_shadows_house",
+      "patterns": [
+        "shadows house",
+        "shadows house",
+        "información sobre shadows house",
+        "qué es shadows house",
+        "habla de shadows house",
+        "sinopsis shadows house",
+        "personajes shadows house",
+        "reseña shadows house",
+        "shadows_house",
+        "anime shadows_house"
+      ],
+      "responses": [
+        "🎌 **Shadows House** (シャドーハウス)\n🇬🇧 **Título inglés:** Shadows House\n📅 **Año:** 2021 | 🎬 **Estudio:** CloverWorks\n⭐ **Rating:** 7.95/10 | 📺 **Episodios:** 37\n🏷️ **Géneros:** fantasia_oscura, misterio, sobrenatural, suspenso, gótico\n⚠️ **NOTA:** Atmósfera gótica única con misterio psicológico",
+        "📖 **SINOPSIS:**\nEn una mansión gótica habitada por nobles sin rostro llamados 'Sombras' que emiten hollín, viven sus sirvientes 'muñecas vivientes' que también sirven como sus rostros. Kate, una nueva Sombra, y su muñeca viviente Emilico navegan por los misterios y horrores de la casa mientras descubren oscuros secretos.\n\n🎭 **Temas principales:** identidad, clasismo, control mental, amistad, rebelión",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Kate** - Protagonista/Sombra: Inteligente, observadora, busca la verdad, compasiva\n• **Emilico** - Muñeca viviente de Kate: Optimista, energética, leal, expresa emociones de Kate\n• **John** - Sombra: Caballeroso, protector de Kate, emocional\n• **Shaun** - Muñeca viviente de John: Serio, eficiente, devoto a John",
+        "🔍 **CURIOSIDADES:**\nShadows House es considerado un ejemplo destacado de fantasía oscura.\nLa serie destaca por su exploración de temas complejos como identidad, clasismo, control mental.\nSu recepción crítica ha sido generalmente positiva, con un rating de 7.95/10."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.930889",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_tate_no_yuusha",
+      "patterns": [
+        "tate no yuusha no nariagari",
+        "the rising of the shield hero",
+        "información sobre tate no yuusha no nariagari",
+        "qué es tate no yuusha no nariagari",
+        "habla de tate no yuusha no nariagari",
+        "sinopsis tate no yuusha no nariagari",
+        "personajes tate no yuusha no nariagari",
+        "reseña tate no yuusha no nariagari",
+        "tate_no_yuusha",
+        "anime tate_no_yuusha"
+      ],
+      "responses": [
+        "🎌 **Tate no Yuusha no Nariagari** (盾の勇者の成り上がり)\n🇬🇧 **Título inglés:** The Rising of the Shield Hero\n📅 **Año:** 2019 | 🎬 **Estudio:** Kinema Citrus\n⭐ **Rating:** 8.05/10 | 📺 **Episodios:** 50\n🏷️ **Géneros:** isekai, fantasia_oscura, accion, drama, traicion\n⚠️ **NOTA:** Ejemplo clásico de isekai oscuro con protagonista traumatizado",
+        "📖 **SINOPSIS:**\nNaofumi Iwatani es convocado como el Héroe del Escudo en un mundo de fantasía, solo para ser traicionado, difamado y abandonado por todos. Con solo su escudo y una rabia ardiente, debe sobrevivir y volverse más fuerte, desconfiando de todos mientras busca justicia y redención.\n\n🎭 **Temas principales:** traición, redención, injusticia, crecimiento, confianza",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Naofumi Iwatani** - Protagonista/Héroe del Escudo: Cínico, desconfiado, protector, crecimiento de antiheroe a héroe\n• **Raphtalia** - Compañera/Espadachín: Humana-raccoon, leal a Naofumi, crecimiento de esclava a guerrera\n• **Filo** - Compañera/Filolial: Rey filolial, forma humana y de pájaro, alegre y protectora\n• **Myne/Malty S. Melromarc** - Antagonista/Princesa: Manipuladora, mentirosa, causante del sufrimiento de Naofumi",
+        "🔍 **CURIOSIDADES:**\nTate no Yuusha no Nariagari es considerado un ejemplo destacado de isekai oscuro.\nLa serie destaca por su exploración de temas complejos como traición, redención, injusticia.\nSu recepción crítica ha sido generalmente positiva, con un rating de 8.05/10."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.931466",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_made_in_abyss",
+      "patterns": [
+        "made in abyss",
+        "made in abyss",
+        "información sobre made in abyss",
+        "qué es made in abyss",
+        "habla de made in abyss",
+        "sinopsis made in abyss",
+        "personajes made in abyss",
+        "reseña made in abyss",
+        "made_in_abyss",
+        "anime made_in_abyss"
+      ],
+      "responses": [
+        "🎌 **Made in Abyss** (メイドインアビス)\n🇬🇧 **Título inglés:** Made in Abyss\n📅 **Año:** 2017 | 🎬 **Estudio:** Kinema Citrus\n⭐ **Rating:** 8.72/10 | 📺 **Episodios:** 25\n🏷️ **Géneros:** fantasia_oscura, aventura, horror, drama, misterio\n⚠️ **NOTA:** Famoso por su contraste entre apariencia adorable y contenido extremadamente oscuro",
+        "📖 **SINOPSIS:**\nEn la ciudad de Orth, un enorme agujero vertical llamado Abismo atrae a aventureros que buscan artefactos antiguos. Riko, una huérfana, y Reg, un robot, descienden al Abismo en busca de la madre de Riko, enfrentándose a horrores inimaginables y la maldición del Abismo que afecta a quienes ascienden.\n\n🎭 **Temas principales:** exploración, sufrimiento, sacrificio, amistad, moralidad científica",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Riko** - Protagonista: Determinada, curiosa, aprendiz de Cave Raider, busca a su madre\n• **Reg** - Protagonista/Robot: Amnésico, poderes incineradores, protector de Riko, origen misterioso\n• **Nanachi** - Compañera/Narehate: Creada por Bondrewd, conocimiento del Abismo, curandera, traumatizada\n• **Bondrewd** - Antagonista/Scientífico: El Soberano de la Afligción, experimentos inhumanos, carisma siniestro",
+        "🔍 **CURIOSIDADES:**\nMade in Abyss es considerado un ejemplo destacado de fantasía oscura.\nLa serie destaca por su exploración de temas complejos como exploración, sufrimiento, sacrificio.\nSu recepción crítica ha sido generalmente positiva, con un rating de 8.72/10."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.932038",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_goblin_slayer",
+      "patterns": [
+        "goblin slayer",
+        "goblin slayer",
+        "información sobre goblin slayer",
+        "qué es goblin slayer",
+        "habla de goblin slayer",
+        "sinopsis goblin slayer",
+        "personajes goblin slayer",
+        "reseña goblin slayer",
+        "goblin_slayer",
+        "anime goblin_slayer"
+      ],
+      "responses": [
+        "🎌 **Goblin Slayer** (ゴブリンスレイヤー)\n🇬🇧 **Título inglés:** Goblin Slayer\n📅 **Año:** 2018 | 🎬 **Estudio:** White Fox\n⭐ **Rating:** 7.52/10 | 📺 **Episodios:** 25\n🏷️ **Géneros:** fantasia_oscura, accion, aventura, horror, trauma\n⚠️ **NOTA:** Conocido por su primer episodio extremadamente oscuro y realista",
+        "📖 **SINOPSIS:**\nEn un mundo de fantasía estándar, un aventurero conocido solo como 'Goblin Slayer' se especializa exclusivamente en exterminar goblins, considerados monstruos débiles por la mayoría. Sin embargo, su obsesión oculta un trauma pasado y revela la verdadera naturaleza sádica y peligrosa de estas criaturas.\n\n🎭 **Temas principales:** trauma, obsesión, realismo en fantasía, venganza, recuperación",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Goblin Slayer** - Protagonista: Anónimo, obsesivo, táctico, trauma por goblins, crecimiento emocional\n• **Sacerdotisa** - Compañera: Cleriga novata, bondadosa, influencia humanizante en Goblin Slayer\n• **Elfa Arquera** - Compañera: Arquera de élite, inicialmente despectiva, luego respetuosa\n• **Enano** - Compañero: Hechicero, sabio, amigo cercano de Goblin Slayer",
+        "🔍 **CURIOSIDADES:**\nGoblin Slayer es considerado un ejemplo destacado de fantasía oscura.\nLa serie destaca por su exploración de temas complejos como trauma, obsesión, realismo en fantasía.\nSu recepción crítica ha sido generalmente positiva, con un rating de 7.52/10."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.932613",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "anime_rising_of_the_shield_hero",
+      "patterns": [
+        "the rising of the shield hero season 2",
+        "the rising of the shield hero season 2",
+        "información sobre the rising of the shield hero season 2",
+        "qué es the rising of the shield hero season 2",
+        "habla de the rising of the shield hero season 2",
+        "sinopsis the rising of the shield hero season 2",
+        "personajes the rising of the shield hero season 2",
+        "reseña the rising of the shield hero season 2",
+        "rising_of_the_shield_hero",
+        "anime rising_of_the_shield_hero"
+      ],
+      "responses": [
+        "🎌 **The Rising of the Shield Hero Season 2** (盾の勇者の成り上がり Season 2)\n🇬🇧 **Título inglés:** The Rising of the Shield Hero Season 2\n📅 **Año:** 2022 | 🎬 **Estudio:** Kinema Citrus\n⭐ **Rating:** 6.54/10 | 📺 **Episodios:** 13\n🏷️ **Géneros:** isekai, fantasia_oscura, accion, drama\n⚠️ **NOTA:** Temporada más oscura con enfoque en sacrificio y consecuencias",
+        "📖 **SINOPSIS:**\nContinuación de la historia de Naofumi donde enfrenta nuevas amenazas y complejidades políticas mientras sigue lidiando con su trauma pasado y construyendo relaciones de confianza.\n\n🎭 **Temas principales:** responsabilidad, liderazgo, sacrificio, legado, perdón",
+        "👥 **PERSONAJES PRINCIPALES:**\n• **Naofumi Iwatani** - Protagonista: Menos cínico, más confiado, crecimiento como líder\n• **Rishia Ivyred** - Nueva compañera: Autoestima baja, potencial oculto, leal al grupo\n• **Ost Hourai** - Espíritu de la tortuga: Sacrificio trágico, conexión espiritual, motivación de Naofumi",
+        "🔍 **CURIOSIDADES:**\nThe Rising of the Shield Hero Season 2 es considerado un ejemplo destacado de isekai oscuro.\nLa serie destaca por su exploración de temas complejos como responsabilidad, liderazgo, sacrificio.\nSu recepción crítica ha sido generalmente positiva, con un rating de 6.54/10."
+      ],
+      "metadata": {
+        "category": "anime_especifico",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933044",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "que_es_isekai",
+      "patterns": [
+        "qué es isekai",
+        "definición isekai",
+        "género isekai",
+        "isekai significado",
+        "características isekai"
+      ],
+      "responses": [
+        "🌍 **ISEXAI (異世界):** Literalmente 'otro mundo' en japonés.\n📚 **Definición:** Género donde el protagonista es transportado, reencarnado o atrapado en un mundo paralelo/fantástico.\n\n🎯 **CARACTERÍSTICAS PRINCIPALES:**\n1. **Translocación:** Viaje a otro mundo (portal, reencarnación, invocación)\n2. **Conocimiento previo:** Protagonista suele conservar memoria/vida anterior\n3. **Poderes especiales:** Habilidad única en el nuevo mundo\n4. **Aventura/Propósito:** Misión específica o supervivencia\n\n📖 **SUBGÉNEROS:**\n• **Isekai tradicional:** Transporte clásico (SAO, Re:Zero)\n• **Reencarnación:** Nacer de nuevo en otro mundo (Mushoku Tensei)\n• **Dark Isekai:** Versiones oscuras/traumáticas (Overlord, Youjo Senki)\n• **Reverse Isekai:** Personajes de fantasía vienen a nuestro mundo\n• **Videojuego:** Atrapado en juego (Overlord, Log Horizon)\n\n🌟 **EJEMPLOS ICÓNICOS:** Re:Zero, Overlord, Mushoku Tensei, Sword Art Online, Konosuba"
+      ],
+      "metadata": {
+        "category": "genero",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933480",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "fantasia_oscura",
+      "patterns": [
+        "qué es fantasía oscura",
+        "dark fantasy",
+        "fantasía oscura anime",
+        "características fantasía oscura",
+        "animes oscuros"
+      ],
+      "responses": [
+        "🌑 **FANTASÍA OSCURA (Dark Fantasy):** Subgénero que combina elementos de fantasía con horror, tragedia y temas maduros.\n\n🎭 **CARACTERÍSTICAS:**\n1. **Tono pesimista:** Mundo hostil o corrupto\n2. **Horror psicológico:** Miedo interno más que monstruos\n3. **Moralidad ambigua:** No hay claros buenos/malos\n4. **Consecuencias reales:** Acciones tienen peso real\n5. **Atmósfera opresiva:** Mundo que oprime a los personajes\n\n🧩 **TEMAS COMUNES:**\n• Trauma psicológico y recuperación\n• Corrupción del poder\n• Sacrificio y pérdida\n• Identidad y locura\n• Rebelión contra sistemas opresivos\n\n⚔️ **ELEMENTOS FRECUENTES:**\n- Mundos en decadencia o post-apocalípticos\n- Sistemas de magia con costos altos\n- Protagonistas traumatizados o antiheroicos\n- Villanos con motivaciones comprensibles\n- Finales amargos o ambiguos\n\n🎬 **EJEMPLOS DESTACADOS:** Berserk, Made in Abyss, Claymore, Shinsekai Yori, Dorohedoro"
+      ],
+      "metadata": {
+        "category": "genero",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933557",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "isekai_oscuro",
+      "patterns": [
+        "isekai oscuro",
+        "dark isekai",
+        "isekai traumático",
+        "isekai psicológico",
+        "isekai con sufrimiento"
+      ],
+      "responses": [
+        "💀 **ISEXAI OSCURO:** Fusión de isekai con fantasía oscura, donde el 'otro mundo' es un lugar de sufrimiento y prueba psicológica.\n\n🎪 **CARACTERÍSTICAS ÚNICAS:**\n1. **Poder como maldición:** Habilidades especiales con terribles consecuencias\n2. **Trauma persistente:** El protagonista sufre cambios psicológicos permanentes\n3. **Moralidad cuestionada:** Las decisiones 'correctas' tienen costos inhumanos\n4. **Sistema opresivo:** El nuevo mundo es inherentemente injusto o cruel\n5. **Realismo emocional:** Reacciones psicológicas creíbles al trauma\n\n🧠 **PROTAGONISTAS TÍPICOS:**\n• **El Traumatizado:** Subaru (Re:Zero) - ciclos de muerte y desesperación\n• **El Antiheroe:** Naofumi (Shield Hero) - cinismo por traición\n• **El Villano Protagonista:** Ainz (Overlord) - poder absoluto sin moralidad\n• **El Rebelde:** Tanya (Youjo Senki) - lucha contra la divinidad\n\n⚠️ **ADVERTENCIA TEMÁTICA:** Estos animes contienen comúnmente:\n- Violencia gráfica y psicológica\n- Temas de depresión y ansiedad\n- Situaciones de desesperación extrema\n- Exploración de moralidad cuestionable\n\n📺 **RECOMENDACIONES PRINCIPALES:**\n1. **Re:Zero** - Trauma psicológico y ciclos de muerte\n2. **Overlord** - Poder absoluto y moralidad gris  \n3. **Shield Hero** - Traición y recuperación\n4. **Youjo Senki** - Guerra total y rebelión divina\n5. **Mushoku Tensei** - Redención y crecimiento doloroso"
+      ],
+      "metadata": {
+        "category": "genero",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933587",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "re_zero_vs_overlord",
+      "patterns": [
+        "re:zero vs overlord",
+        "comparar re:zero y overlord",
+        "qué es mejor re:zero o overlord",
+        "diferencias re:zero overlord"
+      ],
+      "responses": [
+        "⚖️ **RE:ZERO vs OVERLORD - COMPARACIÓN:**\n\n🎭 **PROTAGONISTAS:**\n• **Subaru (Re:Zero):** Humano frágil, trauma psicológico, crecimiento emocional\n• **Ainz (Overlord):** Ser todopoderoso, moralidad cuestionable, estancamiento emocional\n\n🌍 **MUNDO:**\n• **Re:Zero:** Mundo fantástico tradicional con sistema de retorno temporal\n• **Overlord:** Mundo de videojuego con mecánicas RPG y NPCs conscientes\n\n🎯 **TEMAS PRINCIPALES:**\n• **Re:Zero:** Trauma, amor, desesperación, redención personal\n• **Overlord:** Poder, soledad, moralidad del gobernante, lealtad\n\n😢 **SUFRIMIENTO:**\n• **Re:Zero:** Sufrimiento emocional y psicológico, ciclos de muerte\n• **Overlord:** Sufrimiento causado a otros, consecuencias de decisiones 'lógicas'\n\n🏆 **RECOMENDACIÓN:**\n• **Si prefieres:** Drama psicológico, crecimiento emocional → **Re:Zero**\n• **Si prefieres:** Poder absoluto, estrategia, moralidad gris → **Overlord**\n\n⭐ **PUNTUACIÓN PERSONAL:**\nRe:Zero: 9/10 (maestría en desarrollo de personajes)\nOverlord: 8/10 (visión única del villano protagonista)"
+      ],
+      "metadata": {
+        "category": "comparaciones",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933768",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "recomendaciones_isekai_oscuro",
+      "patterns": [
+        "recomiéndame isekai oscuro",
+        "animes isekai oscuros",
+        "qué ver si me gusta re:zero",
+        "isekai psicológico recomendaciones"
+      ],
+      "responses": [
+        "📺 **TOP 10 ISEKAI OSCUROS RECOMENDADOS:**\n\n1. **Re:Zero** ⭐9/10 - Trauma psicológico y ciclos de muerte\n2. **Overlord** ⭐8.5/10 - Villano protagonista y poder absoluto  \n3. **The Rising of the Shield Hero** ⭐8/10 - Traición y recuperación\n4. **Mushoku Tensei** ⭐9/10 - Redención y crecimiento doloroso\n5. **The Saga of Tanya the Evil** ⭐8/10 - Guerra y filosofía religiosa\n6. **Grimgar of Fantasy and Ash** ⭐7.5/10 - Realismo y supervivencia\n7. **Now and Then, Here and There** ⭐8/10 - Isekai post-apocalíptico\n8. **The Executioner and Her Way of Life** ⭐7/10 - Isekai yakuza\n9. **So I'm a Spider, So What?** ⭐7.5/10 - Supervivencia monstruosa\n10. **Sword Art Online: Alicization** ⭐8/10 - Realidad virtual oscura\n\n🎯 **POR QUÉ VER CADA UNO:**\n• **Para trauma psicológico:** Re:Zero, Shield Hero\n• **Para protagonista villano:** Overlord, Tanya\n• **Para crecimiento/redención:** Mushoku Tensei\n• **Para realismo/supervivencia:** Grimgar, Spider\n\n⚠️ **ADVERTENCIAS DE CONTENIDO:**\nTodos contienen violencia, temas psicológicos oscuros y situaciones traumáticas.\nAlgunos incluyen fanservice que puede ser incómodo."
+      ],
+      "metadata": {
+        "category": "comparaciones",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933815",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "personaje_subaru_natsuki",
+      "patterns": [
+        "subaru natsuki",
+        "personaje subaru",
+        "subaru re:zero",
+        "quién es subaru",
+        "poder de subaru"
+      ],
+      "responses": [
+        "🧠 **SUBARU NATSUKI** (Re:Zero)\n🎭 **Rol:** Protagonista traumático\n🌍 **Origen:** Japón moderno → Mundo de fantasía\n\n⚡ **PODER: Return by Death**\n• Revive en 'puntos de control' al morir\n• Solo él recuerda los ciclos\n• No puede revelar su poder directamente\n• Considerado maldición más que bendición\n\n💔 **ARCO PSICOLÓGICO:**\n1. **Fase 1:** Optimista ignorante → Choque de realidad\n2. **Fase 2:** Desesperación y deshumanización → Lobo solitario\n3. **Fase 3:** Aceptación y determinación → Héroe imperfecto\n\n🤝 **RELACIONES CLAVE:**\n• **Emilia:** Amor idealizado → Amor realista\n• **Rem:** Devoción que salva su humanidad\n• **Beatrice:** Contrato de dependencia mutua\n\n🎯 **TEMAS QUE REPRESENTA:**\n• La fragilidad de la salud mental\n• El precio de la determinación\n• El amor como redención\n• La búsqueda de auto-valor\n\n💬 **FRASE ICÓNICA:** \"I love myself the most.\""
+      ],
+      "metadata": {
+        "category": "personajes",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.933970",
+        "version": "1.0"
+      }
+    },
+    {
+      "tag": "personaje_ainz_ooal_gown",
+      "patterns": [
+        "ainz ooal gown",
+        "momonga overlord",
+        "personaje ainz",
+        "esqueleto overlord",
+        "quién es ainz"
+      ],
+      "responses": [
+        "💀 **AINZ OOAL GOWN** (Overlord)\n🎭 **Rol:** Villano protagonista / Overlord\n🎮 **Origen:** Jugador Momonga → NPC Ainz\n\n👑 **PODERES:**\n• Nivel 100 Hechicero de YGGDRASIL\n• Colección completa de items mundiales\n• Comando sobre NPCs de Nazarick\n• Inmunidades esqueléticas\n\n🧠 **PSICOLOGÍA ÚNICA:**\n• **Emociones suprimidas:** Efecto de raza no-muerto\n• **Racionalidad fría:** Toma decisiones por lógica pura\n• **Soledad existencial:** Último jugador en mundo extraño\n• **Disonancia identitaria:** Momonga vs Ainz\n\n🏰 **GOBIERNO DE NAZARICK:**\n• Métodos: Miedo y poder absoluto\n• Filosofía: \"El fin justifica los medios\"\n• Objetivo: Proteger a sus 'hijos' (NPCs)\n• Moralidad: Utilitarismo extremo\n\n🎯 **TEMAS QUE REPRESENTA:**\n• La corrupción del poder absoluto\n• La soledad del último sobreviviente\n• Moralidad sin emociones humanas\n• Lealtad paternalista\n\n💬 **FRASE ICÓNICA:** \"Sasuga Ainz-sama\""
+      ],
+      "metadata": {
+        "category": "personajes",
+        "genre": [
+          "isekai",
+          "fantasia_oscura"
+        ],
+        "created": "2025-12-13T13:24:47.934015",
+        "version": "1.0"
+      }
+    }
+  ]
+}

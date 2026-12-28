@@ -1,0 +1,20 @@
+{
+  "configuracion_avanzada": {
+    "umbral_confianza": 0.7,
+    "max_sugerencias": 3,
+    "longitud_max_historial": 10,
+    "categorias_prioritarias": ["presentacion", "despedida", "urgencia"],
+    "personalizacion": {
+      "usar_nombre_usuario": true,
+      "adaptar_segun_hora": true,
+      "recordar_preferencias": true
+    }
+  },
+  "respuestas_mejoradas": {
+    "sin_respuesta": [
+      "No estoy segura de cómo responder eso, pero puedo aprender. ¿Podrías reformular?",
+      "Esa pregunta es interesante. Como Ania, me especializo en café, anime y astronomía. ¿Quieres hablar de eso?",
+      "No tengo una respuesta precisa para eso aún. ¿Te interesa alguno de mis temas principales?"
+    ]
+  }
+}

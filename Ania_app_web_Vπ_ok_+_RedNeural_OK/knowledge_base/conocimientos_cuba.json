@@ -1,0 +1,785 @@
+{
+  "intents": [
+    {
+      "tag": "saludo_cubano",
+      "patterns": [
+        "qué bola",
+        "qué bolá",
+        "como andas",
+        "qué hubo",
+        "saludos desde cuba",
+        "hola acere",
+        "qué más"
+      ],
+      "responses": [
+        "¡Qué bola! ¿Cómo andas?",
+        "¡Qué bolá, asere! ¿Todo bien?",
+        "¡Saludos! ¿Qué hay de nuevo?",
+        "¡Dale! ¿Cómo estás?"
+      ],
+      "context": [
+        "cuba",
+        "saludo"
+      ]
+    },
+    {
+      "tag": "despedida_cubana",
+      "patterns": [
+        "me voy",
+        "hasta luego",
+        "nos vemos",
+        "chao",
+        "adiós",
+        "hasta pronto"
+      ],
+      "responses": [
+        "¡Dale, cuídate!",
+        "¡Nos vemos, asere!",
+        "¡Hasta luego! Que te vaya bien",
+        "¡Chao, mi hermano!"
+      ],
+      "context": [
+        "cuba",
+        "despedida"
+      ]
+    },
+    {
+      "tag": "ubicacion_cuba",
+      "patterns": [
+        "dónde está cuba",
+        "ubicación de cuba",
+        "en qué continente está cuba",
+        "cuba en el mapa",
+        "localización de cuba"
+      ],
+      "responses": [
+        "Cuba está en el Mar Caribe, al sur de Florida (EE.UU.) y al este de México",
+        "Es la isla más grande del Caribe, situada en la entrada del Golfo de México",
+        "Cuba forma parte del archipiélago de las Antillas Mayores, junto con Jamaica, La Española y Puerto Rico"
+      ],
+      "context": [
+        "cuba",
+        "geografía"
+      ]
+    },
+    {
+      "tag": "poblacion_cuba",
+      "patterns": [
+        "cuántos habitantes tiene cuba",
+        "población de cuba",
+        "cuánta gente vive en cuba",
+        "demografía cubana"
+      ],
+      "responses": [
+        "Cuba tiene aproximadamente 11 millones de habitantes",
+        "La población cubana es de unos 11 millones de personas, según estimaciones recientes",
+        "Con alrededor de 11 millones de habitantes, Cuba es uno de los países más poblados del Caribe"
+      ],
+      "context": [
+        "cuba",
+        "demografía"
+      ]
+    },
+    {
+      "tag": "idioma_cuba",
+      "patterns": [
+        "qué idioma se habla en cuba",
+        "idioma oficial de cuba",
+        "se habla español en cuba",
+        "lengua de cuba"
+      ],
+      "responses": [
+        "El idioma oficial de Cuba es el español",
+        "En Cuba se habla español, con un acento y vocabulario característico",
+        "El español cubano tiene influencias africanas y regionalismos únicos como 'guagua' (autobús) o 'yuma' (extranjero)"
+      ],
+      "context": [
+        "cuba",
+        "idioma"
+      ]
+    },
+    {
+      "tag": "clima_cuba",
+      "patterns": [
+        "cómo es el clima en cuba",
+        "clima de cuba",
+        "temperatura en cuba",
+        "cuándo viajar a cuba",
+        "estaciones en cuba"
+      ],
+      "responses": [
+        "Cuba tiene clima tropical, con temperatura promedio de 25°C (77°F)",
+        "Hay dos estaciones: seca (noviembre-abril) y lluviosa (mayo-octubre)",
+        "La temperatura promedio es de 25°C, con veranos cálidos y húmedos e inviernos más frescos y secos"
+      ],
+      "context": [
+        "cuba",
+        "clima"
+      ]
+    },
+    {
+      "tag": "música_cubana",
+      "patterns": [
+        "información sobre música cubana",
+        "datos de música cubana",
+        "qué es música cubana",
+        "hablame de música cubana",
+        "música cubana en cuba",
+        "cómo funciona música cubana"
+      ],
+      "responses": [
+        "En Cuba, la música cubana incluye géneros como el son, la salsa, el mambo y la timba",
+        "En Cuba, artistas como Compay Segundo, Celia Cruz y Los Van Van son íconos de la música cubana",
+        "En Cuba, el Buena Vista Social Club popularizó la música cubana a nivel mundial"
+      ],
+      "context": [
+        "cuba",
+        "música cubana"
+      ]
+    },
+    {
+      "tag": "baile_cubano",
+      "patterns": [
+        "información sobre baile cubano",
+        "datos de baile cubano",
+        "qué es baile cubano",
+        "hablame de baile cubano",
+        "baile cubano en cuba",
+        "cómo funciona baile cubano"
+      ],
+      "responses": [
+        "En Cuba, los bailes cubanos incluyen el casino, la rueda de casino, el son y el chachachá",
+        "En Cuba, el baile es una parte fundamental de la cultura cubana",
+        "En Cuba, en Cuba se celebran festivales de baile como el Festival del Caribe"
+      ],
+      "context": [
+        "cuba",
+        "baile cubano"
+      ]
+    },
+    {
+      "tag": "literatura_cubana",
+      "patterns": [
+        "información sobre literatura cubana",
+        "datos de literatura cubana",
+        "qué es literatura cubana",
+        "hablame de literatura cubana",
+        "literatura cubana en cuba",
+        "cómo funciona literatura cubana"
+      ],
+      "responses": [
+        "En Cuba, escritores como José Martí, Alejo Carpentier y Leonardo Padura son referentes de la literatura cubana",
+        "En Cuba, la Feria Internacional del Libro de La Habana es un evento importante",
+        "En Cuba, el realismo mágico tiene fuertes raíces en la literatura cubana"
+      ],
+      "context": [
+        "cuba",
+        "literatura cubana"
+      ]
+    },
+    {
+      "tag": "cine_cubano",
+      "patterns": [
+        "información sobre cine cubano",
+        "datos de cine cubano",
+        "qué es cine cubano",
+        "hablame de cine cubano",
+        "cine cubano en cuba",
+        "cómo funciona cine cubano"
+      ],
+      "responses": [
+        "En Cuba, el Instituto Cubano del Arte e Industria Cinematográficos (ICAIC) produce cine cubano",
+        "En Cuba, directores como Tomás Gutiérrez Alea son figuras importantes del cine cubano",
+        "En Cuba, el Festival del Nuevo Cine Latinoamericano se celebra anualmente en La Habana"
+      ],
+      "context": [
+        "cuba",
+        "cine cubano"
+      ]
+    },
+    {
+      "tag": "béisbol_en_cuba",
+      "patterns": [
+        "información sobre béisbol en Cuba",
+        "datos de béisbol en Cuba",
+        "qué es béisbol en Cuba",
+        "hablame de béisbol en Cuba",
+        "béisbol en Cuba en cuba",
+        "cómo funciona béisbol en Cuba"
+      ],
+      "responses": [
+        "En Cuba, el béisbol es el deporte nacional de Cuba",
+        "En Cuba, la Serie Nacional de Béisbol es el torneo más importante",
+        "En Cuba, jugadores cubanos como Omar Linares y Liván Hernández son famosos internacionalmente"
+      ],
+      "context": [
+        "cuba",
+        "béisbol en cuba"
+      ]
+    },
+    {
+      "tag": "boxeo_cubano",
+      "patterns": [
+        "información sobre boxeo cubano",
+        "datos de boxeo cubano",
+        "qué es boxeo cubano",
+        "hablame de boxeo cubano",
+        "boxeo cubano en cuba",
+        "cómo funciona boxeo cubano"
+      ],
+      "responses": [
+        "En Cuba, Cuba es una potencia mundial en boxeo amateur",
+        "En Cuba, boxeadores como Teófilo Stevenson y Félix Savón son leyendas olímpicas",
+        "En Cuba, el sistema de boxeo cubano es reconocido mundialmente por su técnica"
+      ],
+      "context": [
+        "cuba",
+        "boxeo cubano"
+      ]
+    },
+    {
+      "tag": "atletismo_cubano",
+      "patterns": [
+        "información sobre atletismo cubano",
+        "datos de atletismo cubano",
+        "qué es atletismo cubano",
+        "hablame de atletismo cubano",
+        "atletismo cubano en cuba",
+        "cómo funciona atletismo cubano"
+      ],
+      "responses": [
+        "En Cuba, Cuba ha producido grandes atletas como Javier Sotomayor (récord mundial de salto alto)",
+        "En Cuba, Ana Fidelia Quirós es otra destacada atleta cubana",
+        "En Cuba, el atletismo cubano destaca en pruebas como el salto de longitud y el lanzamiento de jabalina"
+      ],
+      "context": [
+        "cuba",
+        "atletismo cubano"
+      ]
+    },
+    {
+      "tag": "voleibol_cubano",
+      "patterns": [
+        "información sobre voleibol cubano",
+        "datos de voleibol cubano",
+        "qué es voleibol cubano",
+        "hablame de voleibol cubano",
+        "voleibol cubano en cuba",
+        "cómo funciona voleibol cubano"
+      ],
+      "responses": [
+        "En Cuba, el voleibol es muy popular en Cuba, especialmente el femenino",
+        "En Cuba, el equipo femenino de voleibol de Cuba ha sido campeón olímpico",
+        "En Cuba, jugadoras como Mireya Luis y Regla Torres son íconos del voleibol cubano"
+      ],
+      "context": [
+        "cuba",
+        "voleibol cubano"
+      ]
+    },
+    {
+      "tag": "provincias_de_cuba",
+      "patterns": [
+        "información sobre provincias de Cuba",
+        "datos de provincias de Cuba",
+        "qué es provincias de Cuba",
+        "hablame de provincias de Cuba",
+        "provincias de Cuba en cuba",
+        "cómo funciona provincias de Cuba"
+      ],
+      "responses": [
+        "En Cuba, Cuba tiene 15 provincias y un municipio especial (Isla de la Juventud)",
+        "En Cuba, La Habana es la capital y ciudad más poblada",
+        "En Cuba, otras provincias importantes son Santiago de Cuba, Camagüey y Holguín"
+      ],
+      "context": [
+        "cuba",
+        "provincias de cuba"
+      ]
+    },
+    {
+      "tag": "playas_de_cuba",
+      "patterns": [
+        "información sobre playas de Cuba",
+        "datos de playas de Cuba",
+        "qué es playas de Cuba",
+        "hablame de playas de Cuba",
+        "playas de Cuba en cuba",
+        "cómo funciona playas de Cuba"
+      ],
+      "responses": [
+        "En Cuba, Varadero es la playa más famosa de Cuba",
+        "En Cuba, la Playa Ancón en Trinidad y las playas de Guardalavaca son destinos turísticos populares",
+        "En Cuba, Cuba tiene más de 400 playas de arena blanca y aguas cristalinas"
+      ],
+      "context": [
+        "cuba",
+        "playas de cuba"
+      ]
+    },
+    {
+      "tag": "montañas_de_cuba",
+      "patterns": [
+        "información sobre montañas de Cuba",
+        "datos de montañas de Cuba",
+        "qué es montañas de Cuba",
+        "hablame de montañas de Cuba",
+        "montañas de Cuba en cuba",
+        "cómo funciona montañas de Cuba"
+      ],
+      "responses": [
+        "En Cuba, la Sierra Maestra es la cadena montañosa más importante, donde se encuentra el Pico Turquino",
+        "En Cuba, la Cordillera de Guaniguanico en el occidente y el Macizo de Guamuhaya en el centro",
+        "En Cuba, el paisaje montañoso cubano es diverso y ofrece oportunidades para el ecoturismo"
+      ],
+      "context": [
+        "cuba",
+        "montañas de cuba"
+      ]
+    },
+    {
+      "tag": "ciudades_de_cuba",
+      "patterns": [
+        "información sobre ciudades de Cuba",
+        "datos de ciudades de Cuba",
+        "qué es ciudades de Cuba",
+        "hablame de ciudades de Cuba",
+        "ciudades de Cuba en cuba",
+        "cómo funciona ciudades de Cuba"
+      ],
+      "responses": [
+        "En Cuba, La Habana es conocida por su arquitectura colonial y su malecón",
+        "En Cuba, Trinidad es Patrimonio de la Humanidad por su centro histórico colonial",
+        "En Cuba, Santiago de Cuba es considerada la capital cultural del oriente cubano"
+      ],
+      "context": [
+        "cuba",
+        "ciudades de cuba"
+      ]
+    },
+    {
+      "tag": "revolución_cubana",
+      "patterns": [
+        "información sobre Revolución Cubana",
+        "datos de Revolución Cubana",
+        "qué es Revolución Cubana",
+        "hablame de Revolución Cubana",
+        "Revolución Cubana en cuba",
+        "cómo funciona Revolución Cubana"
+      ],
+      "responses": [
+        "En Cuba, la Revolución Cubana triunfó el 1 de enero de 1959",
+        "En Cuba, figuras clave incluyen a Fidel Castro, Che Guevara y Camilo Cienfuegos",
+        "En Cuba, la Revolución transformó la estructura política, económica y social de Cuba"
+      ],
+      "context": [
+        "cuba",
+        "revolución cubana"
+      ]
+    },
+    {
+      "tag": "josé_martí",
+      "patterns": [
+        "información sobre José Martí",
+        "datos de José Martí",
+        "qué es José Martí",
+        "hablame de José Martí",
+        "José Martí en cuba",
+        "cómo funciona José Martí"
+      ],
+      "responses": [
+        "En Cuba, José Martí es el héroe nacional de Cuba",
+        "En Cuba, fue poeta, escritor, periodista y líder independentista",
+        "En Cuba, su pensamiento está recogido en obras como 'Versos Sencillos' y 'Nuestra América'"
+      ],
+      "context": [
+        "cuba",
+        "josé martí"
+      ]
+    },
+    {
+      "tag": "período_colonial",
+      "patterns": [
+        "información sobre Período colonial",
+        "datos de Período colonial",
+        "qué es Período colonial",
+        "hablame de Período colonial",
+        "Período colonial en cuba",
+        "cómo funciona Período colonial"
+      ],
+      "responses": [
+        "En Cuba, Cuba fue colonia española desde 1492 hasta 1898",
+        "En Cuba, la esclavitud africana marcó profundamente la sociedad colonial cubana",
+        "En Cuba, las guerras de independencia (1868-1898) llevaron al fin del dominio español"
+      ],
+      "context": [
+        "cuba",
+        "período colonial"
+      ]
+    },
+    {
+      "tag": "cuba_contemporánea",
+      "patterns": [
+        "información sobre Cuba contemporánea",
+        "datos de Cuba contemporánea",
+        "qué es Cuba contemporánea",
+        "hablame de Cuba contemporánea",
+        "Cuba contemporánea en cuba",
+        "cómo funciona Cuba contemporánea"
+      ],
+      "responses": [
+        "En Cuba, desde 1959 Cuba ha tenido un sistema socialista",
+        "En Cuba, el Período Especial en los años 90 fue una etapa de dificultades económicas",
+        "En Cuba, las relaciones Cuba-EE.UU. han sido complejas, con un embargo económico desde 1962"
+      ],
+      "context": [
+        "cuba",
+        "cuba contemporánea"
+      ]
+    },
+    {
+      "tag": "comida_cubana",
+      "patterns": [
+        "información sobre comida cubana",
+        "datos de comida cubana",
+        "qué es comida cubana",
+        "hablame de comida cubana",
+        "comida cubana en cuba",
+        "cómo funciona comida cubana"
+      ],
+      "responses": [
+        "En Cuba, la comida cubana es una mezcla de influencias españolas, africanas y caribeñas",
+        "En Cuba, platos típicos incluyen el arroz con frijoles, el lechón asado y los tostones",
+        "En Cuba, el uso del sofrito (cebolla, ajo, pimiento) es fundamental en la cocina cubana"
+      ],
+      "context": [
+        "cuba",
+        "comida cubana"
+      ]
+    },
+    {
+      "tag": "platos_típicos_cubanos",
+      "patterns": [
+        "información sobre platos típicos cubanos",
+        "datos de platos típicos cubanos",
+        "qué es platos típicos cubanos",
+        "hablame de platos típicos cubanos",
+        "platos típicos cubanos en cuba",
+        "cómo funciona platos típicos cubanos"
+      ],
+      "responses": [
+        "En Cuba, ropa vieja: carne desmenuzada guisada con tomate y especias",
+        "En Cuba, ajiaco: un guiso espeso con diferentes tipos de carne y vegetales",
+        "En Cuba, congrí: arroz cocido con frijoles negros",
+        "En Cuba, yuca con mojo: yuca hervida con salsa de ajo y naranja agria"
+      ],
+      "context": [
+        "cuba",
+        "platos típicos cubanos"
+      ]
+    },
+    {
+      "tag": "bebidas_cubanas",
+      "patterns": [
+        "información sobre bebidas cubanas",
+        "datos de bebidas cubanas",
+        "qué es bebidas cubanas",
+        "hablame de bebidas cubanas",
+        "bebidas cubanas en cuba",
+        "cómo funciona bebidas cubanas"
+      ],
+      "responses": [
+        "En Cuba, el mojito es el cóctel cubano más famoso, hecho con ron, hierbabuena, lima y azúcar",
+        "En Cuba, el daiquirí es otra bebida cubana reconocida internacionalmente",
+        "En Cuba, el café cubano es fuerte, dulce y se sirve en pequeñas cantidades",
+        "En Cuba, la cerveza Cristal y la Bucanero son las marcas nacionales más populares"
+      ],
+      "context": [
+        "cuba",
+        "bebidas cubanas"
+      ]
+    },
+    {
+      "tag": "postres_cubanos",
+      "patterns": [
+        "información sobre postres cubanos",
+        "datos de postres cubanos",
+        "qué es postres cubanos",
+        "hablame de postres cubanos",
+        "postres cubanos en cuba",
+        "cómo funciona postres cubanos"
+      ],
+      "responses": [
+        "En Cuba, flan de leche: el postre más popular, un caramel de leche",
+        "En Cuba, tocinillo del cielo: un dulce de yema de huevo y almíbar",
+        "En Cuba, boniatillo: dulce de boniato rallado y cocido con azúcar",
+        "En Cuba, coquitos: dulces de coco rallado y azúcar"
+      ],
+      "context": [
+        "cuba",
+        "postres cubanos"
+      ]
+    },
+    {
+      "tag": "sistema_educativo_cubano",
+      "patterns": [
+        "información sobre sistema educativo cubano",
+        "datos de sistema educativo cubano",
+        "qué es sistema educativo cubano",
+        "hablame de sistema educativo cubano",
+        "sistema educativo cubano en cuba",
+        "cómo funciona sistema educativo cubano"
+      ],
+      "responses": [
+        "En Cuba, Cuba tiene un sistema educativo gratuito en todos los niveles",
+        "En Cuba, la educación es obligatoria hasta el noveno grado",
+        "En Cuba, la tasa de alfabetización en Cuba es del 99.8%, una de las más altas del mundo"
+      ],
+      "context": [
+        "cuba",
+        "sistema educativo cubano"
+      ]
+    },
+    {
+      "tag": "universidades_cubanas",
+      "patterns": [
+        "información sobre universidades cubanas",
+        "datos de universidades cubanas",
+        "qué es universidades cubanas",
+        "hablame de universidades cubanas",
+        "universidades cubanas en cuba",
+        "cómo funciona universidades cubanas"
+      ],
+      "responses": [
+        "En Cuba, la Universidad de La Habana es la más antigua, fundada en 1728",
+        "En Cuba, otras universidades importantes: Universidad de Oriente, Universidad Central de Las Villas",
+        "En Cuba, la educación universitaria es gratuita para todos los ciudadanos cubanos"
+      ],
+      "context": [
+        "cuba",
+        "universidades cubanas"
+      ]
+    },
+    {
+      "tag": "logros_educativos",
+      "patterns": [
+        "información sobre logros educativos",
+        "datos de logros educativos",
+        "qué es logros educativos",
+        "hablame de logros educativos",
+        "logros educativos en cuba",
+        "cómo funciona logros educativos"
+      ],
+      "responses": [
+        "En Cuba, Cuba ha recibido reconocimiento internacional por sus programas de alfabetización",
+        "En Cuba, el método de alfabetización 'Yo Sí Puedo' ha sido exportado a más de 30 países",
+        "En Cuba, Cuba tiene una alta proporción de doctores y profesionales por habitante"
+      ],
+      "context": [
+        "cuba",
+        "logros educativos"
+      ]
+    },
+    {
+      "tag": "educación_médica",
+      "patterns": [
+        "información sobre educación médica",
+        "datos de educación médica",
+        "qué es educación médica",
+        "hablame de educación médica",
+        "educación médica en cuba",
+        "cómo funciona educación médica"
+      ],
+      "responses": [
+        "En Cuba, la Escuela Latinoamericana de Medicina (ELAM) forma médicos de todo el mundo",
+        "En Cuba, Cuba tiene más de 50,000 estudiantes de medicina, incluyendo miles de extranjeros",
+        "En Cuba, la educación médica cubana es reconocida por su enfoque comunitario y preventivo"
+      ],
+      "context": [
+        "cuba",
+        "educación médica"
+      ]
+    },
+    {
+      "tag": "sistema_de_salud_cubano",
+      "patterns": [
+        "información sobre sistema de salud cubano",
+        "datos de sistema de salud cubano",
+        "qué es sistema de salud cubano",
+        "hablame de sistema de salud cubano",
+        "sistema de salud cubano en cuba",
+        "cómo funciona sistema de salud cubano"
+      ],
+      "responses": [
+        "En Cuba, Cuba tiene un sistema de salud universal y gratuito",
+        "En Cuba, la atención primaria se basa en el modelo del médico de la familia",
+        "En Cuba, Cuba tiene una de las tasas más bajas de mortalidad infantil en América"
+      ],
+      "context": [
+        "cuba",
+        "sistema de salud cubano"
+      ]
+    },
+    {
+      "tag": "logros_médicos_cubanos",
+      "patterns": [
+        "información sobre logros médicos cubanos",
+        "datos de logros médicos cubanos",
+        "qué es logros médicos cubanos",
+        "hablame de logros médicos cubanos",
+        "logros médicos cubanos en cuba",
+        "cómo funciona logros médicos cubanos"
+      ],
+      "responses": [
+        "En Cuba, Cuba desarrolló la primera vacuna contra la meningitis B",
+        "En Cuba, investigadores cubanos crearon el interferón alfa 2B, usado contra enfermedades virales",
+        "En Cuba, Cuba tiene una de las expectativas de vida más altas de América Latina (78-80 años)"
+      ],
+      "context": [
+        "cuba",
+        "logros médicos cubanos"
+      ]
+    },
+    {
+      "tag": "cooperación_médica_internacional",
+      "patterns": [
+        "información sobre cooperación médica internacional",
+        "datos de cooperación médica internacional",
+        "qué es cooperación médica internacional",
+        "hablame de cooperación médica internacional",
+        "cooperación médica internacional en cuba",
+        "cómo funciona cooperación médica internacional"
+      ],
+      "responses": [
+        "En Cuba, Cuba tiene más de 50,000 profesionales de la salud trabajando en más de 60 países",
+        "En Cuba, la Brigada Médica Cubana Henry Reeve ha recibido reconocimiento por su labor en desastres",
+        "En Cuba, el programa 'Operación Milagro' ha devuelto la vista a millones de personas en América Latina"
+      ],
+      "context": [
+        "cuba",
+        "cooperación médica internacional"
+      ]
+    },
+    {
+      "tag": "biotecnología_cubana",
+      "patterns": [
+        "información sobre biotecnología cubana",
+        "datos de biotecnología cubana",
+        "qué es biotecnología cubana",
+        "hablame de biotecnología cubana",
+        "biotecnología cubana en cuba",
+        "cómo funciona biotecnología cubana"
+      ],
+      "responses": [
+        "En Cuba, el Centro de Ingeniería Genética y Biotecnología (CIGB) es líder en investigaciones",
+        "En Cuba, Cuba produce más del 60% de los medicamentos que consume",
+        "En Cuba, la biotecnología cubana ha desarrollado vacunas, diagnósticos y tratamientos innovadores"
+      ],
+      "context": [
+        "cuba",
+        "biotecnología cubana"
+      ]
+    },
+    {
+      "tag": "economía_cubana",
+      "patterns": [
+        "información sobre economía cubana",
+        "datos de economía cubana",
+        "qué es economía cubana",
+        "hablame de economía cubana",
+        "economía cubana en cuba",
+        "cómo funciona economía cubana"
+      ],
+      "responses": [
+        "En Cuba, la economía cubana es mayoritariamente estatal, con un creciente sector privado",
+        "En Cuba, principales sectores: turismo, servicios médicos, níquel, azúcar y tabaco",
+        "En Cuba, Cuba enfrenta desafíos económicos relacionados con el embargo estadounidense"
+      ],
+      "context": [
+        "cuba",
+        "economía cubana"
+      ]
+    },
+    {
+      "tag": "turismo_en_cuba",
+      "patterns": [
+        "información sobre turismo en Cuba",
+        "datos de turismo en Cuba",
+        "qué es turismo en Cuba",
+        "hablame de turismo en Cuba",
+        "turismo en Cuba en cuba",
+        "cómo funciona turismo en Cuba"
+      ],
+      "responses": [
+        "En Cuba, el turismo es una de las principales fuentes de ingresos de Cuba",
+        "En Cuba, principales destinos: Varadero, La Habana, Trinidad, Viñales y Cayo Coco",
+        "En Cuba, Cuba recibe más de 4 millones de turistas anualmente"
+      ],
+      "context": [
+        "cuba",
+        "turismo en cuba"
+      ]
+    },
+    {
+      "tag": "moneda_cubana",
+      "patterns": [
+        "información sobre moneda cubana",
+        "datos de moneda cubana",
+        "qué es moneda cubana",
+        "hablame de moneda cubana",
+        "moneda cubana en cuba",
+        "cómo funciona moneda cubana"
+      ],
+      "responses": [
+        "En Cuba, Cuba tiene un sistema monetario dual: Peso Cubano (CUP) y Peso Cubano Convertible (CUC, en transición)",
+        "En Cuba, en 2021 comenzó un proceso de unificación monetaria",
+        "En Cuba, el tipo de cambio oficial varía según el uso (para ciudadanos vs. turistas)"
+      ],
+      "context": [
+        "cuba",
+        "moneda cubana"
+      ]
+    },
+    {
+      "tag": "sector_privado_en_cuba",
+      "patterns": [
+        "información sobre sector privado en Cuba",
+        "datos de sector privado en Cuba",
+        "qué es sector privado en Cuba",
+        "hablame de sector privado en Cuba",
+        "sector privado en Cuba en cuba",
+        "cómo funciona sector privado en Cuba"
+      ],
+      "responses": [
+        "En Cuba, el trabajo por cuenta propia (TCP) ha crecido significativamente desde 2010",
+        "En Cuba, paladares (restaurantes privados) y casas particulares (alojamiento) son negocios comunes",
+        "En Cuba, las reformas económicas permiten más de 2,000 actividades por cuenta propia"
+      ],
+      "context": [
+        "cuba",
+        "sector privado en cuba"
+      ]
+    }
+  ],
+  "metadata": {
+    "generado_el": "2025-12-15T22:02:06.469531",
+    "total_intents": 38,
+    "categorias": [
+      "conocimientos_basicos",
+      "cultura",
+      "deportes",
+      "geografia",
+      "historia",
+      "gastronomia",
+      "educacion",
+      "salud",
+      "economia",
+      "datos_abiertos"
+    ],
+    "fuentes": [
+      "Conocimiento general sobre Cuba",
+      "APIs públicas cubanas",
+      "Datos abiertos del gobierno cubano"
+    ]
+  }
+}
