@@ -1,0 +1,37 @@
+CYSEC_AUDITOR_V3/
+│
+├── main.py                      # Archivo principal de ejecución
+├── requirements.txt             # Dependencias
+├── config.json                  # Configuración persistente
+├── icon.ico                     # Icono de la aplicación
+│
+├── classes/                     # Módulos separados por funcionalidad
+│   ├── __init__.py
+│   ├── app.py                   # Clase principal HackerMenuApp
+│   ├── sistema_alertas.py       # Clase SistemaAlertas
+│   ├── escaner_red.py          # Escaneo de red avanzado
+│   ├── reportes.py             # Generación y envío de reportes
+│   ├── sistema_tray.py         # Sistema de bandeja (tray)
+│   ├── monitoreo_auto.py       # Monitoreo automático
+│   └── compliance.py           # Funciones de compliance
+│
+├── utils/                       # Utilidades
+│   ├── __init__.py
+│   ├── helpers.py              # Funciones auxiliares
+│   └── config_manager.py       # Gestor de configuración
+│
+├── assets/                      # Recursos
+│   ├── icon.png
+│   ├── avatar.png
+│   └── fondo.png
+│
+├── logs/                        # Logs del sistema
+│   └── auditoria.log
+│
+├── reportes/                    # Reportes generados
+│   ├── automaticos/
+│   └── manuales/
+│
+└── templates/                   # Plantillas de correo
+    ├── reporte_diario.html
+    └── alerta.html

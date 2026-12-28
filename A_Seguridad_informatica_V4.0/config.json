@@ -1,0 +1,11 @@
+{
+  "empresa": "",
+  "departamento": "",
+  "responsable": "Carlos Andrés Lorenzo Marro",
+  "cargo": "Responsable de Seguridad Informática",
+  "rango_ip": "192.168.1.0/24",
+  "hora_escaneo": "22:00",
+  "email_reporte": "",
+  "inicio_windows": false,
+  "auto_escaneo": false
+}
