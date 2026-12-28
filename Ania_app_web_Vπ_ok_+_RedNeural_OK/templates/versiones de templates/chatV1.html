@@ -1,0 +1,994 @@
+<!-- templates/chat.html - VERSIÓN MEJORADA -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ania π+ - Chatbot IA Neuronal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --neural-gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            --dark-bg: rgba(15, 15, 25, 0.95);
+            --message-user: linear-gradient(135deg, #4a90e2, #5d6df0);
+            --message-bot: linear-gradient(135deg, #2c3e50, #3498db);
+            --shadow-neural: 0 0 20px rgba(0, 210, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: url('/static/images/neural_background.png') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 20, 0.85);
+            z-index: -1;
+        }
+        
+        /* Animación de partículas neuronales */
+        .neural-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0, 210, 255, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* Icono flotante con efecto neural */
+        .corner-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 70px;
+            height: 70px;
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5));
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .corner-icon:hover {
+            transform: rotate(15deg) scale(1.1);
+            filter: drop-shadow(0 0 20px rgba(0, 210, 255, 0.8));
+        }
+        
+        .corner-icon img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid rgba(0, 210, 255, 0.5);
+            background: var(--neural-gradient);
+            padding: 3px;
+        }
+        
+        /* Contenedor principal con efecto vidrio */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: var(--dark-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(100, 100, 200, 0.2);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Header mejorado */
+        .header {
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.9), rgba(50, 50, 80, 0.9));
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border-bottom: 2px solid rgba(0, 210, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(0, 210, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shine 3s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(360deg); }
+        }
+        
+        .avatar-container {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(0, 210, 255, 0.5);
+            box-shadow: var(--shadow-neural);
+            position: relative;
+            z-index: 2;
+            background: var(--neural-gradient);
+            padding: 3px;
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .header-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d2ff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 20px rgba(0, 210, 255, 0.3);
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .model-badge {
+            display: inline-block;
+            background: var(--neural-gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-right: 10px;
+            margin-bottom: 5px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(0, 210, 255, 0.5); }
+            to { box-shadow: 0 0 20px rgba(0, 210, 255, 0.8); }
+        }
+        
+        /* Área de chat mejorada */
+        .chat-area {
+            height: 65vh;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            background: rgba(10, 10, 20, 0.6);
+        }
+        
+        .chat-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .chat-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        .chat-area::-webkit-scrollbar-thumb {
+            background: var(--neural-gradient);
+            border-radius: 4px;
+        }
+        
+        /* Mensajes mejorados */
+        .message {
+            max-width: 85%;
+            padding: 20px 25px;
+            border-radius: 25px;
+            line-height: 1.6;
+            position: relative;
+            animation: messageAppear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .user {
+            background: var(--message-user);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+            color: white;
+            margin-left: auto;
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+        
+        .bot {
+            background: var(--message-bot);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+        
+        .message-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .bot-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(0, 210, 255, 0.6);
+            flex-shrink: 0;
+            background: var(--neural-gradient);
+            padding: 2px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--message-user);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            border: 2px solid rgba(74, 144, 226, 0.6);
+            flex-shrink: 0;
+        }
+        
+        .message-text {
+            flex: 1;
+            font-size: 1.1em;
+        }
+        
+        .message-time {
+            font-size: 0.85em;
+            opacity: 0.8;
+            margin-top: 10px;
+            text-align: right;
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        /* Indicador de escritura mejorado */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: var(--message-bot);
+            padding: 15px 25px;
+            border-radius: 25px;
+            margin: 5px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0, 210, 255, 0.8);
+            margin: 0 3px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Área de entrada mejorada */
+        .input-area {
+            padding: 25px;
+            background: rgba(25, 25, 40, 0.95);
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid rgba(0, 210, 255, 0.2);
+            backdrop-filter: blur(15px);
+        }
+        
+        #user-input {
+            flex: 1;
+            padding: 20px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 2px solid rgba(0, 210, 255, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        #user-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #00d2ff;
+            box-shadow: 0 0 0 4px rgba(0, 210, 255, 0.2);
+        }
+        
+        #user-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Botones mejorados */
+        #send-btn {
+            background: var(--neural-gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 0 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        #send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 210, 255, 0.6);
+        }
+        
+        #send-btn:hover::before {
+            left: 100%;
+        }
+        
+        #send-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            background: rgba(0, 210, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Footer mejorado */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(20, 20, 35, 0.95);
+            border-top: 1px solid rgba(0, 210, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85em;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Estilos para contenido especial */
+        code {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+            color: #00d2ff;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+        
+        .neural-highlight {
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Modal de información */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: var(--dark-bg);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 95%;
+                margin: 20px auto;
+                border-radius: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .avatar-container {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .chat-area {
+                height: 60vh;
+                padding: 20px;
+            }
+            
+            .message {
+                max-width: 90%;
+                padding: 15px 20px;
+            }
+            
+            .input-area {
+                padding: 20px;
+                flex-direction: column;
+            }
+            
+            #send-btn {
+                padding: 15px;
+                width: 100%;
+            }
+            
+            .footer {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .stats {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas neuronales -->
+    <div class="neural-particles" id="neural-particles"></div>
+    
+    <!-- Icono en esquina -->
+    <div class="corner-icon" onclick="showModelInfo()">
+        <img src="/static/images/ania_avatar_friendly.png" alt="Ania IA">
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="avatar-container">
+                <img src="/static/images/ania_avatar_friendly.png" alt="Ania Avatar" class="avatar">
+            </div>
+            <div class="header-content">
+                <h1>🤖 Ania π+ Neural</h1>
+                <p>Asistente IA con Deep Learning • Modelo H5</p>
+                <div>
+                    <span class="model-badge">🧠 Red Neuronal</span>
+                    <span class="model-badge">⚡ TensorFlow</span>
+                    <span class="model-badge">🔗 LSTM</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="clearChat()">
+                        <span>🗑️</span> Limpiar Chat
+                    </button>
+                    <button class="action-btn" onclick="showCommands()">
+                        <span>📋</span> Comandos
+                    </button>
+                    <button class="action-btn" onclick="showModelInfo()">
+                        <span>🧠</span> Info IA
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Área de chat -->
+        <div class="chat-area" id="chat-area">
+            <div class="message bot">
+                <div class="message-content">
+                    <img src="/static/images/ania_avatar_friendly.png" alt="Ania" class="bot-avatar">
+                    <div class="message-text">
+                        <span class="neural-highlight">¡Hola! Soy Ania Neural v3.0</span><br>
+                        He sido entrenada con deep learning para entenderte mejor. 🧠
+                        <div class="message-time" id="bot-time-0"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="message bot">
+                <div class="message-content">
+                    <img src="/static/images/ania_avatar_friendly.png" alt="Ania" class="bot-avatar">
+                    <div class="message-text">
+                        Prueba preguntarme algo complejo o escribe <code>/modelo</code> para ver mis especificaciones técnicas.
+                        <div class="message-time" id="bot-time-1"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="typing-indicator" id="typing-indicator">
+                <span></span><span></span><span></span>
+                <div style="margin-left: 10px; font-size: 0.9em;">Procesando con IA...</div>
+            </div>
+        </div>
+        
+        <!-- Área de entrada -->
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Escribe tu mensaje o comando..." autocomplete="off" autofocus>
+            <button id="send-btn">Enviar 🚀</button>
+        </div>
+        
+        <!-- Footer con estadísticas -->
+        <div class="footer">
+            <div>
+                Ania π+ v3.0 • IA Neuronal • Accesible en red local y móvil
+            </div>
+            <div class="stats" id="stats">
+                <div class="stat-item">🔄 <span id="connection-status">Conectado</span></div>
+                <div class="stat-item">💬 <span id="message-count">0</span> mensajes</div>
+                <div class="stat-item">⚡ <span id="response-time">0</span>ms</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de información del modelo -->
+    <div class="modal" id="model-modal">
+        <div class="modal-content">
+            <h2 style="color: #00d2ff; margin-bottom: 20px;">🧠 Información del Modelo IA</h2>
+            <div id="model-info-content">
+                Cargando información del modelo neuronal...
+            </div>
+            <button onclick="closeModal()" style="
+                margin-top: 20px;
+                padding: 10px 20px;
+                background: var(--neural-gradient);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                width: 100%;
+            ">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let messageCount = 0;
+        let connectionStatus = true;
+        let lastResponseTime = 0;
+        
+        // Inicializar partículas
+        function initParticles() {
+            const container = document.getElementById('neural-particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.width = `${Math.random() * 3 + 1}px`;
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        
+        // Funciones del chat (mejoradas)
+        const chatArea = document.getElementById('chat-area');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+        
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        function addMessage(text, isUser = false) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            if (isUser) {
+                const userAvatar = document.createElement('div');
+                userAvatar.className = 'user-avatar';
+                userAvatar.textContent = 'Tú';
+                messageContent.appendChild(userAvatar);
+                
+                const messageText = document.createElement('div');
+                messageText.className = 'message-text';
+                messageText.innerHTML = formatMessage(text);
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = getCurrentTime();
+                messageText.appendChild(timeDiv);
+                messageContent.appendChild(messageText);
+            } else {
+                const botAvatar = document.createElement('img');
+                botAvatar.src = '/static/images/ania_avatar_friendly.png';
+                botAvatar.alt = 'Ania';
+                botAvatar.className = 'bot-avatar';
+                messageContent.appendChild(botAvatar);
+                
+                const messageText = document.createElement('div');
+                messageText.className = 'message-text';
+                messageText.innerHTML = formatMessage(text);
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = getCurrentTime();
+                messageText.appendChild(timeDiv);
+                messageContent.appendChild(messageText);
+            }
+            
+            msgDiv.appendChild(messageContent);
+            chatArea.insertBefore(msgDiv, typingIndicator);
+            chatArea.scrollTop = chatArea.scrollHeight;
+            
+            // Actualizar contador
+            if (isUser) {
+                messageCount++;
+                updateStats();
+            }
+        }
+        
+        function formatMessage(text) {
+            // Convertir URLs a enlaces
+            let formatted = text.replace(
+                /(https?:\/\/[^\s]+)/g,
+                '<a href="$1" target="_blank" style="color: #00d2ff;">$1</a>'
+            );
+            
+            // Formatear código
+            formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+            
+            // Formatear negritas
+            formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            
+            // Convertir saltos de línea
+            formatted = formatted.replace(/\n/g, '<br>');
+            
+            return formatted;
+        }
+        
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'flex';
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+        
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+        
+        async function sendMessage() {
+            const msg = userInput.value.trim();
+            if (!msg) return;
+            
+            addMessage(msg, true);
+            userInput.value = '';
+            showTypingIndicator();
+            
+            const startTime = Date.now();
+            
+            try {
+                const res = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message: msg})
+                });
+                
+                const data = await res.json();
+                hideTypingIndicator();
+                
+                lastResponseTime = Date.now() - startTime;
+                updateStats();
+                
+                addMessage(data.response);
+                
+                // Si es un comando especial, actualizar UI
+                if (msg.startsWith('/modo')) {
+                    updateAvatar(data.avatar);
+                }
+                
+            } catch (e) {
+                hideTypingIndicator();
+                connectionStatus = false;
+                updateStats();
+                addMessage("❌ Error de conexión. Verifica tu red.");
+                console.error("Error:", e);
+            }
+        }
+        
+        function updateAvatar(avatarName) {
+            const avatars = document.querySelectorAll('.bot-avatar, .avatar, .corner-icon img');
+            avatars.forEach(img => {
+                img.src = `/static/images/${avatarName}`;
+            });
+        }
+        
+        function updateStats() {
+            document.getElementById('message-count').textContent = messageCount;
+            document.getElementById('response-time').textContent = lastResponseTime;
+            document.getElementById('connection-status').textContent = 
+                connectionStatus ? 'Conectado' : 'Desconectado';
+            document.getElementById('connection-status').style.color = 
+                connectionStatus ? '#00ff00' : '#ff4444';
+        }
+        
+        // Funciones de utilidad
+        async function clearChat() {
+            if (confirm("¿Limpiar todo el historial de chat?")) {
+                try {
+                    await fetch('/api/chat/clear', { method: 'POST' });
+                    const messages = document.querySelectorAll('.message');
+                    messages.forEach(msg => {
+                        if (!msg.querySelector('#bot-time-0') && !msg.querySelector('#bot-time-1')) {
+                            msg.remove();
+                        }
+                    });
+                    messageCount = 0;
+                    updateStats();
+                } catch (e) {
+                    console.error("Error al limpiar:", e);
+                }
+            }
+        }
+        
+        async function showModelInfo() {
+            try {
+                const res = await fetch('/api/model/info');
+                const data = await res.json();
+                
+                const modal = document.getElementById('model-modal');
+                const content = document.getElementById('model-info-content');
+                
+                content.innerHTML = `
+                    <div style="color: white; line-height: 1.6;">
+                        <p><strong>Modelo:</strong> ${data.model.name}</p>
+                        <p><strong>Tipo:</strong> ${data.model.type}</p>
+                        <p><strong>Arquitectura:</strong> ${data.model.personality.architecture}</p>
+                        <p><strong>Precisión:</strong> ${data.model.personality.accuracy}</p>
+                        <p><strong>Entrenamiento:</strong> ${data.model.personality.training_samples}</p>
+                        <p><strong>Vocabulario:</strong> ${data.performance.vocabulary_size} palabras</p>
+                        <p><strong>Clases:</strong> ${data.performance.classes} intenciones</p>
+                        
+                        <h3 style="margin-top: 20px; color: #00d2ff;">Archivos cargados:</h3>
+                        <ul style="margin-left: 20px;">
+                            ${Object.entries(data.model.files).map(([key, loaded]) => 
+                                `<li>${key}: ${loaded ? '✅' : '❌'}</li>`
+                            ).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                modal.style.display = 'flex';
+            } catch (e) {
+                console.error("Error cargando info del modelo:", e);
+            }
+        }
+        
+        function showCommands() {
+            const modal = document.getElementById('model-modal');
+            const content = document.getElementById('model-info-content');
+            
+            content.innerHTML = `
+                <div style="color: white; line-height: 1.6;">
+                    <h3 style="color: #00d2ff;">Comandos disponibles:</h3>
+                    
+                    <h4>🧠 IA y Sistema:</h4>
+                    <ul>
+                        <li><code>/modelo</code> - Información del modelo neuronal</li>
+                        <li><code>/estado</code> - Estado del sistema</li>
+                        <li><code>/conexion</code> - Cómo conectar desde otros dispositivos</li>
+                        <li><code>/recargar</code> - Recargar conocimientos</li>
+                    </ul>
+                    
+                    <h4>📋 Tareas:</h4>
+                    <ul>
+                        <li><code>/tareas</code> - Ver tareas pendientes</li>
+                        <li><code>/agregar_tarea [texto]</code> - Agregar nueva tarea</li>
+                        <li><code>/completar_tarea [ID]</code> - Completar tarea</li>
+                        <li><code>/tareas_completadas</code> - Ver tareas completadas</li>
+                    </ul>
+                    
+                    <h4>🔧 General:</h4>
+                    <ul>
+                        <li><code>/ayuda</code> - Ver todos los comandos</li>
+                        <li><code>/nombre [nombre]</code> - Establecer tu nombre</li>
+                        <li><code>/modo [amigable/profesional/divertido]</code> - Cambiar modo</li>
+                        <li><code>/limpiar</code> - Limpiar historial de chat</li>
+                    </ul>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('model-modal').style.display = 'none';
+        }
+        
+        // Event Listeners
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            updateStats();
+            userInput.focus();
+            
+            // Establecer tiempos iniciales
+            document.querySelectorAll('.message-time').forEach((timeEl, index) => {
+                timeEl.textContent = getCurrentTime();
+            });
+            
+            // Monitorear conexión
+            setInterval(async () => {
+                try {
+                    await fetch('/api/status');
+                    connectionStatus = true;
+                } catch {
+                    connectionStatus = false;
+                }
+                updateStats();
+            }, 10000);
+        });
+        
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('model-modal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

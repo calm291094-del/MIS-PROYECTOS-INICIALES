@@ -1,0 +1,18 @@
+{
+  "training_report": {
+    "date": "2025-12-16T19:19:25.320869",
+    "samples": 6073,
+    "features": 50,
+    "classes": 40,
+    "test_accuracy": 0.972016453742981,
+    "model_type": "LSTM Bidireccional Mejorado",
+    "layers": [
+      "Embedding (128 dim)",
+      "Bidirectional LSTM (128 units)",
+      "Bidirectional LSTM (64 units)",
+      "Dense (128) + Dropout",
+      "Dense (64) + Dropout",
+      "Dense (output)"
+    ]
+  }
+}
