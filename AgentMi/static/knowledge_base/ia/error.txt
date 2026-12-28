@@ -1,0 +1,19 @@
+127.0.0.1 - - [10/May/2026 13:26:55] "GET /login HTTP/1.1" 200 -
+[2026-05-10 13:26:55,327] ERROR in app: Exception on /api/auth/verify [GET]
+Traceback (most recent call last):
+  File "C:\Users\Pelao\AppData\Local\Programs\Python\Python38\lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\Pelao\AppData\Local\Programs\Python\Python38\lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\Pelao\AppData\Local\Programs\Python\Python38\lib\site-packages\flask_cors\extension.py", line 194, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+  File "C:\Users\Pelao\AppData\Local\Programs\Python\Python38\lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\Pelao\AppData\Local\Programs\Python\Python38\lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "D:\ia\Proyectos a Trabajar\AgentEmpresa\login\routes.py", line 82, in verify
+    user_data = db.validate_token(token)
+  File "D:\ia\Proyectos a Trabajar\AgentEmpresa\login\auth.py", line 299, in validate_token
+    with sqlite3.connect(self.db_path) as conn:
+sqlite3.OperationalError: unable to open database file
+127.0.0.1 - - [10/May/2026 13:26:55] "GET /api/auth/verify HTTP/1.1" 500 -

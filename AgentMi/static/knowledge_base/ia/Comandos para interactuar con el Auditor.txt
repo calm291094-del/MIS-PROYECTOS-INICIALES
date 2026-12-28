@@ -1,0 +1,6 @@
+/audit reporte            - Reporte de seguridad últimas 24h
+/audit reporte semana     - Reporte de la semana
+/audit usuario root       - Actividad del usuario root
+/audit estado             - Resumen ejecutivo
+/audit alertas            - Ver alertas activas
+/audit limpiar alertas    - Limpiar todas las alertas

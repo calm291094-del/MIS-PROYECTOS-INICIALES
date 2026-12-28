@@ -1,0 +1,20 @@
+# La arquitectura de Externalización tiene 4 pilares:
+
+externalization = {
+    "memoria": {
+        "que_externaliza": "El estado y las experiencias pasadas",
+        "como": "Bases de datos vectoriales, JSON estructurado"
+    },
+    "habilidades": {
+        "que_externaliza": "Los procedimientos y know-how",
+        "como": "Documentos SKILL.md, scripts reutilizables"
+    },
+    "protocolos": {
+        "que_externaliza": "Las reglas de interacción",
+        "como": "APIs estructuradas, schemas JSON"
+    },
+    "harness": {
+        "que_externaliza": "El entorno de ejecución completo",
+        "como": "Sandboxes, logs, observabilidad"
+    }
+}

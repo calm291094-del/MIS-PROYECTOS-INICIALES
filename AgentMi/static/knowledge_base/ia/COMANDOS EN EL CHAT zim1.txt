@@ -1,0 +1,12 @@
+# Buscar en Wikipedia
+buscar en wikipedia Inteligencia Artificial
+buscar en wikipedia Revolución Cubana
+
+# Buscar en archivo específico
+buscar en wikiversity_es_all_nopic.zim programación
+
+# Listar archivos disponibles
+archivos zim
+
+# Ver estado
+reporte zim

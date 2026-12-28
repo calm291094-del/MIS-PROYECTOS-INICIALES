@@ -1,0 +1,18 @@
+# Estructura conceptual de Continual Learning
+continual_learning = {
+    "etapa_1": {
+        "nombre": "Continual Pre-training (CPT)",
+        "que_hace": "Actualiza el modelo con NUEVOS conocimientos factuales",
+        "cuando_usar": "Cuando hay nueva legislación, documentos técnicos importantes"
+    },
+    "etapa_2": {
+        "nombre": "Continual Instruction Tuning (CIT)",
+        "que_hace": "Entrena al modelo en NUEVAS tareas o dominios específicos",
+        "cuando_usar": "Cuando los agentes necesitan aprender nuevos tipos de consultas"
+    },
+    "etapa_3": {
+        "nombre": "Continual Alignment (CA)",
+        "que_hace": "Alinea el modelo con nuevas normas éticas o preferencias",
+        "cuando_usar": "Para personalizar respuestas por usuario o por dominio"
+    }
+}

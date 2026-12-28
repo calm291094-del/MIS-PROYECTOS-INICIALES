@@ -1,0 +1,10 @@
+# Documento de Ejemplo para AgentEmpresa
+
+Este es un documento de ejemplo que puedes usar para probar el sistema RAG.
+
+## Temas cubiertos:
+- Información sobre Cuba
+- Leyes laborales
+- Tecnología
+
+Puedes subir tus propios documentos (PDF, TXT, DOCX) y los agentes aprenderán de ellos automáticamente.

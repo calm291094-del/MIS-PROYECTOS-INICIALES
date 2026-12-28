@@ -1,0 +1,29 @@
+AgentEmpresa/
+├── main.py
+├── requirements.txt
+├── documentos/                  # Tus documentos (PDF, TXT, etc.)
+├── skills/                      # Skills profesionales
+├── AgentTrabajadores/
+│   ├── __init__.py
+│   ├── base_agent.py
+│   ├── ceo_agent.py
+│   ├── hyperactive_learner_agent.py
+│   ├── agent_room.py
+│   └── agents_with_personality.py (8 agentes cubanos)
+├── bases/
+│   ├── __init__.py
+│   ├── adaptive_memory.py
+│   ├── collaborative_memory.py
+│   ├── document_processor.py
+│   ├── dynamic_rag_agent.py
+│   ├── human_feedback_loop.py
+│   ├── learning_manager.py
+│   ├── metrics_analyzer.py
+│   ├── multi_level_reflection.py
+│   ├── self_adaptive_seal.py
+│   ├── continuous_personalization.py
+│   └── visual_memory.py
+├── frontend/
+│   └── advanced_chat_ui.py
+├── data/                        # Se crea automáticamente
+└── logs/                        # Logs del sistema
