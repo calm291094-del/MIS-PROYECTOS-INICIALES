@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6F4E37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Ania v5.0 π - Compañera Virtual</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --ania-primary: #6F4E37; /* Coffee */
+            --ania-secondary: #EAD8C0; /* Cream */
+            --ania-dark: #1A1A1A;
+            --ania-bg: #FDFCFB;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #000; 
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background-color: var(--ania-bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+
+        @media (min-width: 640px) {
+            .app-container {
+                height: 94vh;
+                border-radius: 36px;
+            }
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #1A1A1A 0%, #3D2B1F 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        /* Chat bubbles */
+        .chat-container::-webkit-scrollbar { width: 0px; }
+        
+        .message-bubble {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 24px;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background-color: var(--ania-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-message {
+            background-color: white;
+            color: #2D241E;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #F0E6D6;
+        }
+
+        .nav-active {
+            color: var(--ania-primary) !important;
+            font-weight: 800;
+        }
+
+        /* Notifications */
+        #notification-toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-150%);
+            background: #1A1A1A;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 20px;
+            z-index: 2000;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 85%;
+            max-width: 400px;
+        }
+        #notification-toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 10px 16px;
+        }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #6F4E37;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+            40% { transform: translateY(-8px); opacity: 1; }
+        }
+
+        /* Fallback avatar */
+        .avatar-fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #EAD8C0 0%, #6F4E37 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        /* Cursor effect for typing */
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: currentColor;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification Sound -->
+    <audio id="notif-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Splash Screen -->
+    <div id="splash" class="splash-screen">
+        <div class="relative">
+            <div class="w-36 h-36 bg-white/5 rounded-full flex items-center justify-center animate-pulse overflow-hidden border border-white/10">
+                <div id="splash-avatar" class="w-full h-full flex items-center justify-center">
+                    <div class="avatar-fallback">A</div>
+                </div>
+            </div>
+        </div>
+        <h1 class="text-4xl font-bold mt-8 tracking-tighter">Ania π</h1>
+        <p class="text-sm opacity-50 mt-2 font-light tracking-widest uppercase">Academia Eden • Versión 5.0 π</p>
+        <div class="mt-8 text-xs opacity-30" id="loading-status">Cargando inteligencia hiper-humana...</div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="notification-toast">
+        <div class="bg-yellow-500 p-2 rounded-full">
+            <i data-lucide="bell" class="w-4 h-4 text-black"></i>
+        </div>
+        <div class="flex-1">
+            <p class="text-[10px] uppercase font-bold text-gray-400">Ania π te recuerda</p>
+            <p id="notif-text" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Android Status Bar -->
+        <div class="px-8 pt-4 pb-2 flex justify-between items-center text-[12px] font-bold text-gray-400">
+            <span id="current-time">00:00</span>
+            <div class="flex gap-3 items-center">
+                <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+                <i data-lucide="wifi" id="wifi-icon" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery" class="w-3.5 h-3.5"></i>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="px-6 py-4 flex items-center justify-between bg-white/60 backdrop-blur-xl sticky top-0 z-50">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 bg-[#EAD8C0] rounded-2xl flex items-center justify-center overflow-hidden shadow-sm">
+                        <img id="header-avatar" src="" alt="Ania" class="w-full h-full object-cover" onerror="showAvatarFallback(this)">
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-4 border-white rounded-full"></div>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl text-gray-900 leading-none">Ania π</h1>
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                        <span id="online-dot" class="w-2 h-2 rounded-full bg-green-500"></span>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest" id="connection-status">v5.0 HUMANA</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="showAniaAbout()" class="bg-gray-100 p-3 rounded-2xl text-gray-600 active:scale-90 transition">
+                <i data-lucide="info" class="w-5 h-5"></i>
+            </button>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 overflow-hidden flex flex-col relative">
+            <!-- Tab: Chat -->
+            <div id="chat-view" class="flex-1 overflow-y-auto px-6 py-4 flex flex-col chat-container">
+                <div class="bot-message message-bubble">
+                    <b>*abre panel de control virtual*</b><br><br>
+                    <b>ANIA v5.0 π - HUMANA COMPLETA</b><br><br>
+                    <b>Creada por:</b> Carlos Lorenzo Marros<br>
+                    <b>Actualización:</b> 3 de diciembre 2025<br><br>
+                    <b>📊 ESTADÍSTICAS DEL SISTEMA:</b><br>
+                    • <b>Versión:</b> 5.0 π HUMANA COMPLETA<br>
+                    • <b>Intenciones:</b> 312+ hiper-humanas<br>
+                    • <b>Respuestas únicas:</b> 180<br>
+                    • <b>Patrones conversación:</b> 442<br>
+                    • <b>Intentos entrenados:</b> 87<br><br>
+                    <i>*sonríe cálidamente*</i> ¿En qué más puedo ayudarte hoy?
+                </div>
+            </div>
+
+            <!-- Tab: Lifestyle (Tasks & Shop) -->
+            <div id="tasks-view" class="hidden flex-1 overflow-y-auto px-6 py-6 space-y-8">
+                <!-- Shopping -->
+                <section class="bg-[#F4EFEA] p-6 rounded-[32px]">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-extrabold text-[#5D4030] text-lg flex items-center gap-2">
+                            <i data-lucide="shopping-basket" class="w-5 h-5"></i> Lista de Compras
+                        </h2>
+                        <span id="shop-count" class="bg-[#6F4E37] text-white text-[10px] px-2.5 py-1 rounded-full font-bold">0</span>
+                    </div>
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="shop-input" placeholder="Pan, café, leche..." class="flex-1 bg-white border-none rounded-2xl px-5 py-3 text-sm outline-none shadow-sm">
+                        <button onclick="addShopItem()" class="bg-[#6F4E37] text-white p-3 rounded-2xl shadow-md active:scale-90 transition">
+                            <i data-lucide="plus" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div id="shop-list" class="space-y-2"></div>
+                </section>
+
+                <!-- Reminders -->
+                <section>
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <h2 class="font-extrabold text-gray-800 text-lg">Recordatorios</h2>
+                        <i data-lucide="calendar" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-100 p-5 rounded-[32px] shadow-sm mb-6">
+                        <input type="text" id="task-input" placeholder="¿Qué debo recordarte?" class="w-full bg-gray-50 border-none rounded-2xl px-5 py-3 text-sm mb-3 outline-none focus:ring-2 focus:ring-[#6F4E37]">
+                        <div class="flex gap-2">
+                            <input type="datetime-local" id="task-datetime" class="flex-1 bg-gray-50 border-none rounded-2xl px-4 py-3 text-xs outline-none font-bold">
+                            <button onclick="addTask()" class="bg-black text-white px-6 rounded-2xl text-sm font-bold active:scale-95 transition">Guardar</button>
+                        </div>
+                    </div>
+
+                    <div id="tasks-list" class="space-y-3 pb-20"></div>
+                </section>
+            </div>
+
+            <!-- Input Bar -->
+            <div id="input-area" class="p-6">
+                <div class="bg-white rounded-[24px] shadow-2xl border border-gray-100 p-2 flex items-center gap-2">
+                    <input type="text" id="chat-input" placeholder="Escribe aquí, asere..." class="flex-1 bg-transparent border-none outline-none px-4 py-2 text-sm" autocomplete="off">
+                    <button onclick="sendMessage()" class="bg-[#6F4E37] text-white p-3.5 rounded-2xl hover:brightness-110 active:scale-90 transition shadow-lg shadow-brown-200">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400 mt-2 text-center">
+                    Tip: Escribe "compra: café", "recordatorio: reunión 2024-12-31 18:00" o "tarea: revisar router"
+                </p>
+            </div>
+        </main>
+
+        <!-- Navigation Bar -->
+        <nav class="bg-white border-t border-gray-100 px-10 py-4 flex justify-around items-center">
+            <button onclick="switchTab('chat')" id="nav-chat" class="flex flex-col items-center gap-1.5 nav-active transition-all">
+                <i data-lucide="message-square" class="w-6 h-6"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest">Charla</span>
+            </button>
+            <button onclick="switchTab('tasks')" id="nav-tasks" class="flex flex-col items-center gap-1.5 text-gray-300 transition-all">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest">Vida</span>
+            </button>
+        </nav>
+
+        <!-- Home Indicator -->
+        <div class="h-1.5 w-32 bg-gray-200 rounded-full mx-auto mb-3"></div>
+    </div>
+
+    <script>
+        // ========== STATE & STORAGE ==========
+        let tasks = JSON.parse(localStorage.getItem('ania_tasks_v5')) || [];
+        let shoppingList = JSON.parse(localStorage.getItem('ania_shop_v5')) || [];
+        let isOnline = navigator.onLine;
+        let aniaData = null;
+        let userName = localStorage.getItem('ania_user_name') || null;
+        let userContext = JSON.parse(localStorage.getItem('ania_user_context')) || {
+            lastTopics: [],
+            mood: 'neutral',
+            interactionCount: 0
+        };
+
+        // ========== LOAD ANIA JSON DATA ==========
+        async function loadAniaData() {
+            try {
+                const response = await fetch('ania_data.json');
+                if (!response.ok) throw new Error('No se pudo cargar el JSON');
+                aniaData = await response.json();
+                console.log('✅ Datos de Ania cargados:', aniaData.metadata);
+                document.getElementById('loading-status').textContent = 'Inteligencia hiper-humana cargada ✓';
+                
+                // Actualizar estadísticas en la interfaz
+                if (aniaData.metadata) {
+                    const statusEl = document.getElementById('connection-status');
+                    if (statusEl) {
+                        statusEl.innerHTML = `v5.0 π • ${aniaData.metadata.contadores.patrones_totales} patrones`;
+                    }
+                }
+                return true;
+            } catch (error) {
+                console.error('❌ Error cargando ania_data.json:', error);
+                document.getElementById('loading-status').textContent = 'Usando modo básico (JSON no cargado)';
+                
+                // Cargar datos mínimos de respaldo
+                aniaData = {
+                    metadata: {
+                        version: "5.0 π HUMANA COMPLETA (MODO BÁSICO)",
+                        descripcion: "Modo básico - JSON no cargado",
+                        creado_por: "Carlos Lorenzo Marros",
+                        fecha_actualizacion: new Date().toISOString().split('T')[0],
+                        contadores: {
+                            total_respuestas: 45,
+                            patrones_totales: 120,
+                            intentos_totales: 30,
+                            archivos_cargados: 0
+                        }
+                    },
+                    configuracion: {
+                        mini_lenguaje_natural_humano: {
+                            normalizacion_emocional: {
+                                "q": "que", "k": "que", "ke": "que", "xq": "porque",
+                                "tmb": "también", "grax": "gracias", "bnoches": "buenas noches",
+                                "hl": "hola", "jaj": "ja", "jiji": "ja", "tb": "también",
+                                "x": "por", "d": "de", "tas": "estás", "ta": "está",
+                                "toy": "estoy", "voy": "voy", "voh": "tú", "asere": "amigo",
+                                "compai": "compañero", "herma": "hermano/a", "socio": "amigo",
+                                "chama": "chica", "chamo": "chico"
+                            }
+                        }
+                    },
+                    entrenamiento: [
+                        {
+                            tag: "presentacion_completa",
+                            patterns: ["quien eres", "quién eres", "como te llamas", "cómo te llamas", "presentate", "preséntate"],
+                            responses: [
+                                "¡Hola! *sonríe cálidamente* Me llamo Ania. Tengo 20 años, soy graduada de la Academia Eden, y me apasionan tres cosas: el café bien preparado ☕, los animes isekai 🎌 y las conversaciones que dejan huella 💬. ¿Y tú, cómo te llamas?",
+                                "*brilla con energía* ¡Mucho gusto! Soy Ania —una mezcla de ALICE, Rimuru y una barista apasionada. Estoy aquí para ayudarte, acompañarte o simplemente charlar."
+                            ]
+                        },
+                        {
+                            tag: "saludo_cubano",
+                            patterns: ["hola", "hi", "hey", "buenas", "qué onda", "q onda", "holi", "que bola", "q bolá", "ke bola", "saludos", "buen día"],
+                            responses: [
+                                "*con acento cubano suave* ¡Dale, asere! Soy Ania, tu amiga virtual con sabor a café cubano y corazón otaku. Aquí pa' lo que necesites. ¿Cómo te va la vida?",
+                                "¡Wepa! *toma un sorbo de café* ¿Qué bolá, compai? Cuéntame, ¿cómo está la cosa por ahí?"
+                            ]
+                        }
+                    ]
+                };
+                return false;
+            }
+        }
+
+        // ========== AVATAR LOADING ==========
+        function loadAvatar() {
+            const avatarPaths = [
+                './imagen/avatar.png',
+                'imagen/avatar.png',
+                '/imagen/avatar.png',
+                './avatar.png',
+                'avatar.png'
+            ];
+            
+            const splashAvatar = document.getElementById('splash-avatar');
+            const headerAvatar = document.getElementById('header-avatar');
+            
+            function tryLoadAvatar(imgElement, paths) {
+                let currentIndex = 0;
+                
+                function tryNextPath() {
+                    if (currentIndex >= paths.length) {
+                        showAvatarFallback(imgElement);
+                        return;
+                    }
+                    
+                    const path = paths[currentIndex];
+                    imgElement.src = path;
+                    
+                    imgElement.onload = function() {
+                        console.log('✅ Avatar cargado desde:', path);
+                    };
+                    
+                    imgElement.onerror = function() {
+                        currentIndex++;
+                        tryNextPath();
+                    };
+                }
+                
+                tryNextPath();
+            }
+            
+            if (splashAvatar && splashAvatar.querySelector('img')) {
+                const splashImg = splashAvatar.querySelector('img');
+                tryLoadAvatar(splashImg, avatarPaths);
+            } else if (splashAvatar) {
+                const img = document.createElement('img');
+                img.className = 'w-full h-full object-cover';
+                img.alt = 'Ania';
+                img.onerror = function() {
+                    showAvatarFallback(this);
+                };
+                splashAvatar.appendChild(img);
+                tryLoadAvatar(img, avatarPaths);
+            }
+            
+            if (headerAvatar) {
+                tryLoadAvatar(headerAvatar, avatarPaths);
+            }
+        }
+        
+        function showAvatarFallback(imgElement) {
+            if (imgElement.parentElement) {
+                imgElement.style.display = 'none';
+                const fallback = document.createElement('div');
+                fallback.className = 'avatar-fallback';
+                fallback.textContent = 'A';
+                imgElement.parentElement.appendChild(fallback);
+            }
+        }
+
+        // ========== ANIA CONVERSATIONAL ENGINE v5.0 π ==========
+        const AniaBrain = {
+            data: null,
+            config: null,
+            
+            initialize: function(data) {
+                this.data = data;
+                this.config = data?.configuracion || {};
+                console.log('🧠 AniaBrain inicializado con', data?.entrenamiento?.length || 0, 'intenciones');
+            },
+
+            // Normalización mejorada con JSON
+            normalize: function(text) {
+                let t = String(text).toLowerCase();
+                
+                // Aplicar normalización emocional del JSON si existe
+                if (this.config?.mini_lenguaje_natural_humano?.normalizacion_emocional) {
+                    const normMap = this.config.mini_lenguaje_natural_humano.normalizacion_emocional;
+                    Object.keys(normMap).forEach(slang => {
+                        const regex = new RegExp(`\\b${slang}\\b`, 'g');
+                        t = t.replace(regex, normMap[slang]);
+                    });
+                }
+                
+                // Normalización adicional
+                t = t.replace(/[^a-záéíóúñü0-9\s]/gi, ' ');
+                
+                if (t.normalize) {
+                    t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                } else {
+                    t = t.replace(/[áàäâ]/g, "a")
+                        .replace(/[éèëê]/g, "e")
+                        .replace(/[íìïî]/g, "i")
+                        .replace(/[óòöô]/g, "o")
+                        .replace(/[úùüû]/g, "u");
+                }
+                
+                t = t.replace(/\s+/g, ' ').trim();
+                return t;
+            },
+
+            // Buscar la mejor coincidencia en los patrones
+            findBestMatch: function(input) {
+                if (!this.data?.entrenamiento) return null;
+                
+                const normalizedInput = this.normalize(input);
+                let bestMatch = null;
+                let bestScore = 0;
+                const umbral = this.config?.configuracion_pi_humana?.umbral_confianza || 0.5;
+                
+                for (const intent of this.data.entrenamiento) {
+                    for (const pattern of intent.patterns) {
+                        const normalizedPattern = this.normalize(pattern);
+                        let score = 0;
+                        
+                        // Coincidencia exacta
+                        if (normalizedInput === normalizedPattern) {
+                            score = 1.0;
+                        }
+                        // El patrón está contenido en la entrada
+                        else if (normalizedInput.includes(normalizedPattern) && normalizedPattern.length > 3) {
+                            score = 0.8;
+                        }
+                        // La entrada está contenida en el patrón
+                        else if (normalizedPattern.includes(normalizedInput) && normalizedInput.length > 3) {
+                            score = 0.6;
+                        }
+                        // Coincidencia de palabras clave
+                        else {
+                            const inputWords = normalizedInput.split(' ');
+                            const patternWords = normalizedPattern.split(' ');
+                            const matches = inputWords.filter(word => 
+                                patternWords.includes(word) && word.length > 2
+                            ).length;
+                            score = matches / Math.max(inputWords.length, patternWords.length);
+                        }
+                        
+                        // Priorizar intenciones con meta.prioridad alta
+                        if (intent.meta?.prioridad === 'alta') {
+                            score *= 1.2;
+                        }
+                        
+                        if (score > bestScore && score >= umbral) {
+                            bestScore = score;
+                            bestMatch = {
+                                intent: intent,
+                                score: score,
+                                pattern: pattern
+                            };
+                        }
+                    }
+                }
+                
+                return bestMatch;
+            },
+
+            // Extraer nombre del usuario
+            extractUserName: function(text) {
+                const namePatterns = [
+                    /me llamo (\w+)/i,
+                    /mi nombre es (\w+)/i,
+                    /soy (\w+)/i,
+                    /puedes llamarme (\w+)/i,
+                    /yo soy (\w+)/i
+                ];
+                
+                for (const pattern of namePatterns) {
+                    const match = text.match(pattern);
+                    if (match) {
+                        return match[1].charAt(0).toUpperCase() + match[1].slice(1).toLowerCase();
+                    }
+                }
+                return null;
+            },
+
+            // Personalizar respuesta con nombre
+            personalizeResponse: function(response, userName) {
+                if (!userName) return response;
+                
+                // Reemplazar [nombre] en la respuesta
+                if (response.includes('[nombre]')) {
+                    return response.replace(/\[nombre\]/g, userName);
+                }
+                
+                // Si la respuesta no tiene marcador, agregar saludo personalizado al inicio
+                if (userContext.interactionCount < 3) {
+                    return `*sonríe al verte* Hola ${userName}. ${response}`;
+                }
+                
+                return response;
+            },
+
+            // Detectar comandos de tareas/compras
+            detectTaskCommand: function(text) {
+                const lower = text.toLowerCase();
+                
+                const shopMatch = lower.match(/(?:compra|lista|shopping|comprar)[:\-]\s*(.+)/i);
+                if (shopMatch) {
+                    return { type: 'shop', content: shopMatch[1].trim() };
+                }
+                
+                const taskMatch = lower.match(/tarea[:\-]\s*(.+)/i);
+                if (taskMatch) {
+                    return { type: 'task', content: taskMatch[1].trim() };
+                }
+                
+                const reminderMatch = lower.match(/(?:recordatorio|reminder|recordar)[:\-]\s*(.+)/i);
+                if (reminderMatch) {
+                    const full = reminderMatch[1].trim();
+                    const dateMatch = full.match(/(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})/);
+                    if (dateMatch) {
+                        const cleaned = full.replace(dateMatch[1], '').trim();
+                        return { 
+                            type: 'reminder', 
+                            content: cleaned,
+                            datetime: dateMatch[1].replace(' ', 'T')
+                        };
+                    }
+                    return { type: 'reminder', content: full };
+                }
+                
+                return null;
+            },
+
+            // Generar respuesta usando el JSON
+            generateResponse: function(input) {
+                // 1. Actualizar contexto de usuario
+                userContext.interactionCount++;
+                userContext.lastInteraction = new Date().toISOString();
+                
+                // 2. Extraer nombre si está presente
+                const extractedName = this.extractUserName(input);
+                if (extractedName && !userName) {
+                    userName = extractedName;
+                    localStorage.setItem('ania_user_name', userName);
+                    showToast(`¡Encantada de conocerte, ${userName}! ✨`);
+                }
+                
+                // 3. Buscar coincidencia en el JSON
+                const match = this.findBestMatch(input);
+                if (match && match.intent.responses) {
+                    const responses = match.intent.responses;
+                    const randomIndex = Math.floor(Math.random() * responses.length);
+                    let response = responses[randomIndex];
+                    
+                    // Personalizar respuesta con nombre
+                    response = this.personalizeResponse(response, userName);
+                    
+                    // Agregar metadata si es necesario
+                    if (match.intent.meta?.mostrar_stats && this.data?.metadata) {
+                        response += `<br><br><small class="opacity-50">📊 v${this.data.metadata.version} • ${this.data.metadata.contadores.patrones_totales} patrones</small>`;
+                    }
+                    
+                    return Promise.resolve(response);
+                }
+                
+                // 4. Si no hay coincidencia, usar respuestas de respaldo
+                const norm = this.normalize(input);
+                
+                // Respuestas de respaldo por categoría
+                const fallbackResponses = {
+                    greeting: [
+                        `¡Hola${userName ? ' ' + userName : ''}! *deja su taza de café* Aquí Ania, lista para conversar.<br><br>¿Qué te trae por aquí hoy?`,
+                        `*brilla con energía* ¡Hey${userName ? ' ' + userName : ''}! ¿Cómo está la cosa? Cuéntame, ¿qué necesitas: anime, café, consejos o simplemente charlar?`
+                    ],
+                    question: [
+                        `¡Interesante pregunta! *toma un sorbo de su Yirgacheffe*<br><br>Déjame procesarlo con mi cerebro de barista-otaku...`,
+                        `*se ajusta las gafas* Mmm, buena pregunta. Como diría Rimuru, todo tiene solución si lo analizamos bien.`
+                    ],
+                    default: [
+                        `*sonríe cálidamente* Me encanta cómo piensas. ¿Podrías contarme un poco más? Así puedo darte una respuesta más personalizada.`,
+                        `¡Vaya! Eso es profundo. *toma su cuaderno de notas*<br><br>¿Te importaría explicarme más contexto? Así puedo ayudarte mejor.`
+                    ]
+                };
+                
+                if (/(hola|buenas|hi|hey|saludos)/.test(norm)) {
+                    const randomIndex = Math.floor(Math.random() * fallbackResponses.greeting.length);
+                    return Promise.resolve(this.personalizeResponse(fallbackResponses.greeting[randomIndex], userName));
+                }
+                
+                if (/\?$/.test(norm)) {
+                    const randomIndex = Math.floor(Math.random() * fallbackResponses.question.length);
+                    return Promise.resolve(this.personalizeResponse(fallbackResponses.question[randomIndex], userName));
+                }
+                
+                const randomIndex = Math.floor(Math.random() * fallbackResponses.default.length);
+                return Promise.resolve(this.personalizeResponse(fallbackResponses.default[randomIndex], userName));
+            },
+
+            // Obtener respuesta final (con integración de comandos)
+            getResponse: function(input) {
+                // 1. Detectar comandos de tareas/compras
+                const command = this.detectTaskCommand(input);
+                if (command) {
+                    let response = '';
+                    switch(command.type) {
+                        case 'shop':
+                            shoppingList.push(command.content);
+                            renderShop();
+                            response = `✓ Añadido a lista de compras: <b>${command.content}</b><br><br>Lo verás en la pestaña "Vida".`;
+                            break;
+                        case 'task':
+                            tasks.push({
+                                id: Date.now(),
+                                text: command.content,
+                                time: null,
+                                done: false,
+                                notified: false
+                            });
+                            renderTasks();
+                            response = `✓ Tarea creada: <b>${command.content}</b><br><br>La verás en tus recordatorios.`;
+                            break;
+                        case 'reminder':
+                            tasks.push({
+                                id: Date.now(),
+                                text: command.content,
+                                time: command.datetime || null,
+                                done: false,
+                                notified: false
+                            });
+                            renderTasks();
+                            response = `✓ Recordatorio creado: <b>${command.content}</b>`;
+                            if (command.datetime) {
+                                response += `<br>Fecha: ${new Date(command.datetime).toLocaleString()}`;
+                            }
+                            break;
+                    }
+                    saveAllData();
+                    return Promise.resolve(response);
+                }
+
+                // 2. Respuesta conversacional usando JSON
+                return this.generateResponse(input);
+            }
+        };
+
+        // ========== CORE FUNCTIONS ==========
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addBubble('user', msg);
+            input.value = '';
+            vibe(15);
+
+            const typing = showTypingIndicator();
+            
+            try {
+                await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 700));
+                removeTypingIndicator(typing);
+                
+                const response = await AniaBrain.getResponse(msg);
+                addBubble('bot', response);
+                vibe(30);
+                saveAllData();
+                
+                // Actualizar contexto
+                userContext.lastTopics.push(msg.substring(0, 50));
+                if (userContext.lastTopics.length > 10) {
+                    userContext.lastTopics.shift();
+                }
+                localStorage.setItem('ania_user_context', JSON.stringify(userContext));
+                
+            } catch (error) {
+                removeTypingIndicator(typing);
+                console.error("Error en sendMessage:", error);
+                addBubble('bot', "¡Ups! Algo salió mal en mi procesador π. Intenta de nuevo, por favor.");
+            }
+        }
+
+        function addBubble(type, text) {
+            const chat = document.getElementById('chat-view');
+            const div = document.createElement('div');
+            div.className = `message-bubble ${type === 'user' ? 'user-message' : 'bot-message'}`;
+            div.innerHTML = text;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chat = document.getElementById('chat-view');
+            const div = document.createElement('div');
+            div.className = 'bot-message message-bubble typing-indicator';
+            div.id = 'typing-indicator';
+            div.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            return div;
+        }
+
+        function removeTypingIndicator(element) {
+            if (element && element.parentNode) {
+                element.parentNode.removeChild(element);
+            }
+        }
+
+        function switchTab(tab) {
+            vibe(10);
+            const chat = document.getElementById('chat-view');
+            const tasks = document.getElementById('tasks-view');
+            const input = document.getElementById('input-area');
+            const nChat = document.getElementById('nav-chat');
+            const nTasks = document.getElementById('nav-tasks');
+
+            if (tab === 'chat') {
+                chat.classList.remove('hidden');
+                tasks.classList.add('hidden');
+                input.classList.remove('hidden');
+                nChat.classList.add('nav-active');
+                nTasks.classList.remove('nav-active');
+                nChat.classList.remove('text-gray-300');
+                nTasks.classList.add('text-gray-300');
+                
+                // Enfocar input
+                setTimeout(() => {
+                    const chatInput = document.getElementById('chat-input');
+                    if (chatInput) chatInput.focus();
+                }, 100);
+            } else {
+                chat.classList.add('hidden');
+                tasks.classList.remove('hidden');
+                input.classList.add('hidden');
+                nTasks.classList.add('nav-active');
+                nChat.classList.remove('nav-active');
+                nTasks.classList.remove('text-gray-300');
+                nChat.classList.add('text-gray-300');
+            }
+        }
+
+        // ========== SHOPPING LIST ==========
+        function addShopItem() {
+            const input = document.getElementById('shop-input');
+            if (input.value.trim()) {
+                shoppingList.push(input.value.trim());
+                input.value = '';
+                renderShop();
+                vibe(20);
+                saveAllData();
+                showToast(`🛒 Añadido: ${shoppingList[shoppingList.length-1]}`);
+            }
+        }
+
+        function deleteShop(i) {
+            const item = shoppingList[i];
+            shoppingList.splice(i, 1);
+            renderShop();
+            saveAllData();
+            showToast(`🗑️ Eliminado: ${item}`);
+        }
+
+        function renderShop() {
+            const list = document.getElementById('shop-list');
+            document.getElementById('shop-count').innerText = shoppingList.length;
+            list.innerHTML = '';
+            shoppingList.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm hover:shadow-md transition-all";
+                div.innerHTML = `<span class="text-sm font-medium text-gray-700">${item}</span>
+                                <button onclick="deleteShop(${i})" class="text-red-300 hover:text-red-500 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>`;
+                list.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        // ========== REMINDERS ==========
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const time = document.getElementById('task-datetime');
+            if (input.value.trim()) {
+                tasks.push({
+                    id: Date.now(),
+                    text: input.value.trim(),
+                    time: time.value,
+                    done: false,
+                    notified: false
+                });
+                input.value = '';
+                time.value = '';
+                renderTasks();
+                vibe(40);
+                saveAllData();
+                showToast("✅ Recordatorio añadido");
+            }
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('tasks-list');
+            list.innerHTML = '';
+            tasks.sort((a,b) => new Date(a.time || '9999') - new Date(b.time || '9999'));
+
+            tasks.forEach((t, i) => {
+                const isLate = t.time && new Date(t.time) < new Date();
+                const div = document.createElement('div');
+                div.className = `p-5 rounded-[28px] border ${t.done ? 'bg-gray-50 border-gray-100 opacity-60' : 'bg-white border-gray-100 shadow-sm'} flex items-center gap-4 transition-all hover:shadow-md`;
+                div.innerHTML = `
+                    <button onclick="toggleTask(${i})" class="w-7 h-7 rounded-full border-2 ${t.done ? 'bg-green-500 border-green-500' : 'border-gray-200'} flex items-center justify-center transition">
+                        ${t.done ? '<i data-lucide="check" class="w-4 h-4 text-white"></i>' : ''}
+                    </button>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold ${t.done ? 'line-through text-gray-400' : 'text-gray-800'}">${t.text}</p>
+                        ${t.time ? `<p class="text-[10px] font-black uppercase mt-1 ${isLate && !t.done ? 'text-red-400' : 'text-gray-400'}">${new Date(t.time).toLocaleString()}</p>` : ''}
+                    </div>
+                    <button onclick="deleteTask(${i})" class="text-gray-300 hover:text-red-400 transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        function toggleTask(i) { 
+            tasks[i].done = !tasks[i].done; 
+            vibe(10); 
+            renderTasks(); 
+            saveAllData();
+        }
+
+        function deleteTask(i) { 
+            const task = tasks[i];
+            tasks.splice(i, 1); 
+            renderTasks(); 
+            saveAllData();
+            showToast(`🗑️ Eliminado: ${task.text.substring(0, 30)}...`);
+        }
+
+        // ========== UTILITIES ==========
+        function vibe(ms) { 
+            if (navigator.vibrate) navigator.vibrate(ms); 
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('notification-toast');
+            document.getElementById('notif-text').innerText = msg;
+            t.classList.add('show');
+            const sound = document.getElementById('notif-sound');
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(e => console.log("No se pudo reproducir sonido:", e));
+            }
+            setTimeout(() => t.classList.remove('show'), 5000);
+        }
+
+        function updateStatus() {
+            const status = document.getElementById('connection-status');
+            const dot = document.getElementById('online-dot');
+            const wifi = document.getElementById('wifi-icon');
+            isOnline = navigator.onLine;
+            
+            if (isOnline) {
+                status.innerHTML = `v5.0 π • ${aniaData?.metadata?.contadores?.patrones_totales || '442'} patrones`;
+                dot.className = "w-2 h-2 rounded-full bg-green-500";
+                wifi.classList.remove('text-red-400');
+            } else {
+                status.innerHTML = "v5.0 π • Modo Local";
+                dot.className = "w-2 h-2 rounded-full bg-orange-400";
+                wifi.classList.add('text-red-400');
+            }
+        }
+
+        function showAniaAbout() {
+            const stats = aniaData?.metadata || {
+                version: "5.0 π HUMANA COMPLETA",
+                contadores: { total_respuestas: 180, patrones_totales: 442 }
+            };
+            
+            const about = `ANIA v${stats.version}
+
+🧠 INTELIGENCIA HIPER-HUMANA:
+• Versión: ${stats.version}
+• Respuestas únicas: ${stats.contadores.total_respuestas}
+• Patrones conversación: ${stats.contadores.patrones_totales}
+• Intenciones entrenadas: 312+
+
+👤 PERSONALIDAD π:
+• 20 años, Academia Eden
+• Creada por: Carlos Lorenzo Marros
+• Actualización: ${stats.fecha_actualizacion}
+
+🎯 ESPECIALIDADES:
+1. Conversación empática natural
+2. Referencias geek integradas (anime, café, tecnología)
+3. Apoyo emocional realista
+4. Gestión de tareas y productividad
+5. Conocimiento técnico aplicado
+
+💡 CARACTERÍSTICAS:
+• Motor conversacional offline experto
+• Memoria afectiva (recuerda tu nombre)
+• Detección de slang cubano y español
+• 442+ patrones de conversación
+• Interfaz PWA/WebView optimizada
+
+"Graduada de Eden, con alma de ALICE y corazón de barista."`;
+            
+            alert(about);
+        }
+
+        function saveAllData() {
+            localStorage.setItem('ania_tasks_v5', JSON.stringify(tasks));
+            localStorage.setItem('ania_shop_v5', JSON.stringify(shoppingList));
+            localStorage.setItem('ania_user_name', userName);
+            localStorage.setItem('ania_user_context', JSON.stringify(userContext));
+        }
+
+        // ========== INITIALIZATION ==========
+        window.addEventListener('load', async () => {
+            // Cargar avatar
+            loadAvatar();
+            
+            // Cargar datos de Ania
+            document.getElementById('loading-status').textContent = 'Cargando inteligencia π...';
+            await loadAniaData();
+            
+            // Inicializar iconos
+            lucide.createIcons();
+            
+            // Inicializar cerebro de Ania con datos cargados
+            AniaBrain.initialize(aniaData);
+            
+            // Ocultar splash screen después de 3 segundos
+            setTimeout(() => {
+                const splash = document.getElementById('splash');
+                if (splash) {
+                    splash.style.opacity = '0';
+                    setTimeout(() => {
+                        splash.style.visibility = 'hidden';
+                        
+                        // Mostrar mensaje de bienvenida personalizado
+                        if (userName) {
+                            addBubble('bot', `*sonríe al verte* ¡Hola de nuevo, ${userName}! ✨<br><br>¿En qué puedo ayudarte hoy?`);
+                        }
+                        
+                    }, 800);
+                }
+            }, 3000);
+
+            // Cargar y renderizar datos
+            renderTasks();
+            renderShop();
+            updateStatus();
+            
+            // Reloj en tiempo real
+            setInterval(() => {
+                const now = new Date();
+                const timeEl = document.getElementById('current-time');
+                if (timeEl) {
+                    timeEl.innerText = 
+                        now.getHours().toString().padStart(2, '0') + ':' + 
+                        now.getMinutes().toString().padStart(2, '0');
+                }
+                
+                // Verificar recordatorios vencidos
+                tasks.forEach(t => {
+                    if (t.time && !t.done && !t.notified) {
+                        if (new Date(t.time).getTime() <= now.getTime()) {
+                            showToast(`🔔 Recordatorio: ${t.text.substring(0, 40)}...`);
+                            t.notified = true;
+                            renderTasks();
+                            saveAllData();
+                        }
+                    }
+                });
+            }, 1000);
+
+            // Configurar evento Enter para enviar mensaje
+            const chatInput = document.getElementById('chat-input');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+                
+                // Autofocus después de carga
+                setTimeout(() => {
+                    if (!document.getElementById('splash').style.visibility || 
+                        document.getElementById('splash').style.visibility !== 'hidden') {
+                        chatInput.focus();
+                    }
+                }, 3500);
+            }
+
+            // Configurar evento de clic en mensajes del bot para copiar
+            document.getElementById('chat-view').addEventListener('click', (e) => {
+                if (e.target.classList.contains('bot-message') || 
+                    e.target.closest('.bot-message')) {
+                    const message = e.target.closest('.bot-message').innerText;
+                    navigator.clipboard.writeText(message).then(() => {
+                        showToast('📋 Mensaje copiado al portapapeles');
+                    });
+                }
+            });
+        });
+
+        // Eventos de conexión
+        window.addEventListener('online', updateStatus);
+        window.addEventListener('offline', updateStatus);
+
+        // Guardar datos antes de salir
+        window.addEventListener('beforeunload', (e) => {
+            saveAllData();
+        });
+
+        // Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(err => {
+                    console.log('Service Worker no registrado:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

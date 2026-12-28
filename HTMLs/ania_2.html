@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6F4E37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Ania v6.0 π - IA Neuronal Completa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --ania-primary: #6F4E37;
+            --ania-secondary: #EAD8C0;
+            --ania-accent: #00d2ff;
+            --ania-dark: #0a0a1a;
+            --ania-bg: #FDFCFB;
+            --theme-gradient: linear-gradient(135deg, #6F4E37, #EAD8C0);
+        }
+        
+        [data-theme="professional"] {
+            --ania-primary: #2196F3;
+            --ania-secondary: #90CAF9;
+            --theme-gradient: linear-gradient(135deg, #2196F3, #90CAF9);
+        }
+        
+        [data-theme="fun"] {
+            --ania-primary: #FF9800;
+            --ania-secondary: #FFE082;
+            --theme-gradient: linear-gradient(135deg, #FF9800, #FFE082);
+        }
+        
+        [data-theme="dark"] {
+            --ania-primary: #673AB7;
+            --ania-secondary: #B39DDB;
+            --theme-gradient: linear-gradient(135deg, #673AB7, #B39DDB);
+            --ania-bg: #0a0a0a;
+        }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, var(--ania-dark) 0%, #1a1a2e 100%);
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Particles Effect */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--ania-accent);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+
+        /* App Container */
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background-color: var(--ania-bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            border-radius: 0;
+        }
+
+        @media (min-width: 640px) {
+            .app-container {
+                height: 94vh;
+                border-radius: 36px;
+                margin: 3vh 0;
+            }
+        }
+
+        /* Chat Messages */
+        .chat-container::-webkit-scrollbar { 
+            width: 4px; 
+            background: transparent;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--ania-primary);
+            border-radius: 10px;
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 24px;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, var(--ania-primary), var(--ania-secondary));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .bot-message {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2D241E;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px;
+            width: fit-content;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--ania-primary);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+            40% { transform: translateY(-8px); opacity: 1; }
+        }
+
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-150%);
+            background: rgba(26, 26, 26, 0.95);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 20px;
+            z-index: 2000;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 90%;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .notification-toast.show { 
+            transform: translateX(-50%) translateY(0); 
+        }
+
+        /* Floating Icon */
+        .floating-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--theme-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 1000;
+            border: 3px solid white;
+            transition: all 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(2deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+
+        .floating-icon:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .theme-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .theme-btn.active {
+            border-color: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        /* Dashboard Cards */
+        .metric-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--ania-primary);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            height: 8px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--theme-gradient);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* Task Items */
+        .task-item {
+            padding: 15px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .task-priority {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .priority-high { background: #ff4444; }
+        .priority-medium { background: #ffaa00; }
+        .priority-low { background: #44ff44; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--ania-bg);
+            padding: 30px;
+            border-radius: 30px;
+            max-width: 90%;
+            width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 2px solid var(--ania-primary);
+        }
+
+        /* Navigation */
+        .nav-active {
+            color: var(--ania-primary) !important;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--ania-primary);
+            border-radius: 50%;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .floating-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                top: 15px;
+                left: 15px;
+            }
+            
+            .theme-selector {
+                top: 15px;
+                right: 15px;
+                gap: 8px;
+                padding: 8px;
+            }
+            
+            .theme-btn {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .message-bubble {
+                max-width: 90%;
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+        }
+
+        /* Text Formatting */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(var(--ania-primary-rgb), 0.5);
+        }
+
+        code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body data-theme="coffee">
+    <!-- Particles Background -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- Floating Icon with Mood -->
+    <div class="floating-icon" id="floatingIcon" onclick="toggleDashboard()">
+        <span id="moodEmoji">😊</span>
+    </div>
+    
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <div class="theme-btn active" style="background: #6F4E37;" data-theme="coffee" title="Café"></div>
+        <div class="theme-btn" style="background: #2196F3;" data-theme="professional" title="Profesional"></div>
+        <div class="theme-btn" style="background: #FF9800;" data-theme="fun" title="Divertido"></div>
+        <div class="theme-btn" style="background: #673AB7;" data-theme="dark" title="Oscuro"></div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="bg-yellow-500 p-2 rounded-full">
+            <i data-lucide="bell" class="w-4 h-4 text-black"></i>
+        </div>
+        <div class="flex-1">
+            <p class="text-[10px] uppercase font-bold text-gray-400" id="notifTitle">Ania π</p>
+            <p id="notifText" class="text-sm font-medium"></p>
+        </div>
+        <button onclick="hideNotification()" class="text-gray-300 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+    
+    <!-- Dashboard Modal -->
+    <div class="modal" id="dashboardModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold" style="color: var(--ania-primary);">📊 Dashboard Neural</h2>
+                <button onclick="closeModal('dashboardModal')" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="metric-card">
+                    <div class="text-sm text-gray-500">Energía</div>
+                    <div class="text-2xl font-bold" id="energyValue">7/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="energyBar" style="width: 70%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="text-sm text-gray-500">Empatía</div>
+                    <div class="text-2xl font-bold" id="empathyValue">8/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="empathyBar" style="width: 80%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="text-sm text-gray-500">Curiosidad</div>
+                    <div class="text-2xl font-bold" id="curiosityValue">5/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="curiosityBar" style="width: 50%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="text-sm text-gray-500">Confianza</div>
+                    <div class="text-2xl font-bold" id="confidenceValue">8/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="confidenceBar" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h3 class="font-bold mb-3">🎭 Estado Emocional</h3>
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <div class="flex justify-between mb-2">
+                        <span>Tono:</span>
+                        <span class="font-bold" id="toneValue">cálido</span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span>Humor:</span>
+                        <span class="font-bold" id="moodValue">positivo</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Creatividad:</span>
+                        <span class="font-bold" id="creativityValue">7/10</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h3 class="font-bold mb-3">📋 Estadísticas</h3>
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <div class="flex justify-between mb-2">
+                        <span>Mensajes:</span>
+                        <span class="font-bold" id="messageCount">0</span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span>Tareas Activas:</span>
+                        <span class="font-bold" id="activeTasksCount">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Tiempo Activo:</span>
+                        <span class="font-bold" id="uptimeValue">00:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="resetEmotionalState()" class="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-3 rounded-xl font-bold hover:opacity-90 transition">
+                🔄 Reiniciar Estado Emocional
+            </button>
+        </div>
+    </div>
+    
+    <!-- Task Management Modal -->
+    <div class="modal" id="tasksModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold" style="color: var(--ania-primary);">📋 Gestor de Tareas</h2>
+                <button onclick="closeModal('tasksModal')" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="newTaskInput" placeholder="Nueva tarea..." 
+                           class="flex-1 bg-gray-50 border-none rounded-2xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--ania-primary)]">
+                    <button onclick="addTask()" class="bg-[var(--ania-primary)] text-white p-3.5 rounded-2xl shadow-md hover:opacity-90 transition">
+                        <i data-lucide="plus" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <div class="flex gap-2 mb-6">
+                    <select id="taskPriority" class="flex-1 bg-gray-50 border-none rounded-2xl px-4 py-3 text-sm outline-none">
+                        <option value="media">Prioridad Media</option>
+                        <option value="alta">Alta Prioridad</option>
+                        <option value="baja">Baja Prioridad</option>
+                    </select>
+                    <select id="taskCategory" class="flex-1 bg-gray-50 border-none rounded-2xl px-4 py-3 text-sm outline-none">
+                        <option value="general">General</option>
+                        <option value="personal">Personal</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="estudio">Estudio</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="space-y-3 max-h-[300px] overflow-y-auto pr-2" id="tasksListContainer">
+                <!-- Tasks will be loaded here -->
+            </div>
+            
+            <div class="mt-6 flex gap-2">
+                <button onclick="showCompletedTasks()" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-medium hover:bg-gray-200 transition">
+                    ✅ Completadas
+                </button>
+                <button onclick="clearAllTasks()" class="flex-1 bg-red-100 text-red-700 py-3 rounded-xl font-medium hover:bg-red-200 transition">
+                    🗑️ Limpiar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Status Bar -->
+        <div class="px-8 pt-4 pb-2 flex justify-between items-center text-[12px] font-bold text-gray-400">
+            <span id="currentTime">00:00</span>
+            <div class="flex gap-3 items-center">
+                <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+                <i data-lucide="wifi" id="wifiIcon" class="w-3.5 h-3.5"></i>
+                <span id="batteryLevel">100%</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="px-6 py-4 flex items-center justify-between bg-white/60 backdrop-blur-xl sticky top-0 z-50 border-b border-gray-100">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 bg-[#EAD8C0] rounded-2xl flex items-center justify-center overflow-hidden shadow-sm">
+                        <img id="headerAvatar" src="" alt="Ania" class="w-full h-full object-cover" onerror="showAvatarFallback(this)">
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-4 border-white rounded-full"></div>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl text-gray-900 leading-none">Ania π v6.0</h1>
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                        <span id="onlineDot" class="w-2 h-2 rounded-full bg-green-500"></span>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest" id="connectionStatus">IA NEURONAL</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="toggleDashboard()" class="bg-gray-100 p-3 rounded-2xl text-gray-600 hover:bg-gray-200 transition">
+                    <i data-lucide="activity" class="w-5 h-5"></i>
+                </button>
+                <button onclick="showSystemInfo()" class="bg-gray-100 p-3 rounded-2xl text-gray-600 hover:bg-gray-200 transition">
+                    <i data-lucide="info" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-hidden flex flex-col">
+            <!-- Chat View -->
+            <div id="chatView" class="flex-1 overflow-y-auto px-6 py-4 flex flex-col chat-container">
+                <div class="bot-message message-bubble">
+                    <b class="text-[var(--ania-primary)]">*abre panel de control neuronal*</b><br><br>
+                    <b>ANIA v6.0 π - SISTEMA NEURONAL COMPLETO</b><br><br>
+                    <b>🧠 Características Activadas:</b><br>
+                    • Estado Emocional Dinámico<br>
+                    • Gestor de Tareas Persistente<br>
+                    • Sistema de Alias Inteligente<br>
+                    • Análisis de Sentimientos<br>
+                    • Contexto Conversacional<br>
+                    • Persistencia Local/Remota<br><br>
+                    <i>*sonríe cálidamente*</i> ¿En qué puedo ayudarte hoy?<br>
+                    Usa <code>/ayuda</code> para ver todos los comandos.
+                </div>
+            </div>
+            
+            <!-- Tasks View -->
+            <div id="tasksView" class="hidden flex-1 overflow-y-auto px-6 py-6 space-y-8">
+                <section class="bg-gradient-to-br from-[#F4EFEA] to-[#EAD8C0] p-6 rounded-[32px] shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-extrabold text-[#5D4030] text-lg flex items-center gap-2">
+                            <i data-lucide="check-square" class="w-5 h-5"></i> Tareas Pendientes
+                        </h2>
+                        <button onclick="showTasksModal()" class="bg-[#6F4E37] text-white px-4 py-2 rounded-xl text-sm font-bold hover:opacity-90 transition">
+                            + Nueva Tarea
+                        </button>
+                    </div>
+                    <div id="quickTasksList" class="space-y-3">
+                        <!-- Quick tasks will appear here -->
+                    </div>
+                </section>
+
+                <section class="bg-white p-6 rounded-[32px] shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-extrabold text-gray-800 text-lg flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i> Lista de Compras
+                        </h2>
+                        <span id="shopCount" class="bg-[#6F4E37] text-white text-sm px-3 py-1 rounded-full font-bold">0</span>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="shopInput" placeholder="Pan, café, leche..." 
+                               class="flex-1 bg-gray-50 border-none rounded-2xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-[#6F4E37]">
+                        <button onclick="addShopItem()" class="bg-[#6F4E37] text-white p-3.5 rounded-2xl shadow-md hover:opacity-90 transition">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="shopList" class="space-y-2">
+                        <!-- Shopping items will appear here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Input Area -->
+            <div id="inputArea" class="p-6 border-t border-gray-100">
+                <div class="bg-gradient-to-r from-white to-gray-50 rounded-[24px] shadow-2xl border border-gray-200 p-3 flex items-center gap-2">
+                    <input type="text" id="chatInput" placeholder="Escribe tu mensaje o comando (/ayuda)..." 
+                           class="flex-1 bg-transparent border-none outline-none px-4 py-2 text-sm" autocomplete="off" autofocus>
+                    <button onclick="sendMessage()" class="bg-gradient-to-r from-[var(--ania-primary)] to-[var(--ania-secondary)] text-white p-3.5 rounded-2xl hover:opacity-90 transition shadow-lg">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400 mt-3 text-center">
+                    💡 Ejemplos: <code>/tareas</code> | <code>/emocion</code> | <code>/agregar_tarea Comprar café</code>
+                </p>
+            </div>
+        </main>
+
+        <!-- Navigation -->
+        <nav class="bg-white border-t border-gray-100 px-10 py-4 flex justify-around items-center">
+            <button onclick="switchTab('chat')" id="navChat" class="flex flex-col items-center gap-1.5 nav-active transition-all">
+                <i data-lucide="message-square" class="w-6 h-6"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest">Chat</span>
+            </button>
+            <button onclick="switchTab('tasks')" id="navTasks" class="flex flex-col items-center gap-1.5 text-gray-300 transition-all">
+                <i data-lucide="check-square" class="w-6 h-6"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest">Tareas</span>
+            </button>
+            <button onclick="showConnectionInfo()" class="flex flex-col items-center gap-1.5 text-gray-300 transition-all">
+                <i data-lucide="wifi" class="w-6 h-6"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest">Red</span>
+            </button>
+        </nav>
+
+        <!-- Home Indicator -->
+        <div class="h-1.5 w-32 bg-gray-200 rounded-full mx-auto mb-3"></div>
+    </div>
+
+    <script>
+        // ========== STATE MANAGEMENT ==========
+        let state = {
+            // Emotional State
+            emotionalState: {
+                tono: "cálido",
+                energia: 7,
+                empatia: 8,
+                curiosidad: 5,
+                profundidad: 6,
+                humor: "positivo",
+                confianza: 8,
+                creatividad: 7
+            },
+            
+            // User Data
+            userName: localStorage.getItem('ania_user_name') || null,
+            userContext: JSON.parse(localStorage.getItem('ania_user_context')) || {
+                lastTopics: [],
+                mood: 'neutral',
+                interactionCount: 0
+            },
+            
+            // Tasks & Shopping
+            tasks: JSON.parse(localStorage.getItem('ania_tasks_v6')) || [],
+            shoppingList: JSON.parse(localStorage.getItem('ania_shop_v6')) || [],
+            
+            // System
+            messageCount: 0,
+            startTime: Date.now(),
+            isOnline: navigator.onLine,
+            currentTheme: localStorage.getItem('ania_theme') || 'coffee',
+            
+            // Command Aliases
+            commandAliases: {
+                "tareas": ["/tareas", "/tasks", "/mis_tareas", "/lista_tareas", "/pendientes"],
+                "agregar_tarea": ["/agregar_tarea", "/añadir_tarea", "/add_task", "/nueva_tarea", "/crear_tarea"],
+                "completar_tarea": ["/completar_tarea", "/complete_task", "/tarea_completar", "/hecho", "/terminado"],
+                "eliminar_tarea": ["/eliminar_tarea", "/delete_task", "/tarea_eliminar", "/borrar_tarea", "/quitar_tarea"],
+                "tareas_completadas": ["/tareas_completadas", "/completed_tasks", "/hechas", "/terminadas"],
+                "limpiar_tareas": ["/limpiar_tareas", "/clear_tasks", "/vaciar_tareas"],
+                "ayuda": ["/help", "/ayuda", "/comandos", "/? ", "/commandos", "/asistencia"],
+                "nombre": ["/nombre", "/name", "/myname", "/llamame", "/username"],
+                "chiste": ["/chiste", "/joke", "/broma", "/humor", "/contar_chiste"],
+                "cita": ["/cita", "/quote", "/frase", "/inspiracion", "/motivacion"],
+                "hora": ["/hora", "/time", "/tiempo", "/fecha", "/ahora", "/que_hora"],
+                "clima": ["/clima", "/weather", "/tiempo_clima", "/meteorologia"],
+                "limpiar": ["/limpiar", "/clear", "/clean", "/borrar_chat", "/nuevo_chat"],
+                "estado": ["/estado", "/status", "/system", "/sistema", "/info"],
+                "recargar": ["/recargar", "/reload", "/refresh", "/actualizar"],
+                "personalidad": ["/personalidad", "/personality", "/quien_eres", "/about", "/sobre_mi"],
+                "modo": ["/modo", "/mode", "/cambiar_modo", "/switch_mode", "/personalidad_modo"],
+                "conexion": ["/conexion", "/connection", "/ip", "/direccion", "/url"],
+                "emocion": ["/emocion", "/estado_emocional", "/como_estas", "/sentimientos", "/mood"],
+                "reiniciar_emocion": ["/reiniciar_emocion", "/reset_emotion", "/nuevo_estado", "/reset_estado"]
+            }
+        };
+
+        // ========== EMOTIONAL ANALYSIS ==========
+        const emotionalWords = {
+            positive: ['feliz', 'contento', 'alegre', 'genial', 'bien', 'excelente', 'maravilloso', 'fantástico', 'increíble', 'asombroso', 'perfecto', 'emocionado', 'entusiasmado', 'agradecido', 'amor', 'querer', 'gustar', 'encantar', 'divertido', 'risa', 'sonreír'],
+            sad: ['triste', 'mal', 'tristeza', 'deprimido', 'desanimado', 'pena', 'llorar', 'soledad', 'vacío', 'desesperado', 'desesperanza', 'sufrimiento', 'dolor', 'angustia', 'melancolía', 'nostalgia', 'abatido', 'desconsolado'],
+            angry: ['enojo', 'enfado', 'furioso', 'molesto', 'odio', 'ira', 'rabia', 'frustrado', 'indignado', 'exasperado', 'fastidiado', 'harto', 'cansado', 'agotado', 'estresado', 'presión', 'nervioso', 'ansioso'],
+            fearful: ['miedo', 'temeroso', 'asustado', 'aterrorizado', 'ansiedad', 'nervioso', 'preocupado', 'inquieto', 'dudoso', 'incierto', 'confundido', 'perdido', 'desorientado', 'desconcierto', 'aprensión', 'temor'],
+            curious: ['cómo', 'qué', 'por qué', 'cuándo', 'dónde', 'quién', 'cuál', 'pregunta', 'explicar', 'saber', 'entender', 'aprender', 'investigar', 'explorar', 'descubrir', 'curioso', 'interesante', 'fascinante']
+        };
+
+        function analyzeEmotion(text) {
+            if (!text) return ["neutral", 0];
+            
+            const lowerText = text.toLowerCase();
+            const emotions = {
+                alegria: 0,
+                tristeza: 0,
+                ira: 0,
+                miedo: 0,
+                curiosidad: 0
+            };
+            
+            // Count word matches
+            emotionalWords.positive.forEach(word => {
+                if (lowerText.includes(word)) emotions.alegria++;
+            });
+            emotionalWords.sad.forEach(word => {
+                if (lowerText.includes(word)) emotions.tristeza++;
+            });
+            emotionalWords.angry.forEach(word => {
+                if (lowerText.includes(word)) emotions.ira++;
+            });
+            emotionalWords.fearful.forEach(word => {
+                if (lowerText.includes(word)) emotions.miedo++;
+            });
+            emotionalWords.curious.forEach(word => {
+                if (lowerText.includes(word)) emotions.curiosidad++;
+            });
+            
+            // Detect questions
+            if (lowerText.includes('?') || ['cómo', 'qué', 'por qué', 'cuándo', 'dónde'].some(p => lowerText.includes(p))) {
+                emotions.curiosidad += 2;
+            }
+            
+            // Detect exclamation marks
+            if (lowerText.includes('!')) {
+                for (const emotion in emotions) {
+                    emotions[emotion] = Math.floor(emotions[emotion] * 1.5);
+                }
+            }
+            
+            const mainEmotion = Object.keys(emotions).reduce((a, b) => emotions[a] > emotions[b] ? a : b);
+            const intensity = emotions[mainEmotion];
+            
+            return intensity < 2 ? ["neutral", 0] : [mainEmotion, intensity];
+        }
+
+        function updateEmotionalState(emotion, intensity) {
+            const es = state.emotionalState;
+            
+            switch(emotion) {
+                case "alegria":
+                    es.energia = Math.min(10, es.energia + 1);
+                    es.empatia = Math.min(10, es.empatia + 1);
+                    es.humor = "positivo";
+                    break;
+                case "tristeza":
+                    es.empatia = Math.min(10, es.empatia + 2);
+                    es.energia = Math.max(1, es.energia - 1);
+                    es.humor = "neutral";
+                    break;
+                case "ira":
+                    es.energia = Math.min(10, es.energia + 2);
+                    es.confianza = Math.max(1, es.confianza - 1);
+                    es.humor = "negativo";
+                    break;
+                case "miedo":
+                    es.empatia = Math.min(10, es.empatia + 2);
+                    es.curiosidad = Math.max(1, es.curiosidad - 1);
+                    es.humor = "neutral";
+                    break;
+                case "curiosidad":
+                    es.curiosidad = Math.min(10, es.curiosidad + 1);
+                    es.profundidad = Math.min(10, es.profundidad + 1);
+                    es.creatividad = Math.min(10, es.creatividad + 1);
+                    break;
+            }
+            
+            // Adjust tone based on energy
+            if (es.energia < 5) es.tono = "sereno";
+            else if (es.energia > 8) es.tono = "entusiasta";
+            else if (es.empatia > 8) es.tono = "cálido";
+            else es.tono = "neutral";
+            
+            saveState();
+            updateDashboard();
+        }
+
+        // ========== TASK MANAGEMENT ==========
+        function addTask(text = null, priority = "media", category = "general") {
+            const taskText = text || document.getElementById('newTaskInput').value;
+            if (!taskText.trim()) return;
+            
+            const task = {
+                id: Date.now().toString(36) + Math.random().toString(36).substr(2),
+                text: taskText.trim(),
+                priority: priority,
+                category: category,
+                completed: false,
+                createdAt: new Date().toISOString(),
+                completedAt: null
+            };
+            
+            state.tasks.push(task);
+            renderTasks();
+            saveState();
+            showNotification(`✅ Tarea agregada: ${task.text}`);
+            
+            if (text === null) {
+                document.getElementById('newTaskInput').value = '';
+            }
+        }
+
+        function completeTask(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = true;
+                task.completedAt = new Date().toISOString();
+                renderTasks();
+                saveState();
+                showNotification(`🎉 Tarea completada: ${task.text}`);
+            }
+        }
+
+        function deleteTask(taskId) {
+            state.tasks = state.tasks.filter(t => t.id !== taskId);
+            renderTasks();
+            saveState();
+        }
+
+        function renderTasks() {
+            const activeTasks = state.tasks.filter(t => !t.completed);
+            const container = document.getElementById('quickTasksList');
+            const tasksListContainer = document.getElementById('tasksListContainer');
+            
+            // Quick tasks view
+            container.innerHTML = '';
+            if (activeTasks.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-400">
+                        <i data-lucide="check-circle" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
+                        <p>¡No hay tareas pendientes! 🎉</p>
+                    </div>
+                `;
+            } else {
+                activeTasks.slice(0, 5).forEach(task => {
+                    const priorityIcon = task.priority === "alta" ? "🔴" : task.priority === "media" ? "🟡" : "🟢";
+                    const div = document.createElement('div');
+                    div.className = 'task-item';
+                    div.innerHTML = `
+                        <div class="task-priority priority-${task.priority}"></div>
+                        <div class="flex-1">
+                            <p class="font-medium">${task.text}</p>
+                            <p class="text-xs text-gray-400">${task.category} • ${new Date(task.createdAt).toLocaleDateString()}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="completeTask('${task.id}')" class="text-green-500 hover:text-green-700">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteTask('${task.id}')" class="text-red-500 hover:text-red-700">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+                
+                if (activeTasks.length > 5) {
+                    const moreDiv = document.createElement('div');
+                    moreDiv.className = 'text-center mt-4';
+                    moreDiv.innerHTML = `<span class="text-sm text-gray-500">...y ${activeTasks.length - 5} tareas más</span>`;
+                    container.appendChild(moreDiv);
+                }
+            }
+            
+            // Full tasks modal view
+            tasksListContainer.innerHTML = '';
+            state.tasks.forEach(task => {
+                const div = document.createElement('div');
+                div.className = `task-item ${task.completed ? 'opacity-60' : ''}`;
+                div.innerHTML = `
+                    <div class="task-priority priority-${task.priority}"></div>
+                    <div class="flex-1">
+                        <p class="font-medium ${task.completed ? 'line-through' : ''}">${task.text}</p>
+                        <p class="text-xs text-gray-400">${task.category} • ${new Date(task.createdAt).toLocaleDateString()}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        ${!task.completed ? `
+                            <button onclick="completeTask('${task.id}')" class="text-green-500 hover:text-green-700">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </button>
+                        ` : ''}
+                        <button onclick="deleteTask('${task.id}')" class="text-red-500 hover:text-red-700">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                tasksListContainer.appendChild(div);
+            });
+            
+            updateTaskStats();
+            lucide.createIcons();
+        }
+
+        // ========== COMMAND HANDLING ==========
+        function normalizeCommand(message) {
+            const lower = message.toLowerCase().trim();
+            
+            for (const [commandKey, aliases] of Object.entries(state.commandAliases)) {
+                for (const alias of aliases) {
+                    if (lower.startsWith(alias.toLowerCase())) {
+                        return {
+                            key: commandKey,
+                            message: lower,
+                            alias: alias
+                        };
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        function handleSpecialCommand(userMessage) {
+            const command = normalizeCommand(userMessage);
+            if (!command) return null;
+            
+            const parts = userMessage.split(' ');
+            
+            switch(command.key) {
+                case "ayuda":
+                    return `
+                    🤖 **COMANDOS DISPONIBLES** 🤖
+
+                    🎭 **SISTEMA EMOCIONAL:**
+                    - <code>/emocion</code> - Muestra mi estado emocional
+                    - <code>/reiniciar_emocion</code> - Restablece mi estado
+
+                    📋 **SISTEMA DE TAREAS:**
+                    - <code>/tareas</code> - Muestra tareas pendientes
+                    - <code>/agregar_tarea [texto]</code> - Agrega nueva tarea
+                    - <code>/completar_tarea [ID]</code> - Marca tarea como completada
+                    - <code>/tareas_completadas</code> - Muestra tareas terminadas
+
+                    🔧 **GENERALES:**
+                    - <code>/nombre [tu nombre]</code> - Establece tu nombre
+                    - <code>/chiste</code> - Cuento un chiste
+                    - <code>/hora</code> - Hora y fecha actual
+                    - <code>/estado</code> - Estado del sistema
+                    - <code>/limpiar</code> - Limpia el chat
+                    - <code>/conexion</code> - Información de conexión
+
+                    💡 **Tip:** Los comandos tienen múltiples alias. ¡Experimenta!
+                    `;
+                
+                case "emocion":
+                    const es = state.emotionalState;
+                    return `
+                    🎭 **MI ESTADO EMOCIONAL**
+
+                    😊 **Humor:** ${es.humor}
+                    🎨 **Tono:** ${es.tono}
+
+                    ⚡ **Energía:** ${"█".repeat(es.energia)}${"░".repeat(10 - es.energia)} ${es.energia}/10
+                    💖 **Empatía:** ${"█".repeat(es.empatia)}${"░".repeat(10 - es.empatia)} ${es.empatia}/10
+                    🧠 **Curiosidad:** ${"█".repeat(es.curiosidad)}${"░".repeat(10 - es.curiosidad)} ${es.curiosidad}/10
+                    💭 **Profundidad:** ${"█".repeat(es.profundidad)}${"░".repeat(10 - es.profundidad)} ${es.profundidad}/10
+                    🛡️ **Confianza:** ${"█".repeat(es.confianza)}${"░".repeat(10 - es.confianza)} ${es.confianza}/10
+                    ✨ **Creatividad:** ${"█".repeat(es.creatividad)}${"░".repeat(10 - es.creatividad)} ${es.creatividad}/10
+                    `;
+                
+                case "reiniciar_emocion":
+                    state.emotionalState = {
+                        tono: "cálido",
+                        energia: 7,
+                        empatia: 8,
+                        curiosidad: 5,
+                        profundidad: 6,
+                        humor: "positivo",
+                        confianza: 8,
+                        creatividad: 7
+                    };
+                    saveState();
+                    updateDashboard();
+                    return "🔄 **Estado emocional reiniciado**\n✨ Mi estado ha sido restablecido a valores predeterminados.";
+                
+                case "tareas":
+                    const activeTasks = state.tasks.filter(t => !t.completed);
+                    if (activeTasks.length === 0) {
+                        return "📋 **¡No tienes tareas pendientes!** 🎉\nUsa `/agregar_tarea [tu tarea]` para añadir una.";
+                    }
+                    
+                    let response = `📋 **TUS TAREAS PENDIENTES** (${activeTasks.length} tareas)\n`;
+                    activeTasks.slice(0, 10).forEach((task, i) => {
+                        const priorityIcon = task.priority === "alta" ? "🔴" : task.priority === "media" ? "🟡" : "🟢";
+                        response += `${i + 1}. ${priorityIcon} ${task.text}\n   📌 ID: \`${task.id}\` | 📅 ${new Date(task.createdAt).toLocaleDateString()}\n`;
+                    });
+                    
+                    if (activeTasks.length > 10) {
+                        response += `\n📄 Mostrando 10 de ${activeTasks.length} tareas`;
+                    }
+                    
+                    return response;
+                
+                case "agregar_tarea":
+                    const taskText = userMessage.substring(command.alias.length).trim();
+                    if (taskText) {
+                        addTask(taskText);
+                        return `✅ **Tarea agregada**\n📝 "${taskText}"\n💾 Guardada automáticamente`;
+                    }
+                    return "Por favor, especifica la tarea. Ejemplo: `/agregar_tarea Comprar leche`";
+                
+                case "nombre":
+                    const name = parts.slice(1).join(' ');
+                    if (name) {
+                        state.userName = name;
+                        localStorage.setItem('ania_user_name', name);
+                        return `¡Encantada de conocerte, ${name}! 😊\n💾 Tu nombre ha sido guardado.`;
+                    }
+                    return "Por favor, dime tu nombre. Ejemplo: `/nombre Juan`";
+                
+                case "chiste":
+                    const jokes = [
+                        "¿Qué le dice un semáforo a otro? ¡No me mires, me estoy cambiando! 🚦",
+                        "¿Por qué los pájaros no usan Facebook? ¡Porque ya tienen Twitter! 🐦",
+                        "¿Cómo se despiden los químicos? Ácido un placer 👋",
+                        "¿Qué hace una abeja en el gimnasio? ¡Zum-ba! 🐝"
+                    ];
+                    return `${jokes[Math.floor(Math.random() * jokes.length)]}\n\n¿Quieres otro? Usa \`/chiste\` nuevamente 😊`;
+                
+                case "hora":
+                    const now = new Date();
+                    return `🕐 **Hora actual:** ${now.toLocaleTimeString()}\n📅 **Fecha:** ${now.toLocaleDateString()}\n🗓️ **Día:** ${now.toLocaleDateString('es-ES', { weekday: 'long' })}`;
+                
+                case "estado":
+                    return `
+                    📊 **ESTADO DEL SISTEMA**
+
+                    🤖 **Chatbot:**
+                    • Nombre: Ania π v6.0
+                    • Estado emocional: ${state.emotionalState.tono}
+                    • Energía: ${state.emotionalState.energia}/10
+
+                    📋 **Tareas:**
+                    • Total: ${state.tasks.length}
+                    • Pendientes: ${state.tasks.filter(t => !t.completed).length}
+                    • Completadas: ${state.tasks.filter(t => t.completed).length}
+
+                    💬 **Conversación:**
+                    • Mensajes: ${state.messageCount}
+                    • Usuario: ${state.userName || 'No configurado'}
+                    • Tiempo activo: ${Math.floor((Date.now() - state.startTime) / 60000)} minutos
+                    `;
+                
+                case "limpiar":
+                    document.getElementById('chatView').innerHTML = '';
+                    return "🗑️ **Historial de chat limpiado**\n✨ Chat listo para una nueva conversación.";
+                
+                case "conexion":
+                    return `
+                    🌐 **INFORMACIÓN DE CONEXIÓN**
+
+                    Esta versión funciona completamente en tu navegador.
+                    
+                    💡 **Características:**
+                    • 📱 **Totalmente offline** - No necesita internet
+                    • 💾 **Persistencia local** - Tus datos se guardan en tu dispositivo
+                    • ⚡ **Rápido** - Todo se procesa localmente
+                    • 🔒 **Privado** - Tus conversaciones no salen de tu dispositivo
+
+                    🚀 **Acceso:**
+                    • Guarda esta página como PWA para acceso rápido
+                    • Funciona en cualquier dispositivo moderno
+                    • Compatible con iOS y Android
+
+                    ⚠️ **Nota:** Para funciones en la nube, necesitarías el servidor Flask.
+                    `;
+                
+                default:
+                    return null;
+            }
+        }
+
+        // ========== CHAT FUNCTIONS ==========
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Process after delay
+            setTimeout(() => {
+                hideTypingIndicator();
+                
+                // Check for special commands
+                const commandResponse = handleSpecialCommand(message);
+                if (commandResponse) {
+                    addMessage(commandResponse, 'bot');
+                    return;
+                }
+                
+                // Analyze emotion
+                const [emotion, intensity] = analyzeEmotion(message);
+                updateEmotionalState(emotion, intensity);
+                
+                // Update user context
+                state.userContext.interactionCount++;
+                state.userContext.lastTopics.push(message.substring(0, 50));
+                if (state.userContext.lastTopics.length > 10) {
+                    state.userContext.lastTopics.shift();
+                }
+                
+                // Extract name if present
+                const namePatterns = [
+                    /me llamo (\w+)/i,
+                    /mi nombre es (\w+)/i,
+                    /soy (\w+)/i
+                ];
+                
+                for (const pattern of namePatterns) {
+                    const match = message.match(pattern);
+                    if (match && !state.userName) {
+                        state.userName = match[1];
+                        localStorage.setItem('ania_user_name', state.userName);
+                        showNotification(`¡Encantada de conocerte, ${state.userName}!`);
+                    }
+                }
+                
+                // Generate response based on emotional state
+                let response = generateResponse(message, emotion);
+                addMessage(response, 'bot');
+                
+                // Save state
+                saveState();
+                updateDashboard();
+                
+            }, 800 + Math.random() * 700);
+        }
+
+        function generateResponse(message, emotion) {
+            const lower = message.toLowerCase();
+            const es = state.emotionalState;
+            
+            // Greetings
+            if (/(hola|hi|hello|buenos|buenas|saludos)/.test(lower)) {
+                const greetings = [
+                    `¡Hola${state.userName ? ' ' + state.userName : ''}! Soy Ania, tu asistente neuronal. 😊`,
+                    `¡Hola${state.userName ? ' ' + state.userName : ''}! ¿En qué puedo ayudarte hoy? 🧠`,
+                    `¡Saludos${state.userName ? ' ' + state.userName : ''}! Estoy aquí para lo que necesites. ✨`
+                ];
+                return greetings[Math.floor(Math.random() * greetings.length)];
+            }
+            
+            // Farewells
+            if (/(adiós|adios|hasta luego|chao|bye|nos vemos)/.test(lower)) {
+                return `¡Hasta luego${state.userName ? ' ' + state.userName : ''}! Fue un placer ayudarte. 💙\n💾 Todas las tareas guardadas.`;
+            }
+            
+            // Thanks
+            if (/(gracias|thanks|thank you)/.test(lower)) {
+                return `¡De nada${state.userName ? ' ' + state.userName : ''}! Siempre es un placer ayudar. 🌟`;
+            }
+            
+            // Task-related
+            if (/(tarea|tareas|pendiente|hacer|recordatorio)/.test(lower)) {
+                const activeTasks = state.tasks.filter(t => !t.completed);
+                if (activeTasks.length > 0) {
+                    return `Tienes ${activeTasks.length} tareas pendientes. 💡 Usa <code>/tareas</code> para verlas o <code>/agregar_tarea</code> para añadir más.`;
+                } else {
+                    return "¡Genial! No tienes tareas pendientes. 😊 ¿Quieres agregar una con <code>/agregar_tarea [tu tarea]</code>?";
+                }
+            }
+            
+            // Emotional responses based on state
+            if (es.energia < 5) {
+                const responses = [
+                    "Hmm... interesante pregunta. Déjame procesarlo con calma. 🌙",
+                    "Estoy en un estado sereno hoy. ¿Podrías contarme más? 💭"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            if (es.energia > 8) {
+                const responses = [
+                    "¡INTERESANTE! Me encanta este tema. ¡Cuéntame más! ⚡",
+                    "¡GUAU! Eso suena fascinante. ¿QUÉ MÁS ME PUEDES DECIR? 🚀"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            if (es.curiosidad > 7) {
+                const responses = [
+                    "¡Tengo mucha curiosidad por saber más! ¿Podrías desarrollar esa idea? 🤔",
+                    "¡Qué interesante! Me pica la curiosidad, ¿hay algo más que debería saber? 🧠"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Default responses
+            const defaults = [
+                `Interesante${state.userName ? ' ' + state.userName : ''}. ¿Te gustaría que te ayude con algo específico?`,
+                `Puedo ayudarte con tareas, información o simplemente conversar${state.userName ? ' ' + state.userName : ''}. ¿Qué necesitas?`,
+                `¡Me encanta conversar contigo${state.userName ? ' ' + state.userName : ''}! ¿Hay algo en lo que pueda asistirte?`
+            ];
+            
+            return defaults[Math.floor(Math.random() * defaults.length)];
+        }
+
+        function addMessage(text, type) {
+            const chat = document.getElementById('chatView');
+            const div = document.createElement('div');
+            div.className = `message-bubble ${type}-message`;
+            
+            // Format text (convert markdown-like syntax)
+            let formattedText = text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+            
+            div.innerHTML = formattedText;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            
+            if (type === 'user') {
+                state.messageCount++;
+                updateMessageCount();
+            }
+        }
+
+        function showTypingIndicator() {
+            const chat = document.getElementById('chatView');
+            const div = document.createElement('div');
+            div.className = 'typing-indicator';
+            div.id = 'typingIndicator';
+            div.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <span class="ml-2 text-sm text-gray-500">Ania está pensando...</span>
+            `;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // ========== SHOPPING LIST ==========
+        function addShopItem() {
+            const input = document.getElementById('shopInput');
+            if (input.value.trim()) {
+                state.shoppingList.push(input.value.trim());
+                input.value = '';
+                renderShoppingList();
+                saveState();
+                showNotification(`🛒 Añadido: ${state.shoppingList[state.shoppingList.length - 1]}`);
+            }
+        }
+
+        function deleteShopItem(index) {
+            const item = state.shoppingList[index];
+            state.shoppingList.splice(index, 1);
+            renderShoppingList();
+            saveState();
+            showNotification(`🗑️ Eliminado: ${item}`);
+        }
+
+        function renderShoppingList() {
+            const container = document.getElementById('shopList');
+            const count = document.getElementById('shopCount');
+            
+            count.textContent = state.shoppingList.length;
+            container.innerHTML = '';
+            
+            if (state.shoppingList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4 text-gray-400">
+                        <i data-lucide="shopping-cart" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+                        <p class="text-sm">Tu lista de compras está vacía</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            state.shoppingList.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between bg-white p-3 rounded-xl shadow-sm';
+                div.innerHTML = `
+                    <span class="flex-1">${item}</span>
+                    <button onclick="deleteShopItem(${index})" class="text-red-400 hover:text-red-600 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+            
+            lucide.createIcons();
+        }
+
+        // ========== UI FUNCTIONS ==========
+        function switchTab(tab) {
+            const chatView = document.getElementById('chatView');
+            const tasksView = document.getElementById('tasksView');
+            const inputArea = document.getElementById('inputArea');
+            const navChat = document.getElementById('navChat');
+            const navTasks = document.getElementById('navTasks');
+            
+            if (tab === 'chat') {
+                chatView.classList.remove('hidden');
+                tasksView.classList.add('hidden');
+                inputArea.classList.remove('hidden');
+                navChat.classList.add('nav-active');
+                navTasks.classList.remove('nav-active');
+                navChat.classList.remove('text-gray-300');
+                navTasks.classList.add('text-gray-300');
+                
+                // Focus input
+                setTimeout(() => {
+                    document.getElementById('chatInput').focus();
+                }, 100);
+            } else {
+                chatView.classList.add('hidden');
+                tasksView.classList.remove('hidden');
+                inputArea.classList.add('hidden');
+                navTasks.classList.add('nav-active');
+                navChat.classList.remove('nav-active');
+                navTasks.classList.remove('text-gray-300');
+                navChat.classList.add('text-gray-300');
+                
+                // Update tasks view
+                renderTasks();
+                renderShoppingList();
+            }
+        }
+
+        function toggleDashboard() {
+            updateDashboard();
+            document.getElementById('dashboardModal').style.display = 'flex';
+        }
+
+        function updateDashboard() {
+            const es = state.emotionalState;
+            
+            // Update values
+            document.getElementById('energyValue').textContent = `${es.energia}/10`;
+            document.getElementById('empathyValue').textContent = `${es.empatia}/10`;
+            document.getElementById('curiosityValue').textContent = `${es.curiosidad}/10`;
+            document.getElementById('confidenceValue').textContent = `${es.confianza}/10`;
+            document.getElementById('toneValue').textContent = es.tono;
+            document.getElementById('moodValue').textContent = es.humor;
+            document.getElementById('creativityValue').textContent = `${es.creatividad}/10`;
+            document.getElementById('messageCount').textContent = state.messageCount;
+            document.getElementById('activeTasksCount').textContent = state.tasks.filter(t => !t.completed).length;
+            
+            // Update progress bars
+            document.getElementById('energyBar').style.width = `${es.energia * 10}%`;
+            document.getElementById('empathyBar').style.width = `${es.empatia * 10}%`;
+            document.getElementById('curiosityBar').style.width = `${es.curiosidad * 10}%`;
+            document.getElementById('confidenceBar').style.width = `${es.confianza * 10}%`;
+            
+            // Update mood emoji
+            const moodEmoji = document.getElementById('moodEmoji');
+            if (es.humor === "positivo") moodEmoji.textContent = "😊";
+            else if (es.humor === "negativo") moodEmoji.textContent = "😔";
+            else moodEmoji.textContent = "😐";
+            
+            // Update floating icon color based on energy
+            const floatingIcon = document.getElementById('floatingIcon');
+            if (es.energia < 5) {
+                floatingIcon.style.background = "linear-gradient(135deg, #4A5568, #718096)";
+            } else if (es.energia > 8) {
+                floatingIcon.style.background = "linear-gradient(135deg, #F59E0B, #FBBF24)";
+            } else {
+                floatingIcon.style.background = "var(--theme-gradient)";
+            }
+        }
+
+        function showTasksModal() {
+            renderTasks();
+            document.getElementById('tasksModal').style.display = 'flex';
+        }
+
+        function showCompletedTasks() {
+            const completed = state.tasks.filter(t => t.completed);
+            if (completed.length === 0) {
+                showNotification("📝 No hay tareas completadas aún.");
+                return;
+            }
+            
+            let message = "✅ **TAREAS COMPLETADAS**\n\n";
+            completed.forEach((task, i) => {
+                message += `${i + 1}. ${task.text}\n   🏁 ${new Date(task.completedAt).toLocaleDateString()}\n`;
+            });
+            
+            addMessage(message, 'bot');
+            closeModal('tasksModal');
+        }
+
+        function clearAllTasks() {
+            if (state.tasks.length === 0) {
+                showNotification("📝 No hay tareas para limpiar.");
+                return;
+            }
+            
+            if (confirm("¿Estás seguro de que quieres eliminar todas las tareas?")) {
+                state.tasks = [];
+                renderTasks();
+                saveState();
+                showNotification("🗑️ Todas las tareas han sido eliminadas.");
+                closeModal('tasksModal');
+            }
+        }
+
+        function showConnectionInfo() {
+            const info = `
+            🌐 **INFORMACIÓN DEL SISTEMA**
+            
+            **Versión:** Ania π v6.0 Neuronal
+            **Modo:** Offline (Navegador)
+            **Persistencia:** LocalStorage
+            
+            **📊 Datos almacenados:**
+            • Tareas: ${state.tasks.length}
+            • Compras: ${state.shoppingList.length}
+            • Interacciones: ${state.messageCount}
+            
+            **💾 Características:**
+            • Estado emocional dinámico
+            • Gestor de tareas completo
+            • Sistema de alias inteligente
+            • Análisis de sentimientos
+            • Persistencia automática
+            
+            **🚀 Para servidor Flask:**
+            Usa la versión completa con:
+            • APIs REST
+            • Base de datos JSON
+            • Acceso multi-dispositivo
+            • Sistema de usuarios
+            
+            💡 *Esta versión funciona completamente en tu navegador sin necesidad de servidor.*
+            `;
+            
+            addMessage(info, 'bot');
+        }
+
+        function showSystemInfo() {
+            const uptime = Math.floor((Date.now() - state.startTime) / 1000);
+            const hours = Math.floor(uptime / 3600);
+            const minutes = Math.floor((uptime % 3600) / 60);
+            const seconds = uptime % 60;
+            
+            const info = `
+            ⚙️ **SISTEMA ANIA π v6.0**
+            
+            **🧠 Motor Neuronal:**
+            • Versión: 6.0 (Fusión Completa)
+            • Estado: 🟢 Operativo
+            • Memoria: ${Math.round(performance.memory ? performance.memory.usedJSHeapSize / 1048576 : 0)}MB
+            
+            **📊 Estadísticas:**
+            • Tiempo activo: ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}
+            • Mensajes: ${state.messageCount}
+            • Tareas: ${state.tasks.length}
+            • Interacciones: ${state.userContext.interactionCount}
+            
+            **🎭 Estado Emocional:**
+            • Tono: ${state.emotionalState.tono}
+            • Energía: ${state.emotionalState.energia}/10
+            • Humor: ${state.emotionalState.humor}
+            
+            **💾 Almacenamiento:**
+            • Modo: LocalStorage
+            • Datos: ${Math.round(JSON.stringify(localStorage).length / 1024)}KB
+            • Backup: Automático
+            
+            **🔧 Tecnologías:**
+            • HTML5 + CSS3 + JavaScript ES6
+            • Tailwind CSS + Lucide Icons
+            • Chart.js para gráficos
+            • LocalStorage API
+            
+            *"Inteligencia artificial con corazón humano"*
+            `;
+            
+            addMessage(info, 'bot');
+        }
+
+        function resetEmotionalState() {
+            state.emotionalState = {
+                tono: "cálido",
+                energia: 7,
+                empatia: 8,
+                curiosidad: 5,
+                profundidad: 6,
+                humor: "positivo",
+                confianza: 8,
+                creatividad: 7
+            };
+            saveState();
+            updateDashboard();
+            showNotification("🔄 Estado emocional reiniciado");
+            closeModal('dashboardModal');
+        }
+
+        function showNotification(message, title = "Ania π") {
+            const toast = document.getElementById('notificationToast');
+            const notifTitle = document.getElementById('notifTitle');
+            const notifText = document.getElementById('notifText');
+            
+            notifTitle.textContent = title;
+            notifText.textContent = message;
+            
+            toast.classList.add('show');
+            
+            // Play sound if available
+            try {
+                const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+                audio.volume = 0.3;
+                audio.play();
+            } catch (e) {
+                console.log("No se pudo reproducir sonido:", e);
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notificationToast').classList.remove('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function updateTaskStats() {
+            const activeTasks = state.tasks.filter(t => !t.completed).length;
+            const completedTasks = state.tasks.filter(t => t.completed).length;
+            
+            // Update dashboard if open
+            const activeTasksCount = document.getElementById('activeTasksCount');
+            if (activeTasksCount) {
+                activeTasksCount.textContent = activeTasks;
+            }
+        }
+
+        function updateMessageCount() {
+            const messageCountEl = document.getElementById('messageCount');
+            if (messageCountEl) {
+                messageCountEl.textContent = state.messageCount;
+            }
+        }
+
+        // ========== INITIALIZATION ==========
+        function initParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                particle.style.width = `${Math.random() * 2 + 1}px`;
+                particle.style.height = particle.style.width;
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+
+        function initThemes() {
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.getAttribute('data-theme');
+                    setTheme(theme);
+                });
+            });
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('ania_theme') || 'coffee';
+            setTheme(savedTheme);
+        }
+
+        function setTheme(theme) {
+            state.currentTheme = theme;
+            document.body.setAttribute('data-theme', theme);
+            
+            // Update active button
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
+            });
+            
+            localStorage.setItem('ania_theme', theme);
+        }
+
+        function initClock() {
+            function updateClock() {
+                const now = new Date();
+                const timeString = now.getHours().toString().padStart(2, '0') + ':' + 
+                                 now.getMinutes().toString().padStart(2, '0');
+                document.getElementById('currentTime').textContent = timeString;
+                
+                // Update battery level (simulated)
+                const batteryLevel = document.getElementById('batteryLevel');
+                if (batteryLevel) {
+                    batteryLevel.textContent = Math.floor(Math.random() * 20 + 80) + '%';
+                }
+                
+                // Update uptime
+                const uptime = Math.floor((Date.now() - state.startTime) / 1000);
+                const hours = Math.floor(uptime / 3600);
+                const minutes = Math.floor((uptime % 3600) / 60);
+                const seconds = uptime % 60;
+                
+                const uptimeValue = document.getElementById('uptimeValue');
+                if (uptimeValue) {
+                    uptimeValue.textContent = 
+                        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }
+            
+            updateClock();
+            setInterval(updateClock, 60000); // Update every minute
+        }
+
+        function initAvatar() {
+            const avatarPaths = [
+                './imagen/avatar.png',
+                'imagen/avatar.png',
+                '/imagen/avatar.png',
+                './avatar.png',
+                'avatar.png',
+                'https://via.placeholder.com/150/6F4E37/FFFFFF?text=A'
+            ];
+            
+            const headerAvatar = document.getElementById('headerAvatar');
+            
+            function tryLoadAvatar(imgElement, paths) {
+                let currentIndex = 0;
+                
+                function tryNextPath() {
+                    if (currentIndex >= paths.length) {
+                        showAvatarFallback(imgElement);
+                        return;
+                    }
+                    
+                    const path = paths[currentIndex];
+                    imgElement.src = path;
+                    
+                    imgElement.onerror = function() {
+                        currentIndex++;
+                        tryNextPath();
+                    };
+                }
+                
+                tryNextPath();
+            }
+            
+            if (headerAvatar) {
+                tryLoadAvatar(headerAvatar, avatarPaths);
+            }
+        }
+
+        function showAvatarFallback(imgElement) {
+            if (imgElement.parentElement) {
+                const parent = imgElement.parentElement;
+                imgElement.style.display = 'none';
+                
+                const fallback = document.createElement('div');
+                fallback.className = 'w-full h-full flex items-center justify-center';
+                fallback.innerHTML = '<div class="text-2xl font-bold text-white">A</div>';
+                fallback.style.background = 'linear-gradient(135deg, var(--ania-primary), var(--ania-secondary))';
+                
+                parent.appendChild(fallback);
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('ania_tasks_v6', JSON.stringify(state.tasks));
+            localStorage.setItem('ania_shop_v6', JSON.stringify(state.shoppingList));
+            localStorage.setItem('ania_user_name', state.userName);
+            localStorage.setItem('ania_user_context', JSON.stringify(state.userContext));
+            localStorage.setItem('ania_emotional_state', JSON.stringify(state.emotionalState));
+        }
+
+        function loadState() {
+            // Load emotional state
+            const savedEmotionalState = localStorage.getItem('ania_emotional_state');
+            if (savedEmotionalState) {
+                state.emotionalState = JSON.parse(savedEmotionalState);
+            }
+            
+            // Update UI with loaded state
+            updateDashboard();
+            renderTasks();
+            renderShoppingList();
+        }
+
+        function initEventListeners() {
+            // Enter key to send message
+            document.getElementById('chatInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Click outside modals to close
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            // Network status
+            window.addEventListener('online', () => {
+                state.isOnline = true;
+                document.getElementById('onlineDot').className = 'w-2 h-2 rounded-full bg-green-500';
+                document.getElementById('wifiIcon').classList.remove('text-red-400');
+                showNotification("🌐 Conectado a internet");
+            });
+            
+            window.addEventListener('offline', () => {
+                state.isOnline = false;
+                document.getElementById('onlineDot').className = 'w-2 h-2 rounded-full bg-orange-400';
+                document.getElementById('wifiIcon').classList.add('text-red-400');
+                showNotification("⚠️ Modo offline activado", "Conexión");
+            });
+        }
+
+        // ========== MAIN INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize components
+            initParticles();
+            initThemes();
+            initClock();
+            initAvatar();
+            initEventListeners();
+            loadState();
+            
+            // Initialize icons
+            lucide.createIcons();
+            
+            // Welcome message after short delay
+            setTimeout(() => {
+                const welcomeMsg = state.userName 
+                    ? `*sonríe al verte* ¡Hola de nuevo, ${state.userName}! ✨<br><br>¿En qué puedo ayudarte hoy?`
+                    : `¡Hola! Soy Ania, tu asistente neuronal. 😊<br><br>Puedes decirme tu nombre o usar <code>/ayuda</code> para ver mis comandos.`;
+                
+                addMessage(welcomeMsg, 'bot');
+            }, 1000);
+            
+            // Auto-save every 5 minutes
+            setInterval(saveState, 300000);
+            
+            // Check for task notifications
+            setInterval(() => {
+                const now = new Date();
+                state.tasks.forEach(task => {
+                    if (!task.completed && task.createdAt && !task.notified) {
+                        const created = new Date(task.createdAt);
+                        const diffHours = (now - created) / (1000 * 60 * 60);
+                        
+                        if (diffHours > 24) { // Notify after 24 hours
+                            showNotification(`📅 Tarea pendiente: ${task.text}`, "Recordatorio");
+                            task.notified = true;
+                        }
+                    }
+                });
+            }, 60000); // Check every minute
+        });
+    </script>
+</body>
+</html>

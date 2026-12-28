@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente Virtual Ania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;family=Caveat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .handwriting-font {
+      font-family: 'Caveat', cursive;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes rain {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .slide-in-right {
+      animation: slideInRight 0.4s ease-out forwards;
+    }
+
+    .float-gentle {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+    }
+
+    .rain-drop {
+      position: absolute;
+      top: -10px;
+      width: 2px;
+      height: 20px;
+      background: linear-gradient(to bottom, transparent, rgba(147, 197, 253, 0.4));
+      animation: rain linear infinite;
+      pointer-events: none;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .tab-btn:not(.active) {
+      color: #6b7280;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: rgba(102, 126, 234, 0.1);
+      color: #667eea;
+    }
+
+    .task-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid #e5e7eb;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .task-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .task-card.completed {
+      opacity: 0.6;
+      background: #f9fafb;
+    }
+
+    .priority-high {
+      border-left: 4px solid #ef4444;
+    }
+
+    .priority-medium {
+      border-left: 4px solid #f59e0b;
+    }
+
+    .priority-low {
+      border-left: 4px solid #10b981;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .category-personal {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .category-work {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .category-health {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .category-learning {
+      background: #e9d5ff;
+      color: #6b21a8;
+    }
+
+    .category-shopping {
+      background: #fce7f3;
+      color: #9f1239;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      padding: 20px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90%;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .message-bubble {
+      max-width: 75%;
+      word-wrap: break-word;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .user-message {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ania-message {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .command-suggestion {
+      display: inline-block;
+      background: rgba(102, 126, 234, 0.1);
+      color: #667eea;
+      padding: 8px 16px;
+      border-radius: 12px;
+      margin: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .command-suggestion:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      transform: scale(1.05);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full m-0 p-0 bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 relative overflow-hidden"><!-- Rain Effect -->
+  <div id="rain-container" class="absolute inset-0 pointer-events-none opacity-20"></div>
+  <div id="app" class="w-full h-full flex relative z-10"><!-- Sidebar Navigation -->
+   <aside class="w-80 glass-panel border-r flex flex-col">
+    <div class="p-6 border-b">
+     <div class="flex items-center gap-4 mb-4">
+      <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-3xl shadow-lg float-gentle">
+       ☕
+      </div>
+      <div>
+       <h1 id="assistant-name" class="text-2xl font-bold text-gray-800 handwriting-font">Ania</h1>
+       <div class="flex items-center gap-2 text-xs text-gray-600"><span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> <span>Asistente Virtual</span>
+       </div>
+      </div>
+     </div><!-- Quick Stats -->
+     <div class="grid grid-cols-2 gap-3">
+      <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-3 text-white">
+       <div class="text-2xl font-bold" id="tasks-count">
+        0
+       </div>
+       <div class="text-xs opacity-80">
+        Tareas
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-3 text-white">
+       <div class="text-2xl font-bold" id="completed-count">
+        0
+       </div>
+       <div class="text-xs opacity-80">
+        Completadas
+       </div>
+      </div>
+     </div>
+    </div><!-- Navigation Tabs -->
+    <nav class="p-4 space-y-2"><button class="tab-btn active w-full text-left flex items-center gap-3" data-tab="chat"> <span class="text-xl">💬</span> <span>Chat con Ania</span> </button> <button class="tab-btn w-full text-left flex items-center gap-3" data-tab="tasks"> <span class="text-xl">✅</span> <span>Tareas</span> </button> <button class="tab-btn w-full text-left flex items-center gap-3" data-tab="reminders"> <span class="text-xl">⏰</span> <span>Recordatorios</span> </button> <button class="tab-btn w-full text-left flex items-center gap-3" data-tab="notes"> <span class="text-xl">📝</span> <span>Notas</span> </button> <button class="tab-btn w-full text-left flex items-center gap-3" data-tab="calendar"> <span class="text-xl">📅</span> <span>Calendario</span> </button> <button class="tab-btn w-full text-left flex items-center gap-3" data-tab="analytics"> <span class="text-xl">📊</span> <span>Estadísticas</span> </button>
+    </nav><!-- Quick Actions -->
+    <div class="mt-auto p-4 border-t"><button id="new-task-btn" class="btn-primary w-full mb-2 flex items-center justify-center gap-2"> <span class="text-xl">➕</span> <span>Nueva Tarea</span> </button> <button id="clear-all-btn" class="btn-secondary w-full text-sm flex items-center justify-center gap-2"> <span>🗑️</span> <span>Limpiar Completadas</span> </button>
+    </div>
+   </aside><!-- Main Content Area -->
+   <main class="flex-1 flex flex-col overflow-hidden"><!-- Chat Tab -->
+    <div id="tab-chat" class="tab-content flex-1 flex flex-col">
+     <header class="glass-panel border-b p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Chat con Ania</h2>
+      <p class="text-sm text-gray-600">Habla con tu asistente virtual. Usa comandos naturales para gestionar tareas.</p>
+     </header>
+     <div class="flex-1 overflow-y-auto custom-scroll p-6">
+      <div id="messages-container" class="space-y-4 max-w-4xl mx-auto"><!-- Messages here -->
+      </div>
+      <div id="typing-indicator" class="hidden max-w-4xl mx-auto">
+       <div class="message-bubble ania-message flex gap-1"><span class="w-2 h-2 bg-white rounded-full" style="animation: pulse 1.4s infinite;"></span> <span class="w-2 h-2 bg-white rounded-full" style="animation: pulse 1.4s infinite 0.2s;"></span> <span class="w-2 h-2 bg-white rounded-full" style="animation: pulse 1.4s infinite 0.4s;"></span>
+       </div>
+      </div>
+     </div>
+     <footer class="glass-panel border-t p-6">
+      <div class="max-w-4xl mx-auto">
+       <div class="mb-3 flex flex-wrap gap-2"><span class="command-suggestion" data-command="crear tarea">➕ Crear tarea</span> <span class="command-suggestion" data-command="mostrar tareas pendientes">📋 Ver tareas</span> <span class="command-suggestion" data-command="recordatorio mañana">⏰ Recordatorio</span> <span class="command-suggestion" data-command="estadísticas">📊 Estadísticas</span>
+       </div>
+       <form id="message-form" class="flex gap-3"><input type="text" id="message-input" placeholder="Escribe un mensaje o comando..." class="input-field flex-1" autocomplete="off"> <button type="submit" class="btn-primary"> Enviar 💬 </button>
+       </form>
+      </div>
+     </footer>
+    </div><!-- Tasks Tab -->
+    <div id="tab-tasks" class="tab-content hidden flex-1 flex flex-col">
+     <header class="glass-panel border-b p-6">
+      <div class="flex items-center justify-between">
+       <div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Gestión de Tareas</h2>
+        <p class="text-sm text-gray-600">Organiza y completa tus tareas diarias</p>
+       </div><button class="btn-primary" onclick="openTaskModal()"> ➕ Nueva Tarea </button>
+      </div><!-- Filters -->
+      <div class="mt-4 flex gap-2 flex-wrap"><button class="filter-btn active" data-filter="all">Todas</button> <button class="filter-btn" data-filter="pending">Pendientes</button> <button class="filter-btn" data-filter="completed">Completadas</button> <button class="filter-btn" data-filter="high">Alta Prioridad</button>
+      </div>
+     </header>
+     <div class="flex-1 overflow-y-auto custom-scroll p-6">
+      <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto"><!-- Tasks here -->
+      </div>
+      <div id="no-tasks" class="text-center py-20 text-gray-400 hidden">
+       <div class="text-6xl mb-4">
+        📋
+       </div>
+       <p class="text-lg">No hay tareas aún</p>
+       <p class="text-sm">Crea tu primera tarea para comenzar</p>
+      </div>
+     </div>
+    </div><!-- Reminders Tab -->
+    <div id="tab-reminders" class="tab-content hidden flex-1 flex flex-col">
+     <header class="glass-panel border-b p-6">
+      <div class="flex items-center justify-between">
+       <div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Recordatorios</h2>
+        <p class="text-sm text-gray-600">Nunca olvides nada importante</p>
+       </div><button class="btn-primary" onclick="openReminderModal()"> ➕ Nuevo Recordatorio </button>
+      </div>
+     </header>
+     <div class="flex-1 overflow-y-auto custom-scroll p-6">
+      <div id="reminders-container" class="space-y-4 max-w-4xl mx-auto"><!-- Reminders here -->
+      </div>
+      <div id="no-reminders" class="text-center py-20 text-gray-400 hidden">
+       <div class="text-6xl mb-4">
+        ⏰
+       </div>
+       <p class="text-lg">No hay recordatorios</p>
+      </div>
+     </div>
+    </div><!-- Notes Tab -->
+    <div id="tab-notes" class="tab-content hidden flex-1 flex flex-col">
+     <header class="glass-panel border-b p-6">
+      <div class="flex items-center justify-between">
+       <div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Notas Rápidas</h2>
+        <p class="text-sm text-gray-600">Captura tus ideas y pensamientos</p>
+       </div><button class="btn-primary" onclick="openNoteModal()"> ➕ Nueva Nota </button>
+      </div>
+     </header>
+     <div class="flex-1 overflow-y-auto custom-scroll p-6">
+      <div id="notes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto"><!-- Notes here -->
+      </div>
+      <div id="no-notes" class="text-center py-20 text-gray-400 hidden">
+       <div class="text-6xl mb-4">
+        📝
+       </div>
+       <p class="text-lg">No hay notas</p>
+      </div>
+     </div>
+    </div><!-- Calendar Tab -->
+    <div id="tab-calendar" class="tab-content hidden flex-1 flex flex-col">
+     <header class="glass-panel border-b p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Calendario</h2>
+      <p class="text-sm text-gray-600">Visualiza tus tareas y eventos</p>
+     </header>
+     <div class="flex-1 overflow-y-auto custom-scroll p-6">
+      <div class="max-w-5xl mx-auto">
+       <div id="calendar-view" class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="text-center py-20 text-gray-400">
+         <div class="text-6xl mb-4">
+          📅
+         </div>
+         <p class="text-lg">Vista de calendario</p>
+         <p class="text-sm">Próximamente: Vista de calendario completa</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Analytics Tab -->
+    <div id="tab-analytics" class="tab-content hidden flex-1 flex flex-col">
+     <header class="glass-panel border-b p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Estadísticas</h2>
+      <p class="text-sm text-gray-600">Analiza tu productividad</p>
+     </header>
+     <div class="flex-1 overflow-y-auto custom-scroll p-6">
+      <div class="max-w-5xl mx-auto space-y-6"><!-- Stats Grid -->
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="stat-card">
+         <div class="text-sm opacity-80 mb-2">
+          Total de Tareas
+         </div>
+         <div class="text-3xl font-bold" id="stat-total">
+          0
+         </div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+         <div class="text-sm opacity-80 mb-2">
+          Completadas
+         </div>
+         <div class="text-3xl font-bold" id="stat-completed">
+          0
+         </div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+         <div class="text-sm opacity-80 mb-2">
+          Pendientes
+         </div>
+         <div class="text-3xl font-bold" id="stat-pending">
+          0
+         </div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+         <div class="text-sm opacity-80 mb-2">
+          Alta Prioridad
+         </div>
+         <div class="text-3xl font-bold" id="stat-high">
+          0
+         </div>
+        </div>
+       </div><!-- Category Breakdown -->
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Tareas por Categoría</h3>
+        <div id="category-stats" class="space-y-3"><!-- Category stats here -->
+        </div>
+       </div><!-- Productivity Chart -->
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Productividad</h3>
+        <div id="productivity-chart" class="h-64 flex items-center justify-center text-gray-400">
+         <div class="text-center">
+          <div class="text-6xl mb-4">
+           📈
+          </div>
+          <p>Completa más tareas para ver tu progreso</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div><!-- Task Modal -->
+  <div id="task-modal" class="modal-overlay hidden">
+   <div class="modal-content">
+    <div class="flex items-center justify-between mb-6">
+     <h3 class="text-2xl font-bold text-gray-800">Nueva Tarea</h3><button onclick="closeTaskModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+    </div>
+    <form id="task-form" class="space-y-4">
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Título</label> <input type="text" id="task-title" class="input-field" placeholder="Nombre de la tarea" required>
+     </div>
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Descripción</label> <textarea id="task-description" class="input-field" rows="3" placeholder="Descripción opcional"></textarea>
+     </div>
+     <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-2">Fecha límite</label> <input type="date" id="task-date" class="input-field">
+      </div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-2">Prioridad</label> <select id="task-priority" class="input-field"> <option value="low">Baja</option> <option value="medium" selected>Media</option> <option value="high">Alta</option> </select>
+      </div>
+     </div>
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Categoría</label> <select id="task-category" class="input-field"> <option value="personal">Personal</option> <option value="work">Trabajo</option> <option value="health">Salud</option> <option value="learning">Aprendizaje</option> <option value="shopping">Compras</option> </select>
+     </div>
+     <div class="flex gap-3 pt-4"><button type="submit" class="btn-primary flex-1">Crear Tarea</button> <button type="button" onclick="closeTaskModal()" class="btn-secondary">Cancelar</button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Reminder Modal -->
+  <div id="reminder-modal" class="modal-overlay hidden">
+   <div class="modal-content">
+    <div class="flex items-center justify-between mb-6">
+     <h3 class="text-2xl font-bold text-gray-800">Nuevo Recordatorio</h3><button onclick="closeReminderModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+    </div>
+    <form id="reminder-form" class="space-y-4">
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Título</label> <input type="text" id="reminder-title" class="input-field" placeholder="¿Qué quieres recordar?" required>
+     </div>
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Descripción</label> <textarea id="reminder-description" class="input-field" rows="2" placeholder="Detalles opcionales"></textarea>
+     </div>
+     <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-2">Fecha</label> <input type="date" id="reminder-date" class="input-field" required>
+      </div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-2">Hora</label> <input type="time" id="reminder-time" class="input-field" required>
+      </div>
+     </div>
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Repetir</label> <select id="reminder-recurring" class="input-field"> <option value="none">No repetir</option> <option value="daily">Diariamente</option> <option value="weekly">Semanalmente</option> <option value="monthly">Mensualmente</option> </select>
+     </div>
+     <div class="flex gap-3 pt-4"><button type="submit" class="btn-primary flex-1">Crear Recordatorio</button> <button type="button" onclick="closeReminderModal()" class="btn-secondary">Cancelar</button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Note Modal -->
+  <div id="note-modal" class="modal-overlay hidden">
+   <div class="modal-content">
+    <div class="flex items-center justify-between mb-6">
+     <h3 class="text-2xl font-bold text-gray-800">Nueva Nota</h3><button onclick="closeNoteModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+    </div>
+    <form id="note-form" class="space-y-4">
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Título</label> <input type="text" id="note-title" class="input-field" placeholder="Título de la nota" required>
+     </div>
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Contenido</label> <textarea id="note-content" class="input-field" rows="8" placeholder="Escribe aquí tus ideas..." required></textarea>
+     </div>
+     <div><label class="block text-sm font-semibold text-gray-700 mb-2">Etiquetas (separadas por comas)</label> <input type="text" id="note-tags" class="input-field" placeholder="trabajo, ideas, personal">
+     </div>
+     <div class="flex gap-3 pt-4"><button type="submit" class="btn-primary flex-1">Guardar Nota</button> <button type="button" onclick="closeNoteModal()" class="btn-secondary">Cancelar</button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <script>
+    // ===== SDK Configuration =====
+    const defaultConfig = {
+      assistant_name: 'Ania',
+      greeting_message: '¡Hola! ☕ Soy Ania, tu asistente virtual. Puedo ayudarte a gestionar tareas, recordatorios, notas y más. ¿En qué te ayudo hoy?'
+    };
+
+    let config = { ...defaultConfig };
+
+    // ===== State =====
+    let allItems = [];
+    let currentTab = 'chat';
+    let currentFilter = 'all';
+    let isLoading = false;
+
+    // ===== Data Handler =====
+    const dataHandler = {
+      onDataChanged(data) {
+        allItems = data;
+        renderCurrentView();
+        updateStats();
+      }
+    };
+
+    // ===== Initialization =====
+    async function init() {
+      const dataResult = await window.dataSdk.init(dataHandler);
+      if (!dataResult.isOk) {
+        console.error('Failed to initialize data SDK');
+        return;
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: updateConfig,
+          mapToCapabilities: () => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['assistant_name', cfg.assistant_name || defaultConfig.assistant_name],
+            ['greeting_message', cfg.greeting_message || defaultConfig.greeting_message]
+          ])
+        });
+      }
+
+      setupEventListeners();
+      createRainEffect();
+
+      setTimeout(async () => {
+        const messages = allItems.filter(item => item.type === 'message');
+        if (messages.length === 0) {
+          await sendAniaMessage(config.greeting_message);
+        }
+      }, 800);
+    }
+
+    async function updateConfig(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      document.getElementById('assistant-name').textContent = config.assistant_name;
+
+      if (window.elementSdk) {
+        await window.elementSdk.setConfig(config);
+      }
+    }
+
+    // ===== Rain Effect =====
+    function createRainEffect() {
+      const container = document.getElementById('rain-container');
+      for (let i = 0; i < 30; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain-drop';
+        drop.style.left = `${Math.random() * 100}%`;
+        drop.style.animationDuration = `${0.5 + Math.random() * 0.5}s`;
+        drop.style.animationDelay = `${Math.random() * 2}s`;
+        container.appendChild(drop);
+      }
+    }
+
+    // ===== Tab Management =====
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      switch(currentTab) {
+        case 'chat':
+          renderMessages();
+          break;
+        case 'tasks':
+          renderTasks();
+          break;
+        case 'reminders':
+          renderReminders();
+          break;
+        case 'notes':
+          renderNotes();
+          break;
+        case 'analytics':
+          renderAnalytics();
+          break;
+      }
+    }
+
+    // ===== Message Handling =====
+    async function sendUserMessage(content) {
+      if (!content.trim() || isLoading) return;
+
+      const message = {
+        id: `msg_${Date.now()}_${Math.random()}`,
+        type: 'message',
+        role: 'user',
+        content: content.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      isLoading = true;
+      const result = await window.dataSdk.create(message);
+      isLoading = false;
+
+      if (result.isOk) {
+        document.getElementById('message-input').value = '';
+
+        setTimeout(async () => {
+          const response = await processUserCommand(content);
+          await sendAniaMessage(response);
+        }, 800 + Math.random() * 800);
+      }
+    }
+
+    async function sendAniaMessage(content) {
+      showTyping(true);
+      await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000));
+
+      const message = {
+        id: `msg_${Date.now()}_${Math.random()}`,
+        type: 'message',
+        role: 'ania',
+        content: content,
+        createdAt: new Date().toISOString()
+      };
+
+      showTyping(false);
+      await window.dataSdk.create(message);
+    }
+
+    function showTyping(show) {
+      const indicator = document.getElementById('typing-indicator');
+      indicator.classList.toggle('hidden', !show);
+      if (show) scrollToBottom();
+    }
+
+    function renderMessages() {
+      const messages = allItems.filter(item => item.type === 'message')
+        .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+      const container = document.getElementById('messages-container');
+      container.innerHTML = '';
+
+      messages.forEach(msg => {
+        const wrapper = document.createElement('div');
+        wrapper.className = msg.role === 'user' ? 'flex justify-end' : 'flex items-start gap-3';
+
+        if (msg.role === 'ania') {
+          const avatar = document.createElement('div');
+          avatar.className = 'w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-red-400 flex items-center justify-center text-xl flex-shrink-0 shadow-lg';
+          avatar.textContent = '☕';
+          wrapper.appendChild(avatar);
+        }
+
+        const bubble = document.createElement('div');
+        bubble.className = `message-bubble ${msg.role === 'user' ? 'user-message' : 'ania-message'} fade-in-up`;
+        bubble.textContent = msg.content;
+
+        wrapper.appendChild(bubble);
+        container.appendChild(wrapper);
+      });
+
+      scrollToBottom();
+    }
+
+    function scrollToBottom() {
+      setTimeout(() => {
+        const container = document.getElementById('messages-container').parentElement;
+        container.scrollTop = container.scrollHeight;
+      }, 100);
+    }
+
+    // ===== Command Processing =====
+    async function processUserCommand(input) {
+      const lower = input.toLowerCase();
+
+      // Create task commands
+      if (lower.match(/crear|nueva|agregar|añadir/) && lower.match(/tarea|task/)) {
+        const taskInfo = extractTaskInfo(input);
+        if (await createTaskFromCommand(taskInfo)) {
+          return `✅ ¡Perfecto! He creado la tarea "${taskInfo.title}". ${taskInfo.dueDate ? `Fecha límite: ${formatDate(taskInfo.dueDate)}` : ''}`;
+        }
+      }
+
+      // Create reminder commands
+      if (lower.match(/recordar|recordatorio|reminder/) && (lower.match(/mañana|hoy|próximo/))) {
+        return `⏰ ¡Claro! Usa el botón "Nuevo Recordatorio" en la sección de recordatorios para configurar uno con fecha y hora específica. ¿Te ayudo con algo más?`;
+      }
+
+      // Show tasks commands
+      if (lower.match(/mostrar|ver|lista/) && lower.match(/tarea|pendiente/)) {
+        const tasks = allItems.filter(item => item.type === 'task' && !item.completed);
+        if (tasks.length === 0) {
+          return `📋 No tienes tareas pendientes. ¡Buen trabajo! ¿Quieres crear una nueva?`;
+        }
+        const taskList = tasks.slice(0, 5).map(t => `• ${t.title}`).join('\n');
+        return `📋 Tienes ${tasks.length} tarea(s) pendiente(s):\n\n${taskList}\n\n${tasks.length > 5 ? '...y más. Ve a la pestaña "Tareas" para verlas todas.' : ''}`;
+      }
+
+      // Statistics commands
+      if (lower.match(/estadística|productividad|progreso|resumen/)) {
+        const stats = calculateStats();
+        return `📊 **Tu resumen:**\n\n✅ ${stats.completed} tareas completadas\n📝 ${stats.pending} tareas pendientes\n⏰ ${stats.reminders} recordatorios activos\n📌 ${stats.notes} notas guardadas\n\n¡Sigue así! ${stats.completed > stats.pending ? '¡Vas muy bien! 🎉' : 'Puedes lograrlo 💪'}`;
+      }
+
+      // Ania personality responses
+      if (lower.match(/hola|hey|buenas|saludos/)) {
+        return `¡Hola! ☕ ¿Cómo estás? Listo para ser productivo. ¿Creamos algunas tareas o prefieres que hablemos de anime mientras trabajamos? 😄`;
+      }
+
+      if (lower.match(/gracias|thanks/)) {
+        return `¡De nada! 😊 Para eso estoy aquí. Como diría Rimuru: "Un buen líder ayuda a su equipo". Y tú eres mi equipo. ¿Algo más?`;
+      }
+
+      if (lower.match(/anime|overlord|slime|tensei/)) {
+        return `¡Oh! ¿Hablamos de anime? 😍 Me encanta, pero primero... ¿terminaste tus tareas? Como dice Ainz: "La planificación lo es todo". ¡Completa tu lista y luego maratoneamos! 📺☕`;
+      }
+
+      if (lower.match(/café|coffee/)) {
+        return `☕ ¡Café! Mi debilidad. Un buen café etíope en pour-over mientras organizas tus tareas = productividad máxima. ¿Te preparo la lista de pendientes?`;
+      }
+
+      // Default helpful response
+      return `🤔 Puedo ayudarte con:\n\n✅ Crear tareas: "crear tarea comprar leche"\n⏰ Recordatorios: Ve a la pestaña Recordatorios\n📝 Notas: Guarda ideas rápidas\n📊 Estadísticas: "muéstrame mis estadísticas"\n\n¿Qué prefieres hacer?`;
+    }
+
+    function extractTaskInfo(input) {
+      // Simple extraction logic
+      const title = input
+        .replace(/crear|nueva|agregar|añadir|tarea|task/gi, '')
+        .trim() || 'Nueva tarea';
+
+      const priority = input.match(/urgente|importante|alta/i) ? 'high' :
+                      input.match(/baja|low/i) ? 'low' : 'medium';
+
+      let dueDate = null;
+      if (input.match(/hoy/i)) {
+        dueDate = new Date().toISOString();
+      } else if (input.match(/mañana/i)) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dueDate = tomorrow.toISOString();
+      }
+
+      return { title, priority, dueDate };
+    }
+
+    async function createTaskFromCommand(taskInfo) {
+      if (allItems.length >= 999) {
+        await sendAniaMessage('❌ Has alcanzado el límite de 999 items. Elimina algunos completados primero.');
+        return false;
+      }
+
+      const task = {
+        id: `task_${Date.now()}_${Math.random()}`,
+        type: 'task',
+        title: taskInfo.title,
+        description: '',
+        dueDate: taskInfo.dueDate || '',
+        priority: taskInfo.priority,
+        category: 'personal',
+        completed: false,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      isLoading = true;
+      const result = await window.dataSdk.create(task);
+      isLoading = false;
+
+      return result.isOk;
+    }
+
+    function calculateStats() {
+      const tasks = allItems.filter(item => item.type === 'task');
+      const reminders = allItems.filter(item => item.type === 'reminder');
+      const notes = allItems.filter(item => item.type === 'note');
+
+      return {
+        completed: tasks.filter(t => t.completed).length,
+        pending: tasks.filter(t => !t.completed).length,
+        reminders: reminders.length,
+        notes: notes.length
+      };
+    }
+
+    // ===== Task Management =====
+    function renderTasks() {
+      let tasks = allItems.filter(item => item.type === 'task');
+
+      // Apply filters
+      if (currentFilter === 'pending') {
+        tasks = tasks.filter(t => !t.completed);
+      } else if (currentFilter === 'completed') {
+        tasks = tasks.filter(t => t.completed);
+      } else if (currentFilter === 'high') {
+        tasks = tasks.filter(t => t.priority === 'high' && !t.completed);
+      }
+
+      const container = document.getElementById('tasks-container');
+      const noTasks = document.getElementById('no-tasks');
+
+      if (tasks.length === 0) {
+        container.innerHTML = '';
+        noTasks.classList.remove('hidden');
+        return;
+      }
+
+      noTasks.classList.add('hidden');
+      container.innerHTML = '';
+
+      tasks.forEach(task => {
+        const card = document.createElement('div');
+        card.className = `task-card priority-${task.priority} ${task.completed ? 'completed' : ''} fade-in-up`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-start gap-3 flex-1">
+              <input type="checkbox" ${task.completed ? 'checked' : ''}
+                class="mt-1 w-5 h-5 rounded border-2 border-gray-300 cursor-pointer"
+                onchange="toggleTask('${task.__backendId}', this.checked)"
+              />
+              <div class="flex-1">
+                <h3 class="font-semibold text-gray-800 ${task.completed ? 'line-through' : ''}">${task.title}</h3>
+                ${task.description ? `<p class="text-sm text-gray-600 mt-1">${task.description}</p>` : ''}
+              </div>
+            </div>
+            <button onclick="deleteTask('${task.__backendId}')" class="text-gray-400 hover:text-red-500 ml-2">🗑️</button>
+          </div>
+
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="category-badge category-${task.category}">${getCategoryEmoji(task.category)} ${task.category}</span>
+              ${task.dueDate ? `<span class="text-gray-500">📅 ${formatDate(task.dueDate)}</span>` : ''}
+            </div>
+            <span class="px-2 py-1 rounded-full text-xs font-semibold ${getPriorityColor(task.priority)}">
+              ${task.priority === 'high' ? '🔴' : task.priority === 'medium' ? '🟡' : '🟢'} ${task.priority}
+            </span>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    async function toggleTask(backendId, completed) {
+      const task = allItems.find(item => item.__backendId === backendId);
+      if (!task) return;
+
+      const updated = { ...task, completed, updatedAt: new Date().toISOString() };
+
+      isLoading = true;
+      await window.dataSdk.update(updated);
+      isLoading = false;
+    }
+
+    async function deleteTask(backendId) {
+      const task = allItems.find(item => item.__backendId === backendId);
+      if (!task) return;
+
+      isLoading = true;
+      await window.dataSdk.delete(task);
+      isLoading = false;
+    }
+
+    async function createTask(e) {
+      e.preventDefault();
+
+      if (allItems.length >= 999) {
+        await sendAniaMessage('❌ Has alcanzado el límite de 999 items. Elimina algunos primero.');
+        closeTaskModal();
+        return;
+      }
+
+      const task = {
+        id: `task_${Date.now()}_${Math.random()}`,
+        type: 'task',
+        title: document.getElementById('task-title').value,
+        description: document.getElementById('task-description').value,
+        dueDate: document.getElementById('task-date').value,
+        priority: document.getElementById('task-priority').value,
+        category: document.getElementById('task-category').value,
+        completed: false,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      isLoading = true;
+      const result = await window.dataSdk.create(task);
+      isLoading = false;
+
+      if (result.isOk) {
+        closeTaskModal();
+        if (currentTab === 'chat') {
+          await sendAniaMessage(`✅ Tarea creada: "${task.title}". ¡Vamos a completarla! 💪`);
+        }
+      }
+    }
+
+    // ===== Reminders =====
+    function renderReminders() {
+      const reminders = allItems.filter(item => item.type === 'reminder');
+      const container = document.getElementById('reminders-container');
+      const noReminders = document.getElementById('no-reminders');
+
+      if (reminders.length === 0) {
+        container.innerHTML = '';
+        noReminders.classList.remove('hidden');
+        return;
+      }
+
+      noReminders.classList.add('hidden');
+      container.innerHTML = '';
+
+      reminders.forEach(reminder => {
+        const card = document.createElement('div');
+        card.className = 'task-card fade-in-up';
+
+        const reminderDate = new Date(reminder.reminderTime);
+        const isUpcoming = reminderDate > new Date();
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-2xl">⏰</span>
+                <h3 class="font-semibold text-gray-800">${reminder.title}</h3>
+              </div>
+              ${reminder.description ? `<p class="text-sm text-gray-600 mb-3">${reminder.description}</p>` : ''}
+
+              <div class="flex items-center gap-3 text-xs text-gray-500">
+                <span>📅 ${formatDateTime(reminder.reminderTime)}</span>
+                ${reminder.recurring !== 'none' ? `<span>🔄 ${reminder.recurring}</span>` : ''}
+                <span class="px-2 py-1 rounded-full ${isUpcoming ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600'}">
+                  ${isUpcoming ? 'Próximo' : 'Pasado'}
+                </span>
+              </div>
+            </div>
+            <button onclick="deleteReminder('${reminder.__backendId}')" class="text-gray-400 hover:text-red-500 ml-2">🗑️</button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    async function createReminder(e) {
+      e.preventDefault();
+
+      if (allItems.length >= 999) {
+        await sendAniaMessage('❌ Has alcanzado el límite de 999 items.');
+        closeReminderModal();
+        return;
+      }
+
+      const date = document.getElementById('reminder-date').value;
+      const time = document.getElementById('reminder-time').value;
+      const reminderTime = new Date(`${date}T${time}`).toISOString();
+
+      const reminder = {
+        id: `reminder_${Date.now()}_${Math.random()}`,
+        type: 'reminder',
+        title: document.getElementById('reminder-title').value,
+        description: document.getElementById('reminder-description').value,
+        reminderTime: reminderTime,
+        recurring: document.getElementById('reminder-recurring').value,
+        status: 'active',
+        createdAt: new Date().toISOString()
+      };
+
+      isLoading = true;
+      const result = await window.dataSdk.create(reminder);
+      isLoading = false;
+
+      if (result.isOk) {
+        closeReminderModal();
+        if (currentTab === 'chat') {
+          await sendAniaMessage(`⏰ Recordatorio creado para ${formatDateTime(reminderTime)}. ¡No lo olvidaré!`);
+        }
+      }
+    }
+
+    async function deleteReminder(backendId) {
+      const reminder = allItems.find(item => item.__backendId === backendId);
+      if (!reminder) return;
+
+      isLoading = true;
+      await window.dataSdk.delete(reminder);
+      isLoading = false;
+    }
+
+    // ===== Notes =====
+    function renderNotes() {
+      const notes = allItems.filter(item => item.type === 'note');
+      const container = document.getElementById('notes-container');
+      const noNotes = document.getElementById('no-notes');
+
+      if (notes.length === 0) {
+        container.innerHTML = '';
+        noNotes.classList.remove('hidden');
+        return;
+      }
+
+      noNotes.classList.add('hidden');
+      container.innerHTML = '';
+
+      notes.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'task-card fade-in-up';
+
+        const tags = note.tags ? JSON.parse(note.tags) : [];
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between mb-3">
+            <h3 class="font-semibold text-gray-800 flex-1">${note.title}</h3>
+            <button onclick="deleteNote('${note.__backendId}')" class="text-gray-400 hover:text-red-500">🗑️</button>
+          </div>
+
+          <p class="text-sm text-gray-600 mb-3 line-clamp-3">${note.content}</p>
+
+          ${tags.length > 0 ? `
+            <div class="flex flex-wrap gap-1">
+              ${tags.map(tag => `<span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">#${tag.trim()}</span>`).join('')}
+            </div>
+          ` : ''}
+
+          <div class="text-xs text-gray-400 mt-2">
+            ${formatDate(note.createdAt)}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    async function createNote(e) {
+      e.preventDefault();
+
+      if (allItems.length >= 999) {
+        await sendAniaMessage('❌ Has alcanzado el límite de 999 items.');
+        closeNoteModal();
+        return;
+      }
+
+      const tagsInput = document.getElementById('note-tags').value;
+      const tags = tagsInput ? tagsInput.split(',').map(t => t.trim()) : [];
+
+      const note = {
+        id: `note_${Date.now()}_${Math.random()}`,
+        type: 'note',
+        title: document.getElementById('note-title').value,
+        content: document.getElementById('note-content').value,
+        tags: JSON.stringify(tags),
+        createdAt: new Date().toISOString()
+      };
+
+      isLoading = true;
+      const result = await window.dataSdk.create(note);
+      isLoading = false;
+
+      if (result.isOk) {
+        closeNoteModal();
+        if (currentTab === 'chat') {
+          await sendAniaMessage(`📝 Nota guardada: "${note.title}". ¡Ideas capturadas!`);
+        }
+      }
+    }
+
+    async function deleteNote(backendId) {
+      const note = allItems.find(item => item.__backendId === backendId);
+      if (!note) return;
+
+      isLoading = true;
+      await window.dataSdk.delete(note);
+      isLoading = false;
+    }
+
+    // ===== Analytics =====
+    function renderAnalytics() {
+      const tasks = allItems.filter(item => item.type === 'task');
+      const completed = tasks.filter(t => t.completed).length;
+      const pending = tasks.filter(t => !t.completed).length;
+      const high = tasks.filter(t => t.priority === 'high' && !t.completed).length;
+
+      document.getElementById('stat-total').textContent = tasks.length;
+      document.getElementById('stat-completed').textContent = completed;
+      document.getElementById('stat-pending').textContent = pending;
+      document.getElementById('stat-high').textContent = high;
+
+      // Category breakdown
+      const categories = {};
+      tasks.forEach(task => {
+        categories[task.category] = (categories[task.category] || 0) + 1;
+      });
+
+      const categoryContainer = document.getElementById('category-stats');
+      categoryContainer.innerHTML = '';
+
+      Object.entries(categories).forEach(([category, count]) => {
+        const bar = document.createElement('div');
+        const percentage = tasks.length > 0 ? (count / tasks.length) * 100 : 0;
+
+        bar.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-semibold text-gray-700">${getCategoryEmoji(category)} ${category}</span>
+            <span class="text-sm font-bold text-gray-800">${count}</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-3">
+            <div class="h-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500" style="width: ${percentage}%"></div>
+          </div>
+        `;
+
+        categoryContainer.appendChild(bar);
+      });
+    }
+
+    // ===== Update Stats =====
+    function updateStats() {
+      const tasks = allItems.filter(item => item.type === 'task');
+      const completed = tasks.filter(t => t.completed).length;
+
+      document.getElementById('tasks-count').textContent = tasks.filter(t => !t.completed).length;
+      document.getElementById('completed-count').textContent = completed;
+    }
+
+    // ===== Modal Controls =====
+    function openTaskModal() {
+      document.getElementById('task-modal').classList.remove('hidden');
+      document.getElementById('task-form').reset();
+    }
+
+    function closeTaskModal() {
+      document.getElementById('task-modal').classList.add('hidden');
+    }
+
+    function openReminderModal() {
+      document.getElementById('reminder-modal').classList.remove('hidden');
+      document.getElementById('reminder-form').reset();
+    }
+
+    function closeReminderModal() {
+      document.getElementById('reminder-modal').classList.add('hidden');
+    }
+
+    function openNoteModal() {
+      document.getElementById('note-modal').classList.remove('hidden');
+      document.getElementById('note-form').reset();
+    }
+
+    function closeNoteModal() {
+      document.getElementById('note-modal').classList.add('hidden');
+    }
+
+    // ===== Utility Functions =====
+    function formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('es-ES', { month: 'short', day: 'numeric' });
+    }
+
+    function formatDateTime(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('es-ES', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function getCategoryEmoji(category) {
+      const emojis = {
+        personal: '👤',
+        work: '💼',
+        health: '💪',
+        learning: '📚',
+        shopping: '🛒'
+      };
+      return emojis[category] || '📌';
+    }
+
+    function getPriorityColor(priority) {
+      const colors = {
+        high: 'bg-red-100 text-red-700',
+        medium: 'bg-yellow-100 text-yellow-700',
+        low: 'bg-green-100 text-green-700'
+      };
+      return colors[priority] || colors.medium;
+    }
+
+    async function clearCompleted() {
+      const completed = allItems.filter(item => item.type === 'task' && item.completed);
+
+      if (completed.length === 0) {
+        await sendAniaMessage('No hay tareas completadas para limpiar. 😊');
+        return;
+      }
+
+      isLoading = true;
+      for (const task of completed) {
+        await window.dataSdk.delete(task);
+      }
+      isLoading = false;
+
+      await sendAniaMessage(`🗑️ ${completed.length} tarea(s) completada(s) eliminada(s). ¡Espacio limpio!`);
+    }
+
+    // ===== Event Listeners =====
+    function setupEventListeners() {
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Filter buttons
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('filter-btn')) {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          currentFilter = e.target.dataset.filter;
+          renderTasks();
+        }
+      });
+
+      // Message form
+      document.getElementById('message-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('message-input');
+        await sendUserMessage(input.value);
+      });
+
+      // Command suggestions
+      document.querySelectorAll('.command-suggestion').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const command = btn.dataset.command;
+          document.getElementById('message-input').value = command;
+          await sendUserMessage(command);
+        });
+      });
+
+      // Task form
+      document.getElementById('task-form').addEventListener('submit', createTask);
+      document.getElementById('new-task-btn').addEventListener('click', openTaskModal);
+
+      // Reminder form
+      document.getElementById('reminder-form').addEventListener('submit', createReminder);
+
+      // Note form
+      document.getElementById('note-form').addEventListener('submit', createNote);
+
+      // Clear completed
+      document.getElementById('clear-all-btn').addEventListener('click', clearCompleted);
+
+      // Close modals on overlay click
+      document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+      });
+
+      // ESC key to close modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.classList.add('hidden');
+          });
+        }
+      });
+    }
+
+    // Make functions globally available
+    window.openTaskModal = openTaskModal;
+    window.closeTaskModal = closeTaskModal;
+    window.openReminderModal = openReminderModal;
+    window.closeReminderModal = closeReminderModal;
+    window.openNoteModal = openNoteModal;
+    window.closeNoteModal = closeNoteModal;
+    window.toggleTask = toggleTask;
+    window.deleteTask = deleteTask;
+    window.deleteReminder = deleteReminder;
+    window.deleteNote = deleteNote;
+
+    // Add filter button styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .filter-btn {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 2px solid #e5e7eb;
+        background: white;
+        color: #6b7280;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .filter-btn:hover {
+        border-color: #667eea;
+        color: #667eea;
+      }
+      .filter-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: transparent;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // ===== Start =====
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd7f2ac53ec2786',t:'MTc2ODMzOTMzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

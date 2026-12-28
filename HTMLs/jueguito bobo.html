@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Génesis: El Último Edén</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .title-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* 3D Isometric World */
+    .world-container {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .world-plane {
+      transform: rotateX(60deg) rotateZ(45deg);
+      transform-style: preserve-3d;
+    }
+
+    /* Smooth Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.4),
+                    0 0 40px rgba(168, 85, 247, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.6),
+                    0 0 60px rgba(168, 85, 247, 0.3);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .shimmer {
+      background: linear-gradient(90deg,
+        #D4AF37 0%,
+        #FFD700 25%,
+        #FFF8DC 50%,
+        #FFD700 75%,
+        #D4AF37 100%);
+      background-size: 200% auto;
+      animation: shimmerGold 3s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .float-gentle {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .villager-avatar {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+      will-change: left, top;
+    }
+
+    .villager-avatar:hover {
+      transform: scale(1.3) translateY(-10px) !important;
+      filter: drop-shadow(0 8px 24px rgba(168, 85, 247, 0.6));
+      z-index: 1000 !important;
+    }
+
+    .villager-walking {
+      animation: walk 0.6s steps(2) infinite;
+    }
+
+    @keyframes walk {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-2deg); }
+      50% { transform: translate(-50%, -50%) rotate(2deg); }
+    }
+
+    .pulse-ring {
+      position: absolute;
+      border: 2px solid rgba(168, 85, 247, 0.6);
+      border-radius: 50%;
+      animation: pulseRing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .power-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .power-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .power-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .power-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+    }
+
+    .stat-bar-modern {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stat-fill-modern {
+      height: 100%;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-fill-modern::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent);
+      animation: shimmerGold 2s infinite;
+    }
+
+    .miracle-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 24px;
+      animation: miracleParticle 2s ease-out forwards;
+    }
+
+    @keyframes miracleParticle {
+      0% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -200%) scale(1.5) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .tooltip-modern {
+      position: absolute;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 10000;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.2s ease-out;
+    }
+
+    .tooltip-modern::before {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #764ba2;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    /* World Grid */
+    .world-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Terrain Tiles */
+    .terrain-tile {
+      transition: all 0.3s ease;
+    }
+
+    .terrain-tile:hover {
+      transform: scale(1.1);
+      filter: brightness(1.2);
+    }
+
+    /* Loading Animation */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      border: 4px solid rgba(168, 85, 247, 0.2);
+      border-top-color: #a855f7;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* Notification Slide */
+    @keyframes slideInRight {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .notification-modern {
+      animation: slideInRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Resource Icons */
+    .resource-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .resource-badge:hover {
+      background: rgba(168, 85, 247, 0.25);
+      transform: scale(1.05);
+    }
+
+    /* Scroll Styling */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.5);
+      border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(168, 85, 247, 0.7);
+    }
+
+    /* Island Object */
+    .island-object {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: move;
+    }
+
+    .island-object:hover {
+      transform: scale(1.2) translateY(-8px);
+      filter: drop-shadow(0 8px 20px rgba(168, 85, 247, 0.5));
+    }
+
+    .island-object.undiscovered {
+      filter: grayscale(1) brightness(0.4);
+      opacity: 0.6;
+    }
+
+    /* Glow Effects */
+    .glow-purple {
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    /* Day/Night Cycle Visual */
+    .world-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: background 2s ease;
+    }
+
+    .world-overlay.day {
+      background: radial-gradient(circle at 50% 30%,
+        rgba(255, 223, 0, 0.1) 0%,
+        transparent 50%);
+    }
+
+    .world-overlay.night {
+      background: radial-gradient(circle at 50% 30%,
+        rgba(59, 130, 246, 0.2) 0%,
+        rgba(0, 0, 0, 0.4) 50%);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full m-0 p-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+  <div id="app" class="w-full h-full relative overflow-hidden"><!-- Background Particles -->
+   <div class="absolute inset-0 opacity-20">
+    <div class="absolute w-1 h-1 bg-purple-400 rounded-full" style="top: 20%; left: 10%; animation: float 4s ease-in-out infinite;"></div>
+    <div class="absolute w-2 h-2 bg-blue-400 rounded-full" style="top: 60%; left: 80%; animation: float 5s ease-in-out infinite 1s;"></div>
+    <div class="absolute w-1 h-1 bg-pink-400 rounded-full" style="top: 40%; left: 60%; animation: float 6s ease-in-out infinite 2s;"></div>
+    <div class="absolute w-2 h-2 bg-purple-300 rounded-full" style="top: 80%; left: 20%; animation: float 7s ease-in-out infinite 3s;"></div>
+   </div><!-- Top Navigation Bar -->
+   <nav class="absolute top-0 left-0 right-0 z-50 glass-panel border-b">
+    <div class="max-w-full mx-auto px-6 py-4">
+     <div class="flex items-center justify-between"><!-- Logo & Title -->
+      <div class="flex items-center gap-4">
+       <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center glow-purple"><span class="text-2xl">🌌</span>
+       </div>
+       <div>
+        <h1 id="world-title" class="text-2xl font-bold text-white title-font shimmer">El Último Edén</h1>
+        <p id="deity-name" class="text-sm text-purple-300">El Arquitecto</p>
+       </div>
+      </div><!-- Resources -->
+      <div class="flex items-center gap-3">
+       <div class="resource-badge"><span class="text-xl">👥</span> <span id="population" class="text-white">0</span>
+       </div>
+       <div class="resource-badge"><span class="text-xl">⭐</span> <span id="faith" class="text-white">0</span>
+       </div>
+       <div class="resource-badge"><span class="text-xl">⚡</span> <span id="energy-display" class="text-white">100</span>
+       </div>
+       <div class="resource-badge"><span class="text-xl">���</span> <span id="day" class="text-white">Día 1</span>
+       </div>
+      </div><!-- Controls -->
+      <div class="flex items-center gap-3"><button id="speed-btn" class="px-4 py-2 bg-purple-600/30 hover:bg-purple-600/50 text-white rounded-lg border border-purple-500/30 transition-all text-sm font-medium"> ▶️ Normal </button> <button id="pause-btn" class="px-4 py-2 bg-purple-600/30 hover:bg-purple-600/50 text-white rounded-lg border border-purple-500/30 transition-all text-sm font-medium"> ⏸️ Pausar </button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main World View -->
+   <div id="world-view" class="absolute inset-0 top-20"><!-- World Container -->
+    <div class="relative w-full h-full world-grid"><!-- Day/Night Overlay -->
+     <div id="world-overlay" class="world-overlay day"></div><!-- Canvas for Terrain -->
+     <canvas id="world-canvas" class="absolute inset-0 w-full h-full"></canvas><!-- Objects Layer -->
+     <div id="objects-layer" class="absolute inset-0 pointer-events-none"><!-- Island objects rendered here -->
+     </div><!-- Villagers Layer -->
+     <div id="villagers-layer" class="absolute inset-0 pointer-events-none"><!-- Villagers rendered here -->
+     </div><!-- Effects Layer -->
+     <div id="effects-layer" class="absolute inset-0 pointer-events-none z-50"><!-- Miracles and particles -->
+     </div>
+    </div>
+   </div><!-- Left Sidebar - Creation Tools -->
+   <aside class="absolute left-6 top-28 bottom-6 w-72 glass-panel rounded-2xl p-5 overflow-y-auto custom-scroll z-40">
+    <h2 class="text-xl font-bold text-white title-font mb-4 flex items-center gap-2"><span class="text-2xl">🏗️</span> Herramientas de Creación</h2><!-- Divine Energy Bar -->
+    <div class="mb-6 p-4 bg-purple-600/20 rounded-xl border border-purple-500/30">
+     <div class="flex justify-between text-sm text-purple-200 mb-2"><span class="font-medium">Energía Divina</span> <span id="energy-text" class="font-bold">100/100</span>
+     </div>
+     <div class="stat-bar-modern">
+      <div id="energy-bar" class="stat-fill-modern bg-gradient-to-r from-purple-500 to-pink-500" style="width: 100%"></div>
+     </div>
+    </div><!-- Create Villager -->
+    <div class="mb-4"><button id="create-villager" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-semibold flex items-center justify-between"> <span class="flex items-center gap-2"> <span class="text-2xl">✨</span> <span>Crear Aldeano</span> </span> <span class="text-xs opacity-80 bg-white/20 px-2 py-1 rounded">50</span> </button>
+    </div><!-- Creation Objects -->
+    <div class="mb-6 p-4 bg-pink-600/20 rounded-xl border border-pink-500/30">
+     <h3 class="text-sm font-semibold text-pink-300 mb-2 flex items-center gap-2"><span class="text-xl">���</span> <span>Relaciones</span></h3>
+     <p class="text-xs text-pink-200 mb-2">Parejas: <span id="couples-count" class="font-bold">0</span></p>
+     <p class="text-xs text-pink-200">Nacimientos: <span id="births-count" class="font-bold">0</span></p>
+    </div>
+    <div class="space-y-2 mb-6">
+     <h3 class="text-sm font-semibold text-purple-300 uppercase tracking-wide mb-2">Estructuras</h3><button id="create-house" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-amber-700 to-orange-700 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">🏠</span> <span>Casa</span> </span> <span class="text-xs opacity-80">35</span> </button> <button id="create-farm" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-green-700 to-emerald-700 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">🌾</span> <span>Granja</span> </span> <span class="text-xs opacity-80">40</span> </button> <button id="create-well" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-blue-700 to-sky-700 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">💧</span> <span>Pozo</span> </span> <span class="text-xs opacity-80">45</span> </button> <button id="create-temple" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-purple-700 to-violet-700 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">🛕</span> <span>Templo</span> </span> <span class="text-xs opacity-80">60</span> </button> <button id="create-tree" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-lime-700 to-green-700 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">🌳</span> <span>Árbol</span> </span> <span class="text-xs opacity-80">25</span> </button>
+    </div><!-- Divine Powers -->
+    <div class="space-y-2">
+     <h3 class="text-sm font-semibold text-purple-300 uppercase tracking-wide mb-2">Poderes Divinos</h3><button id="power-bless" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-yellow-600 to-amber-600 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">🙏</span> <span>Bendición</span> </span> <span class="text-xs opacity-80">20</span> </button> <button id="power-heal" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">❤️</span> <span>Sanación</span> </span> <span class="text-xs opacity-80">30</span> </button> <button id="power-inspire" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">💡</span> <span>Inspiración</span> </span> <span class="text-xs opacity-80">25</span> </button> <button id="power-storm" class="power-btn w-full py-3 px-4 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-xl font-medium flex items-center justify-between text-sm"> <span class="flex items-center gap-2"> <span class="text-xl">⚡</span> <span>Tormenta</span> </span> <span class="text-xs opacity-80">40</span> </button>
+    </div>
+    <div id="action-hint" class="mt-6 p-3 bg-purple-600/20 rounded-xl border border-purple-500/30 text-xs text-purple-200 hidden">
+     <p class="font-semibold mb-1">Acción seleccionada:</p>
+     <p id="action-hint-text"></p>
+    </div>
+   </aside><!-- Right Sidebar - Villager Details -->
+   <aside id="villager-details" class="absolute right-6 top-28 w-80 glass-panel rounded-2xl p-5 overflow-y-auto custom-scroll z-40 hidden max-h-[calc(100%-8rem)]">
+    <div class="flex items-start justify-between mb-4">
+     <div class="flex items-center gap-3">
+      <div id="villager-avatar-large" class="text-5xl"></div>
+      <div>
+       <h3 id="villager-name" class="text-xl font-bold text-white title-font"></h3>
+       <p id="villager-age" class="text-sm text-purple-300"></p>
+      </div>
+     </div><button id="close-details" class="text-white hover:text-purple-300 text-2xl leading-none transition-colors">×</button>
+    </div>
+    <div class="space-y-3 mb-4"><!-- Health -->
+     <div>
+      <div class="flex justify-between text-xs text-purple-200 mb-1"><span class="flex items-center gap-1"> <span>❤️</span> <span>Salud</span> </span> <span id="health-value" class="font-bold">100%</span>
+      </div>
+      <div class="stat-bar-modern">
+       <div id="health-bar" class="stat-fill-modern bg-gradient-to-r from-red-500 to-pink-500" style="width: 100%"></div>
+      </div>
+     </div><!-- Hunger -->
+     <div>
+      <div class="flex justify-between text-xs text-purple-200 mb-1"><span class="flex items-center gap-1"> <span>🍖</span> <span>Hambre</span> </span> <span id="hunger-value" class="font-bold">100%</span>
+      </div>
+      <div class="stat-bar-modern">
+       <div id="hunger-bar" class="stat-fill-modern bg-gradient-to-r from-orange-500 to-amber-500" style="width: 100%"></div>
+      </div>
+     </div><!-- Energy -->
+     <div>
+      <div class="flex justify-between text-xs text-purple-200 mb-1"><span class="flex items-center gap-1"> <span>⚡</span> <span>Energía</span> </span> <span id="energy-value" class="font-bold">100%</span>
+      </div>
+      <div class="stat-bar-modern">
+       <div id="energy-bar-villager" class="stat-fill-modern bg-gradient-to-r from-blue-500 to-cyan-500" style="width: 100%"></div>
+      </div>
+     </div><!-- Happiness -->
+     <div>
+      <div class="flex justify-between text-xs text-purple-200 mb-1"><span class="flex items-center gap-1"> <span>��</span> <span>Felicidad</span> </span> <span id="happiness-value" class="font-bold">100%</span>
+      </div>
+      <div class="stat-bar-modern">
+       <div id="happiness-bar" class="stat-fill-modern bg-gradient-to-r from-yellow-500 to-green-500" style="width: 100%"></div>
+      </div>
+     </div><!-- Belief -->
+     <div>
+      <div class="flex justify-between text-xs text-purple-200 mb-1"><span class="flex items-center gap-1"> <span>🙏</span> <span>Fe</span> </span> <span id="belief-value" class="font-bold">50%</span>
+      </div>
+      <div class="stat-bar-modern">
+       <div id="belief-bar" class="stat-fill-modern bg-gradient-to-r from-purple-500 to-pink-500" style="width: 50%"></div>
+      </div>
+     </div>
+    </div>
+    <div class="p-3 bg-purple-600/20 rounded-xl border border-purple-500/30 mb-3">
+     <p class="text-xs text-purple-300 font-semibold mb-1">Personalidad:</p>
+     <p id="villager-personality" class="text-sm text-white"></p>
+    </div>
+    <div class="p-3 bg-purple-600/20 rounded-xl border border-purple-500/30 mb-3">
+     <p class="text-xs text-purple-300 font-semibold mb-1">Actividad:</p>
+     <p id="villager-activity" class="text-sm text-white"></p>
+    </div>
+    <div class="p-3 bg-purple-600/20 rounded-xl border border-purple-500/30">
+     <p class="text-xs text-purple-300 font-semibold mb-2">Recuerdos Recientes:</p>
+     <div id="villager-memories" class="space-y-1 text-xs text-purple-100 max-h-32 overflow-y-auto custom-scroll"><!-- Memories -->
+     </div>
+    </div>
+   </aside><!-- Bottom Event Log -->
+   <div class="absolute bottom-6 left-6 right-6 glass-panel rounded-2xl p-4 z-30" style="max-width: 600px; margin: 0 auto;">
+    <div class="flex items-center justify-between mb-2">
+     <h3 class="text-sm font-bold text-white flex items-center gap-2"><span class="text-xl">📜</span> <span>Crónicas del Edén</span></h3><button id="clear-log" class="text-xs text-purple-300 hover:text-white transition-colors">Limpiar</button>
+    </div>
+    <div id="event-log" class="space-y-1 text-xs text-purple-200 max-h-24 overflow-y-auto custom-scroll">
+     <p class="opacity-60 italic">El mundo espera tu primera creación...</p>
+    </div>
+   </div><!-- Notifications -->
+   <div id="notifications" class="absolute top-24 right-6 z-50 space-y-2 w-80"><!-- Notifications appear here -->
+   </div><!-- Welcome Modal -->
+   <div id="welcome-modal" class="absolute inset-0 bg-black/90 z-50 flex items-center justify-center">
+    <div class="glass-panel rounded-3xl p-10 max-w-2xl mx-6 fade-in-up">
+     <div class="text-center mb-6">
+      <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center glow-purple"><span class="text-5xl">🌌</span>
+      </div>
+      <h1 class="text-4xl font-bold text-white title-font shimmer mb-2">Génesis: El Último Edén</h1>
+      <p id="welcome-message" class="text-purple-300 text-lg">En el principio, todo era vacío...</p>
+     </div>
+     <div class="text-purple-100 space-y-4 mb-8 text-center max-w-xl mx-auto">
+      <p class="leading-relaxed">Eres <strong class="text-purple-300">el arquitecto de un nuevo mundo</strong>. Tu poder es vasto, pero no ilimitado.</p>
+      <p class="leading-relaxed">Crea aldeanos, construye estructuras, y guía tu civilización. Cada decisión moldeará el destino de tu edén.</p>
+      <p class="text-purple-300 font-semibold text-lg">¿Qué tipo de dios serás?</p>
+     </div>
+     <div class="space-y-4">
+      <div><label class="block text-purple-200 text-sm mb-2 font-medium">Nombra a tu primer mortal (opcional):</label> <input type="text" id="first-name" placeholder="Adán, Eva, o déjalo en blanco..." class="w-full px-4 py-3 bg-black/40 border border-purple-500/30 rounded-xl text-white placeholder-purple-400 focus:outline-none focus:border-purple-500 transition-colors">
+      </div><button id="begin-creation" class="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-xl text-lg title-font hover:from-purple-500 hover:to-pink-500 transition-all transform hover:scale-105 glow-purple"> ✨ Comenzar la Creación ✨ </button>
+     </div>
+    </div>
+   </div><!-- Loading Overlay -->
+   <div id="loading" class="absolute inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+    <div class="text-center">
+     <div class="spinner mx-auto mb-4"></div>
+     <p class="text-purple-300 title-font text-xl">Creando el mundo...</p>
+    </div>
+   </div><!-- Tooltip -->
+   <div id="tooltip" class="tooltip-modern hidden"></div>
+  </div>
+  <script>
+    // ===== SDK Configuration =====
+    const defaultConfig = {
+      world_title: 'El Último Edén',
+      deity_name: 'El Arquitecto',
+      welcome_text: 'En el principio, todo era vacío...'
+    };
+
+    let config = { ...defaultConfig };
+
+    // ===== Game State =====
+    const state = {
+      villagers: [],
+      objects: [],
+      selectedVillager: null,
+      selectedAction: null,
+      divineEnergy: 100,
+      maxEnergy: 100,
+      dayCount: 1,
+      speed: 1,
+      isPaused: false,
+      isNight: false,
+      totalBirths: 0,
+      couples: new Set()
+    };
+
+    const PERSONALITIES = [
+      { name: 'Optimista', trait: 'Ve lo mejor en cada situación', emoji: '������' },
+      { name: 'Escéptico', trait: 'Cuestiona todo lo divino', emoji: '🤔' },
+      { name: 'Devoto', trait: 'Fe inquebrantable', emoji: '🙏' },
+      { name: 'Curioso', trait: 'Explora sin cesar', emoji: '🔍' },
+      { name: 'Trabajador', trait: 'Ama el esfuerzo', emoji: '💪' },
+      { name: 'Soñador', trait: 'Cabeza en las nubes', emoji: '☁️' },
+      { name: 'Líder', trait: 'Guía a otros', emoji: '👑' },
+      { name: 'Tímido', trait: 'Prefiere la soledad', emoji: '🤫' }
+    ];
+
+    const ACTIVITIES = [
+      'explorando el edén',
+      'recolectando recursos',
+      'descansando a la sombra',
+      'conversando con otros',
+      'contemplando el cielo',
+      'trabajando en la tierra',
+      'orando en silencio',
+      'compartiendo historias',
+      'ayudando a otros',
+      'construyendo algo',
+      'buscando agua',
+      'observando la naturaleza'
+    ];
+
+    const MALE_NAMES = ['Adán', 'Noah', 'Seth', 'Caín', 'Abel', 'Enoc', 'Jared', 'Lamec', 'Mateo', 'Lucas'];
+    const FEMALE_NAMES = ['Eva', 'Sara', 'Raquel', 'Lea', 'Ruth', 'Noemí', 'Ana', 'María', 'Lidia', 'Dina'];
+
+    // ===== Data Handler =====
+    const dataHandler = {
+      onDataChanged(data) {
+        state.villagers = data.filter(v => v.alive);
+        renderVillagers();
+        updateStats();
+
+        if (state.selectedVillager) {
+          const updated = data.find(v => v.__backendId === state.selectedVillager.__backendId);
+          if (updated && updated.alive) {
+            state.selectedVillager = updated;
+            updateVillagerDetails();
+          } else {
+            closeDetails();
+          }
+        }
+      }
+    };
+
+    // ===== Initialization =====
+    async function init() {
+      const dataResult = await window.dataSdk.init(dataHandler);
+      if (!dataResult.isOk) {
+        console.error('Failed to initialize data SDK');
+        return;
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: updateConfig,
+          mapToCapabilities: () => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['world_title', cfg.world_title || defaultConfig.world_title],
+            ['deity_name', cfg.deity_name || defaultConfig.deity_name],
+            ['welcome_text', cfg.welcome_text || defaultConfig.welcome_text]
+          ])
+        });
+      }
+
+      setupCanvas();
+      setupEventListeners();
+      startGameLoop();
+
+      // Show welcome if no villagers
+      setTimeout(() => {
+        if (state.villagers.length === 0) {
+          document.getElementById('welcome-modal').classList.remove('hidden');
+        }
+      }, 500);
+    }
+
+    function updateConfig(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      document.getElementById('world-title').textContent = config.world_title;
+      document.getElementById('deity-name').textContent = config.deity_name;
+      document.getElementById('welcome-message').textContent = config.welcome_text;
+    }
+
+    // ===== Canvas Setup =====
+    function setupCanvas() {
+      const canvas = document.getElementById('world-canvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Beautiful gradient background
+      const gradient = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h)/2);
+      gradient.addColorStop(0, '#4ade80');
+      gradient.addColorStop(0.4, '#22c55e');
+      gradient.addColorStop(0.7, '#16a34a');
+      gradient.addColorStop(1, '#15803d');
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+
+      // Add texture with circles
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      for (let i = 0; i < 100; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const r = Math.random() * 20 + 5;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Water edges
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.3)';
+      ctx.lineWidth = 40;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+
+      // Central clearing (lighter)
+      const centerGrad = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, 150);
+      centerGrad.addColorStop(0, 'rgba(187, 247, 208, 0.3)');
+      centerGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = centerGrad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // ===== Create First Villager =====
+    async function createFirstVillager() {
+      const customName = document.getElementById('first-name').value.trim();
+      await createVillager(customName || null);
+      document.getElementById('welcome-modal').classList.add('hidden');
+      logEvent('🌟 El primer mortal ha nacido en el Edén');
+    }
+
+    async function createVillager(customName = null) {
+      if (state.divineEnergy < 50) {
+        showNotification('❌ Energía insuficiente para crear vida', 'error');
+        return;
+      }
+
+      if (state.villagers.length >= 999) {
+        showNotification('❌ El Edén ha alcanzado su máxima capacidad (999 aldeanos)', 'error');
+        return;
+      }
+
+      const isMale = Math.random() > 0.5;
+      const gender = isMale ? '👨' : '👩';
+      const names = isMale ? MALE_NAMES : FEMALE_NAMES;
+      const name = customName || names[Math.floor(Math.random() * names.length)];
+      const personality = PERSONALITIES[Math.floor(Math.random() * PERSONALITIES.length)];
+
+      const villager = {
+        id: `v_${Date.now()}_${Math.random()}`,
+        name,
+        age: 18 + Math.floor(Math.random() * 12),
+        gender,
+        personality: `${personality.name} - ${personality.trait}`,
+        belief: 50,
+        health: 100,
+        hunger: 100,
+        energy: 100,
+        happiness: 80,
+        x: 30 + Math.random() * 40,
+        y: 30 + Math.random() * 40,
+        targetX: 30 + Math.random() * 40,
+        targetY: 30 + Math.random() * 40,
+        isWalking: false,
+        activity: 'despertando en el Edén',
+        relationships: JSON.stringify({}),
+        memories: JSON.stringify([`Abrí los ojos por primera vez en este lugar...`]),
+        traits: JSON.stringify([personality.name]),
+        alive: true,
+        lifespan: 60 + Math.floor(Math.random() * 40),
+        partnerId: null,
+        pregnancyProgress: 0,
+        createdAt: new Date().toISOString()
+      };
+
+      showLoading(true);
+      const result = await window.dataSdk.create(villager);
+      showLoading(false);
+
+      if (result.isOk) {
+        state.divineEnergy -= 50;
+        updateEnergyBar();
+        logEvent(`✨ ${name} ha sido creado en el Edén`);
+        showNotification(`✨ ${name} ha nacido`, 'success');
+        spawnParticles(villager.x, villager.y, '✨');
+      } else {
+        showNotification('❌ Error al crear aldeano', 'error');
+      }
+    }
+
+    // ===== Render Villagers =====
+    function renderVillagers() {
+      const container = document.getElementById('villagers-layer');
+
+      const existing = new Map(
+        Array.from(container.children).map(el => [el.dataset.id, el])
+      );
+
+      state.villagers.forEach(v => {
+        let el = existing.get(v.__backendId);
+
+        if (!el) {
+          el = document.createElement('div');
+          el.className = 'villager-avatar absolute pointer-events-auto';
+          el.dataset.id = v.__backendId;
+          el.innerHTML = `
+            <div class="relative">
+              <div class="text-6xl filter drop-shadow-lg villager-emoji">${v.gender}</div>
+              <div class="absolute -bottom-7 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 px-3 py-1 rounded-full text-xs font-bold text-white whitespace-nowrap shadow-xl">
+                ${v.name}
+              </div>
+              <div class="pulse-ring"></div>
+            </div>
+          `;
+          el.addEventListener('click', () => handleVillagerClick(v));
+          el.addEventListener('mouseenter', (e) => showTooltip(e, `${v.name} - ${v.activity}`));
+          el.addEventListener('mouseleave', hideTooltip);
+
+          container.appendChild(el);
+          existing.delete(v.__backendId);
+        }
+
+        // Update walking animation
+        const emojiEl = el.querySelector('.villager-emoji');
+        if (v.isWalking) {
+          emojiEl.classList.add('villager-walking');
+        } else {
+          emojiEl.classList.remove('villager-walking');
+        }
+
+        // Smooth positioning with CSS transitions
+        el.style.left = `${v.x}%`;
+        el.style.top = `${v.y}%`;
+        el.style.transform = 'translate(-50%, -50%)';
+        el.style.transition = 'left 3s linear, top 3s linear';
+        el.style.opacity = v.health < 20 ? '0.5' : '1';
+        el.style.zIndex = state.selectedVillager?.__backendId === v.__backendId ? '1000' : '100';
+
+        // Pregnancy indicator
+        if (v.pregnancyProgress > 0 && v.gender === '👩') {
+          let indicator = el.querySelector('.pregnancy-indicator');
+          if (!indicator) {
+            indicator = document.createElement('div');
+            indicator.className = 'pregnancy-indicator absolute -top-8 left-1/2 -translate-x-1/2 text-2xl';
+            indicator.textContent = '🤰';
+            el.querySelector('.relative').appendChild(indicator);
+          }
+        } else {
+          const indicator = el.querySelector('.pregnancy-indicator');
+          if (indicator) indicator.remove();
+        }
+
+        // Partner heart indicator
+        if (v.partnerId) {
+          let heart = el.querySelector('.partner-heart');
+          if (!heart) {
+            heart = document.createElement('div');
+            heart.className = 'partner-heart absolute -top-4 -right-4 text-xl float-gentle';
+            heart.textContent = '💕';
+            el.querySelector('.relative').appendChild(heart);
+          }
+        } else {
+          const heart = el.querySelector('.partner-heart');
+          if (heart) heart.remove();
+        }
+      });
+
+      existing.forEach(el => el.remove());
+    }
+
+    function handleVillagerClick(villager) {
+      if (state.selectedAction) {
+        applyAction(state.selectedAction, villager);
+      } else {
+        state.selectedVillager = villager;
+        document.getElementById('villager-details').classList.remove('hidden');
+        updateVillagerDetails();
+      }
+    }
+
+    function updateVillagerDetails() {
+      const v = state.selectedVillager;
+      if (!v) return;
+
+      document.getElementById('villager-avatar-large').textContent = v.gender;
+      document.getElementById('villager-name').textContent = v.name;
+      document.getElementById('villager-age').textContent = `${v.age} años`;
+
+      document.getElementById('health-value').textContent = `${Math.round(v.health)}%`;
+      document.getElementById('health-bar').style.width = `${v.health}%`;
+
+      document.getElementById('hunger-value').textContent = `${Math.round(v.hunger)}%`;
+      document.getElementById('hunger-bar').style.width = `${v.hunger}%`;
+
+      document.getElementById('energy-value').textContent = `${Math.round(v.energy)}%`;
+      document.getElementById('energy-bar-villager').style.width = `${v.energy}%`;
+
+      document.getElementById('happiness-value').textContent = `${Math.round(v.happiness)}%`;
+      document.getElementById('happiness-bar').style.width = `${v.happiness}%`;
+
+      document.getElementById('belief-value').textContent = `${Math.round(v.belief)}%`;
+      document.getElementById('belief-bar').style.width = `${v.belief}%`;
+
+      document.getElementById('villager-personality').textContent = v.personality;
+
+      // Show disease in activity if exists
+      let activityText = v.activity;
+      if (v.disease && v.disease !== 'none') {
+        const disease = DISEASES.find(d => d.name === v.disease);
+        activityText = `${v.activity} (Enfermo: ${v.disease} ${disease ? disease.emoji : ''})`;
+      }
+      document.getElementById('villager-activity').textContent = activityText;
+
+      const memories = JSON.parse(v.memories || '[]');
+      document.getElementById('villager-memories').innerHTML = memories.slice(-5).reverse()
+        .map(m => `<p class="opacity-80">• ${m}</p>`).join('');
+    }
+
+    function closeDetails() {
+      state.selectedVillager = null;
+      document.getElementById('villager-details').classList.add('hidden');
+    }
+
+    // ===== Island Objects =====
+    function selectCreation(type, cost, emoji, description) {
+      if (state.divineEnergy < cost) {
+        showNotification('❌ Energía insuficiente', 'error');
+        return;
+      }
+
+      state.selectedAction = { type: 'create', objectType: type, cost, emoji, description };
+
+      document.querySelectorAll('.power-btn').forEach(btn => btn.classList.remove('ring-2', 'ring-purple-400'));
+      event.target.closest('.power-btn').classList.add('ring-2', 'ring-purple-400');
+
+      document.getElementById('action-hint').classList.remove('hidden');
+      document.getElementById('action-hint-text').textContent = `${description} - Clic en el mapa para colocar`;
+
+      document.getElementById('world-canvas').style.cursor = 'crosshair';
+    }
+
+    function placeObject(x, y) {
+      if (!state.selectedAction || state.selectedAction.type !== 'create') return;
+
+      const action = state.selectedAction;
+
+      const obj = {
+        id: `obj_${Date.now()}`,
+        type: action.objectType,
+        emoji: action.emoji,
+        x,
+        y,
+        discovered: false
+      };
+
+      state.objects.push(obj);
+      renderObjects();
+
+      state.divineEnergy -= action.cost;
+      updateEnergyBar();
+
+      logEvent(`${action.emoji} ${action.objectType} ha sido creado`);
+      showNotification(`✨ ${action.objectType} creado`, 'success');
+      spawnParticles(x, y, action.emoji);
+
+      clearSelection();
+    }
+
+    function renderObjects() {
+      const container = document.getElementById('objects-layer');
+      container.innerHTML = '';
+
+      state.objects.forEach(obj => {
+        const el = document.createElement('div');
+        el.className = `island-object absolute pointer-events-auto ${obj.discovered ? '' : 'undiscovered'}`;
+        el.style.left = `${obj.x}%`;
+        el.style.top = `${obj.y}%`;
+        el.style.transform = 'translate(-50%, -50%)';
+        el.style.fontSize = '64px';
+        el.innerHTML = obj.emoji;
+
+        container.appendChild(el);
+      });
+    }
+
+    // ===== Divine Powers =====
+    function selectPower(power, cost, description) {
+      if (state.divineEnergy < cost) {
+        showNotification('❌ Energía insuficiente', 'error');
+        return;
+      }
+
+      state.selectedAction = { type: 'power', power, cost, description };
+
+      document.querySelectorAll('.power-btn').forEach(btn => btn.classList.remove('ring-2', 'ring-purple-400'));
+      event.target.closest('.power-btn').classList.add('ring-2', 'ring-purple-400');
+
+      document.getElementById('action-hint').classList.remove('hidden');
+      document.getElementById('action-hint-text').textContent = `${description} - Clic en un aldeano`;
+    }
+
+    async function applyAction(action, villager) {
+      if (action.type === 'power') {
+        const updated = { ...villager };
+        const memories = JSON.parse(updated.memories || '[]');
+
+        switch (action.power) {
+          case 'bless':
+            updated.belief = Math.min(100, updated.belief + 20);
+            updated.happiness = Math.min(100, updated.happiness + 15);
+            memories.push('Sentí la presencia divina bendiciendo mi existencia');
+            logEvent(`🙏 ${villager.name} ha sido bendecido`);
+            spawnParticles(villager.x, villager.y, '✨');
+            break;
+
+          case 'heal':
+            updated.health = Math.min(100, updated.health + 50);
+            updated.belief = Math.min(100, updated.belief + 15);
+            memories.push('Mis heridas sanaron milagrosamente');
+            logEvent(`❤️ ${villager.name} ha sido sanado`);
+            spawnParticles(villager.x, villager.y, '❤️');
+            break;
+
+          case 'inspire':
+            updated.energy = Math.min(100, updated.energy + 40);
+            updated.happiness = Math.min(100, updated.happiness + 20);
+            memories.push('Una energía renovada fluye a través de mí');
+            logEvent(`💡 ${villager.name} ha sido inspirado`);
+            spawnParticles(villager.x, villager.y, '💡');
+            break;
+
+          case 'storm':
+            updated.health = Math.max(0, updated.health - 40);
+            updated.belief = Math.max(0, updated.belief - 20);
+            updated.happiness = Math.max(0, updated.happiness - 30);
+            memories.push('Una tormenta divina cayó sobre mí... ¿por qué?');
+            logEvent(`⚡ ${villager.name} ha sido castigado`);
+            spawnParticles(villager.x, villager.y, '��');
+
+            if (updated.health <= 0) {
+              updated.alive = false;
+              logEvent(`�� ${villager.name} ha perecido por la tormenta divina`);
+            }
+            break;
+        }
+
+        updated.memories = JSON.stringify(memories);
+
+        showLoading(true);
+        const result = await window.dataSdk.update(updated);
+        showLoading(false);
+
+        if (result.isOk) {
+          state.divineEnergy -= action.cost;
+          updateEnergyBar();
+          showNotification(`✨ Poder aplicado a ${villager.name}`, 'success');
+        } else {
+          showNotification('❌ Error al aplicar poder', 'error');
+        }
+      }
+
+      clearSelection();
+    }
+
+    function clearSelection() {
+      state.selectedAction = null;
+      document.querySelectorAll('.power-btn').forEach(btn => btn.classList.remove('ring-2', 'ring-purple-400'));
+      document.getElementById('action-hint').classList.add('hidden');
+      document.getElementById('world-canvas').style.cursor = 'default';
+    }
+
+    // ===== Game Loop =====
+    function startGameLoop() {
+      setInterval(() => {
+        if (state.isPaused) return;
+        updateVillagerBehavior();
+        regenerateEnergy();
+      }, 5000 / state.speed);
+
+      setInterval(() => {
+        if (state.isPaused) return;
+        state.dayCount++;
+        document.getElementById('day').textContent = `Día ${state.dayCount}`;
+
+        // Day/Night cycle
+        state.isNight = !state.isNight;
+        const overlay = document.getElementById('world-overlay');
+        overlay.className = `world-overlay ${state.isNight ? 'night' : 'day'}`;
+
+        if (!state.isNight) {
+          logEvent(`��� Amanece el día ${state.dayCount}`);
+        } else {
+          logEvent(`🌙 Cae la noche sobre el Edén`);
+        }
+      }, 45000 / state.speed);
+    }
+
+    async function updateVillagerBehavior() {
+      for (const v of state.villagers) {
+        const updated = { ...v };
+        const memories = JSON.parse(updated.memories || '[]');
+
+        // Stat changes
+        updated.hunger = Math.max(0, updated.hunger - 3);
+        updated.energy = Math.max(0, updated.energy - 2);
+
+        if (updated.hunger < 30) {
+          updated.health -= 4;
+          updated.happiness -= 2;
+        }
+
+        if (updated.energy < 20) {
+          updated.health -= 2;
+          updated.happiness -= 1;
+        }
+
+        // Disease progression
+        if (updated.disease && updated.disease !== 'none') {
+          const disease = DISEASES.find(d => d.name === updated.disease);
+          if (disease) {
+            updated.diseaseProgress = Math.min(100, updated.diseaseProgress + disease.severity);
+            updated.health = Math.max(0, updated.health - disease.severity);
+            updated.energy = Math.max(0, updated.energy - disease.severity * 0.5);
+            updated.happiness = Math.max(0, updated.happiness - disease.severity * 0.3);
+
+            if (updated.diseaseProgress > 50 && Math.random() > 0.8) {
+              memories.push(`${updated.disease} me está consumiendo...`);
+            }
+
+            // Contagion
+            if (disease.contagious && Math.random() > 0.85) {
+              const nearbyHealthy = state.villagers.find(other => {
+                if (other.__backendId === v.__backendId) return false;
+                if (other.disease && other.disease !== 'none') return false;
+                const dist = Math.sqrt(Math.pow(other.x - updated.x, 2) + Math.pow(other.y - updated.y, 2));
+                return dist < 8;
+              });
+
+              if (nearbyHealthy) {
+                const infected = { ...nearbyHealthy };
+                const infectedMem = JSON.parse(infected.memories || '[]');
+                infected.disease = updated.disease;
+                infected.diseaseProgress = 1;
+                infectedMem.push(`Me contagié de ${updated.disease} por estar cerca de ${v.name}`);
+                infected.memories = JSON.stringify(infectedMem);
+                await window.dataSdk.update(infected);
+                logEvent(`🦠 ${nearbyHealthy.name} se contagió de ${updated.disease}`);
+              }
+            }
+
+            // Death from disease
+            if (updated.diseaseProgress >= 100 && updated.health < 20) {
+              updated.health = 0;
+              updated.alive = false;
+              logEvent(`💀 ${v.name} murió de ${updated.disease}`);
+            }
+          }
+        }
+
+        // Check nearby objects
+        const nearObj = state.objects.find(obj => {
+          const dist = Math.sqrt(Math.pow(obj.x - updated.x, 2) + Math.pow(obj.y - updated.y, 2));
+          return dist < 8 && !obj.discovered;
+        });
+
+        if (nearObj) {
+          nearObj.discovered = true;
+
+          switch (nearObj.type) {
+            case 'Casa':
+              updated.energy = Math.min(100, updated.energy + 30);
+              updated.happiness = Math.min(100, updated.happiness + 20);
+              updated.health = Math.min(100, updated.health + 10);
+              memories.push('¡Encontré un hogar! Refugio seguro del clima');
+              logEvent(`🏠 ${v.name} descubrió una casa y descansó`);
+
+              // Resting in house reduces disease progress
+              if (updated.disease && updated.disease !== 'none') {
+                updated.diseaseProgress = Math.max(0, updated.diseaseProgress - 10);
+                memories.push('El descanso me ayudó a recuperarme un poco');
+              }
+              break;
+
+            case 'Granja':
+              updated.hunger = Math.min(100, updated.hunger + 40);
+              updated.happiness = Math.min(100, updated.happiness + 15);
+              updated.energy = Math.min(100, updated.energy + 10);
+              memories.push('Cultivos abundantes. Trabajé y comí bien');
+              logEvent(`🌾 ${v.name} trabajó en la granja`);
+              break;
+
+            case 'Pozo':
+              updated.health = Math.min(100, updated.health + 20);
+              updated.energy = Math.min(100, updated.energy + 15);
+              updated.hunger = Math.min(100, updated.hunger + 5);
+              memories.push('Agua fresca y limpia. Me siento purificado');
+              logEvent(`💧 ${v.name} bebió agua pura del pozo`);
+
+              // Clean water helps fight disease
+              if (updated.disease && updated.disease !== 'none' && Math.random() > 0.7) {
+                updated.diseaseProgress = Math.max(0, updated.diseaseProgress - 15);
+                memories.push('El agua fresca alivió mis síntomas');
+              }
+              break;
+
+            case 'Templo':
+              updated.belief = Math.min(100, updated.belief + 35);
+              updated.happiness = Math.min(100, updated.happiness + 25);
+              updated.energy = Math.min(100, updated.energy + 20);
+              memories.push('Oración profunda. Renovación espiritual');
+              logEvent(`🛕 ${v.name} oró fervientemente en el templo`);
+
+              // Prayer might cure disease
+              if (updated.disease && updated.disease !== 'none' && Math.random() > 0.85) {
+                updated.disease = 'none';
+                updated.diseaseProgress = 0;
+                updated.health = Math.min(100, updated.health + 30);
+                memories.push('¡Milagro! Mis oraciones curaron mi enfermedad');
+                logEvent(`🙏 ${v.name} fue curado milagrosamente al orar`);
+              }
+              break;
+
+            case 'Árbol':
+              updated.happiness = Math.min(100, updated.happiness + 12);
+              updated.energy = Math.min(100, updated.energy + 8);
+              memories.push('Descansé bajo la sombra. Paz natural');
+              logEvent(`🌳 ${v.name} descansó bajo un árbol`);
+              break;
+
+            // Animals
+            case 'Oveja':
+              updated.happiness = Math.min(100, updated.happiness + 15);
+              updated.hunger = Math.min(100, updated.hunger + 10);
+              memories.push('Cuidé ovejas. Son tan tranquilas y útiles');
+              logEvent(`🐑 ${v.name} cuidó ovejas`);
+              break;
+
+            case 'Vaca':
+              updated.hunger = Math.min(100, updated.hunger + 25);
+              updated.health = Math.min(100, updated.health + 10);
+              updated.happiness = Math.min(100, updated.happiness + 10);
+              memories.push('Ordeñé una vaca. Leche nutritiva');
+              logEvent(`🐄 ${v.name} obtuvo leche fresca`);
+              break;
+
+            case 'Gallina':
+              updated.hunger = Math.min(100, updated.hunger + 15);
+              updated.happiness = Math.min(100, updated.happiness + 8);
+              memories.push('Recolecté huevos frescos. Delicioso desayuno');
+              logEvent(`��� ${v.name} recolectó huevos`);
+              break;
+
+            case 'Caballo':
+              updated.energy = Math.min(100, updated.energy + 20);
+              updated.happiness = Math.min(100, updated.happiness + 15);
+              memories.push('Monté a caballo. Qué libertad siento');
+              logEvent(`🐴 ${v.name} montó un caballo`);
+              break;
+
+            case 'Perro':
+              updated.happiness = Math.min(100, updated.happiness + 20);
+              updated.belief = Math.min(100, updated.belief + 5);
+              memories.push('Un perro leal me acompaña. Amor incondicional');
+              logEvent(`🐕 ${v.name} hizo amistad con un perro`);
+              break;
+          }
+
+          renderObjects();
+        }
+
+        // Find potential partner
+        if (!updated.partnerId && updated.age >= 20 && updated.age < 45) {
+          const potentialPartner = state.villagers.find(other => {
+            if (other.__backendId === v.__backendId) return false;
+            if (other.gender === v.gender) return false;
+            if (other.partnerId) return false;
+            if (other.age < 20 || other.age >= 45) return false;
+
+            const dist = Math.sqrt(Math.pow(other.x - updated.x, 2) + Math.pow(other.y - updated.y, 2));
+            return dist < 10;
+          });
+
+          if (potentialPartner && Math.random() > 0.7) {
+            // Form partnership
+            updated.partnerId = potentialPartner.__backendId;
+            updated.happiness = Math.min(100, updated.happiness + 30);
+            updated.belief = Math.min(100, updated.belief + 10);
+            memories.push(`Me enamoré de ${potentialPartner.name} ❤️`);
+
+            // Update partner too
+            const partnerUpdated = { ...potentialPartner };
+            const partnerMemories = JSON.parse(partnerUpdated.memories || '[]');
+            partnerUpdated.partnerId = v.__backendId;
+            partnerUpdated.happiness = Math.min(100, partnerUpdated.happiness + 30);
+            partnerUpdated.belief = Math.min(100, partnerUpdated.belief + 10);
+            partnerMemories.push(`Me enamoré de ${v.name} ❤️`);
+            partnerUpdated.memories = JSON.stringify(partnerMemories);
+
+            await window.dataSdk.update(partnerUpdated);
+
+            const coupleKey = [v.__backendId, potentialPartner.__backendId].sort().join('-');
+            state.couples.add(coupleKey);
+
+            logEvent(`💕 ${v.name} y ${potentialPartner.name} formaron pareja`);
+            showNotification(`💕 ${v.name} y ${potentialPartner.name} se enamoraron`, 'success');
+            spawnParticles(updated.x, updated.y, '💕');
+          }
+        }
+
+        // Handle pregnancy and birth
+        if (updated.partnerId && updated.gender === '👩' && updated.age < 45) {
+          const partner = state.villagers.find(p => p.__backendId === updated.partnerId);
+
+          if (partner && partner.alive) {
+            // Start pregnancy
+            if (updated.pregnancyProgress === 0 && Math.random() > 0.85 && updated.health > 60) {
+              updated.pregnancyProgress = 1;
+              memories.push('¡Estoy esperando un bebé!');
+              logEvent(`🤰 ${v.name} está embarazada`);
+              updated.happiness = Math.min(100, updated.happiness + 25);
+            }
+
+            // Progress pregnancy
+            if (updated.pregnancyProgress > 0 && updated.pregnancyProgress < 100) {
+              updated.pregnancyProgress += 5;
+              updated.energy = Math.max(20, updated.energy - 1);
+            }
+
+            // Birth!
+            if (updated.pregnancyProgress >= 100) {
+              if (state.villagers.length < 999) {
+                await giveBirth(updated, partner);
+              }
+              updated.pregnancyProgress = 0;
+              updated.energy = Math.max(10, updated.energy - 20);
+              updated.health = Math.max(50, updated.health - 10);
+            }
+          }
+        }
+
+        // Move towards partner if exists
+        if (updated.partnerId) {
+          const partner = state.villagers.find(p => p.__backendId === updated.partnerId);
+          if (partner && partner.alive) {
+            const dist = Math.sqrt(Math.pow(partner.x - updated.x, 2) + Math.pow(partner.y - updated.y, 2));
+
+            if (dist > 5 && Math.random() > 0.4) {
+              // Move towards partner
+              const dx = (partner.x - updated.x) * 0.15;
+              const dy = (partner.y - updated.y) * 0.15;
+              updated.targetX = Math.max(10, Math.min(90, updated.x + dx));
+              updated.targetY = Math.max(10, Math.min(90, updated.y + dy));
+              updated.isWalking = true;
+              updated.activity = `yendo con ${partner.name}`;
+            } else if (dist <= 5) {
+              // Together!
+              updated.isWalking = false;
+              updated.happiness = Math.min(100, updated.happiness + 1);
+
+              if (Math.random() > 0.7) {
+                updated.activity = `conversando con ${partner.name}`;
+                memories.push(`Tiempo de calidad con ${partner.name}`);
+              }
+            }
+          } else {
+            // Partner died
+            updated.partnerId = null;
+            updated.happiness = Math.max(0, updated.happiness - 40);
+            memories.push(`Perdí a mi amor... 💔`);
+            logEvent(`💔 ${v.name} perdió a su pareja`);
+          }
+        }
+
+        // Social interaction
+        const nearby = state.villagers.find(other => {
+          if (other.__backendId === v.__backendId) return false;
+          const dist = Math.sqrt(Math.pow(other.x - updated.x, 2) + Math.pow(other.y - updated.y, 2));
+          return dist < 12;
+        });
+
+        if (nearby && Math.random() > 0.6 && !updated.partnerId) {
+          updated.happiness = Math.min(100, updated.happiness + 5);
+          updated.belief += (nearby.belief - updated.belief) * 0.08;
+
+          if (Math.random() > 0.5) {
+            memories.push(`Conversé con ${nearby.name}. ${nearby.personality.split(' - ')[0]}`);
+            updated.activity = `conversando con ${nearby.name}`;
+            updated.isWalking = false;
+          }
+
+          if (updated.hunger < 40 && nearby.hunger > 70 && Math.random() > 0.7) {
+            updated.hunger = Math.min(100, updated.hunger + 20);
+            memories.push(`${nearby.name} compartió comida conmigo. Qué generoso`);
+            logEvent(`🤝 ${nearby.name} ayudó a ${v.name}`);
+          }
+        }
+
+        // Movement - smooth walking
+        const distToTarget = Math.sqrt(
+          Math.pow(updated.targetX - updated.x, 2) +
+          Math.pow(updated.targetY - updated.y, 2)
+        );
+
+        if (distToTarget > 1) {
+          const speed = 0.8;
+          const dx = (updated.targetX - updated.x) / distToTarget * speed;
+          const dy = (updated.targetY - updated.y) / distToTarget * speed;
+          updated.x = Math.max(10, Math.min(90, updated.x + dx));
+          updated.y = Math.max(10, Math.min(90, updated.y + dy));
+          updated.isWalking = true;
+        } else {
+          updated.isWalking = false;
+
+          // Set new target
+          if (Math.random() > 0.6 && !updated.partnerId) {
+            const undiscovered = state.objects.find(obj => !obj.discovered);
+
+            if (undiscovered && Math.random() > 0.5) {
+              updated.targetX = undiscovered.x;
+              updated.targetY = undiscovered.y;
+              updated.activity = 'explorando el edén';
+            } else {
+              updated.targetX = Math.max(10, Math.min(90, 30 + Math.random() * 40));
+              updated.targetY = Math.max(10, Math.min(90, 30 + Math.random() * 40));
+            }
+          }
+        }
+
+        // Random activity
+        if (Math.random() > 0.7 && !updated.partnerId && !updated.isWalking) {
+          updated.activity = ACTIVITIES[Math.floor(Math.random() * ACTIVITIES.length)];
+        }
+
+        // Random disease occurrence
+        if ((!updated.disease || updated.disease === 'none') && Math.random() > 0.98) {
+          // Low health or hunger makes disease more likely
+          if (updated.health < 50 || updated.hunger < 40) {
+            const disease = DISEASES[Math.floor(Math.random() * DISEASES.length)];
+            updated.disease = disease.name;
+            updated.diseaseProgress = 1;
+            updated.happiness = Math.max(0, updated.happiness - 15);
+            memories.push(`Me enfermé de ${disease.name}. Me siento terrible`);
+            logEvent(`🦠 ${v.name} contrajo ${disease.name} naturalmente`);
+          }
+        }
+
+        // Aging and death
+        updated.age += 0.01;
+        if (updated.age >= updated.lifespan) {
+          updated.health = 0;
+        }
+
+        if (updated.health <= 0) {
+          updated.alive = false;
+
+          // Notify partner
+          if (updated.partnerId) {
+            const partner = state.villagers.find(p => p.__backendId === updated.partnerId);
+            if (partner) {
+              const pUpdate = { ...partner };
+              const pMem = JSON.parse(pUpdate.memories || '[]');
+              pUpdate.partnerId = null;
+              pUpdate.happiness = Math.max(0, pUpdate.happiness - 50);
+              pMem.push(`${v.name} falleció... mi corazón está roto 💔`);
+              pUpdate.memories = JSON.stringify(pMem);
+              await window.dataSdk.update(pUpdate);
+            }
+          }
+
+          logEvent(`💀 ${v.name} ha fallecido (${Math.round(updated.age)} años)`);
+        }
+
+        updated.memories = JSON.stringify(memories);
+        await window.dataSdk.update(updated);
+      }
+    }
+
+    async function giveBirth(mother, father) {
+      const gender = Math.random() > 0.5 ? '👨' : '👩';
+      const names = gender === '👨' ? MALE_NAMES : FEMALE_NAMES;
+      const name = names[Math.floor(Math.random() * names.length)];
+      const personality = PERSONALITIES[Math.floor(Math.random() * PERSONALITIES.length)];
+
+      const baby = {
+        id: `v_${Date.now()}_${Math.random()}`,
+        name,
+        age: 0,
+        gender,
+        personality: `${personality.name} - ${personality.trait}`,
+        belief: (mother.belief + father.belief) / 2,
+        health: 100,
+        hunger: 100,
+        energy: 100,
+        happiness: 100,
+        x: mother.x,
+        y: mother.y,
+        targetX: mother.x + (Math.random() - 0.5) * 10,
+        targetY: mother.y + (Math.random() - 0.5) * 10,
+        isWalking: false,
+        activity: 'siendo un bebé',
+        relationships: JSON.stringify({}),
+        memories: JSON.stringify([`Nací en este mundo maravilloso. Mis padres son ${mother.name} y ${father.name}`]),
+        traits: JSON.stringify([personality.name]),
+        alive: true,
+        lifespan: 60 + Math.floor(Math.random() * 40),
+        partnerId: null,
+        pregnancyProgress: 0,
+        disease: 'none',
+        diseaseProgress: 0,
+        createdAt: new Date().toISOString()
+      };
+
+      showLoading(true);
+      const result = await window.dataSdk.create(baby);
+      showLoading(false);
+
+      if (result.isOk) {
+        state.totalBirths++;
+        logEvent(`�� ${name} nació! Padres: ${mother.name} y ${father.name}`);
+        showNotification(`👶 ¡${name} ha nacido!`, 'success');
+        spawnParticles(mother.x, mother.y, '👶');
+
+        // Update parents memories
+        const motherMem = JSON.parse(mother.memories || '[]');
+        motherMem.push(`¡Di a luz a ${name}! Es hermoso`);
+        mother.memories = JSON.stringify(motherMem);
+
+        const fatherMem = JSON.parse(father.memories || '[]');
+        fatherMem.push(`¡${name} nació! Soy padre`);
+        father.memories = JSON.stringify(fatherMem);
+      }
+    }
+
+    function regenerateEnergy() {
+      state.divineEnergy = Math.min(state.maxEnergy, state.divineEnergy + 5);
+      updateEnergyBar();
+    }
+
+    function updateEnergyBar() {
+      const percent = (state.divineEnergy / state.maxEnergy) * 100;
+      document.getElementById('energy-bar').style.width = `${percent}%`;
+      document.getElementById('energy-text').textContent = `${Math.round(state.divineEnergy)}/${state.maxEnergy}`;
+      document.getElementById('energy-display').textContent = Math.round(state.divineEnergy);
+    }
+
+    function updateStats() {
+      document.getElementById('population').textContent = state.villagers.length;
+
+      const avgFaith = state.villagers.length > 0
+        ? state.villagers.reduce((sum, v) => sum + v.belief, 0) / state.villagers.length
+        : 0;
+      document.getElementById('faith').textContent = Math.round(avgFaith);
+
+      document.getElementById('couples-count').textContent = state.couples.size;
+      document.getElementById('births-count').textContent = state.totalBirths;
+    }
+
+    // ===== Visual Effects =====
+    function spawnParticles(x, y, emoji) {
+      const container = document.getElementById('effects-layer');
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const particle = document.createElement('div');
+          particle.className = 'miracle-particle';
+          particle.textContent = emoji;
+          particle.style.left = `${x + (Math.random() - 0.5) * 10}%`;
+          particle.style.top = `${y + (Math.random() - 0.5) * 10}%`;
+          container.appendChild(particle);
+
+          setTimeout(() => particle.remove(), 2000);
+        }, i * 100);
+      }
+    }
+
+    // ===== UI Helpers =====
+    function logEvent(message) {
+      const log = document.getElementById('event-log');
+      const entry = document.createElement('p');
+      entry.className = 'opacity-80';
+      entry.textContent = `[Día ${state.dayCount}] ${message}`;
+      log.insertBefore(entry, log.firstChild);
+
+      while (log.children.length > 30) {
+        log.removeChild(log.lastChild);
+      }
+    }
+
+    function showNotification(message, type = 'info') {
+      const container = document.getElementById('notifications');
+      const notif = document.createElement('div');
+      notif.className = `notification-modern glass-panel rounded-xl p-4 border ${
+        type === 'error' ? 'border-red-500' :
+        type === 'success' ? 'border-green-500' :
+        'border-purple-500'
+      }`;
+      notif.innerHTML = `<p class="text-sm text-white font-medium">${message}</p>`;
+      container.appendChild(notif);
+
+      setTimeout(() => {
+        notif.style.opacity = '0';
+        setTimeout(() => notif.remove(), 300);
+      }, 4000);
+    }
+
+    function showTooltip(e, text) {
+      const tooltip = document.getElementById('tooltip');
+      tooltip.textContent = text;
+      tooltip.classList.remove('hidden');
+      tooltip.style.left = `${e.clientX}px`;
+      tooltip.style.top = `${e.clientY - 60}px`;
+    }
+
+    function hideTooltip() {
+      document.getElementById('tooltip').classList.add('hidden');
+    }
+
+    function showLoading(show) {
+      document.getElementById('loading').classList.toggle('hidden', !show);
+    }
+
+    // ===== Event Listeners =====
+    function setupEventListeners() {
+      // Creation buttons
+      document.getElementById('create-villager').addEventListener('click', () => createVillager());
+
+      document.getElementById('create-house').addEventListener('click', () =>
+        selectCreation('Casa', 35, '🏠', 'Refugio y descanso')
+      );
+      document.getElementById('create-farm').addEventListener('click', () =>
+        selectCreation('Granja', 40, '🌾', 'Produce alimento')
+      );
+      document.getElementById('create-well').addEventListener('click', () =>
+        selectCreation('Pozo', 45, '💧', 'Agua fresca y salud')
+      );
+      document.getElementById('create-temple').addEventListener('click', () =>
+        selectCreation('Templo', 60, '🛕', 'Aumenta la fe')
+      );
+      document.getElementById('create-tree').addEventListener('click', () =>
+        selectCreation('Árbol', 25, '🌳', 'Belleza natural')
+      );
+
+      // Animals
+      document.getElementById('create-sheep').addEventListener('click', () =>
+        selectCreation('Oveja', 30, '🐑', 'Produce lana y compañía')
+      );
+      document.getElementById('create-cow').addEventListener('click', () =>
+        selectCreation('Vaca', 35, '🐄', 'Produce leche y alimento')
+      );
+      document.getElementById('create-chicken').addEventListener('click', () =>
+        selectCreation('Gallina', 20, '🐔', 'Produce huevos')
+      );
+      document.getElementById('create-horse').addEventListener('click', () =>
+        selectCreation('Caballo', 45, '🐴', 'Transporte y trabajo')
+      );
+      document.getElementById('create-dog').addEventListener('click', () =>
+        selectCreation('Perro', 25, '🐕', 'Protección y compañía')
+      );
+
+      // Powers
+      document.getElementById('power-bless').addEventListener('click', () =>
+        selectPower('bless', 20, 'Bendice con fe y felicidad')
+      );
+      document.getElementById('power-heal').addEventListener('click', () =>
+        selectPower('heal', 30, 'Restaura salud completamente')
+      );
+      document.getElementById('power-cure').addEventListener('click', () =>
+        selectPower('cure', 25, 'Cura cualquier enfermedad')
+      );
+      document.getElementById('power-inspire').addEventListener('click', () =>
+        selectPower('inspire', 25, 'Renueva energía y ánimo')
+      );
+      document.getElementById('power-storm').addEventListener('click', () =>
+        selectPower('storm', 40, 'Castigo divino destructivo')
+      );
+      document.getElementById('power-plague').addEventListener('click', () =>
+        selectPower('plague', 35, 'Inflige enfermedad contagiosa')
+      );
+
+      // Canvas click for placement
+      document.getElementById('world-canvas').addEventListener('click', (e) => {
+        if (!state.selectedAction || state.selectedAction.type !== 'create') return;
+
+        const rect = e.target.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+        placeObject(
+          Math.max(10, Math.min(90, x)),
+          Math.max(10, Math.min(90, y))
+        );
+      });
+
+      // Controls
+      document.getElementById('speed-btn').addEventListener('click', () => {
+        state.speed = state.speed === 1 ? 2 : state.speed === 2 ? 3 : 1;
+        const btn = document.getElementById('speed-btn');
+        btn.textContent = state.speed === 1 ? '▶️ Normal' :
+                          state.speed === 2 ? '⏩ Rápido' : '⏭️ Muy Rápido';
+      });
+
+      document.getElementById('pause-btn').addEventListener('click', () => {
+        state.isPaused = !state.isPaused;
+        const btn = document.getElementById('pause-btn');
+        btn.textContent = state.isPaused ? '▶️ Reanudar' : '⏸️ Pausar';
+      });
+
+      document.getElementById('close-details').addEventListener('click', closeDetails);
+      document.getElementById('clear-log').addEventListener('click', () => {
+        document.getElementById('event-log').innerHTML = '<p class="opacity-60 italic">Registro limpiado...</p>';
+      });
+
+      const beginButton = document.getElementById('begin-creation');
+      if (beginButton) {
+        beginButton.addEventListener('click', createFirstVillager);
+      }
+
+      // ESC to clear selection
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          clearSelection();
+          closeDetails();
+        }
+      });
+    }
+
+    // ===== Start =====
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd7c02c5630d327',t:'MTc2ODMzNzI2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
