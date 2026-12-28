@@ -1,0 +1,68 @@
+Los 50 Ejemplos de Python
+
+Presentamos los 50 Ejemplos de Python. Un recopilatorio de ejemplos en Python para aprender el lenguaje, viendo cómo usar diferentes paquetes para diferentes fines:
+
+    ?? Inteligencia artificial, redes neuronales, genética y ADN.
+    ?? Dashboards y representación gráfica.
+    ?? Análisis financiero, apuestas, estadística y matemáticas.
+    ?? Encriptado, firma digital, computación cuántica, factorización de números primos y fuerza bruta.
+    ?? Desarrollo de juegos, webs, APIs e interfaces de usuario.
+    ?? Implementación de algoritmos sencillos.
+
+Estos ejemplos buscan inspirar y dar ideas de lo que se puede hacer con Python, dejando al lector unos ejercicios en cada ejemplo para que explore más allá. Si quieres aprender Python, a programar se aprende programando. Es tu turno ahora.
+
+    ?? Estos ejemplos y mucho más, son parte de El Libro de Python.
+    Lo puedes comprar aquí: ?? ellibrodepython.com ??
+
+Listado de ejemplos:
+
+    01 Firma digital (src)
+    02 Encriptar mensaje (src)
+    03 Números primo (src)
+    04 Factorizar primos (src)
+    05 Computación cuántica (src)
+    06 Fuerza bruta y contraseñas (src)
+    07 Servidio para acortar enlaces (src)
+    08 API convertir moneda (src)
+    09 Trabajar con ficheros (src)
+    10 Bases de datos (src)
+    11 Detectar patrones en texto (src)
+    12 Análisis de datos de fútbol (src)
+    13 Programar tareas recurrentes (src)
+    14 Crear gráficas (src)
+    15 Redes neuronales (src)
+    16 Logs y verbosidad (src)
+    17 Cálculo simbólico (src)
+    18 Juego con Pygame (src)
+    19 Scraping web (src)
+    20 Unir PDFs (src)
+    21 Manejar Excels (src)
+    22 Mide el tiempo de ejecución (src)
+    23 Rotar imagen (src)
+    24 Simulación para de bus (src)
+    25 Coordenadas y distancias (src)
+    26 Genética con Biopython (src)
+    27 Visualizar moléculas (src)
+    28 Polinomios con NumPy (src)
+    29 Simular apuestas (src)
+    30 Simulación de Montecarlo (src)
+    31 Análisis financiero (src)
+    32 Programación asíncrona (src)
+    33 Crear baraja de poker (src)
+    34 Barajar cartas (src)
+    35 Ordenar con bubblesort (src)
+    36 Convertir decimal a binario (src)
+    37 Usar código C en Python (src)
+    38 Simular martingala en la ruleta (src)
+    39 Temporizador de cuenta atrás (src)
+    40 Calcular impuestos (src)
+    41 Plots interactivos con Bokeh (src)
+    42 Calcular cuota hipoteca (src)
+    43 Generar wordcloud de El Quijote (src)
+    44 Crear ejecutables con PyInstaller (src)
+    45 Calcular interés compuesto (src)
+    46 Encontrar número en lista (src)
+    47 Comprimir información (src)
+    48 Interfaz de usuario (src)
+    49 Dashboard con Streamlit (src)
+    50 Problema de la mochila (src)
