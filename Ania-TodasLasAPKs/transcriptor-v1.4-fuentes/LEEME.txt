@@ -1,0 +1,34 @@
+ANIA TRANSCRIPTOR v1.1 — CÓDIGO FUENTE COMPLETO
+═══════════════════════════════════════════════════════════════
+QUÉ ES: APK independiente de dictado voz→texto 100% offline para
+trabajos, tareas e informes, con exportación a Word (.docx), PDF y
+TXT, diccionario español editable y arranque con el reactor de runas.
+
+ESTRUCTURA
+  AndroidManifest.xml      paquete com.ania.transcriptor, vc 2 (1.1),
+                           solo permiso de MICRÓFONO (sin internet)
+  src/com/ania/transcriptor/
+    MainActivity.java      WebView + permiso de micrófono
+    Puente.java            TODO el motor: Vosk (modelo español incluido),
+                           diccionario-gramática, trabajos guardados,
+                           exportación Word (OOXML escrito a mano),
+                           PDF (android.graphics.pdf), TXT, compartir
+    ArchivosTransProvider.java  sirve los exportados a otras apps
+  assets/www/index.html    interfaz (editor + modales + boot)
+  assets/www/static/js/
+    boot-reactor.js        el reactor de runas de Ania (v7.5)
+    transcriptor.js        comandos de voz, puntuación, trabajos,
+                           DESPERTAR al toque (nuevo en v1.1)
+  assets/model/vosk-es.zip modelo de voz español (se descomprime solo)
+  res/                     iconos y tema oscuro
+  build.sh                 compila (aapt2→javac→d8→apksigner, misma
+                           clave de Ania: alias ania, clave ania2026)
+  ania.keystore            clave de firma (GUÁRDALA JAMÁS LA PIERDAS)
+
+NOVEDAD v1.1 (12-dic-2026)
+  · El toque en el reactor de runas ahora DESPIERTA la app (antes
+    el arranque no reaccionaba a los toques).
+  · versionCode 2 / versionName 1.1 (actualiza sobre la 1.0).
+
+CÓMO COMPILAR: bash build.sh (necesita tools/, ver LEEME de Ania;
+restaura_herramientas.sh las reconstruye)

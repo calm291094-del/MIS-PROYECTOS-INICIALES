@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ania Transcriptor</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: #0a0e1a; color: #e7eaff;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  /* ── BOOT: reactor de runas (mismo de Ania v7.5) ── */
+  #boot { position: fixed; inset: 0; z-index: 1000; background: radial-gradient(circle at 50% 42%,
+      #141936 0%, #0a0e1a 62%); display: flex; align-items: center; justify-content: center;
+      transition: opacity .7s; }
+  #boot.ida { opacity: 0; pointer-events: none; }
+  .boot-inner { text-align: center; }
+  .boot-crea { margin-top: 14px; font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: #8a90b8; }
+  .boot-crea-nombre { margin-top: 4px; font-size: 13px; color: #c9cdf1; font-weight: 600; }
+  .boot-toca { margin-top: 26px; font-size: 12px; color: #67e8f9; animation: parpadeo 1.6s infinite; }
+  .hidden { display: none; }
+  @keyframes parpadeo { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+  /* ── APP ── */
+  header { padding: 12px 14px 8px; background: linear-gradient(180deg, #12172c, #0a0e1a);
+      border-bottom: 1px solid #232a4d; }
+  header h1 { font-size: 16px; color: #a5b4fc; letter-spacing: 1px; }
+  header small { color: #8a90b8; font-size: 11px; }
+  #título { width: 100%; margin-top: 8px; background: #12172c; color: #e7eaff;
+      border: 1px solid #2b3358; border-radius: 10px; padding: 10px 12px; font-size: 15px;
+      font-weight: 600; outline: none; }
+  main { flex: 1; display: flex; flex-direction: column; padding: 10px 14px; min-height: 0; }
+  #editor { flex: 1; width: 100%; background: #10142a; color: #e7eaff; border: 1px solid #2b3358;
+      border-radius: 12px; padding: 14px; font-size: var(--fs, 16px); line-height: 1.65;
+      resize: none; outline: none; }
+  #estado { font-size: 11.5px; color: #67e8f9; min-height: 16px; margin-top: 6px; }
+  .stats { font-size: 11px; color: #8a90b8; margin-top: 2px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .btn { background: #1a2140; color: #e7eaff; border: 1px solid #323a6b; border-radius: 10px;
+      padding: 9px 13px; font-size: 13px; cursor: pointer; }
+  .btn:active { background: #232a52; }
+  .btn.principal { background: #4f2fd8; border-color: #7c5cff; font-weight: 700; }
+  .btn.principal.activo { background: #b42626; border-color: #ff6b6b; }
+  .btn.mini { padding: 7px 10px; font-size: 12px; }
+  .parcial { color: #8fd3ff; font-style: italic; }
+  /* modales */
+  .overlay { position: fixed; inset: 0; background: rgba(4,6,15,.72); display: none;
+      align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .overlay.open { display: flex; }
+  .modal { background: #10142a; border: 1px solid #2b3358; border-radius: 14px;
+      width: min(560px, 100%); max-height: 86vh; overflow: auto; padding: 16px; }
+  .modal h3 { color: #a5b4fc; font-size: 15px; margin-bottom: 10px; }
+  .modal textarea { width: 100%; min-height: 130px; background: #12172c; color: #e7eaff;
+      border: 1px solid #2b3358; border-radius: 10px; padding: 10px; font-size: 14px; }
+  .modal .dim { color: #8a90b8; font-size: 11.5px; margin-top: 6px; }
+  .item { width: 100%; text-align: left; background: #12172c; border: 1px solid #2b3358;
+      border-radius: 10px; color: #e7eaff; padding: 10px 12px; margin-bottom: 7px; font-size: 13px; }
+  .item small { color: #8a90b8; }
+  .xbtn { float: right; background: none; border: none; color: #8a90b8; font-size: 18px; }
+  @media (max-width: 640px) { .fila .btn { flex: 1 1 42%; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════ BOOT · reactor de runas (v7.5 de Ania, mismo código) ═══════ -->
+<div id="boot">
+  <div class="boot-inner">
+    <canvas id="bootReactor" width="440" height="440"></canvas>
+    <div class="boot-crea">solo creado por</div>
+    <div class="boot-crea-nombre">Carlos Andres Lorenzo Marro</div>
+    <div id="bootToca" class="boot-toca">toca la pantalla para comenzar a dictar</div>
+  </div>
+</div>
+
+<header>
+  <h1>ANIA TRANSCRIPTOR <small>· voz a texto 100% offline</small></h1>
+  <input id="título" placeholder="Título del trabajo, tarea o informe…" value="Trabajo sin título">
+</header>
+
+<main>
+  <textarea id="editor" placeholder="Pulsa DICTAR y habla, o escribe aquí. Puedes corregir todo el texto a mano antes de exportar."></textarea>
+  <div id="estado">Listo. El diccionario español y el modelo de voz viven en tu móvil.</div>
+  <div class="stats" id="stats">0 palabras · 0 caracteres</div>
+  <div id="panelRevision" style="margin-top:8px"></div>
+  <div class="fila">
+    <button class="btn principal" id="bDictar" onclick="dictar()">🎙 DICTAR</button>
+    <button class="btn" onclick="modalTrabajos()">📂 Trabajos</button>
+    <button class="btn" onclick="guardarAhora()">💾 Guardar</button>
+    <button class="btn" onclick="exportar('word')">📄 Word</button>
+    <button class="btn" onclick="exportar('pdf')">📕 PDF</button>
+    <button class="btn" onclick="exportar('txt')">📝 TXT</button>
+    <button class="btn mini accent" onclick="revisaAhora()">✍ Revisar</button>
+    <button class="btn mini" onclick="modalDicc()">📖 Diccionario</button>
+    <button class="btn mini" onclick="limpiar()">🧹 Limpiar</button>
+    <button class="btn mini" onclick="cambiarFuente()">Aa</button>
+  </div>
+</main>
+
+<!-- ═══ DICIONARIO ESPAÑOL EDITABLE ═══ -->
+<div class="overlay" id="mDicc"><div class="modal">
+  <button class="xbtn" onclick="cierra('mDicc')">✕</button>
+  <h3>📖 Diccionario español</h3>
+  <p class="dim">Palabras o frases (una por línea o separadas por coma) que Ania reconocerá con precisión: nombres de tu trabajo, términos técnicos, materia. Si lo dejas vacío, escucho TODO el español.</p>
+  <textarea id="dicc" placeholder="ej.: fotosíntesis&#10;microsoft word&#10;holguín&#10;tesis de grado"></textarea>
+  <div class="fila">
+    <button class="btn principal" onclick="guardaDicc()">Guardar diccionario</button>
+    <button class="btn" onclick="vaciarDicc()">Usar español completo</button>
+  </div>
+</div></div>
+
+<!-- ═══ TRABAJOS GUARDADOS ═══ -->
+<div class="overlay" id="mTrab"><div class="modal">
+  <button class="xbtn" onclick="cierra('mTrab')">✕</button>
+  <h3>📂 Trabajos guardados en tu móvil</h3>
+  <div id="listaTrab"></div>
+</div></div>
+
+<script src="static/js/ania-lexico.js"></script>
+<script src="static/js/ortografia.js"></script>
+<script src="static/js/boot-reactor.js"></script>
+<script src="static/js/transcriptor.js"></script>
+</body>
+</html>

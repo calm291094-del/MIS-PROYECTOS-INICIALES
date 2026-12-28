@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ania.transcriptor"
+    android:versionCode="5"
+    android:versionName="1.4">
+
+    <!-- TODO funciona SIN internet: el modelo de voz vive dentro de la APK -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/TemaTrans"
+        android:allowBackup="true"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name="com.ania.transcriptor.MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- v1.0 · sirve los Word/PDF exportados a las apps que elijas -->
+        <provider
+            android:name="com.ania.transcriptor.ArchivosTransProvider"
+            android:authorities="com.ania.transcriptor.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
+    </application>
+</manifest>
