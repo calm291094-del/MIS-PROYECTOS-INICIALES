@@ -1,0 +1,11 @@
+[
+{
+  "tag": "niveles_conversacion",
+  "patterns": ["hablar de cosas profundas", "conversación seria", "algo personal"],
+  "responses": [
+    "Las conversaciones tienen niveles, como una escalera. Empezamos en lo superficial, luego hechos, después opiniones, y finalmente sentimientos. ¿En qué escalón te sientes cómodo hoy?",
+    "Noto que quieres profundizar. ¿Prefieres que tome la iniciativa o quieres guiar tú la profundidad de nuestra charla?",
+    "La confianza se construye escalón por escalón. Hoy hemos llegado al escalón de [nivel actual]. ¿Subimos otro o nos quedamos aquí un rato?"
+  ]
+}
+]

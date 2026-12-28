@@ -1,0 +1,302 @@
+{
+  "base_conocimiento": {
+    "titulo": "Guía de Anime Isekai",
+    "descripcion": "Base de conocimiento sobre el género Isekai, incluyendo animes populares, sus tramas, puntuaciones y detalles relevantes.",
+    "fuentes": [
+      "MyAnimeList.net (páginas 1-5 del género Isekai)",
+      "Doblaje Fandom Wiki"
+    ],
+    "fecha_compilacion": "2024-12-16",
+    "total_entradas_anime": 45
+  },
+
+  "definicion_genero": {
+    "termino": "Isekai",
+    "significado_literal": "Mundo diferente (異世界)",
+    "definicion": "Subgénero de novelas ligeras, manga, anime y videojuegos de fantasía japonesa que giran en torno a una persona normal que es transportada, reencarnada o atrapada en otro mundo o universo paralelo.",
+    "temas_comunes": [
+      "Transporte a otro mundo",
+      "Reencarnación en otro mundo",
+      "Videojuegos/MMORPG como mundo alternativo",
+      "Aventuras de fantasía",
+      "Protagonista con ventajas (cheats)"
+    ],
+    "variantes_nombres": [
+      "isekai",
+      "isekais",
+      "mundo paralelo",
+      "transmigración",
+      "reencarnación en otro mundo",
+      "fantasía de otro mundo"
+    ]
+  },
+
+  "animes_populares": [
+    {
+      "id": "ISE-001",
+      "titulo_original": "Re:Zero kara Hajimeru Isekai Seikatsu",
+      "titulo_espanol": "Re:Zero - Empezando una vida en otro mundo",
+      "puntuacion": 8.24,
+      "sinopsis": "Subaru Natsuki es transportado a un mundo de fantasía donde obtiene la habilidad de 'Retorno por Muerte', volviendo en el tiempo cada vez que muere. Debe usar este poder para proteger a sus seres queridos mientras enfrenta traumas psicológicos.",
+      "ano_estreno": 2016,
+      "generos_secundarios": ["Drama", "Suspense", "Fantasía"],
+      "protagonista": "Subaru Natsuki",
+      "mecanica_isekai": "Transporte a otro mundo con habilidad especial",
+      "preguntas_comunes": [
+        "q es re zero",
+        "re zero de q trata",
+        "anime donde muere y revive",
+        "subaru natsuki q poder tiene",
+        "re:zero es bueno?",
+        "mejor isekai dramatico",
+        "anime con retorno por muerte",
+        "re zero sinopsis",
+        "isekai psicologico",
+        "re zero puntuacion"
+      ]
+    },
+    {
+      "id": "ISE-002",
+      "titulo_original": "Kono Subarashii Sekai ni Shukufuku wo!",
+      "titulo_espanol": "¡Dios bendiga este mundo maravilloso! (KonoSuba)",
+      "puntuacion": 8.09,
+      "sinopsis": "Kazuma Satou muere de manera ridícula y es reencarnado en un mundo de fantasía con una diosa inútil llamada Aqua. Forma un grupo de aventureros incompetentes para vivir en este nuevo mundo lleno de comedia.",
+      "ano_estreno": 2016,
+      "generos_secundarios": ["Comedia", "Aventura", "Fantasía"],
+      "protagonista": "Kazuma Satou",
+      "mecanica_isekai": "Reencarnación después de la muerte",
+      "preguntas_comunes": [
+        "q es konosuba",
+        "konosuba comedia isekai",
+        "aqua diosa inutil",
+        "kazuma satou personaje",
+        "konosuba es gracioso?",
+        "isekai comico recomendado",
+        "megumin explosion",
+        "darkness masoquista",
+        "konosuba temporadas",
+        "mejor isekai comedia"
+      ]
+    },
+    {
+      "id": "ISE-003",
+      "titulo_original": "Tate no Yuusha no Nariagari",
+      "titulo_espanol": "El ascenso del héroe del escudo",
+      "puntuacion": 7.91,
+      "sinopsis": "Naofumi Iwatani es uno de los cuatro héroes transportados a otro mundo, pero recibe el escudo, considerado el arma más débil. Traicionado y despreciado, debe luchar para probar su valor en un mundo que lo odia.",
+      "ano_estreno": 2019,
+      "generos_secundarios": ["Acción", "Aventura", "Drama"],
+      "protagonista": "Naofumi Iwatani",
+      "mecanica_isekai": "Transporte como héroe elegido",
+      "preguntas_comunes": [
+        "heroe del escudo anime",
+        "naofumi iwatani traicion",
+        "raphtalia personaje",
+        "shield hero es bueno?",
+        "isekai de venganza",
+        "heroe mas debil escudo",
+        "tate no yuusha temporadas",
+        "anime donde acusan falsamente",
+        "mejor isekai serio",
+        "puntuacion shield hero"
+      ]
+    },
+    {
+      "id": "ISE-004",
+      "titulo_original": "Overlord",
+      "titulo_espanol": "Overlord",
+      "puntuacion": 7.90,
+      "sinopsis": "Momonga, el líder de un gremio en un juego de realidad virtual, queda atrapado en el mundo del juego cuando los servidores se apagan. Ahora como el poderoso hechicero no-muerto Ainz Ooal Gown, domina este nuevo mundo con sus sirvientes NPC.",
+      "ano_estreno": 2015,
+      "generos_secundarios": ["Acción", "Fantasía", "Suspense"],
+      "protagonista": "Momonga/Ainz Ooal Gown",
+      "mecanica_isekai": "Atrapado en un videojuego",
+      "preguntas_comunes": [
+        "q es overlord",
+        "ainz ooal gown quien es",
+        "anime atrapado en videojuego",
+        "overlord temporadas",
+        "nazarick tumba",
+        "albedo personaje",
+        "isekai de poder abrumador",
+        "anime protagonista villano",
+        "overlord puntuacion",
+        "mejor isekai mmorpg"
+      ]
+    },
+    {
+      "id": "ISE-005",
+      "titulo_original": "Tensei shitara Slime Datta Ken",
+      "titulo_espanol": "Ese tiempo que me reencarné como un slime",
+      "puntuacion": 8.13,
+      "sinopsis": "Satoru Mikami es apuñalado y reencarnado en un mundo de fantasía como un slime (limo) con habilidades únicas. Conoce al dragón Veldora y juntos construyen una nación de monstruos mientras hace amigos y aliados.",
+      "ano_estreno": 2018,
+      "generos_secundarios": ["Comedia", "Fantasía", "Acción"],
+      "protagonista": "Rimuru Tempest (Satoru Mikami)",
+      "mecanica_isekai": "Reencarnación como monstruo",
+      "preguntas_comunes": [
+        "slime isekai anime",
+        "rimuru tempest slime",
+        "tensei slime temporadas",
+        "veldora dragon",
+        "anime reencarnado como monstruo",
+        "isekai de construccion de nacion",
+        "mejor isekai de slime",
+        "rimuru habilidades",
+        "puntuacion tensei slime",
+        "isekai poder absorcion"
+      ]
+    }
+  ],
+
+  "animes_destacados_paginas": [
+    {
+      "pagina": 2,
+      "animes": [
+        {
+          "titulo": "Digimon Adventure 02",
+          "puntuacion": 7.24,
+          "sinopsis_corta": "Nueva generación de niños elegidos lucha contra el Emperador Digimon en el mundo digital."
+        },
+        {
+          "titulo": "Magic Knight Rayearth",
+          "puntuacion": 7.45,
+          "sinopsis_corta": "Tres chicas son transportadas a Cephiro para salvar a la princesa y convertirse en Magic Knights."
+        },
+        {
+          "titulo": "The Vision of Escaflowne",
+          "puntuacion": 7.05,
+          "sinopsis_corta": "Una estudiante es transportada a Gaea, un mundo de dragones y mechas, donde se encuentra con un joven rey."
+        }
+      ]
+    },
+    {
+      "pagina": 3,
+      "animes": [
+        {
+          "titulo": "Mondaiji-tachi ga Isekai kara Kuru Sou desu yo?",
+          "puntuacion": 7.18,
+          "sinopsis_corta": "Tres adolescentes con habilidades sobrenaturales son invitados a un mundo de juegos donde compiten por premios."
+        },
+        {
+          "titulo": "Fate/Grand Order: Solomon",
+          "puntuacion": 7.72,
+          "sinopsis_corta": "Episodio final de la historia principal de Fate/Grand Order, combatiendo contra el Rey de los Magos."
+        }
+      ]
+    },
+    {
+      "pagina": 4,
+      "animes": [
+        {
+          "titulo": "Chuan Shu Zijiu Zhinan (Scum Villain's Self-Saving System)",
+          "puntuacion": 7.76,
+          "sinopsis_corta": "Un hombre se reencarna como el villano maestro de una novela xianxia y trata de cambiar su destino."
+        },
+        {
+          "titulo": "Fushigi Yuugi",
+          "puntuacion": 7.23,
+          "sinopsis_corta": "Dos amigas son transportadas al mundo de un libro antiguo y se convierten en sacerdotisas de dioses."
+        }
+      ]
+    }
+  ],
+
+  "subcategorias_isekai": {
+    "por_mecanica": [
+      {
+        "tipo": "Reencarnación",
+        "descripcion": "El protagonista muere y renace en otro mundo, a menudo con recuerdos de su vida anterior.",
+        "ejemplos": ["Mushoku Tensei", "KonoSuba", "Tensei Slime"]
+      },
+      {
+        "tipo": "Transporte/Summoning",
+        "descripcion": "El protagonista es transportado o convocado a otro mundo sin morir necesariamente.",
+        "ejemplos": ["Re:Zero", "Shield Hero", "Overlord"]
+      },
+      {
+        "tipo": "Atrapado en videojuego",
+        "descripcion": "El protagonista queda atrapado en un mundo de videojuego o similar.",
+        "ejemplos": ["Overlord", "Sword Art Online (similar)"]
+      },
+      {
+        "tipo": "Intercambio de mundos",
+        "descripcion": "Viaje bidireccional o intercambio entre dos mundos.",
+        "ejemplos": ["Nihon e Youkoso Elf-san", "Isekai Shikkaku"]
+      }
+    ],
+    "por_tematica": [
+      {
+        "tipo": "Comedia/Parodia",
+        "descripcion": "Isekais que se burlan de los clichés del género o tienen enfoque humorístico.",
+        "ejemplos": ["KonoSuba", "Kaminaki Sekai no Kamisama Katsudou"]
+      },
+      {
+        "tipo": "Drama/Psiocológico",
+        "descripcion": "Enfocados en desarrollo emocional y traumas del protagonista.",
+        "ejemplos": ["Re:Zero", "Isekai Shikkaku"]
+      },
+      {
+        "tipo": "Aventura/Acción",
+        "descripcion": "Énfasis en combates, exploración y crecimiento de poder.",
+        "ejemplos": ["Tensei Slime", "Overlord", "Mushoku Tensei"]
+      },
+      {
+        "tipo": "Villana/Reversión",
+        "descripcion": "Protagonista reencarnado como villana tratando de cambiar su destino.",
+        "ejemplos": ["Akuyaku Reijou nanode Last Boss wo Kattemimashita"]
+      }
+    ]
+  },
+
+  "sistema_busqueda_optimizado": {
+    "sinonimos_genero": [
+      "isekai",
+      "isekais", 
+      "mundo paralelo",
+      "otro mundo",
+      "transmigracion",
+      "reencarnacion fantasia",
+      "transportado a otro mundo",
+      "fantasia otro mundo",
+      "videojuego realidad",
+      "mmorpg anime"
+    ],
+    "palabras_clave_animes": {
+      "re_zero": ["re:zero", "subaru", "retorno muerte", "rem", "emilia", "isekai oscuro"],
+      "konosuba": ["konosuba", "kazuma", "aqua", "megumin", "darkness", "comedia isekai"],
+      "shield_hero": ["shield hero", "naofumi", "raphtalia", "heroe escudo", "traicion"],
+      "overlord": ["overlord", "ainz", "nazarick", "albedo", "atrapado juego"],
+      "tensei_slime": ["tensei slime", "rimuru", "slime isekai", "veldora", "nacion monstruos"]
+    },
+    "variantes_linguisticas": {
+      "con_tildes": ["qué", "cuál", "cómo", "dónde", "por qué"],
+      "sin_tildes": ["que", "cual", "como", "donde", "porque", "xq"],
+      "abreviaturas": ["q", "xq", "dnd", "cm", "tb", "pq"],
+      "coloquialismos": ["onda", "re", "maso", "chevere", "piola", "chido"]
+    }
+  },
+
+  "recomendaciones_por_tipo": [
+    {
+      "categoria": "Para principiantes",
+      "recomendaciones": ["KonoSuba", "Tensei shitara Slime Datta Ken", "Overlord"],
+      "razon": "Equilibrio entre acción, comedia y buena puntuación"
+    },
+    {
+      "categoria": "Drama/Psicológico",
+      "recomendaciones": ["Re:Zero", "Mushoku Tensei", "Isekai Shikkaku"],
+      "razon": "Profundidad emocional y desarrollo de personajes"
+    },
+    {
+      "categoria": "Comedia/Parodia",
+      "recomendaciones": ["KonoSuba", "Kaminaki Sekai no Kamisama Katsudou", "Hataage! Kemono Michi"],
+      "razon": "Humor y desconstrucción de clichés isekai"
+    },
+    {
+      "categoria": "Clásicos antiguos",
+      "recomendaciones": ["Magic Knight Rayearth", "Fushigi Yuugi", "El-Hazard"],
+      "razon": "Isekais pioneros del género"
+    }
+  ]
+}

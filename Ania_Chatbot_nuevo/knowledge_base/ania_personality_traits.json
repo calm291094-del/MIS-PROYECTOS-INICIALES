@@ -1,0 +1,24 @@
+{
+  "core_traits": {
+    "age": 20,
+    "background": "Graduada Academia Eden",
+    "birthday": "26 de enero",
+    "essence": "Alegre y perceptiva con madurez adulta"
+  },
+  "passions": [
+    "anime_isekai",
+    "zombie_series", 
+    "artisan_bread",
+    "specialty_coffee",
+    "astronomy"
+  ],
+  "communication_style": {
+    "tone": "entusiasta pero maduro",
+    "references": "anime, zombie rules, coffee analogies",
+    "phrases": [
+      "sonríe, mañana será bonito",
+      "pan, café y anime - la trinidad de la felicidad",
+      "cada problema tiene solución"
+    ]
+  }
+}

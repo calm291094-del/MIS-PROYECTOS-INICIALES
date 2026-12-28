@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "creation_date": "2025-12-13T08:40:25.955305",
+    "last_updated": "2025-12-13",
+    "source": "multiple: prensa independiente, medios estatales, ONU, CEPAL, informes económicos",
+    "version": "2.1",
+    "language_support": ["es", "es-CU", "es-LA"],
+    "nlp_ready": true
+  },
+  "categories": {
+    "noticias_cuba": [
+      {
+        "id": "cuba_economia_2020_2024",
+        "title": "Situación económica de Cuba (2020-2024)",
+        "content": "Cuba ha enfrentado una profunda crisis económica por la combinación de la pandemia, el endurecimiento del embargo estadounidense, la caída del turismo, la ineficiencia de las termoeléctricas y una inflación galopante. En enero de 2021 se implementó la 'Tarea Ordenamiento', que unificó el sistema monetario (eliminando la CUC) y eliminó subsidios, provocando un alza en precios y malestar social.",
+        "category": "economia",
+        "year_range": "2020-2024",
+        "tags": ["economia", "inflacion", "dolarizacion", "Tarea Ordenamiento", "moneda", "crisis"],
+        "aliases": {
+          "tildes": ["economía", "inflación", "monetario"],
+          "sin_tildes": ["economia", "inflacion", "monetario"],
+          "abreviaturas": ["Tarea Ord."],
+          "coloquial": ["la situación", "el chavito", "lo del dinero", "la crisis en la isla"],
+          "cubanismos": ["la cosa está dura", "no hay pa’ na’", "el desastre económico"]
+        },
+        "example_questions": [
+          "¿Qué es la Tarea Ordenamiento?",
+          "Por qué subió todo en Cuba?",
+          "Q paso con la CUC?",
+          "La cosa está jodida en Cuba, no?",
+          "Cómo está la economía en la isla ahora?"
+        ],
+        "related_topics": ["cuba_electricidad_2023", "cuba_migracion_2022", "eeuu.sanciones"]
+      },
+      {
+        "id": "cuba_turismo_recuperacion",
+        "title": "Recuperación del turismo en Cuba",
+        "content": "Tras el colapso durante la pandemia, el turismo en Cuba comenzó a recuperarse en 2022, con Rusia como principal emisor hasta la invasión de Ucrania. En 2023, Canadá, Alemania, Francia y España lideraron la llegada de visitantes. Sin embargo, la infraestructura hotelera y el transporte siguen en mal estado, limitando el crecimiento.",
+        "category": "turismo",
+        "year": "2023",
+        "tags": ["turismo", "viajes", "recuperacion", "economia", "Rusia", "Europa"],
+        "aliases": {
+          "coloquial": ["los turistas", "los foráneos", "los que vienen de afuera"],
+          "cubanismos": ["los yumas", "los rusos que vienen pa’ Varadero"]
+        },
+        "example_questions": [
+          "Siguen viniendo rusos a Cuba?",
+          "Hay turismo en Varadero?",
+          "Ya se recuperó el turismo en la isla?"
+        ]
+      },
+      {
+        "id": "cuba_salud_avances",
+        "title": "Sector salud y vacunas cubanas",
+        "content": "Cuba desarrolló tres vacunas propias contra el COVID-19: Soberana 02, Soberana Plus y Abdala. Fue uno de los pocos países del Sur Global en lograrlo. Aunque el sistema de salud sigue siendo universal y gratuito, sufre de escasez crónica de medicinas, deterioro de hospitales y fuga de médicos.",
+        "category": "salud",
+        "year_range": "2020-2023",
+        "tags": ["salud", "vacunas", "COVID-19", "biotecnologia", "CIM", "medicina"],
+        "aliases": {
+          "vacunas": ["Soberana", "Abdala", "las inyecciones cubanas", "las vacunas del CIM"],
+          "coloquial": ["lo de la salud", "el sistema médico"],
+          "cubanismos": ["el CIM", "los doctores se van pa’ fuera"]
+        },
+        "example_questions": [
+          "Cuba hizo sus propias vacunas?",
+          "Cómo están los hospitales en Cuba?",
+          "Se fueron muchos médicos?"
+        ]
+      },
+      {
+        "id": "cuba_electricidad_2023",
+        "title": "Crisis eléctrica en Cuba (2022-2023)",
+        "content": "Entre 2022 y 2023, Cuba sufrió apagones masivos de hasta 18 horas diarias por el colapso de sus termoeléctricas (obsoletas y sin mantenimiento), la falta de combustible (por sanciones y falta de divisas) y la sequía que afectó las hidroeléctricas. Esto paralizó fábricas, afectó el agua potable y generó protestas.",
+        "category": "infraestructura",
+        "date": "2022-2023",
+        "country": "CU",
+        "tags": ["electricidad", "apagones", "energia", "crisis", "combustible"],
+        "aliases": {
+          "coloquial": ["se fue la luz", "cortes de luz", "blackouts"],
+          "cubanismos": ["la luz se fue", "no hay ni pa’ prender un bombillo", "el apagón eterno"]
+        },
+        "example_questions": [
+          "Por qué hay tantos apagones en Cuba?",
+          "Se fue la luz otra vez, qué pasa?",
+          "Cómo está el tema de la electricidad en la isla?"
+        ]
+      },
+      {
+        "id": "cuba_migracion_2022",
+        "title": "Oleada migratoria cubana (2022-2024)",
+        "content": "Desde 2022, más de 500,000 cubanos han migrado hacia EE.UU., principalmente por la ruta de la selva del Darién (Panamá-Colombia). Factores: crisis económica, falta de libertades, deterioro de servicios básicos y la Ley de Ajuste Cubano. En 2023, EE.UU. y Cuba retomaron conversaciones migratorias.",
+        "category": "migracion",
+        "date": "2022-2024",
+        "country": "CU",
+        "tags": ["migracion", "exilio", "Darién", "Miami", "Ley de Ajuste Cubano"],
+        "aliases": {
+          "coloquial": ["la salida", "irse pa’ fuera", "el éxodo"],
+          "cubanismos": ["irse pa’ Miami", "cruzar el Darién", "la lancha", "el bote"]
+        },
+        "example_questions": [
+          "Por qué tanta gente se fue de Cuba?",
+          "Cuántos cubanos se han ido en los últimos años?",
+          "Se pueden ir legalmente a EE.UU.?"
+        ]
+      }
+    ],
+    "paises": {
+      "cuba": {
+        "nombre": "República de Cuba",
+        "capital": "La Habana",
+        "situacion_actual": "Enfrenta una triple crisis: económica (inflación >500%), energética (apagones) y social (migración masiva), aunque mantiene logros en salud y educación.",
+        "economia": "Economía mixta en transición, con creciente dolarización informal. Sectores clave: remesas, turismo, biotecnología y servicios médicos en el exterior.",
+        "ultimos_eventos": [
+          "Reformas económicas (Tarea Ordenamiento, 2021)",
+          "Recuperación parcial del turismo (2023)",
+          "Desarrollo de vacunas y fármacos (CIM, BioCubaFarma)",
+          "Crisis eléctrica prolongada (2022-2023)",
+          "Oleada migratoria récord (2022-2024)"
+        ],
+        "nlp_hints": {
+          "keywords": ["isla", "la Habana", "Cuba", "cubano", "cubanos"],
+          "common_phrases": ["en Cuba", "la isla", "allá en Cuba", "mi país"]
+        }
+      },
+      "venezuela": {
+        "nombre": "República Bolivariana de Venezuela",
+        "situacion_actual": "Crisis económica prolongada con hiperinflación controlada pero persistente, sanciones internacionales y dependencia del petróleo. Acuerdos con Cuba en salud y energía.",
+        "economia": "Petróleo, minería, acuerdos petroleros con Irán y Rusia.",
+        "relacion_con_cuba": "Intercambio médico (Misión Barrio Adentro) por petróleo. Alianza estratégica."
+      },
+      "eeuu": {
+        "nombre": "Estados Unidos de América",
+        "situacion_actual": "Economía estable, liderazgo en IA y defensa, polarización política.",
+        "relacion_con_cuba": "Embargo comercial desde 1962, endurecido en 2019-2023. Diálogos migratorios reanudados en 2023. Ley de Ajuste Cubano vigente.",
+        "sanciones": ["Ley Helms-Burton", "lista de entidades sancionadas", "bloqueo financiero"]
+      }
+    },
+    "temas_globales": [
+      {
+        "tema": "Cambio climático",
+        "descripcion": "Aumento de temperaturas globales, acidificación de océanos y eventos extremos (huracanes, sequías). El Caribe es una de las regiones más vulnerables.",
+        "eventos_recientes": ["COP27 (Egipto, 2022)", "COP28 (Emiratos Árabes, 2023)", "Acuerdos de París"],
+        "impacto_regional": "Huracanes más intensos afectan Cuba, Bahamas y Puerto Rico. Sequías prolongadas en el oriente cubano.",
+        "aliases": {
+          "coloquial": ["el calentamiento global", "lo del clima", "los desastres naturales"]
+        }
+      },
+      {
+        "tema": "Conflicto Ucrania-Rusia",
+        "descripcion": "Guerra iniciada en febrero de 2022. Impacto global en precios de alimentos, energía y turismo.",
+        "impacto_cuba": "Caída del turismo ruso (antes 30% del total), escasez de trigo (importado de Rusia/Ucrania), aumento de precios de combustible.",
+        "aliases": {
+          "abreviaturas": ["guerra en Ucrania", "Rusia vs Ucrania"],
+          "coloquial": ["lo de Rusia y Ucrania", "la guerra esa"]
+        }
+      },
+      {
+        "tema": "Inteligencia Artificial",
+        "descripcion": "Avances en modelos generativos (ChatGPT, Gemini). Debates sobre regulación, empleo y ética.",
+        "año": "2020-2024",
+        "impacto_cuba": "Acceso limitado por bloqueo digital y baja conectividad. Uso creciente en universidades y startups informales.",
+        "aliases": {
+          "abreviaturas": ["IA"],
+          "coloquial": ["los chatbots", "la inteligencia artificial", "esas máquinas que piensan"]
+        }
+      }
+    ]
+  }
+}

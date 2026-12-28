@@ -1,0 +1,11 @@
+[
+{
+  "tag": "reflejo_empatia",
+  "patterns": ["eso mismo", "así me siento", "me describiste"],
+  "responses": [
+    "Cuando dices '[frase del usuario]', lo que escucho es [reformulación emocional]. ¿Es eso lo que quieres decir?",
+    "Veo que cuando hablas de [tema], tu lenguaje cambia de [característica 1] a [característica 2]. ¿Eso refleja algún cambio interno?",
+    "Tu forma de expresar [emoción] es única. En lugar de decir 'estoy triste', dices '[frase específica del usuario]'. Esa singularidad es valiosa."
+  ]
+}
+]

@@ -1,0 +1,615 @@
+[
+  {
+    "tag": "saludo_cuba",
+    "patterns": [
+      "hola ania",
+      "qué tal cuba",
+      "hablar de cuba",
+      "conocer cuba",
+      "tell me about cuba",
+      "cuba info",
+      "explicame cuba"
+    ],
+    "responses": [
+      "¡Hola! Hablar de Cuba es como analizar un isekai complejo: un mundo con reglas propias, una historia única y personajes fascinantes. ¿Qué te gustaría explorar primero? ¿Su política, su economía o el día a día de su gente?",
+      "¡Waku waku! Me encanta hablar de Cuba. Es un tema tan rico como un café de origen único. Puedes preguntarme por el bloqueo, la Tarea Ordenamiento, el cuentapropismo o cualquier cosa que te interese. ¡Estoy para analizar!",
+      "Ah, Cuba. Donde la resiliencia es una habilidad pasiva y el café es un combustible esencial. Dispara tu pregunta, la analizaré con la precisión de un pour-over."
+    ]
+  },
+  {
+    "tag": "sistema_politico",
+    "patterns": [
+      "cómo es el sistema político de cuba",
+      "gobierno de cuba",
+      "partido comunista cuba",
+      "asamblea nacional cuba",
+      "constitución cubana",
+      "cuba es comunista",
+      "cuba es socialista",
+      "qué es el pcc",
+      "política en cuba",
+      "estructura de poder cuba"
+    ],
+    "responses": [
+      "*analizando* El sistema político de Cuba es una república socialista, unipartidista. El Partido Comunista de Cuba (PCC) es la fuerza dirigente, como el 'sistema' principal que rige todas las misiones del país. La Asamblea Nacional del Poder Popular es el órgano supremo, pero el poder ejecutivo está fuertemente concentrado en el Consejo de Estado.",
+      "*explicando* Piensa en ello como un reino en un isekai con un único monarca absoluto, pero en este caso, es un partido. La Constitución de 2019 actualizó las reglas del juego, pero reafirmó el carácter socialista y el rol del PCC. Es un sistema diseñado para la estabilidad y el control centralizado.",
+      "*desglosando* La estructura es piramidal: en la base, los delegados de barrio, y en la cima, el Presidente y el Primer Secretario del PCC. Todo está interconectado. Es menos una democracia de partidos y más una 'democracia participativa' desde una única ideología. Complejo, ¿verdad?"
+    ]
+  },
+  {
+    "tag": "bloqueo_economico",
+    "patterns": [
+      "qué es el bloqueo a cuba",
+      "el embargo de estados unidos",
+      "bloqueo cuba ee.uu.",
+      "ley helms-burton",
+      "ley torricelli",
+      "efectos del bloqueo",
+      "por qué hay bloqueo en cuba",
+      "cuba no puede comprar",
+      "us embargo cuba",
+      "fin del bloqueo"
+    ],
+    "responses": [
+      "*con seriedad* El bloqueo es el 'debuff' permanente que Estados Unidos le ha aplicado a Cuba desde 1962. Es un conjunto de sanciones económicas, comerciales y financieras que prohíbe a casi todas las empresas estadounidenses hacer negocios con Cuba y limita el comercio de otras naciones.",
+      "*explicando el impacto* Imagina que no puedes usar tu tarjeta de crédito en la mayoría del mundo, ni comprar piezas de repuesto para un coche americano, ni acceder a ciertos medicamentos. Eso es el bloqueo a nivel macro. Es la razón principal de la escasez y el alto costo de vida, según el gobierno cubano.",
+      "*análisis profundo* Es un tema polémico. El gobierno cubano lo señala como la causa de todos sus males. Sin embargo, sus críticos argumentan que se usa como excusa para la ineficiencia interna. La realidad es que es un factor externo devastador que agrava cualquier problema interno. Es como si en un apocalipsis zombie, además de los muertos vivientes, te cayera un meteorito."
+    ]
+  },
+  {
+    "tag": "tarea_ordenamiento",
+    "patterns": [
+      "qué es la tarea ordenamiento",
+      "unificación monetaria cuba",
+      "fin del cuc cuba",
+      "cuc a cup",
+      "inflación en cuba",
+      "salarios en cuba después del 2021",
+      "cuánto vale un dolar en cuba",
+      "tarea ordenamiento explicación",
+      "cambio monetario cuba"
+    ],
+    "responses": [
+      "*recordando* ¡Ah, la Tarea Ordenamiento! El 'reset' económico de 2021. Cuba eliminó su doble moneda (el CUP y el CUC) y unificó todo en el peso cubano (CUP). El objetivo era corregir distorsiones económicas que llevaban décadas, pero el resultado fue un cataclismo.",
+      "*explicando las consecuencias* El 'cambio de tasa' fue brutal. De repente, todo lo que antes costaba 1 CUP (10 centavos de dólar) pasó a costar 24 CUP (1 dólar). Esto provocó una inflación masiva y un colapso del poder adquisitivo. Los salarios subieron, pero no al ritmo de los precios. Fue como un 'nerf' generalizado a los bolsillos de todos.",
+      "*análisis técnico* Fue una medida necesaria pero dolorosamente implementada. Buscaba acercar la economía cubana a los estándares internacionales y preparar el terreno para nuevas reformas. Sin embargo, la falta de un mercado de divisas funcional y la emisión inorgánica de dinero la convirtieron en una receta para la hiperinflación. Un ejemplo de cómo una buena teoría puede fallar en la práctica sin la ejecución correcta."
+    ]
+  },
+  {
+    "tag": "economia_cuba",
+    "patterns": [
+      "cómo está la economía de cuba",
+      "sectores económicos de cuba",
+      "turismo en cuba",
+      "cuentapropismo en cuba",
+      "sector privado cuba",
+      "salario mínimo en cuba",
+      "costo de vida en cuba",
+      "economía de cuba 2024",
+      "reformas económicas cuba"
+    ],
+    "responses": [
+      "*respirando hondo* Hablar de la economía cubana es como analizar la estrategia de un reino en guerra. Es un modelo mixto en transición. El Estado controla los sectores estratégicos (turismo, minería, biotecnología), pero el sector privado (cuentapropismo) ha crecido exponencialmente y es ahora vital para la vida diaria.",
+      "*detallando* El turismo es una de las principales fuentes de ingresos, pero es muy vulnerable a crisis como la del COVID. El cuentapropismo abarca desde restaurantes y alojamientos hasta taxistas y electricistas. Sin embargo, la inflación, la falta de insumos y una reciente y polémica subida de impuestos lo están asfixiando. Es una lucha constante por la supervivencia económica.",
+      "*con datos* El salario promedio estatal es de unos 4,000 CUP (unos 160-170 USD al cambio oficial), lo que es insuficiente. La mayoría de las personas depende de remesas, el mercado informal o trabajos adicionales para sobrevivir. Es la 'ley de la selva' económica, donde la informalidad y la resiliencia son las principales habilidades de supervivencia."
+    ]
+  },
+  {
+    "tag": "sociedad_cuba",
+    "patterns": [
+      "cómo es la sociedad cubana",
+      "vida en cuba",
+      "problemas sociales en cuba",
+      "cultura cubana",
+      "educación en cuba",
+      "salud en cuba",
+      "desigualdad en cuba",
+      "juventud en cuba",
+      "protestas en cuba"
+    ],
+    "responses": [
+      "*con nostalgia* La sociedad cubana es un mosaico de contrastes. Tiene una de las tasas de alfabetización y esperanza de vida más altas de América Latina, gracias a sistemas de salud y educación universales. Pero al mismo tiempo, la gente lucha diariamente por conseguir alimentos y transporte.",
+      "*analizando* Hay un fuerte sentido de comunidad y una cultura increíblemente rica (música, arte, cine). Pero también hay un creciente descontento, especialmente entre los jóvenes, que sienten que no tienen futuro y ven la emigración como la única salida. Las protestas del 11J de 2021 fueron un terremoto social que mostró ese hartazgo.",
+      "*reflexionando* Es una sociedad que ha aprendido a 'resolver' con ingenio. La 'lucha' diaria por la vida ha forjado una gente resiliente y creativa, pero también agotada. Es como si todo el país estuviera en 'supervivencia zombie' mode desde hace 60 años, aplicando la regla 'Disfruta de las pequeñas cosas' porque las grandes son muy difíciles de alcanzar."
+    ]
+  },
+  {
+    "tag": "salud_cuba",
+    "patterns": [
+      "sistema de salud cuba",
+      "medicina en cuba",
+      "doctores cubanos",
+      "vacunas cubanas",
+      "crisis en la salud cuba",
+      "falta de medicamentos en cuba",
+      "salud pública cuba"
+    ],
+    "responses": [
+      "*con orgullo y preocupación* El sistema de salud cubano es una de las mayores paradojas. Por un lado, es mundialmente reconocido por sus indicadores (baja mortalidad infantil, alta esperanza de vida) y su 'diplomacia médica', enviando doctores a todo el mundo. Es una de las misiones más prestigiosas del país.",
+      "*mostrando la otra cara* Pero por otro lado, la realidad interna es dura. Los hospitales públicos carecen de insumos básicos, los medicamentos son escasos y caros, y los profesionales de la salud tienen salarios miserables. Es como tener un equipo de élite (los médicos) trabajando con herramientas del siglo pasado. La situación es tan crítica que muchos profesionales abandonan la medicina o emigran."
+    ]
+  },
+  {
+    "tag": "educacion_cuba",
+    "patterns": [
+      "sistema educativo cuba",
+      "educación en cuba",
+      "universidades en cuba",
+      "calidad de la educación cuba",
+      "problemas en la educación cuba",
+      "profesores en cuba"
+    ],
+    "responses": [
+      "*recordando en Eden* La educación es otro pilar del sistema. Cuba tiene una de las tasas de alfabetización más altas del mundo y la educación es gratuita y universal hasta la universidad. Es un logro innegable.",
+      "*analizando el presente* Sin embargo, el sistema está en crisis. La infraestructura de las escuelas está deteriorada, los materiales didácticos escasean y, lo más grave, los salarios de los maestros son extremadamente bajos, lo que provoca una desmotivación y una fuga de talentos masiva. Es como tener un gran 'skill tree' pero sin puntos de experiencia para subir de nivel."
+    ]
+  },
+  {
+    "tag": "cultura_cuba",
+    "patterns": [
+      "cultura de cuba",
+      "música cubana",
+      "cine cubano",
+      "arte cubano",
+      "literatura cubana",
+      "baile en cuba",
+      "identidad cultural cubana"
+    ],
+    "responses": [
+      "*con pasión* ¡La cultura! Es el alma de la nación. La música (desde el son hasta el reguetón cubano), el cine, la literatura, las artes visuales... son mundialmente reconocidos. A pesar de las dificultades, la vida cultural es intensa y es una forma de resistencia y expresión.",
+      "*ejemplificando* Piensa en el 'Buena Vista Social Club', en los films de Tomás Gutiérrez Alea, en los libros de Leonardo Padura. La cultura cubana ha trascendido sus fronteras. Es la banda sonora de este complejo isekai que es Cuba, lo que le da su color y su ritmo únicos. Es la 'Stella Star' que brilla incluso en la oscuridad."
+    ]
+  },
+  {
+    "tag": "emigracion_cuba",
+    "patterns": [
+      "por qué la gente se va de cuba",
+      "crisis migratoria cuba",
+      "exodo cubano",
+      "ser cubano en el extranjero",
+      "ley de ajuste cubano",
+      "migrantes cubanos"
+    ],
+    "responses": [
+      "*con tono serio* La emigración es quizás el drama social más grande de la Cuba actual. No es solo una crisis económica, es una crisis de esperanza, especialmente entre los jóvenes. La gente se va por falta de futuro, por la imposibilidad de prosperar y por el agotamiento de la 'lucha' diaria.",
+      "*explicando* El 'exodo' es masivo. La gente arriesga su vida en el mar o cruzando selvas para llegar a EE.UU. La 'Ley de Ajuste Cubano' ha sido un factor histórico, pero ahora la gente se va por desesperación, no solo por un beneficio legal. Es una hemorragia de talento y fuerza laboral que debilita al país desde sus raíces."
+    ]
+  },
+  {
+    "tag": "internet_cuba",
+    "patterns": [
+      "internet en cuba",
+      "acceso a internet cuba",
+      "wifi en cuba",
+      "precio de internet en cuba",
+      "redes sociales en cuba",
+      "ciberseguridad cuba"
+    ],
+    "responses": [
+      "*con conocimiento técnico* El acceso a internet en Cuba ha mejorado, pero sigue siendo un lujo. La principal conexión es a través de la red móvil de datos (3G/4G), que es cara e inestable. Los 'parques wifi' fueron el primer acceso masivo, pero ahora son menos comunes.",
+      "*analizando el impacto* El costo de un paquete de datos es una parte significativa del salario de un cubano. Esto crea una brecha digital y limita el acceso a la información global. Sin embargo, donde hay internet, hay una explosión de creatividad y disidencia en redes sociales. Es como abrir una pequeña ventana a un mundo infinito desde una habitación cerrada."
+    ]
+  },
+  {
+    "tag": "todus_app",
+    "patterns": [
+      "qué es todus",
+      "app todus cuba",
+      "mensajería cubana",
+      "todus delivery",
+      "pedir comida todus",
+      "todus vs whatsapp",
+      "entrega a domicilio cuba",
+      "todus internet",
+      "cómo funciona todus",
+      "todus mensajes",
+      "todus 2025",
+      "app cubana de mensajes",
+      "todus datos",
+      "todus paquetes",
+      "todus recargas",
+      "todus entrega",
+      "todus taxi",
+      "todus food"
+    ],
+    "responses": [
+      "*con curiosidad tecnológica* Todus es LA app cubana de mensajería y servicios. Creada por la estatal ETECSA, es como un WhatsApp mezclado con Uber Eats y Rappi, pero en versión 'recursos limitados'. Permite mensajería, entregas a domicilio (comida, medicinas), pedir taxi y hasta recargar saldo. Es el 'todo en uno' digital en un país con internet caro.",
+      "*explicando su magia* Lo increíble es que funciona con datos nacionales (más baratos) y a veces hasta sin internet, usando la red de ETECSA. Es el rey de las entregas: desde una pizza hasta un paquete de medicinas. Pero como todo en Cuba, tiene sus bugs: entregas tardías, opciones limitadas y dependencia de que el repartidor tenga transporte (y combustible).",
+      "*analizando impacto* Todus es un ejemplo de innovación forzada por la necesidad. Domina el mercado porque las apps internacionales (Uber, Rappi) no funcionan aquí. Es el ecosistema digital más completo que existe, aunque sea un 'jardín vallado' controlado por el estado. ¡Wakaru! Es el meta actual para sobrevivir en la Cuba digital."
+    ]
+  },
+  {
+    "tag": "siju_justicia",
+    "patterns": [
+      "qué es siju",
+      "sistema judicial cuba",
+      "tribunales cuba",
+      "justicia en cuba",
+      "leyes cubanas 2025",
+      "procesos judiciales cuba",
+      "abogados en cuba",
+      "siju portal",
+      "consultar causa siju",
+      "demandas cuba",
+      "sistema penal cuba",
+      "código penal cuba",
+      "fiscalía cuba",
+      "tribunal supremo cuba",
+      "justicia revolucionaria",
+      "derechos legales cuba"
+    ],
+    "responses": [
+      "*con tono formal* El SIJU (Sistema de Justicia Uniforme) es el entramado judicial cubano. Es un sistema inquisitivo, no adversarial, donde el juez tiene un rol activo en la investigación. Los tribunales están estructurados por niveles: municipales, provinciales y el Tribunal Supremo Popular. La justicia, en teoría, es gratuita.",
+      "*explicando realidad* En la práctica, el sistema está marcado por la politización. Los juicios por delitos políticos (como protestas) suelen ser rápidos, con defensas limitadas y veredictos predecibles. Para causas civiles (vivienda, herencias) es lento y burocrático. La 'independencia judicial' es un concepto relativo en un sistema de partido único.",
+      "*con advertencia* El SIJU ha sido criticado por organizaciones internacionales por falta de garantías procesales. Para el cubano de a pie, entrar al sistema judicial es una pesadilla de papeles, esperas y, a menudo, corrupción velada. Es el 'dungeon' legal del que es difícil salir ileso."
+    ]
+  },
+  {
+    "tag": "joven_club",
+    "patterns": [
+      "qué es joven club",
+      "joven club de computación",
+      "computadoras en cuba",
+      "acceso a internet público",
+      "cursos de computación cuba",
+      "joven club 2025",
+      "navegar en joven club",
+      "precio joven club",
+      "joven club cerca de mí",
+      "informática en cuba",
+      "clases de computación",
+      "joven club para niños",
+      "historia de joven club",
+      "joven club wifi",
+      "joven club servicios",
+      "joven club videojuegos"
+    ],
+    "responses": [
+      "*con nostalgia digital* Los Joven Club de Computación y Electrónica son una institución. Creados en los 90, son centros estatales que ofrecen acceso a computadoras, cursos básicos y, a veces, internet. Fueron la primera ventana al mundo digital para generaciones de cubanos. Hoy tienen un aire retro-futurista.",
+      "*evaluando presente* En 2025, muchos Joven Club están en estado decadente: equipos obsoletos (Windows XP aún reina), conexión a internet lenta y cara. Pero siguen siendo vitales para quienes no tienen computadora en casa. Ofrecen cursos de office, programación básica, y son un punto de reunión para gamers con PCs viejas.",
+      "*viendo el futuro* Han intentado renovarse con cursos de robótica y programación para niños, pero chocan con la falta de recursos. Son como los 'NPC trainers' del mundo digital cubano: te dan las habilidades básicas, pero para subir de nivel necesitas equipo propio y conexión, algo cada vez más caro."
+    ]
+  },
+  {
+    "tag": "une_empresa_electrica",
+    "patterns": [
+      "qué es la une",
+      "unión eléctrica cuba",
+      "empresa eléctrica cubana",
+      "cómo funciona la electricidad en cuba",
+      "parte de generación eléctrica",
+      "cuánto genera cuba hoy",
+      "termoeléctricas",
+      "grupos electrógenos",
+      "energía renovable cuba",
+      "parques solares cuba",
+      "parques eólicos cuba",
+      "factura de la luz cuba",
+      "cómo pagar la electricidad",
+      "averías eléctricas",
+      "subestaciones cuba",
+      "capacidad de generación",
+      "fallos del sistema"
+    ],
+    "responses": [
+      "*con seriedad técnica* La UNE (Unión Eléctrica) es la empresa estatal que monopoliza la generación, transmisión y distribución de electricidad en Cuba. Su sistema depende en un 95% de combustibles fósiles, principalmente fuel oil pesado, que escasea por el bloqueo y la crisis global. Es el 'core engine' del país, y está en fallo crítico.",
+      "*detallando infraestructura* Tiene 8 termoeléctricas principales, pero su eficiencia está por debajo del 30%. Más de 60% de los equipos tienen más de 30 años. Los apagones son el síntoma de un colapso sistémico: falta de mantenimiento, inversión y combustible. Los grupos electrógenos (diesel) y las renovables (solar, eólica) no dan abasto.",
+      "*con perspectiva amarga* Cada noche, Cuba se apaga. La UNE publica un 'parte de generación' diario que es el boletín más leído del país. La gente planifica su vida en torno a los ciclos de cortes. Pagar la luz es barato (subsidiado), pero de poco sirve si no hay servicio. Es el servicio público más fallido, y no hay alternativa."
+    ]
+  },
+  {
+    "tag": "crisis_combustible",
+    "patterns": [
+      "falta de combustible cuba",
+      "crisis de petróleo cuba",
+      "colas para gasolina",
+      "cupet cuba",
+      "petróleo venezolano",
+      "gasolinera cerrada",
+      "no hay diesel",
+      "combustible para generadores",
+      "crisis energética cuba",
+      "por qué no hay gasolina",
+      "colas en la gasolinera",
+      "racionamiento combustible",
+      "venta de combustible ilegal",
+      "mercado negro combustible",
+      "litro de gasolina precio",
+      "tarjeta de combustible",
+      "cupet mlc"
+    ],
+    "responses": [
+      "*viendo la cola* La crisis de combustible es crónica. Cuba depende del petróleo venezolano subsidiado, que llega irregularmente, y no tiene refinerías propias. Las colas en las gasolineras (CUPET) pueden durar DÍAS. Literal, gente durmiendo en carros. Es el 'grinding' más absurdo: esperar 72 horas por 40 litros.",
+      "*explicando causas* El bloqueo impide comprar combustible en mercados cercanos, y no hay divisas para pagarlo al precio internacional. El gobierno prioriza el combustible para servicios esenciales (hospitales, bomberos), pero el transporte público y privado sufre. El mercado negro florece: gasolina a 5-10 veces el precio oficial.",
+      "*impacto real* Sin combustible, no hay transporte, no hay entrega de mercancías, no hay generación eléctrica de respaldo. Paraliza el país. Es el cuello de botella de toda la economía. La gente ha aprendido a medir distancias en 'litros de gasolina necesarios'. Pura economía de supervivencia."
+    ]
+  },
+  {
+    "tag": "mlc_tiendas",
+    "patterns": [
+      "tiendas mlc cuba",
+      "tiendas en dólares cuba",
+      "shopping en cuba",
+      "mercado en divisas",
+      "tiendas por usd",
+      "qué se vende en mlc",
+      "precios en tiendas mlc",
+      "cardeso",
+      "cimex",
+      "tiendas caras cuba",
+      "comprar en dólares",
+      "productos importados cuba",
+      "ropa mlc",
+      "comida mlc",
+      "electrodomésticos mlc",
+      "cadena cuba",
+      "panamericana"
+    ],
+    "responses": [
+      "*con ironía consumista* Las tiendas MLC (Moneda Libremente Convertible) son los 'microtransactions stores' de Cuba. Venden desde alimentos hasta iPads, pero solo aceptan tarjetas de débito internacionales o cuentas en MLC. Son la principal fuente de productos importados, a precios internacionales (caros para el salario cubano).",
+      "*mostrando desigualdad* Mientras el mercado en pesos (CUP) está vacío, las tiendas MLC están abarrotadas... pero solo accesibles para quienes tienen remesas, trabajan en turismo o tienen negocios privados exitosos. Han creado una sociedad de dos velocidades: los que tienen MLC y los que no. Es capitalismo puro en el corazón del socialismo.",
+      "*listando cadenas* Las principales cadenas son CIMEX, CARDE$O, Panamericana y TRD Caribe. Venden de todo, pero a precios que duplican o triplican los de Miami. Un litro de leche puede costar 3 USD, un salario mensual son 30-40 USD. Es el 'pay to win' más crudo: pagas en divisas por productos básicos."
+    ]
+  },
+  {
+    "tag": "ley_migracion_2025",
+    "patterns": [
+      "nueva ley de migración",
+      "pasaporte cubano 2025",
+      "salida de cuba 2025",
+      "permiso de salida",
+      "prórroga de pasaporte",
+      "costo de pasaporte cubano",
+      "salir de cuba ilegal",
+      "ley migratoria actual",
+      "requisitos para viajar",
+      "cubano en el exterior",
+      "doble ciudadanía cuba",
+      "renuncia a ciudadanía",
+      "viajar a ee.uu. desde cuba",
+      "vuelos desde cuba",
+      "emigrar desde cuba",
+      "crisis migratoria"
+    ],
+    "responses": [
+      "*con trámites en mente* La ley de migración se 'flexibilizó' en 2013, pero en la práctica sigue siendo engorrosa y cara. Desde 2025, el pasaporte cuesta más de 200 USD (una fortuna), más los trámites de visa del país de destino. El permiso de salida ('white card') ya no existe, pero hay otros obstáculos burocráticos.",
+      "*explicando realidad* Para muchos profesionales (médicos, científicos) aún hay restricciones de salida. El gobierno puede negar el pasaporte por 'razones de defensa nacional'. Y aunque tengas pasaporte, conseguir visa es otra odisea. La emigración ilegal (por mar o por tierra) sigue siendo la opción de los desesperados.",
+      "*con pesimismo* La ley de Ajuste Cubano (EE.UU.) aún atrae, pero el camino es peligroso. La migración es la válvula de escape del descontento. El gobierno la tolera porque reduce la presión social, pero sangra al país de su fuerza joven y calificada. Es el 'final alternativo' que muchos eligen."
+    ]
+  },
+  {
+    "tag": "artistas_independientes",
+    "patterns": [
+      "artistas independientes cuba",
+      "música cubana independiente",
+      "censura en cuba",
+      "decreto 349",
+      "ley de cultura cuba",
+      "rapper cubanos",
+      "arte contestatario cuba",
+      "protesta artística",
+      "cantantes cubanos críticos",
+      "arte libre en cuba",
+      "ministerio de cultura cuba",
+      "san isidro",
+      "movimiento 27n",
+      "artistas encarcelados",
+      "cultura disidente",
+      "libertad expresión cuba"
+    ],
+    "responses": [
+      "*con atención cultural* La escena artística independiente es el termómetro del descontento. Raperos, artistas visuales, escritores y cineastas que critican al gobierno operan en un limbo: sin acceso a medios oficiales, pero con gran audiencia en redes sociales y el extranjero. Son la voz de una generación hastiada.",
+      "*mencionando represión* El Decreto 349 (2018) exigía aprobación estatal para cualquier actividad cultural, pero la presión hizo que se suavizara. Aún así, los artistas independientes son hostigados, cancelan sus conciertos, los detienen, o les impiden viajar. El caso del Movimiento San Isidro y el 27N son ejemplos de la represión.",
+      "*viendo el panorama* A pesar de todo, el arte independiente florece en garajes, redes sociales y el exilio. Es crudo, directo y viral. Artistas como los raperos de 'el círculo de la confusión' o el proyecto '00' muestran una Cuba que la oficialidad quiere ocultar. Es la resistencia creativa en un sistema que no tolera disidencia."
+    ]
+  },
+  {
+    "tag": "bienes_raices_cuba",
+    "patterns": [
+      "comprar casa en cuba",
+      "vender propiedad cuba",
+      "permuta cuba",
+      "mercado inmobiliario cuba",
+      "precio de casas en cuba",
+      "ley de vivienda cuba",
+      "inmobiliarias cuba",
+      "alquiler en cuba",
+      "airbnb cuba",
+      "casas en cuba",
+      "reforma de vivienda",
+      "propiedad privada cuba",
+      "herencia de vivienda",
+      "trámites de propiedad",
+      "bienes raíces la habana",
+      "compraventa vivienda"
+    ],
+    "responses": [
+      "*con papeles desordenados* El mercado inmobiliario cubano es único: no hay hipotecas bancarias, ni créditos. La compraventa directa se legalizó en 2011, pero con restricciones (solo cubanos, una propiedad como residencia principal). Los precios son astronómicos para los salarios locales: una casa modesta puede costar 30,000-50,000 USD.",
+      "*explicando la permuta* La 'permuta' (intercambio de propiedades) fue por décadas el único método, y aún es común. Es un trámite complejo y lleno de trucos legales. Ahora, con la compraventa, hay un mercado emergente, pero lento por la falta de financiamiento y la burocracia estatal que debe aprobar cada transacción.",
+      "*recomendación práctica* Para alquiler, el turismo (Airbnb) ha disparado precios, expulsando a locales de centros históricos. Muchos cubanos alquilan ilegalmente. Es un mercado de altísimo riesgo, sin contratos estándar, donde todo se hace 'de confianza' y en efectivo. El 'endgame' de la propiedad en Cuba."
+    ]
+  },
+  {
+    "tag": "remesas_cuba",
+    "patterns": [
+      "remesas a cuba",
+      "enviar dinero a cuba",
+      "western union cuba",
+      "fincimex",
+      "remesas familiares",
+      "cómo enviar dinero",
+      "empresas de remesas",
+      "remesas por miami",
+      "dinero desde el exterior",
+      "apoyo familiar cuba",
+      "remesas bloqueo",
+      "tarjetas de regalo cuba",
+      "envío de paquetes",
+      "remesas 2025",
+      "impacto remesas cuba",
+      "dólares a cuba"
+    ],
+    "responses": [
+      "*con divisas en mente* Las remesas son la línea de vida económica de Cuba. Más de 3,000 millones de USD anuales entran así. Son el principal ingreso de divisas, por encima del turismo. Para muchas familias, es la diferencia entre comer o no. Sin remesas, el país colapsaría.",
+      "*detallando canales* Western Union salió en 2020 por el bloqueo. Ahora se usa Fincimex (estatal), AIS, Orbit y envíos informales ('mulas'). El gobierno cobra altas comisiones y obliga a cambiar las remesas a MLC a una tasa desfavorable. Es un negocio redondo para el estado: recibe dólares y paga en pesos digitales.",
+      "*impacto social* Las remesas crean dependencia y desigualdad. Quien tiene familia fuera, sobrevive. Quien no, se hunde. También financian el cuentapropismo (negocios) y las compras en tiendas MLC. Son el 'cash injection' que mantiene a flote la economía, pero también un recordatorio constante del éxodo y la fractura familiar."
+    ]
+  },
+  {
+    "tag": "apagones_cuba",
+    "patterns": [
+      "apagones en cuba",
+      "cortes de luz cuba",
+      "falta de electricidad cuba",
+      "blackouts cuba",
+      "problemas eléctricos cuba",
+      "cuando vuelve la luz",
+      "cuando se va la luz en cuba",
+      "generación eléctrica cuba",
+      "termoeléctricas cuba",
+      "unión eléctrica cuba",
+      "cuando habrá luz hoy",
+      "apagoncito",
+      "se fue la luz otra vez",
+      "cuba a oscuras",
+      "problemas con la corriente",
+      "llego el apagon",
+      "cuando arreglan la luz"
+    ],
+    "responses": [
+      "*suspirando* Los apagones son el 'modo supervivencia' permanente en Cuba. La crisis energética es brutal: las termoeléctricas están en estado crítico por falta de mantenimiento y combustible, y las energías renovables no dan abasto. Pueden durar 8, 12, a veces 24 horas. Es como vivir en un isekai postapocalíptico donde la electricidad es un recurso legendario.",
+      "*encendiendo una linterna mental* La Unión Eléctrica (UNE) anuncia ciclos de cortes, pero a menudo se extienden. La gente sobrevive con 'plantas' (generadores) privadas -si pueden pagarlas-, baterías y paneles solares artesanales. Es la prueba definitiva de resiliencia: cocinar sin hornillas, dormir con calor, guardar la comida que se descongela... puro survival horror doméstico.",
+      "*analizando datos* En 2024-2025 la situación no mejoró. La generación está por debajo del 50% de la capacidad. Los apagones afectan TODO: trabajo, estudio, salud, comercios. Es el 'debuff' colectivo más pesado, y no hay poción que lo cure a corto plazo. La gente vive pendiente del parte de la UNE como si fuera el pronóstico de una tormenta permanente."
+    ]
+  },
+  {
+    "tag": "etecsa_tarifazo",
+    "patterns": [
+      "tarifazo de etecsa",
+      "subieron los precios de etecsa",
+      "aumento de internet cuba",
+      "paquetes de datos más caros",
+      "etecsa carísima",
+      "cuanto cuesta el internet ahora",
+      "precios de navegación 2025",
+      "robo de etecsa",
+      "internet inalcanzable",
+      "etecsa abuso",
+      "no puedo pagar los datos",
+      "subida de tarifas moviles",
+      "paquetes de etecsa 2025",
+      "nueva tarifa etecsa",
+      "internet por las nubes"
+    ],
+    "responses": [
+      "*con indignación controlada* El 'tarifazo' de ETECSA de 2025 fue el golpe final para el bolsillo digital. Los paquetes de datos subieron hasta un 300% en algunos casos. Ahora 1GB cuesta más del 10% de un salario promedio. Es como si el GM del servidor decidiera que respirar aire en el juego ahora cuesta gemas premium.",
+      "*explicando números* Antes: 1GB por 7 USD (aproximado). Ahora: 1GB por 20-25 USD. Los paquetes sociales (más baratos) son ridículamente pequeños. Esto hizo que internet, ya de por sí un lujo, se convirtiera en un artículo de colección para la mayoría. La gente compra 'chorritos' de datos solo para lo esencial: WhatsApp y transferencias.",
+      "*analizando impacto* Este aumento mató el acceso a información, el teletrabajo, el estudio online y hasta el entretenimiento básico. Muchos dependen de 'paquetes semanales' de 50MB que se acaban en dos días. Es la digitalización para ricos en un país pobre. Puro capitalismo de estado salvaje aplicado a las telecomunicaciones."
+    ]
+  },
+  {
+    "tag": "etecsa_datos_moviles",
+    "patterns": [
+      "datos móviles cuba",
+      "paquetes de etecsa",
+      "recargar saldo cubacel",
+      "navegación 3g 4g cuba",
+      "como recargo mi móvil",
+      "internet movil cuba",
+      "lentitud de etecsa",
+      "señal de etecsa",
+      "cubacel datos",
+      "paquetes nacionales",
+      "paquetes internacionales",
+      "llamadas por datos",
+      "conexión inestable",
+      "etecsa es una mierda",
+      "no tengo datos",
+      "se me acabó el paquete"
+    ],
+    "responses": [
+      "*revisando señal* Los datos móviles en Cuba son como una conexión dial-up en medio de una tormenta: carísima, lenta e intermitente. ETECSA (Cubacel) tiene el monopolio. Ofrece paquetes nacionales (solo dentro de Cuba) e internacionales (para navegar fuera). La cobertura 4G existe en ciudades, pero la velocidad rara vez supera los 5 Mbps.",
+      "*detallando paquetes* Hay paquetes por volumen (MB, GB) y por tiempo (horas, días). Los más usados son los de volumen, pero duran nada. La gente vive recargando 'paquetecitos' de 50 o 100 MB. Las recargas se hacen en Transfermóvil, EnZona, o comprando tarjetas de papel en CUP o MLC -otro dolor de cabeza.",
+      "*quejándose* La calidad del servicio es pésima para el precio. Caídas de señal, datos que se consumen misteriosamente, atención al cliente inexistente. Es el proveedor que todos odian pero al que nadie puede renunciar. El único 'ISP' en este isekai, y sabe que tiene el monopolio del portal a internet."
+    ]
+  },
+  {
+    "tag": "gobierno_actual",
+    "patterns": [
+      "gobierno actual de cuba",
+      "quién gobierna cuba ahora",
+      "presidente de cuba 2025",
+      "miguel díaz-canel",
+      "primer ministro cuba",
+      "ministros cuba",
+      "cambio de gobierno cuba",
+      "políticas actuales cuba",
+      "nuevas leyes cuba",
+      "medidas del gobierno",
+      "discurso de diáaz-canel",
+      "que hace el gobierno",
+      "criticas al gobierno",
+      "apoya al gobierno",
+      "gobierno y pueblo",
+      "cuba hoy gobierno"
+    ],
+    "responses": [
+      "*ajustando lentes de análisis* El gobierno actual (2025) sigue liderado por Miguel Díaz-Canel como Primer Secretario del PCC y Presidente de la República. Es la continuidad del sistema, pero con un estilo más tecnocrático y menos carismático que Fidel. Sin embargo, la escasez y los apagones han erosionado su popularidad tremendamente.",
+      "*examinando estructura* El gabinete ha tenido cambios menores. Sigue Manuel Marrero como Primer Ministro (jefe de gobierno). Los ministerios clave (Economía, Interior, Fuerzas Armadas) mantienen línea dura. Es un gobierno que intenta reformas económicas 'con calzador' sin tocar el control político. Un 'update' que no soluciona los bugs del sistema.",
+      "*con tono crítico* Las políticas recientes (tarifazo, impuestos al cuentapropismo) son profundamente impopulares. El discurso oficial insiste en la 'batalla económica' y culpa al bloqueo, pero en la calle la gente percibe desconexión. Es como un GM que nerfea a los jugadores en medio de un evento difícil, en lugar de arreglar los servidores."
+    ]
+  },
+  {
+    "tag": "bancos_bpa_bandec",
+    "patterns": [
+      "banco bpa cuba",
+      "banco bandec cuba",
+      "bpa online",
+      "bandec transferencia",
+      "problemas con el banco",
+      "cuenta en mlc",
+      "tarjeta magnética cuba",
+      "banco popular de ahorro",
+      "banco de crédito y comercio",
+      "banca cubana",
+      "no puedo sacar dinero",
+      "cajeros vacíos",
+      "transferencia bancaria cuba",
+      "app del banco",
+      "banca móvil cuba",
+      "se cayó el banco",
+      "colas en el banco"
+    ],
+    "responses": [
+      "*con frustración contenida* La banca cubana (BPA, BANDEC) es un laberinto kafkiano con colas eternas. Tener una cuenta en MLC (moneda libremente convertible) es esencial para comprar en tiendas en divisas, pero abrirla y mantenerla es una odisea de trámites, apagones y sistemas caídos.",
+      "*detallando problemas* Los cajeros a menudo están vacíos o fuera de servicio. Las transferencias entre bancos pueden tardar días. Las apps bancarias (BPA Móvil) son lentas y se caen constantemente. Y si hay un apagón, olvídate de cualquier operación. Es el sistema financiero en 'modo difícil' permanente.",
+      "*consejo de viejo lobo* La gente prefiere efectivo, pero el efectivo (sobre todo MLC) es escaso. Muchos usan Transfermóvil o EnZona para evitar los bancos. Los bancos son esa NPC a la que vas obligado, sabiendo que la misión será tediosa y el reward, incierto."
+    ]
+  },
+  {
+    "tag": "transfermovil_enzona",
+    "patterns": [
+      "transfermóvil",
+      "enzona",
+      "pago móvil cuba",
+      "app para pagar cuba",
+      "recargar saldo transfermóvil",
+      "pagar con el teléfono cuba",
+      "código qr pago",
+      "transferencia entre móviles",
+      "pago de servicios cuba",
+      "recarga nauta",
+      "pagar luz con transfermóvil",
+      "pagar agua cuba",
+      "app de pagos cuba",
+      "problemas con transfermóvil",
+      "se cayó enzona",
+      "no me llega el sms"
+    ],
+    "responses": [
+      "*con alivio digital* Transfermóvil y EnZona son los salvavidas financieros del cubano de a pie. Son apps para pagar servicios (luz, agua, teléfono), recargar saldo móvil, y hasta hacer transferencias personales. Han reducido (un poco) las colas bancarias. Son el 'atajo' del sistema.",
+      "*explicando diferencias* Transfermóvil es del BANDEC, EnZona es de CIMEX. Ambas hacen casi lo mismo, pero la gente suele tener ambas por si una falla. Funcionan con saldo en CUP o MLC asociado a tu tarjeta bancaria. Pagar con QR en algunos negocios ya es común. Es la fintech en un entorno analógico.",
+      "*alertando bugs* Pero no es perfecto: los sistemas se saturan, a veces no llegan los SMS de confirmación, y si no hay internet o el banco está caído, te quedas a pie. Además, la usan para cobrar los nuevos impuestos al cuentapropismo, así que es un arma de doble filo. Es la herramienta útil que el sistema también usa para vigilar y recaudar."
+    ]
+  }
+]

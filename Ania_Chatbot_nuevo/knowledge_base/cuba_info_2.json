@@ -1,0 +1,266 @@
+[
+  {
+    "tag": "cuba_2025_general",
+    "patterns": [
+      "cuba 2025",
+      "cómo está cuba en 2025",
+      "qué pasó en cuba este año",
+      "situación actual cuba 2025",
+      "cuba hoy 2025",
+      "resumen de cuba 2025",
+      "cómo va cuba",
+      "panorama cuba 2025",
+      "crisis cubana 2025",
+      "actualidad cubana"
+    ],
+    "responses": [
+      "*con seriedad analítica* 2025 ha sido quizás el año más difícil del Período Especial. Cuba enfrenta una tormenta perfecta: apagones crónicos de 18+ horas diarias, inflación galopante del 300%, éxodo migratorio récord y un gobierno que responde con más control en lugar de soluciones. Es como si el isekai hubiera entrado en modo 'hardcore survival' permanente.",
+      "*resumiendo* Tres palabras definen 2025: Oscuridad (apagones), Escasez (de todo) y Éxodo (migración masiva). La Tarea Ordenamiento de 2021 fue solo el prólogo; 2025 es el capítulo donde todos los sistemas fallan simultáneamente. El gobierno habla de 'resistencia', pero en la calla la gente solo habla de 'salida'.",
+      "*con perspectiva histórica* Si 2021 fue el 11J (protestas), 2022-2023 la crisis migratoria, 2024 los apagones... 2025 es la convergencia de todo. Un punto de inflexión donde hasta los más resilientes dudan. El país opera en dos velocidades: la narrativa oficial vs la realidad de colas, oscuridad y desesperanza."
+    ]
+  },
+  {
+    "tag": "politica_2025",
+    "patterns": [
+      "política cubana 2025",
+      "qué pasó en la política cubana este año",
+      "nuevas leyes cuba 2025",
+      "cambio constitucional 2025",
+      "pcc 2025",
+      "díaz-canel 2025",
+      "protestas 2025 cuba",
+      "represión 2025",
+      "disidencia cuba 2025",
+      "elecciones cuba 2025",
+      "asamblea nacional 2025",
+      "medidas políticas 2025"
+    ],
+    "responses": [
+      "*con preocupación* 2025 no trajo cambios políticos, sino endurecimiento. Tras las protestas de 2024, el gobierno aprobó el 'Decreto 45/2025' que criminaliza la 'desinformación en redes' con penas de hasta 10 años. Es la respuesta típica: más control, menos apertura. El PCC celebró su congreso número IX reafirmando la línea dura.",
+      "*detallando* Díaz-Canel mantiene el discurso de 'batalla económica' pero con menos credibilidad que nunca. Las protestas son más localizadas pero constantes: barrios enteros salen a quejarse de los apagones. La respuesta es cortar internet en esas zonas y detenciones selectivas. La disidencia está más fragmentada pero también más desesperada.",
+      "*análisis frío* El gran evento político fue la 'Ley de Soberanía Digital' que da al estado control total sobre plataformas online. También hubo purgas internas en el PCC por 'corrupción', pero muchos ven chivos expiatorios. En resumen: el sistema se aferra al poder con uñas y dientes, mientras la base social se desmorona."
+    ]
+  },
+  {
+    "tag": "economia_2025",
+    "patterns": [
+      "economía cubana 2025",
+      "crisis económica 2025",
+      "inflación cuba 2025",
+      "salarios 2025 cuba",
+      "precios 2025 cuba",
+      "mercado negro 2025",
+      "cup vs dólar 2025",
+      "reformas económicas 2025",
+      "sector privado 2025",
+      "impuestos 2025 cuba",
+      "escasez 2025",
+      "productos básicos 2025"
+    ],
+    "responses": [
+      "*con números alarmantes* La economía cubana en 2025 es un paciente en UCI. Inflación oficial del 280% (real más del 350%). El dólar informal ronda los 300 CUP (frente a 24 en 2021). El salario promedio estatal es de 8,000 CUP (≈26 USD), insuficiente para una semana de comida básica. La canasta familiar cuesta 150,000 CUP mensuales.",
+      "*detallando crisis* La escasez es generalizada: medicinas, alimentos, materiales de construcción. El gobierno reintrodujo la libreta de racionamiento para productos básicos, pero con cuotas irrisorias (2 huevos por persona semanales). El mercado negro mueve el 60% de la economía. El 'tarifazo' a cuentapropistas (hasta 50% de impuestos) mató miles de negocios.",
+      "*viendo sectores* El turismo se recuperó levemente (2 millones de visitantes) pero no compensa. Las remesas bajan por la crisis en EE.UU. La producción nacional agrícola colapsó por falta de combustible e insumos. Es la economía del 'día a día': sobrevivir, no prosperar. El lema es 'resolver', sea como sea."
+    ]
+  },
+  {
+    "tag": "sociedad_2025",
+    "patterns": [
+      "sociedad cubana 2025",
+      "vida diaria cuba 2025",
+      "problemas sociales 2025",
+      "desigualdad 2025 cuba",
+      "juventud cubana 2025",
+      "familia cubana 2025",
+      "comunidad 2025",
+      "valores cubanos 2025",
+      "hartazgo social 2025",
+      "convivencia 2025",
+      "cambio generacional cuba"
+    ],
+    "responses": [
+      "*con mirada sociológica* La sociedad cubana en 2025 está fracturada. La desigualdad es abismal: quien tiene familia en el exterior y MLC vive 'bien'; quien depende del estado, en pobreza extrema. Se ha perdido el sentido de comunidad: ahora es 'sálvese quien pueda'. La solidaridad se limita al círculo familiar inmediato.",
+      "*enfocando juventud* Los jóvenes (15-30 años) tienen un solo objetivo: irse. El 85% según encuestas no proyecta futuro en Cuba. Los que se quedan sobreviven con trabajos informales o 'inventos'. El éxodo es tan masivo que pueblos enteros envejecen. La frase común: 'Aquí no hay porvenir, solo pasado'.",
+      "*reflexionando* La vida diaria es una sucesión de colas: para el pan, para la gasolina, para el transporte. La gente planifica su día en torno a los apagones. Los valores han cambiado: el 'éxito' es tener dólares y salir; la 'honestidad' es un lujo. Es la sociedad del cansancio crónico, donde hasta la esperanza es un recurso escaso."
+    ]
+  },
+  {
+    "tag": "sucesos_2025",
+    "patterns": [
+      "sucesos importantes 2025 cuba",
+      "eventos 2025 cuba",
+      "qué pasó en cuba en 2025",
+      "noticias cuba 2025",
+      "hechos relevantes 2025",
+      "cronología 2025 cuba",
+      "marzo 2025 cuba",
+      "julio 2025 cuba",
+      "diciembre 2025 cuba",
+      "acontecimientos 2025"
+    ],
+    "responses": [
+      "*haciendo cronología* Los sucesos clave de 2025: (1) Enero: Apagón nacional de 72 horas que paralizó el país. (2) Marzo: 'Tarifazo' de ETECSA que triplicó precios de internet. (3) Mayo: Huracán Alma categoría 4 que devastó oriente, mostrando la nula preparación del estado. (4) Julio: Protestas en 15 municipios por agua y electricidad, reprimidas con cortes de internet. (5) Septiembre: Colapso de la termoeléctrica de Mariel, empeorando crisis energética. (6) Noviembre: Nueva ola migratoria por Centroamérica, la mayor desde 2022.",
+      "*con impacto* El huracán Alma (mayo) fue un punto de inflexión: mostró la incapacidad total del estado para responder. La ayuda llegó tarde y politizada. Muchos cubanos vieron cómo ONGs internacionales hacían más que el gobierno. Esto erosionó aún más la legitimidad estatal.",
+      "*suceso simbólico* En octubre, se reportó que por primera vez más del 50% de las consultas médicas se hacían por WhatsApp debido al colapso del sistema de salud. Un médico cobra 20 USD por consulta online, mientras en hospitales gana 30 USD mensuales. Es la privatización silenciosa de los servicios públicos."
+    ]
+  },
+  {
+    "tag": "salud_2025",
+    "patterns": [
+      "salud cubana 2025",
+      "sistema de salud 2025",
+      "hospitales cuba 2025",
+      "medicamentos 2025",
+      "doctores 2025 cuba",
+      "crisis sanitaria 2025",
+      "enfermedades 2025 cuba",
+      "epidemias 2025",
+      "atención médica 2025",
+      "hospitales colapsados"
+    ],
+    "responses": [
+      "*con gravedad médica* El sistema de salud colapsó en 2025. Los hospitales carecen de lo básico: guantes, jeringuillas, analgésicos. Las cirugías electivas se cancelan por meses. Los apagones hacen imposible mantener medicamentos refrigerados. La mortalidad materna e infantil subieron un 40% respecto a 2021.",
+      "*detallando* Hay epidemias de dengue y leptospirosis por falta de fumigación. Los medicamentos se consiguen solo en farmacias en MLC a precios de Miami. Los médicos emigran en masa: de 90,000 en 2020 a menos de 50,000 en 2025. Los que quedan atienden por fuera del sistema para sobrevivir.",
+      "*paradoja* Cuba sigue exportando médicos (misiones en Venezuela, Angola) mientras su propia población muere por falta de atención. Es la mayor contradicción: el estado gana divisas con la salud, pero no invierte en la salud interna. Los cubanos dicen: 'Tenemos medicina de primer mundo para exportar, y de tercer mundo para nosotros'."
+    ]
+  },
+  {
+    "tag": "educacion_2025",
+    "patterns": [
+      "educación cubana 2025",
+      "escuelas cuba 2025",
+      "maestros 2025",
+      "universidades 2025",
+      "calidad educativa 2025",
+      "problemas educación 2025",
+      "deserción escolar 2025",
+      "educación virtual cuba",
+      "infraestructura escolar 2025"
+    ],
+    "responses": [
+      "*con preocupación pedagógica* La educación cubana en 2025 es un espejismo: mantiene cobertura universal pero con calidad en picada. El 60% de las escuelas tienen goteras, baños rotos y pupitres destruidos. Los materiales didácticos son fotocopias ilegibles. Los maestros ganan 4,000 CUP (13 USD) mensuales, por lo que muchos abandonan.",
+      "*dando datos* La deserción escolar en secundaria supera el 25%. Los estudiantes faltan porque no tienen transporte o luz para estudiar. Las universidades ven caída de inscripciones en carreras críticas (medicina, ingeniería) porque los graduados no encuentran trabajo o emigran. La educación online es imposible con internet caro y apagones.",
+      "*viendo el futuro* Se habla de 'escuelas de doble sesión' para ahorrar energía, pero eso reduce horas de clase. La ideología sigue siendo central en el currículo, pero los estudiantes están más interesados en cómo salir del país. Es un sistema que forma profesionales para exportar, no para desarrollar Cuba."
+    ]
+  },
+  {
+    "tag": "migracion_2025",
+    "patterns": [
+      "migración cubana 2025",
+      "éxodo 2025",
+      "salida de cuba 2025",
+      "crisis migratoria 2025",
+      "cubanos saliendo 2025",
+      "rutas migratorias 2025",
+      "ley de ajuste 2025",
+      "inmigrantes cubanos 2025",
+      "por qué se van en 2025",
+      "estadísticas migración 2025"
+    ],
+    "responses": [
+      "*con números escalofriantes* 2025 batió récords migratorios: más de 350,000 cubanos salieron (5% de la población). Las rutas: (1) Vuelos a Nicaragua y luego travesía por Centroamérica. (2) Balsas por el Estrecho de Florida (miles desaparecidos). (3) Vuelos a Rusia como puente a Europa. (4) Frontera sur de EE.UU. La 'Ley de Ajuste Cubano' sigue siendo el imán, aunque ahora hay más restricciones.",
+      "*perfil migrante* Ya no son solo jóvenes: familias enteras, profesionales mayores, incluso ancianos que se van con hijos. La razón principal: imposibilidad de vivir con dignidad. Un ingeniero gana 15 USD mensuales; en EE.UU. gana eso por hora. La diáspora supera los 3 millones, enviando remesas que son el verdadero sostén económico.",
+      "*impacto nacional* Cuba pierde capital humano crítico: 60% de los médicos recién graduados emigran en 3 años. Pueblos fantasma aparecen en el interior. El gobierno culpa al 'robo de cerebros' pero no mejora condiciones. Es una sangría que debilita el presente y hipoteca el futuro."
+    ]
+  },
+  {
+    "tag": "internacional_2025",
+    "patterns": [
+      "relaciones internacionales cuba 2025",
+      "cuba y ee.uu. 2025",
+      "cuba y rusia 2025",
+      "cuba y china 2025",
+      "cuba américa latina 2025",
+      "bloqueo 2025",
+      "sanciones 2025",
+      "ayuda internacional cuba",
+      "cuba en la onu 2025",
+      "diplomacia cubana 2025"
+    ],
+    "responses": [
+      "*analizando geopolitica* En 2025, Cuba depende completamente de Rusia y China. Rusia provee petróleo, armas y turistas; China da créditos e infraestructura (pero con altos intereses). EE.UU. mantiene el bloqueo intacto, aunque permite más vuelos y remesas. Biden no cambió la política, y Trump amenaza con endurecerla si gana en 2024.",
+      "*detallando alianzas* Cuba se alinea con los 'anti-EE.UU.': vota con Rusia en la ONU, recibe visitas de Maduro y Ortega. Pierde apoyo en América Latina con los giros a derecha en Argentina, Chile, Uruguay. La UE mantiene 'diálogo político' pero sin inversiones significativas. Cuba está más aislada que nunca, excepto por sus patrocinadores autoritarios.",
+      "*paradoja diplomática* Mientras el gobierno culpa al bloqueo por todo, firma contratos millonarios con empresas rusas para exploración petrolera en aguas profundas. La diplomacia médica continúa, pero ahora es claramente mercantil: se intercambian médicos por petróleo. Es realpolitik pura: supervivencia por cualquier medio."
+    ]
+  },
+  {
+    "tag": "clima_desastres_2025",
+    "patterns": [
+      "huracanes cuba 2025",
+      "huracán alma 2025",
+      "cambio climático cuba 2025",
+      "sequía cuba 2025",
+      "inundaciones 2025",
+      "desastres naturales 2025",
+      "lluvias 2025 cuba",
+      "temperaturas 2025",
+      "crisis climática cuba",
+      "preparación desastres 2025"
+    ],
+    "responses": [
+      "*con alarma meteorológica* 2025 fue un año climáticamente devastador. El huracán Alma (categoría 4) golpeó en mayo, destruyendo 50,000 viviendas en Oriente, principalmente en Guantánamo y Santiago. Murieron 32 personas, pero la cifra real podría ser mayor. El estado no tenía recursos para evacuación masiva ni reconstrucción.",
+      "*contexto* Además, sequía severa en occidente (La Habana, Pinar del Río) afectó el suministro de agua. Las temperaturas superaron los 38°C consistentemente, empeorando los apagones (más uso de ventiladores). El cambio climático es una amenaza existencial para Cuba, pero la crisis económica impide cualquier adaptación seria.",
+      "*falla estatal* Lo revelador fue la falta de preparación: sistemas de alerta obsoletos, refugios sin suministros, respuesta lenta. La ayuda internacional (ONU, Cruz Roja) llegó antes que el gobierno. Muchos cubanos vieron esto como la metáfora definitiva: el estado ya no puede proteger a sus ciudadanos ni de las tormentas naturales."
+    ]
+  },
+  {
+    "tag": "tecnologia_comunicaciones_2025",
+    "patterns": [
+      "tecnología cuba 2025",
+      "internet 2025 cuba",
+      "redes sociales 2025 cuba",
+      "etecsa 2025",
+      "censura internet 2025",
+      "apagones digitales 2025",
+      "telefonía 2025",
+      "apps cubanas 2025",
+      "innovación cuba 2025",
+      "brecha digital 2025"
+    ],
+    "responses": [
+      "*con análisis digital* En 2025, la brecha digital es abismal. ETECSA mantiene monopolio con precios abusivos (1GB = 25 USD). El internet es lento (promedio 2 Mbps) y se corta con los apagones. El gobierno implementó 'cortes selectivos' durante protestas, y la nueva 'Ley de Soberanía Digital' permite bloquear plataformas 'extranjeras'.",
+      "*aplicaciones* Todus domina el mercado local, pero ahora incluye censura automática de palabras clave. Transfermóvil y EnZona son esenciales, pero sufren caídas constantes. Los cubanos usan VPNs masivamente para saltar bloqueos, pero ETECSA las detecta y limita velocidad. Es un gato y ratón digital.",
+      "*innovación forzada* A pesar de todo, hay inventiva: redes mesh locales en barrios, apps para compartir información de apagones y colas, criptomonedas improvisadas para transacciones. Pero es innovación para sobrevivir, no para crecer. La tecnología en Cuba es como una planta que crece entre el cemento: resistente, pero siempre limitada."
+    ]
+  },
+  {
+    "tag": "cultura_entretenimiento_2025",
+    "patterns": [
+      "cultura cubana 2025",
+      "música 2025 cuba",
+      "cine cubano 2025",
+      "arte 2025 cuba",
+      "entretenimiento 2025",
+      "festivales 2025 cuba",
+      "deportes cuba 2025",
+      "tv cubana 2025",
+      "radio cubana 2025",
+      "creatividad 2025"
+    ],
+    "responses": [
+      "*con mirada cultural* La cultura en 2025 es dual: la oficial, promovida por el estado (festivales con recursos limitados) y la underground, que explota en redes. El reguetón cubano es la banda sonora de la crisis, con letras cada vez más explícitas sobre escasez y deseo de salir. Artistas como El Taiger o Alain Daniel ganan popularidad por reflejar el sentir.",
+      "*cine y arte* El cine independiente florece en formatos digitales bajos presupuesto, mostrando realidades crudas. El arte visual se vuelve más político, aunque con autocensura. Los festivales internacionales (Cine Pobre, Bienal de La Habana) se realizan con ayuda extranjera, mostrando la paradoja de un país culturalmente rico pero económicamente pobre.",
+      "*deportes* El deporte, otrora orgullo nacional, se resiente. Atletas desertan en competencias internacionales. Las instalaciones están en mal estado. El béisbol sigue siendo pasión, pero las series nacionales son pálidas comparadas con las de los años 90. La cultura es el refugio y la protesta, a veces simultáneamente."
+    ]
+  },
+  {
+    "tag": "futuro_cuba_2025",
+    "patterns": [
+      "futuro de cuba 2025",
+      "qué esperar de cuba",
+      "perspectivas cuba 2025",
+      "cuba en 5 años",
+      "evolución cuba",
+      "cambio en cuba",
+      "reformas futuras cuba",
+      "escenarios cuba",
+      "pronóstico cuba",
+      "qué viene para cuba"
+    ],
+    "responses": [
+      "*con realismo crudo* El futuro inmediato (2026-2027) se ve sombrío. Sin cambios estructurales, Cuba seguirá en espiral descendente. Escenarios probables: (1) Colapso total de servicios públicos si no hay inversión masiva. (2) Aumento de la emigración hasta que el 25% de la población esté fuera. (3) Posible levantamiento popular masivo si se cruza un umbral de desesperación. (4) Intervención más profunda de Rusia/China a cambio de recursos.",
+      "*posibles cambios* El gobierno podría implementar 'reformas de mercado' controladas (más cuentapropismo, empresas mixtas) para aliviar presión, pero manteniendo control político. Otra posibilidad: liberalización política tras una salida de Díaz-Canel, pero el PCC no cederá poder fácilmente. Lo más probable es más de lo mismo: parches, no soluciones.",
+      "*reflexión final* Cuba está en una encrucijada histórica: continuar el modelo actual lleva al colapso; cambiar implica riesgos existenciales para el régimen. La clave estará en la sociedad civil y la diáspora. Como dicen algunos analistas: 'Cuba no aguanta más, pero el sistema tampoco cede'. Algo tiene que romperse."
+    ]
+  }
+]

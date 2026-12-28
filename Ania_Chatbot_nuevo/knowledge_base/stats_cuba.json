@@ -1,0 +1,14 @@
+{
+  "total_datos": 45,
+  "total_intents": 56,
+  "por_categoria": {
+    "Historia": 6,
+    "Geografía": 5,
+    "Cultura": 6,
+    "Ciencia": 4,
+    "Personalidades": 6,
+    "Efemérides": 14,
+    "EcuRed": 4
+  },
+  "fecha_generacion": "2025-12-16T07:33:52.998575"
+}

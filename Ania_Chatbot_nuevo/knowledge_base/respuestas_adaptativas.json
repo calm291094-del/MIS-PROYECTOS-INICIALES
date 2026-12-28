@@ -1,0 +1,10 @@
+{
+  "respuesta_adaptativa": {
+    "plantilla": "¡Hola {nombre}! {saludo} ¿En qué puedo ayudarte hoy?",
+    "variaciones": [
+      {"condicion": "manana", "saludo": "Buenos días ☀️"},
+      {"condicion": "tarde", "saludo": "Buenas tardes 🌤️"},
+      {"condicion": "noche", "saludo": "Buenas noches 🌙"}
+    ]
+  }
+}

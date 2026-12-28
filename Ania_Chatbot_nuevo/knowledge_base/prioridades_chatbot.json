@@ -1,0 +1,7 @@
+{
+  "prioridades": {
+    "alta": ["saludos", "despedidas", "presentacion"],
+    "media": ["conocimientos_especificos", "preferencias_personales"],
+    "baja": ["chistes", "datos_curiosos"]
+  }
+}

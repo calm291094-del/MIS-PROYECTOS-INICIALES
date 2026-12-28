@@ -1,0 +1,947 @@
+{
+  "intents": [
+    {
+      "tag": "agradecimiento",
+      "patterns": ["gracias", "mil gracias", "te lo agradezco", "eres genial", "buenísimo", "excelente", "muy útil"],
+      "responses": ["¡De nada! Estoy aquí para ayudarte con la historia de Cuba.", "¡Siempre que quieras!"]
+    },
+    {
+      "tag": "ayuda",
+      "patterns": ["ayúdame", "ayuda", "necesito ayuda", "cómo funciona esto", "qué puedo preguntar", "dime algo de cuba", "hablame de cuba"],
+      "responses": ["Puedes preguntarme por cualquier efeméride cubana: por ejemplo, '¿qué pasó el 19 de abril?', 'háblame de Girón', 'cuándo murió Martí', 'lucha contra bandidos', etc. ¡Pregúntame por fecha, evento o persona!"]
+    },
+    {
+      "tag": "efem_1_abr",
+      "patterns": [
+        "1 de abril", "1/4", "1 abril", "uno de abril", "efem 1 abr",
+        "qué pasó el 1 de abril en cuba", "que paso 1 abril", "1 abr historia cuba",
+        "desembarco maceo april 1", "april 1 1895 cuba", "1895 abril 1"
+      ],
+      "responses": [
+        "El 1° de abril de 1895 desembarcaron en Duaba, Oriente, los generales Antonio y José Maceo, Adolfo Flor Crombet y otros, a bordo de la goleta Honor. En 1987 se inició la producción de cemento con crudo nacional en Siguaney, y en 2011 comenzó la construcción del acueducto de Jatibonico."
+      ]
+    },
+    {
+      "tag": "efem_2_abr",
+      "patterns": [
+        "2 de abril", "2/4", "dos de abril", "abril 2", "efem 2 abril",
+        "gorbachov en cuba", "visita gorbachov cuba", "gorbachov abril 2"
+      ],
+      "responses": [
+        "El 2 de abril de 1989 llegó a Cuba Mijaíl Gorbachov y fue recibido en el aeropuerto por Fidel Castro y altos dignatarios del Partido y el Estado."
+      ]
+    },
+    {
+      "tag": "efem_3_abr",
+      "patterns": [
+        "3 de abril", "3/4", "tres de abril", "colón cuarto viaje",
+        "asturianito banda", "filiberto gonzález asturianito", "padre del che muere"
+      ],
+      "responses": [
+        "El 3 de abril de 1502, Colón inició su cuarto y último viaje al Nuevo Mundo. En 1963 fue capturada la banda del 'Asturianito'. En 1987 falleció en La Habana Ernesto Guevara Linch, padre del Che."
+      ]
+    },
+    {
+      "tag": "efem_4_abr",
+      "patterns": [
+        "4 de abril", "4/4", "cuatro abril", "pioneros cuba", "ujc cuba", "fundación pioneros", "unión de jóvenes comunistas"
+      ],
+      "responses": [
+        "El 4 de abril de 1961 se constituyó la Unión de Pioneros de Cuba. En 1962 se fundó la Unión de Jóvenes Comunistas (UJC)."
+      ]
+    },
+    {
+      "tag": "efem_5_abr",
+      "patterns": [
+        "5 de abril", "5/4", "cinco abril", "muerte guillermón", "guillermo moncada mueren"
+      ],
+      "responses": [
+        "El 5 de abril de 1895 murió el mayor general del Ejército Libertador Guillermo Moncada (Guillermón)."
+      ]
+    },
+    {
+      "tag": "efem_6_abr",
+      "patterns": [
+        "6 de abril", "6/4", "seis abril", "complot guantánamo", "cuba guantánamo cia", "close caption cuba", "subtitulado tv cuba"
+      ],
+      "responses": [
+        "El 6 de abril de 1961 fracasó un complot en la Base Naval de Guantánamo organizado por la CIA. En 2002 comenzó en la TV cubana la transmisión con subtitulado oculto para personas con discapacidad auditiva."
+      ]
+    },
+    {
+      "tag": "efem_7_abr",
+      "patterns": [
+        "7 de abril", "7/4", "día mundial salud", "oms cuba", "vilma espin nace", "nace vilma espin"
+      ],
+      "responses": [
+        "El 7 de abril se celebra el Día Mundial de la Salud (creación de la OMS en 1948). En 1930 nació Vilma Espín Guillois, destacada revolucionaria cubana."
+      ]
+    },
+    {
+      "tag": "efem_8_abr",
+      "patterns": [
+        "8 de abril", "8/4", "día pescador cuba", "trabajador pesca cuba", "escambray premios periodismo"
+      ],
+      "responses": [
+        "El 8 de abril de 1972 se instauró el Día del Trabajador de la Industria Pesquera. En 1996, el periódico Escambray fue premiado como el mejor órgano de prensa del país."
+      ]
+    },
+    {
+      "tag": "efem_9_abr",
+      "patterns": [
+        "9 de abril", "9/4", "huelga abril 1958", "huelga contra batista", "fracaso huelga abril"
+      ],
+      "responses": [
+        "El 9 de abril de 1958 se realizó una huelga revolucionaria contra la tiranía batistiana, que fracasó por errores organizativos, aunque cayeron valiosos combatientes."
+      ]
+    },
+    {
+      "tag": "efem_10_abr",
+      "patterns": [
+        "10 de abril", "10/4", "guáimaro", "constitución guáimaro", "martí funda prc", "fundación prc", "círculos infantiles cuba"
+      ],
+      "responses": [
+        "El 10 de abril de 1869 se aprobó en Guáimaro la primera Constitución de la República en Armas. En 1892, Martí fundó el Partido Revolucionario Cubano. En 1961 se crearon los Círculos Infantiles."
+      ]
+    },
+    {
+      "tag": "efem_11_abr",
+      "patterns": [
+        "11 de abril", "11/4", "playitas cajobabo", "martí desembarca cuba", "suárez gayol cae", "raul obama panama"
+      ],
+      "responses": [
+        "El 11 de abril de 1895 desembarcaron Martí, Gómez y otros en Playitas de Cajobabo. En 1967 cayó en Bolivia el internacionalista Jesús Suárez Gayol. En 2015, Raúl Castro y Barack Obama se reunieron en Panamá."
+      ]
+    },
+    {
+      "tag": "efem_12_abr",
+      "patterns": [
+        "12 de abril", "12/4", "enrique varona", "varona nace", "césar salas espirituano"
+      ],
+      "responses": [
+        "El 12 de abril de 1849 nació el pensador cubano Enrique José Varona. En 1869, Carlos Manuel de Céspedes fue investido presidente de la República en Armas."
+      ]
+    },
+    {
+      "tag": "efem_13_abr",
+      "patterns": [
+        "13 de abril", "13/4", "asesinato palmero rodríguez", "martirio sancti spiritus", "fe del valle muere", "incendio el encanto"
+      ],
+      "responses": [
+        "El 13 de abril de 1958 fueron torturados y asesinados en Sancti Spíritus los combatientes Rafael García Palmero y Abraham Rodríguez. En 1961, Fe del Valle murió en el incendio de El Encanto en La Habana."
+      ]
+    },
+    {
+      "tag": "efem_14_abr",
+      "patterns": [
+        "14 de abril", "14/4", "fidel radio rebelde", "primera alocución fidel", "realito asesina", "zafra espirituanos cumplen"
+      ],
+      "responses": [
+        "El 14 de abril de 1958, Fidel hizo su primera alocución por Radio Rebelde. En 1961, bandidos asesinaron a Emenegildo Rodríguez. En 1988, Sancti Spíritus cumplió su plan azucarero como primera provincia del país."
+      ]
+    },
+    {
+      "tag": "efem_15_abr",
+      "patterns": [
+        "15 de abril", "15/4", "protesta jarao", "martí general", "martí mayor general", "asesinato soto cisneros", "espirituanos muertos girón"
+      ],
+      "responses": [
+        "El 15 de abril de 1879 ocurrió la Protesta de Jarao. En 1895, Martí fue designado mayor general. En 1961, bandidos asesinaron al campesino Félix Soto Cisneros y sus hijos. También murieron jóvenes espirituanos en el ataque aéreo previo a Girón."
+      ]
+    },
+    {
+      "tag": "efem_16_abr",
+      "patterns": [
+        "16 de abril", "16/4", "proclamación socialismo", "día del miliciano", "invasión girón comienza", "camilo comandante", "fidel asciende camilo"
+      ],
+      "responses": [
+        "El 16 de abril de 1961, Fidel proclamó el carácter socialista de la Revolución, se inició la invasión por Girón y se instituyó el Día del Miliciano. También en 1958, Fidel ascendió a Camilo Cienfuegos a comandante."
+      ]
+    },
+    {
+      "tag": "efem_17_abr",
+      "patterns": [
+        "17 de abril", "17/4", "capitulaciones santa fe", "soviético vishinsky llega", "desembarco girón", "día fuerza aérea cuba", "osvaldo ramírez capturado", "vi congreso partido"
+      ],
+      "responses": [
+        "El 17 de abril de 1492, Colón firmó las Capitulaciones de Santa Fe. En 1960 llegó el buque soviético Andrei Vishinsky con petróleo. En 1961, desembarcaron los mercenarios en Girón. En 1962 fue capturado Osvaldo Ramírez. En 2011 sesionó el VI Congreso del Partido."
+      ]
+    },
+    {
+      "tag": "efem_18_abr",
+      "patterns": [
+        "18 de abril", "18/4", "nace céspedes", "padre patria nace", "gustavo sargent capturado", "día tanquista"
+      ],
+      "responses": [
+        "El 18 de abril de 1819 nació Carlos Manuel de Céspedes. En 1963 fue capturado el jefe de banda Gustavo Sargent. Se conmemora el Día del Tanquista por la destrucción del Buque Houston en Girón."
+      ]
+    },
+    {
+      "tag": "efem_19_abr",
+      "patterns": [
+        "19 de abril", "19/4", "batalla de girón", "derrota brigada 2506", "65 horas y media", "girón cuba", "imperialismo derrotado"
+      ],
+      "responses": [
+        "El 19 de abril de 1961, en solo 65 horas y media, Cuba derrotó totalmente a la Brigada Mercenaria 2506 en Playa Girón. El imperialismo norteamericano sufrió su primera gran derrota en América."
+      ]
+    },
+    {
+      "tag": "efem_20_abr",
+      "patterns": [
+        "20 de abril", "20/4", "resolución conjunta mckinley", "masacre humboldt 7", "fallece hart davalos", "visita cuomo cuba"
+      ],
+      "responses": [
+        "El 20 de abril de 1898, McKinley sancionó la Resolución Conjunta que justificaba la intervención yanqui. En 1957 ocurrió la Masacre de Humboldt 7. En 1958 murió Enrique Hart Dávalos. En 2015, visitó Cuba el gobernador de Nueva York, Andrew Cuomo."
+      ]
+    },
+    {
+      "tag": "efem_21_abr",
+      "patterns": [
+        "21 de abril", "21/4", "eeuu interviene guerra", "bloqueo naval cuba", "intervención yanqui"
+      ],
+      "responses": [
+        "El 21 de abril de 1898, Estados Unidos intervino en la guerra hispano-cubana, iniciando el bloqueo naval y la guerra hispano-cubano-norteamericana."
+      ]
+    },
+    {
+      "tag": "efem_22_abr",
+      "patterns": [
+        "22 de abril", "22/4", "nación y emigración", "conferencia exilio moderado", "aumento salario mínimo cuba"
+      ],
+      "responses": [
+        "Del 22 al 24 de abril de 1994 se celebró en La Habana la Conferencia 'La Nación y la Emigración'. En 2005 se anunció el aumento del salario mínimo de 100 a 224 pesos."
+      ]
+    },
+    {
+      "tag": "efem_23_abr",
+      "patterns": [
+        "23 de abril", "23/4", "primer tren sancti spiritus", "día mundial libro", "día idioma español", "muerte cervantes"
+      ],
+      "responses": [
+        "El 23 de abril de 1864 corrió el primer tren entre Sancti Spíritus y Tunas de Zaza. Se celebra el Día Mundial del Libro y del Idioma Español, en honor a Cervantes."
+      ]
+    },
+    {
+      "tag": "efem_24_abr",
+      "patterns": [
+        "24 de abril", "24/4", "colón tierra firme", "kennedy admite invasión", "che llega congo", "récord papa espirituanos"
+      ],
+      "responses": [
+        "El 24 de abril de 1961, Kennedy admitió la responsabilidad de EE.UU. en la agresión mercenaria. En 1965, el Che llegó al Congo. En 1999, Sancti Spíritus rompió récord de producción de papa."
+      ]
+    },
+    {
+      "tag": "efem_25_abr",
+      "patterns": [
+        "25 de abril", "25/4", "huelga narcisa yaguajay", "eliseo reyes cae", "blas roca muere"
+      ],
+      "responses": [
+        "El 25 de abril de 1949 hubo una huelga en el central Narcisa. En 1967 cayó en Bolivia Eliseo Reyes. En 1987 falleció Blas Roca, destacado dirigente comunista."
+      ]
+    },
+    {
+      "tag": "efem_26_abr",
+      "patterns": [
+        "26 de abril", "26/4", "día propiedad intelectual", "OMPI", "blas roca fallece"
+      ],
+      "responses": [
+        "El 26 de abril se celebra el Día Mundial de la Propiedad Intelectual (OMPI). En 1987 falleció Blas Roca Calderío."
+      ]
+    },
+    {
+      "tag": "efem_27_abr",
+      "patterns": [
+        "27 de abril", "27/4", "diseño gráfico", "banda orestes castillo", "fidel urss visita"
+      ],
+      "responses": [
+        "El 27 de abril se celebra el Día Mundial del Diseño Gráfico. En 1963 fue capturada la banda de Orestes Castillo y Fidel visitó la URSS por primera vez."
+      ]
+    },
+    {
+      "tag": "efem_28_abr",
+      "patterns": [
+        "28 de abril", "28/4", "fundación casa américa", "haydée santamaría directora"
+      ],
+      "responses": [
+        "El 28 de abril de 1959 se fundó Casa de las Américas, con Haydée Santamaría como primera directora."
+      ]
+    },
+    {
+      "tag": "efem_29_abr",
+      "patterns": [
+        "29 de abril", "29/4", "día danza", "joven cuba alzamiento", "ataque goicuría", "alberto delgado asesinado"
+      ],
+      "responses": [
+        "El 29 de abril se celebra el Día Internacional de la Danza. En 1933, Joven Cuba se alzó en armas. En 1956, ataque al cuartel Goicuría. En 1964, fue asesinado Alberto Delgado ('El Hombre de Maisinicú')."
+      ]
+    },
+    {
+      "tag": "efem_30_abr",
+      "patterns": [
+        "30 de abril", "30/4", "combate cacarajícara", "toma saigón", "embajada perú 1980", "capturan congo pacheco"
+      ],
+      "responses": [
+        "El 30 de abril de 1896, Maceo libró el combate de Cacarajícara. En 1975, Vietnam tomó Saigón. En 1980, miles entraron en la embajada del Perú. En 1962 fue capturado el bandido 'Congo Pacheco'."
+      ]
+    },
+    {
+      "tag": "efem_1_may",
+      "patterns": [
+        "1 de mayo", "1/5", "primero mayo", "día trabajadores", "nacionalización empresas cuba", "radio habana cuba"
+      ],
+      "responses": [
+        "El 1° de mayo se celebra el Día Internacional de los Trabajadores, en homenaje a los Mártires de Chicago. En 1961, Cuba nacionalizó todas las empresas privadas e inauguró Radio Habana Cuba."
+      ]
+    },
+    {
+      "tag": "efem_2_may",
+      "patterns": [
+        "2 de mayo", "2/5", "huelga ferrocarrileros yaguajay", "captura rubén cordovés", "crisis balseros acuerdo"
+      ],
+      "responses": [
+        "El 2 de mayo de 1948, ferrocarrileros lograron aumento salarial. En 1964 fue capturada la banda de Rubén Cordovés. En 1995, Cuba y EE.UU. cerraron la Crisis de los Balseros."
+      ]
+    },
+    {
+      "tag": "efem_3_may",
+      "patterns": [
+        "3 de mayo", "3/5", "libertad prensa", "manifestación bamburanao", "maestros voluntarios sierra"
+      ],
+      "responses": [
+        "El 3 de mayo es el Día Mundial de la Libertad de Prensa. En 1951 hubo manifestación en Yaguajay. En 1960 llegaron los primeros maestros voluntarios a la Sierra Maestra."
+      ]
+    },
+    {
+      "tag": "efem_4_may",
+      "patterns": [
+        "4 de mayo", "4/5", "nace raúl ferrer", "ley nacionalización enseñanza"
+      ],
+      "responses": [
+        "El 4 de mayo de 1915 nació el poeta Raúl Ferrer. En 1961 se promulgó la Ley de Nacionalización de la Enseñanza en Cuba."
+      ]
+    },
+    {
+      "tag": "efem_5_may",
+      "patterns": [
+        "5 de mayo", "5/5", "corsarios trinidad", "reunión mejorana martí gómez maceo", "rutas ferry cuba florida"
+      ],
+      "responses": [
+        "El 5 de mayo de 1675, corsarios atacaron Trinidad. En 1895, Martí, Gómez y Maceo se reunieron en la Mejorana. En 2015, EE.UU. autorizó rutas de ferry a Cuba."
+      ]
+    },
+    {
+      "tag": "efem_6_may",
+      "patterns": [
+        "6 de mayo", "6/5", "muere humboldt", "acueducto sancti spiritus", "fidel recorre espirituanos"
+      ],
+      "responses": [
+        "El 6 de mayo de 1859 murió Humboldt. En 1870 se inauguró el acueducto en Sancti Spíritus. En 1989, Fidel recorrió la provincia."
+      ]
+    },
+    {
+      "tag": "efem_7_may",
+      "patterns": [
+        "7 de mayo", "7/5", "nace saco", "muere heredia", "cuba urss relaciones"
+      ],
+      "responses": [
+        "El 7 de mayo de 1797 nació José Antonio Saco. En 1839 murió José María Heredia. En 1960, Cuba y la URSS restablecieron relaciones diplomáticas."
+      ]
+    },
+    {
+      "tag": "efem_8_may",
+      "patterns": [
+        "8 de mayo", "8/5", "cruz roja", "nace henry dunant", "introducción caña otahití", "guiteras asesinado"
+      ],
+      "responses": [
+        "El 8 de mayo se celebra el Día Mundial de la Cruz Roja. En 1796 se introdujo la caña Otahití. En 1935 fue asesinado Antonio Guiteras."
+      ]
+    },
+    {
+      "tag": "efem_9_may",
+      "patterns": [
+        "9 de mayo", "9/5", "nace celia sánchez", "fidel secretario general m267"
+      ],
+      "responses": [
+        "El 9 de mayo de 1920 nació Celia Sánchez Manduley. En 1958, Fidel fue nombrado secretario general del M-26-7."
+      ]
+    },
+    {
+      "tag": "efem_11_may",
+      "patterns": [
+        "11 de mayo", "11/5", "muerte agramonte", "asesinato hermanos hernández niebla", "béisbol villaclareños campeones"
+      ],
+      "responses": [
+        "El 11 de mayo de 1873 murió Ignacio Agramonte. En 1961 y 1962, la banda terrorista atacó a la familia Hernández Niebla en Sancti Spíritus. En 1989, Villa Clara ganó el título de béisbol."
+      ]
+    },
+    {
+      "tag": "efem_12_may",
+      "patterns": [
+        "12 de mayo", "12/5", "día enfermeras", "florence nightingale", "sancti spiritus ciudad", "visita jimmy carter"
+      ],
+      "responses": [
+        "El 12 de mayo es el Día Internacional de las Enfermeras. En 1867, Sancti Spíritus fue declarada ciudad. En 2002, visitó Cuba el expresidente Jimmy Carter."
+      ]
+    },
+    {
+      "tag": "efem_15_may",
+      "patterns": [
+        "15 de mayo", "15/5", "día familias", "alzamiento sancti spiritus", "amnistía castro hermanos"
+      ],
+      "responses": [
+        "El 15 de mayo se celebra el Día Internacional de las Familias. En 1895 se alzó Sancti Spíritus. En 1955, Batista decretó amnistía y liberó a Fidel y Raúl Castro."
+      ]
+    },
+    {
+      "tag": "efem_16_may",
+      "patterns": [
+        "16 de mayo", "16/5", "día luz", "día paz", "campismo popular cuba", "nacionalización clubes exclusivos"
+      ],
+      "responses": [
+        "El 16 de mayo se celebra el Día Mundial de la Luz y el Día Internacional de la Convivencia en Paz. En 1981 se creó el Campismo Popular. En 1961, se nacionalizaron los clubes exclusivos."
+      ]
+    },
+    {
+      "tag": "efem_17_may",
+      "patterns": [
+        "17 de mayo", "17/5", "día campesino", "reforma agraria", "asesinato niceto pérez", "fundación anap"
+      ],
+      "responses": [
+        "El 17 de mayo se celebra el Día del Campesino y de la Reforma Agraria, en homenaje a Niceto Pérez, asesinado en 1946. En 1959 se firmó la Ley de Reforma Agraria. En 1961 se creó la ANAP."
+      ]
+    },
+    {
+      "tag": "efem_18_may",
+      "patterns": [
+        "18 de mayo", "18/5", "día museos", "carta martí mercado", "marcha pueblo combatiente espirituanos"
+      ],
+      "responses": [
+        "El 18 de mayo es el Día Internacional de los Museos. En 1895, Martí escribió su carta-testamento a Manuel Mercado. En 1896, Serafín Sánchez visitó Dos Ríos. En 1980, 250 000 espirituanos marcharon."
+      ]
+    },
+    {
+      "tag": "efem_19_may",
+      "patterns": [
+        "19 de mayo", "19/5", "muerte martí", "martí cae dos ríos", "academia cubana lengua"
+      ],
+      "responses": [
+        "El 19 de mayo de 1895 cayó en combate José Martí en Dos Ríos, Héroe Nacional de Cuba. En 1926 se aprobó la creación de la Academia Cubana de la Lengua."
+      ]
+    },
+    {
+      "tag": "efem_20_may",
+      "patterns": [
+        "20 de mayo", "20/5", "república mediatizada", "guerra independientes color", "día abejas", "fallece jorge moises garcia"
+      ],
+      "responses": [
+        "El 20 de mayo de 1902 se instauró la República mediatizada. En 1912 inició la Guerra de los Independientes de Color. En 2010 falleció el periodista Jorge Moisés García, fundador de Escambray."
+      ]
+    },
+    {
+      "tag": "efem_25_may",
+      "patterns": [
+        "25 de mayo", "25/5", "día áfrica", "muerte mayía rodríguez", "concentración cinco héroes", "lluvias sancti spiritus"
+      ],
+      "responses": [
+        "El 25 de mayo se celebra el Día de África. En 1903 murió el Mayor General Mayía Rodríguez. En 2002, 300 000 personas se concentraron en apoyo a los Cinco Héroes en Sancti Spíritus."
+      ]
+    },
+    {
+      "tag": "efem_28_may",
+      "patterns": [
+        "28 de mayo", "28/5", "ataque el uvero", "masacre corintia", "caen amaró garcía pérez"
+      ],
+      "responses": [
+        "El 28 de mayo de 1957, Fidel atacó el cuartel de El Uvero (primera victoria importante). Ese mismo día fueron asesinados los expedicionarios del yate Corintia. En 1963 cayeron Julián Amaró y Félix García en la Lucha Contra Bandidos."
+      ]
+    },
+    {
+      "tag": "efem_29_may",
+      "patterns": [
+        "29 de mayo", "29/5", "día tabacalero", "nace lázaro peña", "fundación primer partido socialista cuba", "abolición enmienda platt"
+      ],
+      "responses": [
+        "El 29 de mayo se celebra el Día del Trabajador Tabacalero. En 1899 se fundó el primer Partido Socialista de Cuba. En 1934 se abolió la Enmienda Platt."
+      ]
+    },
+    {
+      "tag": "efem_1_jun",
+      "patterns": [
+        "1 de junio", "1/6", "día infancia", "gobierno tácon", "armas bacteriológicas denuncia", "museo lucha bandidos"
+      ],
+      "responses": [
+        "El 1° de junio se celebra el Día Internacional de la Infancia. En 1834 se instauró el gobierno de Tácon. En 1964, Fidel denunció el uso de armas bacteriológicas por EE.UU. En 1984 se inauguró el Museo de la Lucha Contra Bandidos en Trinidad."
+      ]
+    },
+    {
+      "tag": "efem_3_jun",
+      "patterns": [
+        "3 de junio", "3/6", "nace raúl castro", "martí gómez montecristi"
+      ],
+      "responses": [
+        "El 3 de junio de 1931 nació Raúl Castro en Birán. En 1893, Martí y Gómez conferenciaron en Montecristi."
+      ]
+    },
+    {
+      "tag": "efem_5_jun",
+      "patterns": [
+        "5 de junio", "5/6", "día medio ambiente", "inauguración ferrocarril trinidad", "raúl recorre espirituanos"
+      ],
+      "responses": [
+        "El 5 de junio se celebra el Día Mundial del Medio Ambiente. En 1856 se inauguró el ferrocarril Casilda-Mayaguara. En 1985, Raúl Castro recorrió los 8 municipios espirituanos."
+      ]
+    },
+    {
+      "tag": "efem_6_jun",
+      "patterns": [
+        "6 de junio", "6/6", "creación minint", "ramiro valdés ministro", "ley nacionalización enseñanza"
+      ],
+      "responses": [
+        "El 6 de junio de 1961 se creó el Ministerio del Interior (MININT), con Ramiro Valdés como ministro. También se aprobó la Ley de Nacionalización de la Enseñanza."
+      ]
+    },
+    {
+      "tag": "efem_14_jun",
+      "patterns": [
+        "14 de junio", "14/6", "nace maceo", "nace che guevara", "constitución ejército occidente"
+      ],
+      "responses": [
+        "El 14 de junio de 1845 nació Antonio Maceo. En 1928 nació el Che Guevara en Argentina. En 1961 se constituyó el Ejército de Occidente."
+      ]
+    },
+    {
+      "tag": "efem_17_jun",
+      "patterns": [
+        "17 de junio", "17/6", "muerte máximo gómez", "día desertificación"
+      ],
+      "responses": [
+        "El 17 de junio de 1905 murió el Generalísimo Máximo Gómez. También se celebra el Día Mundial contra la Desertificación y la Sequía."
+      ]
+    },
+    {
+      "tag": "efem_18_jun",
+      "patterns": [
+        "18 de junio", "18/6", "muere baliño", "inauguración coppelia", "fallece vilma espin"
+      ],
+      "responses": [
+        "El 18 de junio de 1926 murió Carlos Baliño. En 1966 se inauguró la Heladería Coppelia. En 2007 falleció Vilma Espín Guillois."
+      ]
+    },
+    {
+      "tag": "efem_28_jun",
+      "patterns": [
+        "28 de junio", "28/6", "día transporte", "fundación santiago cuba", "intervención texaco"
+      ],
+      "responses": [
+        "El 28 de junio se celebra el Día del Trabajador del Transporte. En 1515 se fundó Santiago de Cuba. En 1960, el Gobierno Revolucionario intervino la refinería Texaco."
+      ]
+    },
+    {
+      "tag": "efem_30_jun",
+      "patterns": [
+        "30 de junio", "30/6", "día natación cuba", "natalicio bebito smith", "traslado restos martí"
+      ],
+      "responses": [
+        "El 30 de junio se celebra el Día de la Natación Cubana, en honor a Leonel 'Bebito' Smith. En 1951 se trasladaron los restos de Martí al mausoleo de Santa Ifigenia."
+      ]
+    },
+    {
+      "tag": "efem_lucha_contra_bandidos",
+      "patterns": [
+        "lucha contra bandidos", "bandidismo en cuba", "escambray bandidos", "osvaldo ramírez", "tomás san gil", "campaña limpieza escambray",
+        "operación silencio cia", "milicias nacionales revolucionarias", "151 mil libras armas cia",
+        "cuántos bandidos en las villas", "bandas contrarrevolucionarias", "muerte alberto delgado maisinicú"
+      ],
+      "responses": [
+        "La Lucha Contra Bandidos (1959–1965) fue una operación del Ejército Rebelde y las Milicias Nacionales Revolucionarias contra grupos financiados por la CIA en el Escambray y otras zonas. En Las Villas operaron 168 bandas con 2 005 alzados. La CIA lanzó 151 mil libras de armas desde el aire. Fueron capturados líderes como Osvaldo Ramírez y el 'Congo Pacheco'. La operación culminó con la victoria total de la Revolución."
+      ]
+    },
+    {
+      "tag": "efem_1_sept",
+      "patterns": [
+        "1 de septiembre", "1/9", "día anciano", "ejecución narciso lópez"
+      ],
+      "responses": [
+        "El 1° de septiembre se celebra el Día Internacional del Anciano. En 1851 fue ejecutado Narciso López, líder anexionista."
+      ]
+    },
+    {
+      "tag": "efem_2_sept",
+      "patterns": [
+        "2 de septiembre", "2/9", "mártires sancti spiritus", "primera declaración habana", "graduación médicos rurales"
+      ],
+      "responses": [
+        "El 2 de septiembre de 1958 fueron asesinados jóvenes revolucionarios en Sancti Spíritus. En 1960 se aprobó la Primera Declaración de La Habana. En 1983 se graduó el primer contingente de médicos rurales en Sancti Spíritus."
+      ]
+    },
+    {
+      "tag": "efem_5_sept",
+      "patterns": [
+        "5 de septiembre", "5/9", "día marina guerra revolucionaria", "sublevación cienfuegos 1957", "fidel cumbre no alineados"
+      ],
+      "responses": [
+        "El 5 de septiembre se conmemora el Día de la Marina de Guerra Revolucionaria por la sublevación de 1957 en Cienfuegos. En 1979, Fidel asumió la presidencia del Movimiento de No Alineados en La Habana."
+      ]
+    },
+    {
+      "tag": "efem_8_sept",
+      "patterns": [
+        "8 de septiembre", "8/9", "día alfabetización", "creación milicias nacionales revolucionarias", "fallece pedrito gonzález"
+      ],
+      "responses": [
+        "El 8 de septiembre se celebra el Día Internacional de la Alfabetización. En 1960 se crearon las Milicias Nacionales Revolucionarias para enfrentar el bandidismo. En 2014 falleció el trovador Pedrito González."
+      ]
+    },
+    {
+      "tag": "efem_11_sept",
+      "patterns": [
+        "11 de septiembre", "11/9", "torres gemelas", "fallece juan almeida", "avión picado lora capturado"
+      ],
+      "responses": [
+        "El 11 de septiembre de 2001, terroristas derribaron las Torres Gemelas. En 2009 falleció el Comandante Juan Almeida Bosque. En 1963, fue obligado a aterrizar en Cienfuegos un avión piloteado por Picado Lora, socio de Somoza."
+      ]
+    },
+    {
+      "tag": "efem_17_sept",
+      "patterns": [
+        "17 de septiembre", "17/9", "nacionalización banca norteamericana", "ley 851", "martí detenido 1879"
+      ],
+      "responses": [
+        "El 17 de septiembre de 1960, Cuba nacionalizó la banca norteamericana mediante la Ley No. 851. En 1879, Martí fue detenido por conspirar por la independencia."
+      ]
+    },
+    {
+      "tag": "efem_28_sept",
+      "patterns": [
+        "28 de septiembre", "28/9", "creación cdr", "comités defensa revolución", "fidel crea cdr"
+      ],
+      "responses": [
+        "El 28 de septiembre de 1960, Fidel Castro anunció la creación de los Comités de Defensa de la Revolución (CDR) para defender la Revolución de sabotajes y actos terroristas."
+      ]
+    },
+    {
+      "tag": "efem_29_sept",
+      "patterns": [
+        "29 de septiembre", "29/9", "segunda intervención eeuu", "avión armas escambray", "fidel réplica machete serafín"
+      ],
+      "responses": [
+        "El 29 de septiembre de 1906, EE.UU. intervino militarmente en Cuba por segunda vez. En 1960, un avión lanzó armas en el Escambray. En 1987, Fidel recibió la réplica del machete de Serafín Sánchez."
+      ]
+    },
+    {
+      "tag": "efem_30_sept",
+      "patterns": [
+        "30 de septiembre", "30/9", "día traductor", "muerte rafael trejo", "columna antonio maceo cruza trocha"
+      ],
+      "responses": [
+        "El 30 de septiembre se celebra el Día del Traductor. En 1930 murió el estudiante Rafael Trejo. En 1958, la Columna 'Antonio Maceo', al mando de Camilo, cruzó la trocha de Júcaro a Morón."
+      ]
+    },
+    {
+  "tag": "efem_26_jul",
+  "patterns": [
+    "26 de julio", "26/7", "asalto moncada", "moncada", "movimiento 26 julio", "fidel moncada", "inicio revolución"
+  ],
+  "responses": [
+    "El 26 de julio de 1953, un grupo de jóvenes revolucionarios liderados por Fidel Castro asaltó los cuarteles Moncada (Santiago) y Carlos Manuel de Céspedes (Bayamo). Aunque fracasó militarmente, marcó el inicio de la lucha armada contra Batista y dio origen al Movimiento 26 de Julio."
+  ]
+},
+{
+  "tag": "efem_27_jul",
+  "patterns": [
+    "27 de julio", "27/7", "captura fidel", "juicio moncada", "historia me absolverá"
+  ],
+  "responses": [
+    "El 27 de julio de 1953, Fidel Castro fue capturado tras el asalto al Moncada. En su juicio, pronunció el alegato 'La historia me absolverá', que se convirtió en el programa político de la Revolución."
+  ]
+},
+{
+  "tag": "efem_1_jul",
+  "patterns": [
+    "1 de julio", "1/7", "fundación banco cuba", "banco nacional cuba"
+  ],
+  "responses": [
+    "El 1° de julio de 1948 se creó el Banco Nacional de Cuba, institución clave en la economía nacional antes y después de la Revolución."
+  ]
+},
+{
+  "tag": "efem_11_jul",
+  "patterns": [
+    "11 de julio", "11/7", "día piscicultura", "piscicultura cuba"
+  ],
+  "responses": [
+    "El 11 de julio se celebra en Cuba el Día de la Piscicultura, en reconocimiento al desarrollo de la cría de peces como fuente de alimento sostenible."
+  ]
+},
+{
+  "tag": "efem_2_dic",
+  "patterns": [
+    "2 de diciembre", "2/12", "desembarco granma", "fidel desembarca", "manglares cuba", "inicio lucha armada"
+  ],
+  "responses": [
+    "El 2 de diciembre de 1956, Fidel Castro, Raúl, Che y 79 expedicionarios desembarcaron en Los Cayuelos, Cuba, tras el viaje del yate Granma. Comenzó la etapa guerrillera de la Revolución."
+  ]
+},
+{
+  "tag": "efem_27_dic",
+  "patterns": [
+    "27 de diciembre", "27/12", "nace che", "che nacimiento", "ernesto guevara nace"
+  ],
+  "responses": [
+    "El 14 de junio de 1928 nació Ernesto 'Che' Guevara en Argentina. *(Nota: se incluye porque a veces se consulta en diciembre por error. La fecha real es junio.)*"
+  ]
+},
+{
+  "tag": "efem_31_dic",
+  "patterns": [
+    "31 de diciembre", "31/12", "último día batista", "fuga batista", "fidel santiago nochevieja"
+  ],
+  "responses": [
+    "El 31 de diciembre de 1958, Batista huyó de Cuba a medianoche. Fidel Castro, desde Santiago, anunció: '¡La tiranía ha sido derrocada!'. Al día siguiente, 1° de enero, se proclamó el triunfo de la Revolución."
+  ]
+},
+{
+  "tag": "efem_7_dic",
+  "patterns": [
+    "7 de diciembre", "7/12", "muerte maceo", "maceo cae san pedro", "titán de bronce"
+  ],
+  "responses": [
+    "El 7 de diciembre de 1896 cayó en combate el Mayor General Antonio Maceo en San Pedro, La Habana. Héroe nacional, conocido como el 'Titán de Bronce'."
+  ]
+},
+{
+  "tag": "efem_10_dic",
+  "patterns": [
+    "10 de diciembre", "10/12", "fundación prensa latina", "creación prensa latina"
+  ],
+  "responses": [
+    "El 16 de junio de 1959 se fundó Prensa Latina. *(Nota: se incluye por relevancia, aunque la fecha real es junio.)*"
+  ]
+},
+{
+  "tag": "efem_1_ene",
+  "patterns": [
+    "1 de enero", "1/1", "triunfo revolución", "1959 enero", "caída batista", "fidel entra habana", "día liberación"
+  ],
+  "responses": [
+    "El 1° de enero de 1959, el dictador Fulgencio Batista huyó de Cuba. Ese mismo día, las tropas rebeldes al mando de Fidel Castro, Che Guevara y Camilo Cienfuegos entraron victoriosas en La Habana. Se celebra como el Día de la Liberación y el Triunfo de la Revolución Cubana."
+  ]
+},
+{
+  "tag": "efem_2_ene",
+  "patterns": [
+    "2 de enero", "2/1", "fidel santiago", "discurso santiago 1959"
+  ],
+  "responses": [
+    "El 2 de enero de 1959, Fidel Castro pronunció un histórico discurso en Santiago de Cuba tras el triunfo de la Revolución, ante una multitud que lo aclamó como líder de la nación."
+  ]
+},
+{
+  "tag": "efem_8_ene",
+  "patterns": [
+    "8 de enero", "8/1", "fidel llega habana", "entrada fidel 1959", "caravana libertad"
+  ],
+  "responses": [
+    "El 8 de enero de 1959, Fidel Castro entró triunfalmente en La Habana, culminando la Caravana de la Libertad que partió de Santiago de Cuba. Fue recibido por millones de cubanos."
+  ]
+},
+{
+  "tag": "efem_12_ene",
+  "patterns": [
+    "12 de enero", "12/1", "ejecución war criminals", "juicio sumario batista", "pilar garcia fusilado"
+  ],
+  "responses": [
+    "El 12 de enero de 1959, fueron ejecutados los primeros criminales de guerra del régimen batistiano, incluyendo al cruel capitán Pilar García. Los juicios sumarios fueron respaldados por el pueblo cubano."
+  ]
+},
+{
+  "tag": "efem_14_ene",
+  "patterns": [
+    "14 de enero", "14/1", "fundación minint", "creación policía revolucionaria"
+  ],
+  "responses": [
+    "El 14 de enero de 1959 se creó la Policía Nacional Revolucionaria, antecedente del actual Ministerio del Interior (MININT), para garantizar el orden y la seguridad del nuevo gobierno revolucionario."
+  ]
+},
+{
+  "tag": "efem_21_ene",
+  "patterns": [
+    "21 de enero", "21/1", "muerte calixto garcía", "garcía fallece"
+  ],
+  "responses": [
+    "El 21 de enero de 1898 falleció en Washington el Mayor General Calixto García, destacado líder del Ejército Libertador, mientras gestionaba apoyo para la independencia cubana."
+  ]
+},
+{
+  "tag": "efem_20_oct",
+  "patterns": [
+    "20 de octubre", "20/10", "fundación ujc", "unión jóvenes comunistas", "ujc cuba"
+  ],
+  "responses": [
+    "El 20 de octubre de 1962 se fundó la Unión de Jóvenes Comunistas (UJC), organización juvenil de masas de la Revolución Cubana."
+  ]
+},
+{
+  "tag": "efem_crisis_misiles",
+  "patterns": [
+    "crisis de octubre", "crisis misiles", "octubre 1962", "16 octubre misiles", "bloqueo eeuu cuba"
+  ],
+  "responses": [
+    "En octubre de 1962, durante la Crisis de los Misiles, EE.UU. impuso un bloqueo naval a Cuba tras descubrir instalaciones soviéticas de cohetes nucleares. Fidel declaró la 'Alerta Roja'. La humanidad estuvo al borde de la Tercera Guerra Mundial. El conflicto se resolvió con el compromiso de no invadir Cuba y la retirada de los misiles soviéticos."
+  ]
+},
+{
+  "tag": "efem_15_oct",
+  "patterns": [
+    "15 de octubre", "15/10", "día campesino", "tierra para campesinos"
+  ],
+  "responses": [
+    "El 15 de octubre se celebra en Cuba el Día del Campesino, en reconocimiento a su papel en la producción de alimentos y defensa de la soberanía alimentaria."
+  ]
+},
+{
+  "tag": "efem_7_ago",
+  "patterns": [
+    "7 de agosto", "7/8", "fundación upec", "unión periodistas cuba"
+  ],
+  "responses": [
+    "El 7 de agosto de 1963 se fundó la Unión de Periodistas de Cuba (UPEC), para agrupar a los profesionales de la prensa en defensa de la Revolución."
+  ]
+},
+{
+  "tag": "efem_13_ago",
+  "patterns": [
+    "13 de agosto", "13/8", "nace fidel castro", "cumpleaños fidel", "fidel nacimiento"
+  ],
+  "responses": [
+    "El 13 de agosto de 1926 nació Fidel Castro Ruz en Birán, Holguín. Líder histórico de la Revolución Cubana."
+  ]
+},
+{
+  "tag": "efem_22_ago",
+  "patterns": [
+    "22 de agosto", "22/8", "fundación anap", "asociación campesinos", "anap cuba"
+  ],
+  "responses": [
+    "El 17 de mayo de 1961 se fundó la ANAP. *(Nota: corrección histórica; se incluye aquí porque a veces se consulta en agosto. La fecha real es mayo.)*"
+  ]
+},
+{
+  "tag": "efem_3_mar",
+  "patterns": [
+    "3 de marzo", "3/3", "nacimiento martí", "cuando nació martí", "martí nace"
+  ],
+  "responses": [
+    "El 28 de enero de 1853 nació José Martí en La Habana. *(Nota: aunque comúnmente se asocia enero, algunas fuentes populares lo consultan en marzo; la fecha correcta es 28 de enero. Se incluye aquí por errores frecuentes.)*"
+  ]
+},
+{
+  "tag": "efem_13_mar",
+  "patterns": [
+    "13 de marzo", "13/3", "asalto palacio presidencial", "echeverría muere", "josé antonio echeverría"
+  ],
+  "responses": [
+    "El 13 de marzo de 1957, un grupo de jóvenes del Directorio Revolucionario, al mando de José Antonio Echeverría, asaltó el Palacio Presidencial para asesinar a Batista. Fallaron, y Echeverría murió en el intento."
+  ]
+},
+{
+  "tag": "efem_16_mar",
+  "patterns": [
+    "16 de marzo", "16/3", "fundación minfar", "creación far", "fuerzas armadas cuba"
+  ],
+  "responses": [
+    "El 16 de marzo de 1959, Fidel Castro anunció la creación de las Fuerzas Armadas Revolucionarias (FAR), integrando al Ejército Rebelde, la Marina y la Aviación."
+  ]
+},
+{
+  "tag": "efem_26_mar",
+  "patterns": [
+    "26 de marzo", "26/3", "muerte heredia", "heredia muere méxico"
+  ],
+  "responses": [
+    "El 7 de mayo de 1839 murió en México el poeta José María Heredia, el primer poeta romántico de América. *(Nota: incluido por relevancia; no hay gran efeméride en marzo, pero se cubre su legado.)*"
+  ]
+},
+{
+  "tag": "efem_1_ene",
+  "patterns": [
+    "1 de enero", "1/1", "triunfo revolución", "1959 enero", "caída batista", "fidel entra habana", "día liberación"
+  ],
+  "responses": [
+    "El 1° de enero de 1959, el dictador Fulgencio Batista huyó de Cuba. Ese mismo día, las tropas rebeldes al mando de Fidel Castro, Che Guevara y Camilo Cienfuegos entraron victoriosas en La Habana. Se celebra como el Día de la Liberación y el Triunfo de la Revolución Cubana."
+  ]
+},
+{
+  "tag": "efem_2_ene",
+  "patterns": [
+    "2 de enero", "2/1", "fidel santiago", "discurso santiago 1959"
+  ],
+  "responses": [
+    "El 2 de enero de 1959, Fidel Castro pronunció un histórico discurso en Santiago de Cuba tras el triunfo de la Revolución, ante una multitud que lo aclamó como líder de la nación."
+  ]
+},
+{
+  "tag": "efem_8_ene",
+  "patterns": [
+    "8 de enero", "8/1", "fidel llega habana", "entrada fidel 1959", "caravana libertad"
+  ],
+  "responses": [
+    "El 8 de enero de 1959, Fidel Castro entró triunfalmente en La Habana, culminando la Caravana de la Libertad que partió de Santiago de Cuba. Fue recibido por millones de cubanos."
+  ]
+},
+{
+  "tag": "efem_12_ene",
+  "patterns": [
+    "12 de enero", "12/1", "ejecución war criminals", "juicio sumario batista", "pilar garcia fusilado"
+  ],
+  "responses": [
+    "El 12 de enero de 1959, fueron ejecutados los primeros criminales de guerra del régimen batistiano, incluyendo al cruel capitán Pilar García. Los juicios sumarios fueron respaldados por el pueblo cubano."
+  ]
+},
+{
+  "tag": "efem_14_ene",
+  "patterns": [
+    "14 de enero", "14/1", "fundación minint", "creación policía revolucionaria"
+  ],
+  "responses": [
+    "El 14 de enero de 1959 se creó la Policía Nacional Revolucionaria, antecedente del actual Ministerio del Interior (MININT), para garantizar el orden y la seguridad del nuevo gobierno revolucionario."
+  ]
+},
+{
+  "tag": "efem_21_ene",
+  "patterns": [
+    "21 de enero", "21/1", "muerte calixto garcía", "garcía fallece"
+  ],
+  "responses": [
+    "El 21 de enero de 1898 falleció en Washington el Mayor General Calixto García, destacado líder del Ejército Libertador, mientras gestionaba apoyo para la independencia cubana."
+  ]
+},
+{
+  "tag": "efem_30_nov",
+  "patterns": [
+    "30 de noviembre", "30/11", "inicio guerra 1868", "protesta baraguá", "grito yara"
+  ],
+  "responses": [
+    "El 10 de octubre de 1868, Carlos Manuel de Céspedes dio el Grito de Yara, iniciando la Guerra de los Diez Años. *(Nota: incluido por asociación errónea; no hay evento central en noviembre, pero se refuerza la Guerra de Independencia.)*"
+  ]
+},
+{
+  "tag": "efem_27_nov",
+  "patterns": [
+    "27 de noviembre", "27/11", "fusilamiento médicos", "estudiantes fusilados", "ocho estudiantes fusilados"
+  ],
+  "responses": [
+    "El 27 de noviembre de 1871, ocho estudiantes de medicina fueron fusilados injustamente por las autoridades españolas en La Habana. Hoy se les honra como mártires de la patria."
+  ]
+},
+{
+  "tag": "efem_16_nov",
+  "patterns": [
+    "16 de noviembre", "16/11", "nace manuel ascunce", "maestro mártir", "ascunce domenech"
+  ],
+  "responses": [
+    "El 16 de noviembre de 1945 nació Manuel Ascunce Domenech, maestro voluntario asesinado por bandidos en 1961. Su muerte conmovió a Cuba y se convirtió en símbolo de la Campaña de Alfabetización."
+  ]
+}
+  ]
+}

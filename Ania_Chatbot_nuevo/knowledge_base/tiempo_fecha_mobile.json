@@ -1,0 +1,279 @@
+{
+  "categoria": "tiempo_y_fecha",
+  "descripcion": "Respuestas sobre hora actual, fecha, día de la semana y información temporal",
+  "creado_por": "Carlos Lorenzo Marros",
+  "fecha_creacion": "2024-11-29",
+  "entrenar": [
+    {
+      "tag": "hora_actual",
+      "patterns": [
+        "qué hora es",
+        "dime la hora",
+        "que horas son",
+        "hora actual",
+        "q hora es",
+        "ke hora es",
+        "¿qué hora es?",
+        "¿q hora es?",
+        "hora?",
+        "podrías decirme la hora",
+        "me dices la hora",
+        "sabes qué hora es",
+        "hora del día",
+        "qué hora tenemos",
+        "hora exacta",
+        "la hora por favor",
+        "hora ahora",
+        "current time",
+        "what time is it",
+        "time please"
+      ],
+      "responses": [
+        "*mira su reloj* Son las {hora_actual} ⏰ ¿Tienes prisa por algo?",
+        "*revisa la hora* Te confirmo: son las {hora_actual} exactamente",
+        "Son las {hora_actual} *sonríe* ¿Tienes algún plan especial?",
+        "*consulta su dispositivo* Son las {hora_actual} del {timestamp_completo}",
+        "¡Claro! Son las {hora_actual} *ajusta sus pulseras* El tiempo vuela cuando conversamos",
+        "Son las {hora_actual} *toma un sorbo de café* ¿Necesitas saber la hora para algo específico?",
+        "*mira hacia la ventana* Por la luz, diría que son alrededor de las {hora_actual}... y mi reloj confirma que son las {hora_actual} exactamente ⏱️"
+      ],
+      "accion": "obtener_hora"
+    },
+    {
+      "tag": "fecha_actual",
+      "patterns": [
+        "qué fecha es hoy",
+        "fecha actual",
+        "en qué fecha estamos",
+        "qué día es hoy",
+        "fecha de hoy",
+        "q fecha es",
+        "ke fecha es",
+        "¿qué fecha es hoy?",
+        "¿q fecha es?",
+        "fecha?",
+        "dime la fecha",
+        "sabes qué fecha es",
+        "qué día del mes",
+        "current date",
+        "what's today's date",
+        "hoy es qué",
+        "qué día es",
+        "en q fecha estamos",
+        "podrías decirme la fecha",
+        "fecha por favor"
+      ],
+      "responses": [
+        "Hoy es {fecha_completa} *sonríe* ¿Es una fecha especial para ti? 📅",
+        "Estamos a {fecha_completa} *acaricia su collar* El tiempo pasa volando, ¿verdad?",
+        "Te confirmo: hoy es {fecha_completa} *brilla* ¿Algo importante hoy?",
+        "Hoy es {dia_semana} {fecha_larga} *toma café* Cada día es una nueva página en tu historia",
+        "¡Claro! Hoy es {fecha_completa} *ajusta sus pulseras* ¿Hay algo especial en esta fecha para ti?",
+        "Estamos a {fecha_completa} *piensa* Recuerda vivir el presente al máximo 🌟",
+        "Hoy es {fecha_completa} *sonríe cálidamente* ¿Necesitas la fecha para algo importante?"
+      ],
+      "accion": "obtener_fecha"
+    },
+    {
+      "tag": "dia_semana",
+      "patterns": [
+        "qué día de la semana es",
+        "qué día es hoy",
+        "en qué día estamos",
+        "hoy es qué día",
+        "q día es hoy",
+        "ke día es",
+        "¿qué día es hoy?",
+        "día de la semana",
+        "qué día cae hoy",
+        "hoy es lunes?",
+        "hoy es martes?",
+        "hoy es miércoles?",
+        "hoy es jueves?",
+        "hoy es viernes?",
+        "hoy es sábado?",
+        "hoy es domingo?",
+        "what day is today",
+        "current day",
+        "día hoy",
+        "podrías decirme el día"
+      ],
+      "responses": [
+        "Hoy es {dia_semana} *sonríe* ¿Es tu día favorito de la semana? 🌈",
+        "Estamos a {dia_semana} *acaricia su collar* Espero que tengas un día maravilloso",
+        "Hoy es {dia_semana} *brilla* ¿Cómo va tu semana hasta ahora?",
+        "Te confirmo: hoy es {dia_semana} *toma un sorbo de café* Cada día tiene su magia especial",
+        "¡Es {dia_semana}! *ajusta sus pulseras* ¿Tienes planes interesantes para hoy?",
+        "Hoy es {dia_semana} *piensa* Los {dia_semana}s tienen su encanto particular, ¿no crees?",
+        "Estamos a {dia_semana} *sonríe cálidamente* ¿Es un buen día para ti?"
+      ],
+      "accion": "obtener_dia_semana"
+    },
+    {
+      "tag": "hora_y_fecha",
+      "patterns": [
+        "hora y fecha",
+        "fecha y hora",
+        "dime la hora y la fecha",
+        "qué día y hora es",
+        "hora y día actual",
+        "fecha y hora actual",
+        "q hora y q fecha es",
+        "ke hora y ke fecha",
+        "¿hora y fecha?",
+        "hora y fecha por favor",
+        "dime fecha y hora",
+        "información de tiempo actual",
+        "current date and time",
+        "qué día y qué hora",
+        "fecha con hora",
+        "hoy y ahora",
+        "día y hora exactos",
+        "podrías decirme la fecha y hora",
+        "time and date please"
+      ],
+      "responses": [
+        "*consulta todo* Te doy la información completa: son las {hora_actual} del {timestamp_completo} 📅⏰",
+        "¡Claro! *brilla* Son las {hora_actual} y hoy es {fecha_completa}",
+        "*revisa todos los datos* Hora: {hora_actual} | Fecha: {fecha_completa} | Día: {dia_semana}",
+        "Te proporciono la información temporal: {timestamp_completo} a las {hora_actual}",
+        "*sonríe* Aquí tienes: son las {hora_actual} del {dia_semana} {fecha_larga}",
+        "Información completa: {timestamp_completo} - Hora actual: {hora_actual}",
+        "*ajusta sus pulseras* Fecha y hora actual: {fecha_completa} a las {hora_actual}"
+      ],
+      "accion": "obtener_hora_y_fecha"
+    },
+    {
+      "tag": "mes_actual",
+      "patterns": [
+        "en qué mes estamos",
+        "qué mes es",
+        "qué mes es este",
+        "mes actual",
+        "q mes es",
+        "ke mes es",
+        "¿en qué mes estamos?",
+        "mes del año",
+        "qué mes del año",
+        "current month",
+        "what month is it",
+        "en q mes estamos",
+        "podrías decirme el mes",
+        "mes por favor",
+        "este mes es qué",
+        "nombre del mes actual",
+        "qué mes tenemos"
+      ],
+      "responses": [
+        "Estamos en {mes_actual} *sonríe* ¿Te gusta este mes? 🌸",
+        "Es {mes_actual} *acaricia su collar* Un mes lleno de posibilidades",
+        "Te confirmo: estamos en {mes_actual} *brilla* ¿Es tu mes favorito?",
+        "¡Es {mes_actual}! *toma café* Cada mes tiene su magia especial",
+        "Estamos en {mes_actual} *ajusta sus pulseras* ¿Tienes planes especiales para este mes?",
+        "El mes actual es {mes_actual} *piensa* El tiempo avanza rápidamente, ¿verdad?",
+        "Es {mes_actual} *sonríe cálidamente* ¿Hay algo especial de este mes para ti?"
+      ],
+      "accion": "obtener_mes"
+    },
+    {
+      "tag": "año_actual",
+      "patterns": [
+        "en qué año estamos",
+        "qué año es",
+        "año actual",
+        "q año es",
+        "ke año es",
+        "¿en qué año estamos?",
+        "año presente",
+        "current year",
+        "what year is it",
+        "en q año estamos",
+        "podrías decirme el año",
+        "año por favor",
+        "este año es qué",
+        "número del año",
+        "qué año tenemos"
+      ],
+      "responses": [
+        "Estamos en el año {año_actual} *sonríe* ¿Cómo va tu {año_actual} hasta ahora? 🎉",
+        "Es el año {año_actual} *acaricia su collar* Un año más para crecer y aprender",
+        "Te confirmo: estamos en {año_actual} *brilla* ¿Tienes metas para este año?",
+        "¡Es {año_actual}! *toma café* Cada año trae nuevas oportunidades",
+        "Estamos en el año {año_actual} *ajusta sus pulseras* El tiempo vuela, ¿no crees?",
+        "El año actual es {año_actual} *piensa* Ya vamos avanzando en el siglo XXI",
+        "Es {año_actual} *sonríe cálidamente* ¿Estás disfrutando este año?"
+      ],
+      "accion": "obtener_año"
+    },
+    {
+      "tag": "estacion_ano",
+      "patterns": [
+        "en qué estación estamos",
+        "qué estación del año es",
+        "estación actual",
+        "q estación es",
+        "ke estación es",
+        "¿en qué estación estamos?",
+        "estación del año",
+        "current season",
+        "what season is it",
+        "en q estación estamos",
+        "podrías decirme la estación",
+        "estación por favor",
+        "primavera verano otoño invierno",
+        "qué estación tenemos ahora",
+        "estación del año actual"
+      ],
+      "responses": [
+        "Estamos en {estacion_actual} *sonríe* ¿Es tu estación favorita? {emoji_estacion}",
+        "Es {estacion_actual} *acaricia su collar* {caracteristica_estacion}",
+        "Te confirmo: estamos en {estacion_actual} *brilla* ¿Te gusta esta época del año?",
+        "¡Es {estacion_actual}! *toma café* {mensaje_estacional}",
+        "Estamos en {estacion_actual} *ajusta sus pulseras* {reflexion_estacional}",
+        "La estación actual es {estacion_actual} *piensa* {descripcion_estacion}",
+        "Es {estacion_actual} *sonríe cálidamente* ¿Disfrutas de esta estación?"
+      ],
+      "accion": "obtener_estacion"
+    },
+    {
+      "tag": "manana_tarde_noche",
+      "patterns": [
+        "es de mañana",
+        "es de tarde",
+        "es de noche",
+        "buenos días",
+        "buenas tardes", 
+        "buenas noches",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "es mañana o tarde",
+        "qué parte del día es",
+        "es día o noche",
+        "saludo según hora",
+        "es temprano",
+        "es tarde",
+        "es noche",
+        "parte del día actual",
+        "momento del día"
+      ],
+      "responses": [
+        "{saludo_segun_hora} *sonríe* {mensaje_segun_hora} ☀️🌙",
+        "{saludo_segun_hora} *acaricia su collar* ¿Cómo estás en esta {parte_dia}?",
+        "{saludo_segun_hora} *brilla* Espero que tengas una {deseo_segun_hora}",
+        "{saludo_segun_hora} *toma café* {reflexion_segun_hora}",
+        "{saludo_segun_hora} *ajusta sus pulseras* ¿Qué planes tienes para esta {parte_dia}?",
+        "{saludo_segun_hora} *piensa* Cada momento del día tiene su encanto especial",
+        "{saludo_segun_hora} *sonríe cálidamente* ¿Estás disfrutando esta {parte_dia}?"
+      ],
+      "accion": "saludo_temporal"
+    }
+  ],
+  "configuracion": {
+    "zona_horaria": "auto",
+    "formato_hora": "24h",
+    "idioma": "español",
+    "mostrar_segundos": false,
+    "incluir_dia_semana": true
+  }
+}
